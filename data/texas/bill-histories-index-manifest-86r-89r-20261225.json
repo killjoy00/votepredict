@@ -1,23 +1,23 @@
 {
   "schemaVersion": "texas-stage1-bill-histories-index-manifest-v1",
   "jurisdiction": "us-tx",
-  "collectedAtUtc": "2026-12-25T14:19:44Z",
+  "collectedAtUtc": "2026-12-25T15:14:30Z",
   "stage": "stage_1_evidence_collection",
   "sourceSystem": "Texas Legislature Online official FTP bill reports (ftp://ftp.legis.state.tx.us/bills/{session}/reports/)",
   "shard": {
     "path": "data/texas/bill-histories-index-86r-89r-20261225.json.gz",
-    "sha256": "1e59c70b021603d074390c570a05f175bb026e729cf5a2ad7e465ae5fbab9160",
-    "compressedBytes": 625072,
-    "uncompressedBytes": 14846967
+    "sha256": "7ac21aeadb0b4a1b75b0c407e7befedb5a636fe49c6a370691bfbf03ea30685c",
+    "compressedBytes": 665499,
+    "uncompressedBytes": 15165055
   },
   "summary": {
     "totalSessionsCovered": 13,
     "regularSessionsTotalFiled": 44186,
-    "specialSessionsTotalFiled": 3729,
-    "grandTotalBillsIndexed": 47915,
-    "totalPassedBothChambers": 17275,
-    "totalSignedByGov": 3870,
-    "totalVetoedByGov": 106,
+    "specialSessionsTotalFiled": 4421,
+    "grandTotalBillsIndexed": 48607,
+    "totalPassedBothChambers": 17577,
+    "totalSignedByGov": 4745,
+    "totalVetoedByGov": 181,
     "bySession": {
       "86R": {
         "totalFiled": 10877,
@@ -42,9 +42,9 @@
         "houseFiled": 8285,
         "senateFiled": 3522,
         "passedBothChambers": 4096,
-        "signedByGov": 317,
-        "vetoedByGov": 2,
-        "filedWithoutSignature": 24
+        "signedByGov": 1124,
+        "vetoedByGov": 76,
+        "filedWithoutSignature": 132
       },
       "89R": {
         "totalFiled": 11503,
@@ -69,7 +69,7 @@
         "houseFiled": 480,
         "senateFiled": 173,
         "passedBothChambers": 137,
-        "signedByGov": 1,
+        "signedByGov": 18,
         "vetoedByGov": 0,
         "filedWithoutSignature": 0
       },
@@ -104,8 +104,8 @@
         "totalFiled": 596,
         "houseFiled": 430,
         "senateFiled": 166,
-        "passedBothChambers": 209,
-        "signedByGov": 0,
+        "passedBothChambers": 227,
+        "signedByGov": 20,
         "vetoedByGov": 0,
         "filedWithoutSignature": 0
       },
@@ -128,12 +128,12 @@
         "filedWithoutSignature": 0
       },
       "892": {
-        "totalFiled": 0,
-        "houseFiled": 0,
-        "senateFiled": 0,
-        "passedBothChambers": 0,
-        "signedByGov": 0,
-        "vetoedByGov": 0,
+        "totalFiled": 692,
+        "houseFiled": 544,
+        "senateFiled": 148,
+        "passedBothChambers": 284,
+        "signedByGov": 31,
+        "vetoedByGov": 1,
         "filedWithoutSignature": 0
       }
     }
@@ -188,6 +188,38 @@
       "billsListed": 144
     },
     {
+      "session": "86R",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/86R/reports/effectiveimmed.htm",
+      "bytes": 354359,
+      "sha256": "9c7145af8a198bd611fb2544dceccc3f5c917586d138a335a411c0e7909ec8c7",
+      "billsListed": 473
+    },
+    {
+      "session": "86R",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/86R/reports/effectivesept1.htm",
+      "bytes": 597451,
+      "sha256": "72330653f1a65dfc392b760372603778795329a83980a1238eab931050b5d56e",
+      "billsListed": 820
+    },
+    {
+      "session": "86R",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/86R/reports/effectivejan1.htm",
+      "bytes": 18112,
+      "sha256": "a175905db77f4d71ab11e13bb14b27bcac3fc45ef24d6d0b3aac880a9896fa53",
+      "billsListed": 24
+    },
+    {
+      "session": "86R",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/86R/reports/effective90days.htm",
+      "bytes": 521,
+      "sha256": "1bb0deac43f1daa67b2c08b578650d0edb0bcafbb58c92c9559f010c03698f20",
+      "billsListed": 0
+    },
+    {
       "session": "87R",
       "report": "housefiled.htm",
       "url": "ftp://ftp.legis.state.tx.us/bills/87R/reports/housefiled.htm",
@@ -234,6 +266,38 @@
       "bytes": 80748,
       "sha256": "effd678f859541632cbc44b121739fa57af5140d03bc2ec5ad558e3b90187d21",
       "billsListed": 105
+    },
+    {
+      "session": "87R",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/87R/reports/effectiveimmed.htm",
+      "bytes": 247868,
+      "sha256": "8066439c0be334f6f68bb8a7c08d9ddcaea67bcaac7d3f670961c59d209dcae2",
+      "billsListed": 330
+    },
+    {
+      "session": "87R",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/87R/reports/effectivesept1.htm",
+      "bytes": 493638,
+      "sha256": "8bb692894f88cbd43cf4d7be69b6065350baca0a33ccef31042c04c056a6a153",
+      "billsListed": 670
+    },
+    {
+      "session": "87R",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/87R/reports/effectivejan1.htm",
+      "bytes": 17818,
+      "sha256": "a8362839f7d4d4493856c602b5d38128831de07500239b2c69bc4d54192d5d1c",
+      "billsListed": 23
+    },
+    {
+      "session": "87R",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/87R/reports/effective90days.htm",
+      "bytes": 520,
+      "sha256": "6c56196ae16d27b19e80609abbbd9d6c804ae85d88aa3bfbb2705869a2b76eba",
+      "billsListed": 0
     },
     {
       "session": "88R",
@@ -284,6 +348,38 @@
       "billsListed": 24
     },
     {
+      "session": "88R",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/88R/reports/effectiveimmed.htm",
+      "bytes": 66087,
+      "sha256": "755cb94e28907c11adf96885a468c168e674d57a4f225e556c4e9f70aa1d027f",
+      "billsListed": 90
+    },
+    {
+      "session": "88R",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/88R/reports/effectivesept1.htm",
+      "bytes": 133935,
+      "sha256": "9682d44a0bd5d64a08ed61ebc14c829feb3562fee5b8e1e1d3340b2c0f59747b",
+      "billsListed": 184
+    },
+    {
+      "session": "88R",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/88R/reports/effectivejan1.htm",
+      "bytes": 6157,
+      "sha256": "fef2ff0d24243d8420b10acdb7ba7cc0f48e434a1ad8ec1e439c2a7203695625",
+      "billsListed": 7
+    },
+    {
+      "session": "88R",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/88R/reports/effective90days.htm",
+      "bytes": 521,
+      "sha256": "4530d05afad6de09f5a3a65a9e989675bd3dfa535e6ad206a1910d97d5b87d46",
+      "billsListed": 0
+    },
+    {
       "session": "89R",
       "report": "housefiled.htm",
       "url": "ftp://ftp.legis.state.tx.us/bills/89R/reports/housefiled.htm",
@@ -332,6 +428,38 @@
       "billsListed": 140
     },
     {
+      "session": "89R",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/89R/reports/effectiveimmed.htm",
+      "bytes": 192468,
+      "sha256": "c5d8518d21b49b830eb020f628a5fd0492c3b3846a0913139d124bf593d8b138",
+      "billsListed": 257
+    },
+    {
+      "session": "89R",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/89R/reports/effectivesept1.htm",
+      "bytes": 617156,
+      "sha256": "fc73eb072f822e1bd7b6acd333203d14d08b9778b04f0813a840fa81ec142862",
+      "billsListed": 835
+    },
+    {
+      "session": "89R",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/89R/reports/effectivejan1.htm",
+      "bytes": 23793,
+      "sha256": "d57ac93a9ea5d46c9a7bdd65fe856bcd6e0287827493b3ae3906c173510670cf",
+      "billsListed": 31
+    },
+    {
+      "session": "89R",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/89R/reports/effective90days.htm",
+      "bytes": 1182,
+      "sha256": "9f32da2598b99a46e544ebdadee2e29c16a8ab91f14edec90ee7c02389dc1bd1",
+      "billsListed": 1
+    },
+    {
       "session": "871",
       "report": "housefiled.htm",
       "url": "ftp://ftp.legis.state.tx.us/bills/871/reports/housefiled.htm",
@@ -377,6 +505,38 @@
       "url": "ftp://ftp.legis.state.tx.us/bills/871/reports/filedwogovsign.htm",
       "bytes": 556,
       "sha256": "78848e670112e03b1514e8060aa428ea2d2ec2f248e7124da1fa03aab7b16234",
+      "billsListed": 0
+    },
+    {
+      "session": "871",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/871/reports/effectiveimmed.htm",
+      "bytes": 527,
+      "sha256": "4827df0f1c79f0502b223081d2a32f6cdfdffe3a091c2fb9c3524d05f43c5456",
+      "billsListed": 0
+    },
+    {
+      "session": "871",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/871/reports/effectivesept1.htm",
+      "bytes": 545,
+      "sha256": "86a0563e1457b1e9feac25c6be7bf04d132da8b7f899c59ea7d96c8049d0cf91",
+      "billsListed": 0
+    },
+    {
+      "session": "871",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/871/reports/effectivejan1.htm",
+      "bytes": 541,
+      "sha256": "28bf5421b108b489bfb266e7d5f6129291e57522c72e05063a6ce5a5919ee343",
+      "billsListed": 0
+    },
+    {
+      "session": "871",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/871/reports/effective90days.htm",
+      "bytes": 525,
+      "sha256": "353c274195fc8ee01a1ab3ac207b7d7bfd334c58949987fb6deb5d3fa077d23d",
       "billsListed": 0
     },
     {
@@ -428,6 +588,38 @@
       "billsListed": 0
     },
     {
+      "session": "872",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/872/reports/effectiveimmed.htm",
+      "bytes": 528,
+      "sha256": "c94152170eb1992b1fc892ddc94492212591ff786fe643b3b73bbc637eabb481",
+      "billsListed": 0
+    },
+    {
+      "session": "872",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/872/reports/effectivesept1.htm",
+      "bytes": 546,
+      "sha256": "a690e7c9a40bc3fe2a3787c2c682a12b6d5dfbfafd2b22b8699c76c16fa1dead",
+      "billsListed": 0
+    },
+    {
+      "session": "872",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/872/reports/effectivejan1.htm",
+      "bytes": 542,
+      "sha256": "7530a9a6d7bf4ad02091c41d17a4b1f896d1428c5c5affafa7f8f10313d2bdba",
+      "billsListed": 0
+    },
+    {
+      "session": "872",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/872/reports/effective90days.htm",
+      "bytes": 526,
+      "sha256": "c9025ed5426d47b0c62e37fd406461cdded28d6e9d7c6cd47f28422d91be68ae",
+      "billsListed": 0
+    },
+    {
       "session": "873",
       "report": "housefiled.htm",
       "url": "ftp://ftp.legis.state.tx.us/bills/873/reports/housefiled.htm",
@@ -473,6 +665,38 @@
       "url": "ftp://ftp.legis.state.tx.us/bills/873/reports/filedwogovsign.htm",
       "bytes": 558,
       "sha256": "fd2e030e1a4718ca59bb5c848dc2ed26d31b41fe0451839c345b34949f939881",
+      "billsListed": 0
+    },
+    {
+      "session": "873",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/873/reports/effectiveimmed.htm",
+      "bytes": 2637,
+      "sha256": "b026d08f0210f8e766d499da14c529ec49073bdfa25ccb403401cec74e03c1e1",
+      "billsListed": 3
+    },
+    {
+      "session": "873",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/873/reports/effectivesept1.htm",
+      "bytes": 547,
+      "sha256": "f605a07ea1ccda061a6b9243118b28f0d15eec4ba8d12b5150a416ccd5b84fd8",
+      "billsListed": 0
+    },
+    {
+      "session": "873",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/873/reports/effectivejan1.htm",
+      "bytes": 543,
+      "sha256": "1a51baac1f65dc9c87874e2ebc28fe97a0c6c94b80d955e7f25e75eaffc2829b",
+      "billsListed": 0
+    },
+    {
+      "session": "873",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/873/reports/effective90days.htm",
+      "bytes": 527,
+      "sha256": "c2d750d76e795b31b59611241a5983ab03c5488f2b25ca09b60ab9653067c0d9",
       "billsListed": 0
     },
     {
@@ -524,6 +748,38 @@
       "billsListed": 0
     },
     {
+      "session": "881",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/881/reports/effectiveimmed.htm",
+      "bytes": 528,
+      "sha256": "4caf14d28eed3f73d9ba203a5cd39a27184115147d3c3af81b6eb45c207a5245",
+      "billsListed": 0
+    },
+    {
+      "session": "881",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/881/reports/effectivesept1.htm",
+      "bytes": 546,
+      "sha256": "eb0d08ed4b1aa4b99ce69938cdab3226cd3ac14b059c74ce5786657a8db6da42",
+      "billsListed": 0
+    },
+    {
+      "session": "881",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/881/reports/effectivejan1.htm",
+      "bytes": 542,
+      "sha256": "d4e4f4a5234cd8a8567a4fa61c309d67ff70fd3450786c24bcdf4a745235956c",
+      "billsListed": 0
+    },
+    {
+      "session": "881",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/881/reports/effective90days.htm",
+      "bytes": 526,
+      "sha256": "680bb3e11329697a8b120f594d420afc0273ec696ebf0576c98e53b1e4da60dc",
+      "billsListed": 0
+    },
+    {
       "session": "882",
       "report": "housefiled.htm",
       "url": "ftp://ftp.legis.state.tx.us/bills/882/reports/housefiled.htm",
@@ -569,6 +825,38 @@
       "url": "ftp://ftp.legis.state.tx.us/bills/882/reports/filedwogovsign.htm",
       "bytes": 558,
       "sha256": "2038a347e6bf4aae345ba7252681829f5ff746a4fab50158e5696491b41921cf",
+      "billsListed": 0
+    },
+    {
+      "session": "882",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/882/reports/effectiveimmed.htm",
+      "bytes": 529,
+      "sha256": "acf3aa76b63441d7281aa77bb0c4211cbb40131d0a76f0f7fddb07f7c000f17f",
+      "billsListed": 0
+    },
+    {
+      "session": "882",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/882/reports/effectivesept1.htm",
+      "bytes": 547,
+      "sha256": "e33ae7898c49f5ee50a4fdc8d6e8316eb5d964945c7c42fd9229b05fb46a6267",
+      "billsListed": 0
+    },
+    {
+      "session": "882",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/882/reports/effectivejan1.htm",
+      "bytes": 1296,
+      "sha256": "25e9a5e1f81fd40145d085fa863a4b3e5ae064689756e55564ff630e541f4844",
+      "billsListed": 1
+    },
+    {
+      "session": "882",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/882/reports/effective90days.htm",
+      "bytes": 527,
+      "sha256": "69659e89d989c62e4c93f13fc69bddcaca840e620283545318b413da93400dca",
       "billsListed": 0
     },
     {
@@ -620,6 +908,38 @@
       "billsListed": 0
     },
     {
+      "session": "883",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/883/reports/effectiveimmed.htm",
+      "bytes": 528,
+      "sha256": "7f2c0beb4bf45b4a94a7c101dd1d8d3c4752fe27b5b8bf9d2be641a78640db1c",
+      "billsListed": 0
+    },
+    {
+      "session": "883",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/883/reports/effectivesept1.htm",
+      "bytes": 546,
+      "sha256": "c89711f7691e36de49f0bc6f3b867e742f3f66db1472e326cd857f2dc9d13142",
+      "billsListed": 0
+    },
+    {
+      "session": "883",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/883/reports/effectivejan1.htm",
+      "bytes": 542,
+      "sha256": "c9948894e7817f8eb12a2f11ba480a671df8dd031064ff16512be07a308cf149",
+      "billsListed": 0
+    },
+    {
+      "session": "883",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/883/reports/effective90days.htm",
+      "bytes": 526,
+      "sha256": "94af637e6c0ecae0282fd4b2cd711afccd7c60324a1f45cbda9676988794270b",
+      "billsListed": 0
+    },
+    {
       "session": "884",
       "report": "housefiled.htm",
       "url": "ftp://ftp.legis.state.tx.us/bills/884/reports/housefiled.htm",
@@ -665,6 +985,38 @@
       "url": "ftp://ftp.legis.state.tx.us/bills/884/reports/filedwogovsign.htm",
       "bytes": 559,
       "sha256": "8dbd0ce9a72a6d2b3c5ec34e5153bd070225e6c70c375e15c9a6f474d3f849b5",
+      "billsListed": 0
+    },
+    {
+      "session": "884",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/884/reports/effectiveimmed.htm",
+      "bytes": 530,
+      "sha256": "83d4629e51955e3b45ab51c8ce59e1c61038e412c91887912c33c3b1fe07c7bf",
+      "billsListed": 0
+    },
+    {
+      "session": "884",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/884/reports/effectivesept1.htm",
+      "bytes": 548,
+      "sha256": "9ccc01a2b701d30418d9ee666eeeaae891df4c7ab3ce031618c2131afe2bb6e9",
+      "billsListed": 0
+    },
+    {
+      "session": "884",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/884/reports/effectivejan1.htm",
+      "bytes": 544,
+      "sha256": "8684cefd68da4706153f47f48ded3dbc9baedc47d4cc470d5dcccb9d1c65c06a",
+      "billsListed": 0
+    },
+    {
+      "session": "884",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/884/reports/effective90days.htm",
+      "bytes": 528,
+      "sha256": "4f2fe43877a19e40d867272ea530393da5bb545ccd401391703b7ff69328972f",
       "billsListed": 0
     },
     {
@@ -716,12 +1068,44 @@
       "billsListed": 0
     },
     {
+      "session": "891",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/891/reports/effectiveimmed.htm",
+      "bytes": 527,
+      "sha256": "bd3f836fe1b5e941a0e60420f7a1133558deb2ca055c46529256c4de55d462f4",
+      "billsListed": 0
+    },
+    {
+      "session": "891",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/891/reports/effectivesept1.htm",
+      "bytes": 545,
+      "sha256": "f3943bd75d6c7e9b20a4069fe09f88a78d66a62386699142f0f491c1908a40e6",
+      "billsListed": 0
+    },
+    {
+      "session": "891",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/891/reports/effectivejan1.htm",
+      "bytes": 541,
+      "sha256": "6d34ddf818b3b1ac25b2769854a73f0f51270d7425646fd5b3b28c07dfb447e3",
+      "billsListed": 0
+    },
+    {
+      "session": "891",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/891/reports/effective90days.htm",
+      "bytes": 525,
+      "sha256": "fdfa92f9b75dba6a30df71d06df627b1fdce37d536de40fe4680e9ec6cb5a978",
+      "billsListed": 0
+    },
+    {
       "session": "892",
       "report": "housefiled.htm",
       "url": "ftp://ftp.legis.state.tx.us/bills/892/reports/housefiled.htm",
       "bytes": 382708,
       "sha256": "27eb1ad97c4479a3c58e1c010c45e8bccb37cbb92ee1a6e8237f116e7ef7c954",
-      "billsParsed": 0
+      "billsParsed": 544
     },
     {
       "session": "892",
@@ -729,7 +1113,7 @@
       "url": "ftp://ftp.legis.state.tx.us/bills/892/reports/senatefiled.htm",
       "bytes": 102107,
       "sha256": "ec30839fd69be5d25608cc641c3ca51391a8e2976a3adef539b12fe59219ae41",
-      "billsParsed": 0
+      "billsParsed": 148
     },
     {
       "session": "892",
@@ -762,6 +1146,118 @@
       "bytes": 645,
       "sha256": "cf1ed11aaed0f8a48b562a47550ffbfcc1aac1564710d298d6f198c3d8377a6d",
       "billsListed": 0
+    },
+    {
+      "session": "892",
+      "report": "effectiveimmed.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/892/reports/effectiveimmed.htm",
+      "bytes": 3852,
+      "sha256": "51db44e5d941201cc931fd90c99b63dd46db5906db30dd16e7b7855083a9293e",
+      "billsListed": 4
+    },
+    {
+      "session": "892",
+      "report": "effectivesept1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/892/reports/effectivesept1.htm",
+      "bytes": 626,
+      "sha256": "99f36aed27c2348659ea59712ca1eef8d6b13fca9d76a70ff0aac50b05d836a3",
+      "billsListed": 0
+    },
+    {
+      "session": "892",
+      "report": "effectivejan1.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/892/reports/effectivejan1.htm",
+      "bytes": 2398,
+      "sha256": "1251d3a43b3b1b08fa4a756098426af179421dbdc985695d39210068082b7b92",
+      "billsListed": 2
+    },
+    {
+      "session": "892",
+      "report": "effective90days.htm",
+      "url": "ftp://ftp.legis.state.tx.us/bills/892/reports/effective90days.htm",
+      "bytes": 596,
+      "sha256": "ef898d6e61fb28f5b658a76cc837911b13882abc868d3406544f952f31fa685d",
+      "billsListed": 0
+    },
+    {
+      "session": "88R",
+      "report": "live_signedbygov",
+      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=88R&ID=signedbygov",
+      "bytes": 1067418,
+      "sha256": "bbfa96ef6cacf960821cb9975b89165b52803fd9f71afae652fdae394108cef1",
+      "billsListed": 1124
+    },
+    {
+      "session": "88R",
+      "report": "live_vetoedbygov",
+      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=88R&ID=vetoedbygov",
+      "bytes": 73519,
+      "sha256": "6c66e7517c367b19c7fbdebe76da9e34c62255e64c4316e9ea6bcae66d6fbb04",
+      "billsListed": 76
+    },
+    {
+      "session": "88R",
+      "report": "live_filedwogovsign",
+      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=88R&ID=filedwogovsign",
+      "bytes": 131499,
+      "sha256": "d4c766e36d88c8d2cca5c8d80545b025491360046d12f6169a880d81150ce708",
+      "billsListed": 132
+    },
+    {
+      "session": "872",
+      "report": "live_signedbygov",
+      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=872&ID=signedbygov",
+      "bytes": 19537,
+      "sha256": "8bb3689c49cd8c8134fbce887dd50ce0ebba94ec23a782f7403f878fbc6a4946",
+      "billsListed": 18
+    },
+    {
+      "session": "873",
+      "report": "live_signedbygov",
+      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=873&ID=signedbygov",
+      "bytes": 19967,
+      "sha256": "fb3b0ef6463ed888691ec92f6fa17f0e64b99f8110357ae19b102f5874b6a448",
+      "billsListed": 20
+    },
+    {
+      "session": "882",
+      "report": "live_signedbygov",
+      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=882&ID=signedbygov",
+      "bytes": 3305,
+      "sha256": "20f11be604248a0381806e02ea35f1abd1ba5ece5e5f0f4efe763bad71ac9298",
+      "billsListed": 2
+    },
+    {
+      "session": "883",
+      "report": "live_signedbygov",
+      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=883&ID=signedbygov",
+      "bytes": 20302,
+      "sha256": "e6cdcf8a09af78d21517b1a51e0efe4338b8f221c1729bfe9f27c69a13dae131",
+      "billsListed": 20
+    },
+    {
+      "session": "884",
+      "report": "live_signedbygov",
+      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=884&ID=signedbygov",
+      "bytes": 18176,
+      "sha256": "2411e615637c77bfa285503d20209529ebbd57b3a5a4b5f2a67ddbdfee9f0cfb",
+      "billsListed": 18
+    },
+    {
+      "session": "892",
+      "report": "live_signedbygov",
+      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=892&ID=signedbygov",
+      "bytes": 32937,
+      "sha256": "97642f9928609caf8ac23e848d8334d3aa9e6dbf7fd3abc9caebca61371a61ee",
+      "billsListed": 31
+    },
+    {
+      "session": "892",
+      "report": "live_vetoedbygov",
+      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=892&ID=vetoedbygov",
+      "bytes": 2341,
+      "sha256": "7f8b98ac96dcd33a84efb040412d3c6de89c24f1354523a516c9473301882642",
+      "billsListed": 1
     }
   ]
 }

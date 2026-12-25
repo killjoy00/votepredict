@@ -50,40 +50,17 @@ def split_people(raw: str) -> list[str]:
     return [p.strip() for p in raw.split("|") if p.strip()]
 
 
+ROW_DIV_RE = re.compile(r'<div\s+class="row"[^>]*>(.*?)</div>\s*(?=<div\s+class="row"|$)', re.I | re.S)
+DIV_CELL_RE = re.compile(r'<div\s+class="bill-search-result-(?:label|data)"[^>]*>(.*?)</div>', re.I | re.S)
+
+
 def parse_filed_report(raw_bytes: bytes, session: str) -> list[dict[str, Any]]:
     text = raw_bytes.decode("cp1252", errors="replace")
     bills: list[dict[str, Any]] = []
-    for tm in TABLE_RE.finditer(text):
-        block = tm.group(1)
-        bm = BILL_LINK_RE.search(block)
-        if not bm:
-            continue
-        bill_code_param = bm.group(2).strip()
-        bill_display = clean_text(bm.group(3))
+
+    def append_bill(bill_code_param: str, bill_display: str, author_raw: str, sponsor_raw: str, last_action_raw: str, caption_raw: str):
         if not bill_display:
             bill_display = bill_code_param
-
-        # Extract rows by label cell
-        author_raw = ""
-        sponsor_raw = ""
-        last_action_raw = ""
-        caption_raw = ""
-
-        for row_m in re.finditer(r"<tr[^>]*>(.*?)</tr>", block, re.I | re.S):
-            cells = [clean_text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row_m.group(1), re.I | re.S)]
-            if len(cells) < 3:
-                continue
-            label = cells[1].rstrip(":").strip().lower()
-            val = cells[2]
-            if label == "author":
-                author_raw = val
-            elif label == "sponsor":
-                sponsor_raw = val
-            elif label == "last action":
-                last_action_raw = val
-            elif label == "caption":
-                caption_raw = val
-
         last_action_date = None
         last_action_text = last_action_raw
         dm = DATE_PREFIX_RE.match(last_action_raw)
@@ -108,6 +85,62 @@ def parse_filed_report(raw_bytes: bytes, session: str) -> list[dict[str, Any]]:
                 "historyUrl": f"https://capitol.texas.gov/BillLookup/History.aspx?LegSess={session}&Bill={bill_code_param}",
             }
         )
+
+    # Format 1: Legacy <table> layout (86R-89R, 871-891)
+    for tm in TABLE_RE.finditer(text):
+        block = tm.group(1)
+        bm = BILL_LINK_RE.search(block)
+        if not bm:
+            continue
+        bill_code_param = bm.group(2).strip()
+        bill_display = clean_text(bm.group(3))
+
+        author_raw = sponsor_raw = last_action_raw = caption_raw = ""
+        for row_m in re.finditer(r"<tr[^>]*>(.*?)</tr>", block, re.I | re.S):
+            cells = [clean_text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row_m.group(1), re.I | re.S)]
+            if len(cells) < 3:
+                continue
+            label = cells[1].rstrip(":").strip().lower()
+            val = cells[2]
+            if label == "author":
+                author_raw = val
+            elif label == "sponsor":
+                sponsor_raw = val
+            elif label == "last action":
+                last_action_raw = val
+            elif label == "caption":
+                caption_raw = val
+        append_bill(bill_code_param, bill_display, author_raw, sponsor_raw, last_action_raw, caption_raw)
+
+    # Format 2: Modern TLO HTML5 <div class="bill-search-results"><div class="row">... layout (used in 892+)
+    if not bills and 'class="bill-search-results"' in text.lower():
+        chunks = re.split(r'<div\s+class="row"[^>]*>', text, flags=re.I)[1:]
+        for chunk in chunks:
+            bm = BILL_LINK_RE.search(chunk)
+            if not bm:
+                continue
+            bill_code_param = bm.group(2).strip()
+            bill_display = clean_text(bm.group(3))
+            cells = [clean_text(c) for c in DIV_CELL_RE.findall(chunk)]
+            author_raw = sponsor_raw = last_action_raw = caption_raw = ""
+            i = 0
+            while i < len(cells):
+                lbl = cells[i].rstrip(":").strip().lower()
+                if lbl in ("author", "sponsor", "last action", "caption") and i + 1 < len(cells):
+                    val = cells[i + 1]
+                    if lbl == "author":
+                        author_raw = val
+                    elif lbl == "sponsor":
+                        sponsor_raw = val
+                    elif lbl == "last action":
+                        last_action_raw = val
+                    elif lbl == "caption":
+                        caption_raw = val
+                    i += 2
+                else:
+                    i += 1
+            append_bill(bill_code_param, bill_display, author_raw, sponsor_raw, last_action_raw, caption_raw)
+
     return bills
 
 
@@ -170,6 +203,10 @@ def main() -> int:
             ("signed", "signedbygov.htm"),
             ("vetoed", "vetoedbygov.htm"),
             ("filedWithoutSig", "filedwogovsign.htm"),
+            ("effectiveImmed", "effectiveimmed.htm"),
+            ("effectiveSept1", "effectivesept1.htm"),
+            ("effectiveJan1", "effectivejan1.htm"),
+            ("effective90", "effective90days.htm"),
         ):
             rpath = f"{base_dir}/{fname}"
             raw = ftp_download(ftp, rpath)
@@ -192,19 +229,27 @@ def main() -> int:
 
         passed_cnt = signed_cnt = vetoed_cnt = fws_cnt = 0
         for code_u, b in sorted(sess_bills_map.items()):
+            la_l = (b.get("lastAction") or "").lower()
             is_passed = code_u in status_sets["passed"]
-            is_signed = code_u in status_sets["signed"]
-            is_vetoed = code_u in status_sets["vetoed"]
-            is_fws = code_u in status_sets["filedWithoutSig"]
-            if is_signed:
-                disp = "signed"
-                signed_cnt += 1
-            elif is_vetoed:
+            is_vetoed = code_u in status_sets["vetoed"] or "vetoed by the governor" in la_l
+            is_fws = code_u in status_sets["filedWithoutSig"] or "filed without the governor" in la_l
+            is_effective_statute = (
+                code_u in status_sets["effectiveImmed"]
+                or code_u in status_sets["effectiveSept1"]
+                or code_u in status_sets["effectiveJan1"]
+                or code_u in status_sets["effective90"]
+                or bool(re.search(r"\be effective\b|effective immediately|effective on |signed by the governor|see remarks for effective date", la_l))
+            )
+            is_signed = (code_u in status_sets["signed"] or (is_effective_statute and not is_fws and not is_vetoed and not code_u.startswith(("HJR", "SJR", "HCR", "SCR", "HR", "SR"))))
+            if is_vetoed:
                 disp = "vetoed"
                 vetoed_cnt += 1
             elif is_fws:
                 disp = "filed_without_signature"
                 fws_cnt += 1
+            elif is_signed:
+                disp = "signed"
+                signed_cnt += 1
             elif is_passed:
                 disp = "passed_other"
             else:

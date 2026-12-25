@@ -190,17 +190,25 @@ def match_filers_to_targets(zf: zipfile.ZipFile, targets: dict[str, dict[str, An
     # Pre-load candidate COH legislative rows from filers.csv so we can do clean 2-pass matching:
     #   Pass 1: strict (seat + last + first/prefix/initial) — prevents opponent/relative collisions
     #   Pass 2: legal-name / nickname fallback ONLY for targets still unmatched after Pass 1
+    #   Pass 3: statewide officeholder fallback for former legislators who moved to statewide office (e.g. Comptroller, Land Commissioner)
+    #   Pass 4: official spacs.csv join (SUPPORT/ASSIST SPACs linked directly by candidateFilerIdent)
+    STATEWIDE_OFFICES = {"GOVERNOR", "LTGOV", "ATTYGEN", "COMPTROLLER", "LANDCOMM", "AGCOMM", "RAILROAD", "STATEWIDE"}
     leg_rows: list[dict[str, Any]] = []
+    statewide_rows: list[dict[str, Any]] = []
+    filers_by_id: dict[str, dict[str, str]] = {}
     with zf.open("filers.csv") as f:
         reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", errors="replace"))
         for row in reader:
+            fid = (row.get("filerIdent") or "").strip()
+            if fid:
+                filers_by_id[fid] = row
             if (row.get("filerTypeCd") or "").strip() != "COH":
                 continue
-            fid = (row.get("filerIdent") or "").strip()
             if not fid:
                 continue
 
             filer_seats = set()
+            is_statewide = False
             for oc_col, od_col in (
                 ("filerHoldOfficeCd", "filerHoldOfficeDistrict"),
                 ("ctaSeekOfficeCd", "ctaSeekOfficeDistrict"),
@@ -212,42 +220,44 @@ def match_filers_to_targets(zf: zipfile.ZipFile, targets: dict[str, dict[str, An
                     filer_seats.add(("house", od))
                 elif oc == "STATESEN" and od:
                     filer_seats.add(("senate", od))
-
-            if not filer_seats:
-                continue
+                elif oc in STATEWIDE_OFFICES:
+                    is_statewide = True
 
             flast_toks = norm_tokens(row.get("filerNameLast") or "")
             ffirst_toks = norm_tokens(row.get("filerNameFirst") or "")
             if not flast_toks:
                 continue
 
-            leg_rows.append(
-                {
-                    "fid": fid,
-                    "row": row,
-                    "filer_seats": filer_seats,
-                    "flast_toks": flast_toks,
-                    "ffirst_toks": ffirst_toks,
-                    "flast": flast_toks[-1],
-                    "ffirst": ffirst_toks[0] if ffirst_toks else "",
-                    "fall": set(flast_toks + ffirst_toks),
-                    "is_current_oh": (row.get("filerFilerpersStatusCd") or "").strip().upper() == "CURRENT_OFFICEHOLDER",
-                    "has_hold": bool((row.get("filerHoldOfficeCd") or "").strip()),
-                    "is_deceased": "DECEASED" in (row.get("filerName") or "").upper(),
-                    "eff_dt": (row.get("filerEffStartDt") or "").strip(),
-                }
-            )
+            entry = {
+                "fid": fid,
+                "row": row,
+                "filer_seats": filer_seats,
+                "flast_toks": flast_toks,
+                "ffirst_toks": ffirst_toks,
+                "flast": flast_toks[-1],
+                "ffirst": ffirst_toks[0] if ffirst_toks else "",
+                "fall": set(flast_toks + ffirst_toks),
+                "is_current_oh": (row.get("filerFilerpersStatusCd") or "").strip().upper() == "CURRENT_OFFICEHOLDER",
+                "has_hold": bool((row.get("filerHoldOfficeCd") or "").strip()),
+                "is_deceased": "DECEASED" in (row.get("filerName") or "").upper(),
+                "eff_dt": (row.get("filerEffStartDt") or "").strip(),
+            }
+            if filer_seats:
+                leg_rows.append(entry)
+            elif is_statewide:
+                statewide_rows.append(entry)
 
-    def make_filer_meta(item: dict[str, Any]) -> dict[str, Any]:
+    def make_filer_meta(item: dict[str, Any], filer_type: str = "COH") -> dict[str, Any]:
         row = item["row"]
         return {
             "filerIdent": item["fid"],
+            "filerTypeCd": filer_type,
             "filerName": (row.get("filerName") or "").strip(),
             "holdOffice": (row.get("filerHoldOfficeCd") or "").strip() or None,
             "holdDistrict": parse_dist(row.get("filerHoldOfficeDistrict")),
             "seekOffice": (row.get("ctaSeekOfficeCd") or row.get("contestSeekOfficeCd") or "").strip() or None,
             "seekDistrict": parse_dist(row.get("ctaSeekOfficeDistrict") or row.get("contestSeekOfficeDistrict")),
-            "status": (row.get("filerFilerpersStatusCd") or "").strip() or None,
+            "status": (row.get("filerFilerpersStatusCd") or row.get("committeeStatusCd") or "").strip() or None,
         }
 
     # Pass 1: strict seat + last + first/prefix/initial (skipping clearly deceased prior officeholders)
@@ -283,12 +293,11 @@ def match_filers_to_targets(zf: zipfile.ZipFile, targets: dict[str, dict[str, An
             tkey = next(iter(matches))
             pass1_cands[tkey].append(item)
 
-    # Deduplicate Pass 1 candidates per target: prefer CURRENT_OFFICEHOLDER / holdOffice; keep multiple only if same person (no Sr/Jr or distinct middle-name conflict)
+    # Deduplicate Pass 1 candidates per target
     for tkey, items in pass1_cands.items():
         if len(items) == 1:
             chosen = items
         else:
-            # Prefer CURRENT_OFFICEHOLDER, else has_hold, else highest filerIdent
             oh_items = [it for it in items if it["is_current_oh"]]
             if oh_items:
                 chosen = oh_items
@@ -297,16 +306,14 @@ def match_filers_to_targets(zf: zipfile.ZipFile, targets: dict[str, dict[str, An
                 if len(hold_items) == 1:
                     chosen = hold_items
                 elif len(hold_items) > 1:
-                    # e.g. Munoz Sr vs Munoz Jr -> keep highest filerIdent (most recent officeholder)
                     chosen = [max(hold_items, key=lambda it: int(it["fid"]) if it["fid"].isdigit() else 0)]
                 else:
                     chosen = [max(items, key=lambda it: int(it["fid"]) if it["fid"].isdigit() else 0)]
         for it in chosen:
             filer_to_target[it["fid"]] = tkey
-            target_to_filers[tkey].append(make_filer_meta(it))
+            target_to_filers[tkey].append(make_filer_meta(it, "COH"))
 
-    # Pass 2: ONLY for targets STILL UNMATCHED after Pass 1 (legal-name vs nickname, e.g. Eugene Wu, Nathaniel Parker IV,
-    # Alan Thigpen, David Hardaway, Steve Ezeonu, Christian V. Hayes)
+    # Pass 2: ONLY for targets STILL UNMATCHED after Pass 1 (legal-name vs nickname)
     unmatched_targets = {tkey for tkey in targets if tkey not in target_to_filers}
     pass2_cands: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for item in leg_rows:
@@ -336,7 +343,6 @@ def match_filers_to_targets(zf: zipfile.ZipFile, targets: dict[str, dict[str, An
             pass2_cands[next(iter(seat_last_cands))].append(item)
             continue
 
-        # Exact CURRENT_OFFICEHOLDER seat + first-name match (e.g. Christian Manuel -> Hayes, Christian V. in HD-22)
         if item["is_current_oh"] and ffirst:
             seat_first_cands = set()
             for tkey in seat_cands:
@@ -352,12 +358,67 @@ def match_filers_to_targets(zf: zipfile.ZipFile, targets: dict[str, dict[str, An
         if oh_items:
             chosen = [max(oh_items, key=lambda it: int(it["fid"]) if it["fid"].isdigit() else 0)]
         else:
-            # Prefer highest filerIdent (most recent filing account, avoids 1990s namesake)
             chosen = [max(items, key=lambda it: int(it["fid"]) if it["fid"].isdigit() else 0)]
         for it in chosen:
             filer_to_target[it["fid"]] = tkey
-            target_to_filers[tkey].append(make_filer_meta(it))
+            target_to_filers[tkey].append(make_filer_meta(it, "COH"))
 
+    # Pass 3: Former legislators who moved to statewide office (e.g. Kelly Hancock -> COMPTROLLER, Dawn Buckingham -> LANDCOMM)
+    unmatched_targets = {tkey for tkey in targets if tkey not in target_to_filers}
+    for item in statewide_rows:
+        if item["fid"] in filer_to_target or item["is_deceased"] or not item["ffirst"]:
+            continue
+        matches = set()
+        for tkey in by_last.get(item["flast"], []):
+            if tkey not in unmatched_targets:
+                continue
+            for tfirst, tlast, tall in target_names[tkey]:
+                if tlast == item["flast"] and tfirst == item["ffirst"]:
+                    matches.add(tkey)
+                    break
+        if len(matches) == 1:
+            tkey = next(iter(matches))
+            filer_to_target[item["fid"]] = tkey
+            target_to_filers[tkey].append(make_filer_meta(item, "COH"))
+
+    # Pass 4: Official TEC spacs.csv SUPPORT/ASSIST join by exact candidateFilerIdent!
+    # Several Texas legislators (e.g. Joan Huffman, Paul Bettencourt, Donna Campbell, Greg Bonnen, Tom Oliverson,
+    # Brandon Creighton, Larry Taylor, Jim Murphy, Dan Huberty, Ed Thompson) fundraise via a designated SPAC
+    # and file $0 personal COH reports. Linking their official supporting SPAC captures their true 2021-2026 totals.
+    coh_to_target = dict(filer_to_target)
+    spac_linked_count = 0
+    with zf.open("spacs.csv") as f:
+        reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", errors="replace"))
+        for row in reader:
+            pos = (row.get("spacPositionCd") or "").strip().upper()
+            if pos not in ("SUPPORT", "ASSIST"):
+                continue
+            cand_fid = (row.get("candidateFilerIdent") or "").strip()
+            spac_fid = (row.get("spacFilerIdent") or "").strip()
+            if not cand_fid or not spac_fid or cand_fid not in coh_to_target:
+                continue
+            if spac_fid in filer_to_target:
+                continue
+            tkey = coh_to_target[cand_fid]
+            frow = filers_by_id.get(spac_fid) or {}
+            filer_to_target[spac_fid] = tkey
+            target_to_filers[tkey].append(
+                {
+                    "filerIdent": spac_fid,
+                    "filerTypeCd": "SPAC",
+                    "spacPositionCd": pos,
+                    "linkedCandidateFilerIdent": cand_fid,
+                    "filerName": (row.get("spacFilerName") or frow.get("filerName") or "").strip(),
+                    "holdOffice": None,
+                    "holdDistrict": None,
+                    "seekOffice": None,
+                    "seekDistrict": None,
+                    "status": (row.get("spacCommitteeStatusCd") or frow.get("committeeStatusCd") or "").strip() or None,
+                }
+            )
+            spac_linked_count += 1
+
+    print(f"   Pass 4 linked {spac_linked_count} official supporting/assisting TEC SPAC committees via spacs.csv", flush=True)
     return filer_to_target, target_to_filers
 
 
