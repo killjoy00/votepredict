@@ -700,6 +700,46 @@ export default async function TexasWorkspacePage({
               </article>
             ))}
           </div>
+          {stage1Bills.pages > 1 && (
+            <nav aria-label="Texas Stage 2 bill pages" className={catalogStyles.controls}>
+              {stage1Bills.page > 1 && (
+                <Link
+                  prefetch={false}
+                  href={(() => {
+                    const sp = new URLSearchParams();
+                    if (scalar(query.q)) sp.set('q', scalar(query.q));
+                    if (scalar(query.session)) sp.set('session', scalar(query.session));
+                    if (scalar(query.chamber)) sp.set('chamber', scalar(query.chamber));
+                    if (scalar(query.gambling) === '1') sp.set('gambling', '1');
+                    if (stage1Bills.page - 1 > 1) sp.set('page', String(stage1Bills.page - 1));
+                    const qs = sp.toString();
+                    return qs ? `${routes.billComparison}?${qs}` : routes.billComparison;
+                  })()}
+                >
+                  ← Previous
+                </Link>
+              )}
+              <span>
+                Page {stage1Bills.page} of {stage1Bills.pages}
+              </span>
+              {stage1Bills.page < stage1Bills.pages && (
+                <Link
+                  prefetch={false}
+                  href={(() => {
+                    const sp = new URLSearchParams();
+                    if (scalar(query.q)) sp.set('q', scalar(query.q));
+                    if (scalar(query.session)) sp.set('session', scalar(query.session));
+                    if (scalar(query.chamber)) sp.set('chamber', scalar(query.chamber));
+                    if (scalar(query.gambling) === '1') sp.set('gambling', '1');
+                    sp.set('page', String(stage1Bills.page + 1));
+                    return `${routes.billComparison}?${sp.toString()}`;
+                  })()}
+                >
+                  Next →
+                </Link>
+              )}
+            </nav>
+          )}
           {catalog && catalog.total > 0 && (
             <p className={styles.note}>
               PostgreSQL admitted catalog also matched {catalog.total.toLocaleString('en-US')} rows.{' '}

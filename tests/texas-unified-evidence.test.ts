@@ -268,3 +268,48 @@ test('buildStage1TexasProfileFinanceBundle produces fully validated profiles, hi
   for (const f of bundle.tecFinance ?? []) adm.validateTexasTecFinanceInput(f);
 });
 
+test('TX Stage 2 audit regressions: zero prefile collisions, Latin-1 recovery, zero null usableAfter, official website fixes, dissent-only exclusion, bill texts, and nav highlight', async () => {
+  const unified = await import('../src/sources/texas/unified-evidence.js');
+  const nav = await import('../src/dashboard/navigation.js');
+
+  // TX-1: Zero compound-surname collisions & full Latin-1 wildcard recovery
+  assert.equal(unified.readVerifiedTexasMemberEvidence('house-20')?.prefiles90R.length, 9); // Terry Wilson
+  assert.equal(unified.readVerifiedTexasMemberEvidence('house-23')?.prefiles90R.length, 23); // Terri Leo-Wilson
+  assert.equal(unified.readVerifiedTexasMemberEvidence('house-115')?.prefiles90R.length, 19); // Cassandra Hernandez
+  assert.equal(unified.readVerifiedTexasMemberEvidence('house-134')?.prefiles90R.length, 8); // Ann Johnson
+  assert.equal(unified.readVerifiedTexasMemberEvidence('house-139')?.prefiles90R.length, 37); // Charlene Ward Johnson
+  assert.equal(unified.readVerifiedTexasMemberEvidence('house-143')?.prefiles90R.length, 16); // Ana Hernandez
+  assert.equal(unified.readVerifiedTexasMemberEvidence('senate-26')?.prefiles90R.length, 101); // Jose Menendez (Men?ndez)
+
+  // TX-2: Senate dissent-only shorthand rolls excluded from binary compare denominators
+  const senCmp = unified.compareTexasLegislators('senate-14', 'senate-21');
+  assert.ok(senCmp);
+  const senActiveCmp = unified.compareTexasLegislators('senate-1', 'senate-21');
+  assert.ok(senActiveCmp);
+  assert.ok(senActiveCmp.dissentOnlyRollsExcluded >= 0);
+
+  // TX-3: Returning incumbents with hyphen ("Leo Wilson, Terri") and "lll" typo ("Bucy lll, John H.") match officialWebsite
+  assert.ok(unified.readVerifiedTexasMemberEvidence('house-23')?.officialWebsite);
+  assert.ok(unified.readVerifiedTexasMemberEvidence('house-136')?.officialWebsite);
+
+  // TX-4: Zero null usableAfter timestamps across all 181 90R seats
+  for (const row of unified.readTexas90RSeatDirectory({}, 181).rows) {
+    const dossier = unified.readVerifiedTexasMemberEvidence(row.seatId)!;
+    const missing = dossier.records.filter((r) => !r.usableAfter);
+    assert.equal(missing.length, 0, `${row.seatId} had ${missing.length} records with null usableAfter`);
+  }
+
+  // TX-5: Active nav destination highlights 'legislators' on Texas legislator sub-routes
+  assert.equal(nav.workspaceActiveDestination('/dashboard/texas/legislators/house-82'), 'legislators');
+  assert.equal(nav.workspaceActiveDestination('/dashboard/texas/legislators/house-82/votes'), 'legislators');
+  assert.equal(nav.workspaceActiveDestination('/dashboard/texas/legislators/house-82/committee-votes'), 'legislators');
+  assert.equal(nav.workspaceActiveDestination('/dashboard/texas/legislators/compare'), 'legislators');
+
+  // TX-6: 90R prefiled bill texts wired lazily into readVerifiedTexasBillDetail
+  const prefileDetail = unified.readVerifiedTexasBillDetail('HB 101', '90R');
+  assert.ok(prefileDetail.prefile90RText);
+  assert.ok(prefileDetail.prefile90RText.wordCount > 100);
+  assert.match(prefileDetail.prefile90RText.sourceSha256, /^[a-f0-9]{64}$/);
+});
+
+

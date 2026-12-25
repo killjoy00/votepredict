@@ -194,6 +194,7 @@ export default async function TexasLegislatorVotesPage({
                   <td>{v.billIdentifier ?? '—'}</td>
                   <td>
                     <strong>{v.choice.toUpperCase()}</strong>
+                    {v.dissentOnlyPrinted ? <small> (dissent-only shorthand)</small> : null}
                   </td>
                   <td>{v.tally}</td>
                   <td>{v.motionText.slice(0, 160)}</td>

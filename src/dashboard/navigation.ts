@@ -69,8 +69,15 @@ export function texasRouteKey(pathname: string): DashboardRoute | undefined {
 
 export function workspaceActiveDestination(pathname: string): Destination | undefined {
   if (dashboardWorkspace(pathname) === 'minnesota') return activeDestination(pathname);
-  const route = texasRouteKey(pathname);
-  return route ? activeDestination(DASHBOARD_ROUTES[route]) : undefined;
+  const path = pathname.replace(/\/$/, '');
+  const exact = texasRouteKey(path);
+  if (exact) return activeDestination(DASHBOARD_ROUTES[exact]);
+  if (inRoute(path, TEXAS_DASHBOARD_ROUTES.introduction)) return 'forecasts';
+  const matched = PRIMARY_DESTINATIONS.find((item) => {
+    const txHref = TEXAS_DASHBOARD_ROUTES[item.key];
+    return item.key === 'home' ? path === txHref : inRoute(path, txHref);
+  });
+  return matched?.key;
 }
 
 export function switchWorkspaceHref(pathname: string, target: DashboardWorkspace): string {
