@@ -1,11 +1,12 @@
 {
-  "schemaVersion": "texas-stage1-inventory-v3",
+  "schemaVersion": "texas-stage1-inventory-v4",
   "jurisdiction": "us-tx",
-  "asOfUtc": "2026-12-25T04:45:00Z",
+  "asOfUtc": "2026-12-25T14:27:00Z",
   "stage": "stage_1_evidence_collection",
   "stageGateStatus": {
     "stage1SubstantiallyComplete": true,
     "stage2ReadyToBegin": true,
+    "stage2HeldPendingUserApproval": true,
     "stage3Active": false,
     "remainingOptionalStage1Enrichments": [
       "Refresh SD-14 & SD-16 special election winners once Texas holds special elections to fill the Dec 7, 2026 Senate vacancies",
@@ -72,6 +73,17 @@
       "totalWordsExtracted": 1824206,
       "gamblingPrefilesWithFullText": 14
     },
+    "billHistoriesIndex86Rto89RAndSpecials": {
+      "manifestPath": "data/texas/bill-histories-index-manifest-86r-89r-20261225.json",
+      "shardPath": "data/texas/bill-histories-index-86r-89r-20261225.json.gz",
+      "totalSessionsCovered": 13,
+      "regularSessionsTotalFiled": 44186,
+      "specialSessionsTotalFiled": 3729,
+      "grandTotalBillsIndexed": 47915,
+      "totalPassedBothChambers": 17275,
+      "totalSignedByGov": 3870,
+      "totalVetoedByGov": 106
+    },
     "gamblingAnalysesAndFiscalNotes87Rto89R": {
       "path": "data/texas/gambling-analyses-fiscalnotes-87r-89r-20261225.json",
       "gamblingBillsChecked": 18,
@@ -97,12 +109,19 @@
       "officialHouseNewsletterItems": 408,
       "officialHouseMediaItems": 11,
       "total90RSeatsProfiled": 181,
-      "seatsWithWikiBio": 149,
-      "seatsWithCampaignOrPersonalSite": 119,
+      "filled90RSeats": 179,
+      "seatsWithWikiBio": 167,
+      "seatsWithExternalLinks": 156,
+      "seatsWithCampaignOrPersonalSite": 130,
+      "seatsWithBallotpedia": 74,
       "seatsWith2026PressCitations": 126,
       "total2026PressCitations": 338,
+      "incomingFreshmenTotal": 28,
       "incomingFreshmenWithBioOrSummary": 28,
-      "incomingFreshmenWithPressOrExternalLinks": 28
+      "incomingFreshmenWithPressOrExternalLinks": 28,
+      "incomingFreshmenWithCampaignSite": 17,
+      "incomingFreshmenWithBallotpediaOrQuestionnaire": 25,
+      "incomingFreshmenWithVerifiedCaptures": 21
     },
     "committeeRosters89R": {
       "path": "data/texas/89r-committee-rosters-20261225.json",
@@ -116,15 +135,17 @@
     "committeeVotes87Rto89R": {
       "manifestPath": "data/texas/committee-votes-manifest-87r-89r-20261225.json",
       "shardPath": "data/texas/committee-votes-87r-89r-20261225.json.gz",
-      "minutesFilesFetched": 3188,
-      "totalCommitteeRollCalls": 14782,
-      "houseCommitteeRollCalls": 9287,
+      "minutesFilesAttempted": 3191,
+      "minutesFilesFetched": 3191,
+      "fetchErrors": 0,
+      "totalCommitteeRollCalls": 14834,
+      "houseCommitteeRollCalls": 9339,
       "senateCommitteeRollCalls": 5495,
-      "houseTallyVerificationRate": 0.998708,
-      "totalHouseNamedBallots": 99809,
-      "lrlLinkedHouseBallots": 99788,
-      "lrlLinkRate": 0.99979,
-      "uniqueBillsVoted": 9091
+      "houseTallyVerificationRate": 0.998715,
+      "totalHouseNamedBallots": 100413,
+      "lrlLinkedHouseBallots": 100392,
+      "lrlLinkRate": 0.999791,
+      "uniqueBillsVoted": 9115
     },
     "floorVotes87Rto89R": {
       "manifestPath": "data/texas/votes/manifest-87r-89r-20261225.json",
@@ -133,9 +154,25 @@
       "totalRollCalls": 16422,
       "namedRollCalls": 11366,
       "tallyVerifiedRollCalls": 10897,
+      "dissentOnlyPrintedRolls": 469,
+      "effectiveTallyVerifiedRollCalls": 11366,
       "houseTallyVerificationRate": 1.0,
       "overallTallyVerificationRate": 0.9587,
+      "effectiveTallyVerificationRate": 1.0,
       "individualMemberChoices": 1226241
+    },
+    "specialSessionsVotes87to89": {
+      "manifestPath": "data/texas/special-sessions-manifest-87-89-20261225.json",
+      "shardPath": "data/texas/special-sessions-votes-87-89-20261225.json.gz",
+      "sessionsCovered": ["871", "872", "873", "881", "882", "883", "884", "891", "892"],
+      "floorJournalsFetched": 232,
+      "floorFetchErrors": 0,
+      "totalFloorRollCalls": 1128,
+      "houseFloorRollCalls": 578,
+      "senateFloorRollCalls": 550,
+      "houseFloorTallyVerificationRate": 1.0,
+      "senateDissentOnlyShorthandRolls": 13,
+      "totalFloorBallotChoices": 86453
     },
     "gamblingVotes87Rto89R": {
       "path": "data/texas/gambling-87r-89r-votes-20261225.json",
@@ -150,6 +187,14 @@
       "witnessListFilesCollected": 24,
       "distinctBillsWithHearings": 16,
       "totalWitnessEntries": 160
+    },
+    "witnessListsCatalog87Rto89R": {
+      "manifestPath": "data/texas/witness-lists-catalog-manifest-87r-89r-20261225.json",
+      "shardPath": "data/texas/witness-lists-catalog-87r-89r-20261225.json.gz",
+      "totalWitnessListFiles": 11247,
+      "totalUniqueSessionBills": 8667,
+      "houseHearingLists": 6665,
+      "senateHearingLists": 4582
     },
     "scorecards87Rto89R": {
       "path": "data/texas/scorecards-88r-89r-20261225.json",
@@ -190,8 +235,21 @@
       "candidateGamblingStatements": 24,
       "predictionMarketHearings": 2
     },
-    "tecCampaignFinance": {
-      "receiptPath": "research/texas-tec-private-join-aggregate-receipt-20261215.json",
+    "tecCampaignFinance2021to2026": {
+      "path": "data/texas/tec-campaign-finance-2021-2026-20261225.json",
+      "cycles": ["2021-2022", "2023-2024", "2025-2026"],
+      "totalTargetMembers": 293,
+      "membersMatchedToTecFiler": 290,
+      "seats90RMatchedToTecFiler": 179,
+      "incomingFreshmenMatchedToTecFiler": 28,
+      "uniqueTecFilersLinked": 290,
+      "deduplicated2021To2026Reports": 4072,
+      "itemized2021To2026ContributionsProcessed": 1450950,
+      "totalRaised2021To2026": 492095885.27,
+      "totalSpent2021To2026": 432531047.18,
+      "membersWithGamblingIndustryDonors": 222,
+      "totalGamblingIndustryContribs2021To2026": 13208016.17,
+      "legacyReceiptPath": "research/texas-tec-private-join-aggregate-receipt-20261215.json",
       "stagingSchemaPath": "research/texas-staging-postgres-schema.sql"
     }
   }

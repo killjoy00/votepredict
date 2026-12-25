@@ -1,0 +1,630 @@
+#!/usr/bin/env python3
+"""
+Collect Texas Stage 1 Gap #1: Official Texas Ethics Commission (TEC)
+Campaign Finance Aggregates (2021-2026) from official bulk archive:
+  https://prd.tecprd.ethicsefile.com/public/cf/public/TEC_CF_CSV.zip
+
+Parses filers.csv, cover.csv, and contribs_*.csv (2021-01-01 onward) for every
+matched Texas legislator across:
+  - data/texas/identity-crosswalk-20261225.json (265 unique 87R-89R LRL members)
+  - data/texas/90r-elected-roster-20261225.json (179 filled 90R seats, incl. 28 freshmen)
+
+Produces per-legislator:
+  - Official TEC filerIdent(s), office codes, district, latest filing date
+  - Per-cycle (2021-2022, 2023-2024, 2025-2026) totals: raised, spent, latest cash on hand
+    (contribsMaintainedAmount), latest loan balance, deduplicated report count
+  - Top 12 itemized donors / PACs (2021-2026)
+  - Gambling / casino / sports-betting / tribal gaming / racing / bingo itemized contributions (2021-2026)
+
+Output:
+  data/texas/tec-campaign-finance-2021-2026-20261225.json
+"""
+
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import hashlib
+import io
+import json
+import os
+import re
+import time
+import unicodedata
+import zipfile
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DATA_TX = REPO_ROOT / "data" / "texas"
+ZIP_PATH = Path(os.environ.get("TEC_ZIP_PATH", "/tmp/TEC_CF_CSV.zip"))
+TEC_URL = "https://prd.tecprd.ethicsefile.com/public/cf/public/TEC_CF_CSV.zip"
+OUT_PATH = DATA_TX / "tec-campaign-finance-2021-2026-20261225.json"
+
+GAMBLING_DONOR_RE = re.compile(
+    r"\b(?:"
+    r"las\s+vegas\s+sands|texas\s+sands|sands\s+pac|miriam\s+adelson|adelson|"
+    r"draftkings|fanduel|sports\s+betting\s+alliance|betmgm|mgm\s+resorts|"
+    r"boyd\s+gaming|penn\s+entertainment|penn\s+national|caesars\s+entertainment|"
+    r"wynn\s+resorts|churchill\s+downs|prizepicks|underdog\s+sports|fanatics\s+betting|"
+    r"tilman\s+fertitta|fertitta\s+entertainment|golden\s+nugget|"
+    r"chickasaw|choctaw|kickapoo|alabama[\s-]+coushatta|ysleta\s+del\s+sur|tigua|"
+    r"winstar|choctaw\s+nation|texas\s+horsemen|sam\s+houston\s+race\s+park|"
+    r"lone\s+star\s+park|retama\s+park|texas\s+thoroughbred|quarter\s+horse|"
+    r"charitable\s+bingo|bingo\s+interest|texas\s+gaming|casino\s+pac|"
+    r"texas\s+destination\s+resort|texas\s+sports\s+alliance"
+    r")\b",
+    re.I,
+)
+
+
+def strip_accents(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c))
+
+
+def norm_tokens(s: str) -> list[str]:
+    s = strip_accents(s).lower()
+    s = re.sub(r"\([^)]*\)", " ", s)  # remove (Mr.), (The Honorable), etc.
+    s = re.sub(r"\b(jr|sr|ii|iii|iv|mr|mrs|ms|dr|hon|the|honorable|rep|sen)\b\.?", " ", s)
+    s = re.sub(r"[^a-z\s]", " ", s)
+    return [t for t in s.split() if t]
+
+
+def parse_dist(raw: str | None) -> int | None:
+    if not raw:
+        return None
+    m = re.search(r"\d+", str(raw))
+    return int(m.group(0)) if m else None
+
+
+def parse_money(raw: str | None) -> float:
+    if not raw:
+        return 0.0
+    try:
+        return float(str(raw).replace(",", "").strip())
+    except ValueError:
+        return 0.0
+
+
+def cycle_for_date(yyyymmdd: str) -> str | None:
+    if len(yyyymmdd) < 4 or not yyyymmdd[:4].isdigit():
+        return None
+    yr = int(yyyymmdd[:4])
+    if yr in (2021, 2022):
+        return "2021-2022"
+    if yr in (2023, 2024):
+        return "2023-2024"
+    if yr in (2025, 2026):
+        return "2025-2026"
+    return None
+
+
+def build_target_roster():
+    """Combine all 265 87R-89R crosswalk members + all 179 filled 90R seats into canonical targets."""
+    cw = json.loads((DATA_TX / "identity-crosswalk-20261225.json").read_text(encoding="utf-8"))
+    r90 = json.loads((DATA_TX / "90r-elected-roster-20261225.json").read_text(encoding="utf-8"))
+
+    targets: dict[str, dict[str, Any]] = {}
+    lrl_to_tkey: dict[int, str] = {}
+
+    for m in cw["members"]:
+        lid = int(m["lrlMemberId"])
+        tkey = f"lrl:{lid}"
+        lrl_to_tkey[lid] = tkey
+        chambers_dists = set()
+        for sess, seat in (m.get("sessionSeats") or {}).items():
+            if seat.get("chamber") and seat.get("district") is not None:
+                chambers_dists.add((seat["chamber"], int(seat["district"])))
+        if m.get("latestChamber") and m.get("latestDistrict") is not None:
+            chambers_dists.add((m["latestChamber"], int(m["latestDistrict"])))
+        targets[tkey] = {
+            "targetKey": tkey,
+            "lrlMemberId": lid,
+            "seatId90R": None,
+            "fullName": m["fullName"],
+            "party": m.get("party"),
+            "is90RMember": False,
+            "status90R": None,
+            "chambersDists": chambers_dists,
+            "nameVariants": {m["fullName"]},
+        }
+
+    for s in r90["seats"]:
+        if s.get("vacant") or not s.get("electedMemberName"):
+            continue
+        lid = s.get("lrlMemberId")
+        if lid is not None and int(lid) in lrl_to_tkey:
+            rec = targets[lrl_to_tkey[int(lid)]]
+            rec["seatId90R"] = s["seatId"]
+            rec["is90RMember"] = True
+            rec["status90R"] = s["status"]
+            rec["party"] = s.get("party") or rec["party"]
+            rec["chambersDists"].add((s["chamber"], int(s["district"])))
+            rec["nameVariants"].add(s["electedMemberName"])
+        else:
+            tkey = f"seat90r:{s['seatId']}"
+            targets[tkey] = {
+                "targetKey": tkey,
+                "lrlMemberId": None,
+                "seatId90R": s["seatId"],
+                "fullName": s["electedMemberName"],
+                "party": s.get("party"),
+                "is90RMember": True,
+                "status90R": s["status"],
+                "chambersDists": {(s["chamber"], int(s["district"]))},
+                "nameVariants": {s["electedMemberName"]},
+            }
+
+    return targets
+
+
+def match_filers_to_targets(zf: zipfile.ZipFile, targets: dict[str, dict[str, Any]]):
+    """Deterministically bind official TEC COH filers to targets using office/district + name."""
+    # Pre-index targets by (chamber, district) and by last name
+    by_seat: dict[tuple[str, int], list[str]] = defaultdict(list)
+    by_last: dict[str, list[str]] = defaultdict(list)
+    target_names: dict[str, list[tuple[str, str, set[str]]]] = {}
+
+    for tkey, t in targets.items():
+        for ch, d in t["chambersDists"]:
+            by_seat[(ch, d)].append(tkey)
+        parsed_variants = []
+        for nv in t["nameVariants"]:
+            toks = norm_tokens(nv)
+            if len(toks) >= 2:
+                first, last = toks[0], toks[-1]
+                parsed_variants.append((first, last, set(toks)))
+                by_last[last].append(tkey)
+                if len(toks) >= 3:
+                    by_last[toks[-2]].append(tkey)
+        target_names[tkey] = parsed_variants
+
+    # Deduplicate index lists
+    for k in list(by_last.keys()):
+        by_last[k] = list(dict.fromkeys(by_last[k]))
+
+    filer_to_target: dict[str, str] = {}
+    target_to_filers: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    # Pre-load candidate COH legislative rows from filers.csv so we can do clean 2-pass matching:
+    #   Pass 1: strict (seat + last + first/prefix/initial) — prevents opponent/relative collisions
+    #   Pass 2: legal-name / nickname fallback ONLY for targets still unmatched after Pass 1
+    leg_rows: list[dict[str, Any]] = []
+    with zf.open("filers.csv") as f:
+        reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", errors="replace"))
+        for row in reader:
+            if (row.get("filerTypeCd") or "").strip() != "COH":
+                continue
+            fid = (row.get("filerIdent") or "").strip()
+            if not fid:
+                continue
+
+            filer_seats = set()
+            for oc_col, od_col in (
+                ("filerHoldOfficeCd", "filerHoldOfficeDistrict"),
+                ("ctaSeekOfficeCd", "ctaSeekOfficeDistrict"),
+                ("contestSeekOfficeCd", "contestSeekOfficeDistrict"),
+            ):
+                oc = (row.get(oc_col) or "").strip().upper()
+                od = parse_dist(row.get(od_col))
+                if oc == "STATEREP" and od:
+                    filer_seats.add(("house", od))
+                elif oc == "STATESEN" and od:
+                    filer_seats.add(("senate", od))
+
+            if not filer_seats:
+                continue
+
+            flast_toks = norm_tokens(row.get("filerNameLast") or "")
+            ffirst_toks = norm_tokens(row.get("filerNameFirst") or "")
+            if not flast_toks:
+                continue
+
+            leg_rows.append(
+                {
+                    "fid": fid,
+                    "row": row,
+                    "filer_seats": filer_seats,
+                    "flast_toks": flast_toks,
+                    "ffirst_toks": ffirst_toks,
+                    "flast": flast_toks[-1],
+                    "ffirst": ffirst_toks[0] if ffirst_toks else "",
+                    "fall": set(flast_toks + ffirst_toks),
+                    "is_current_oh": (row.get("filerFilerpersStatusCd") or "").strip().upper() == "CURRENT_OFFICEHOLDER",
+                    "has_hold": bool((row.get("filerHoldOfficeCd") or "").strip()),
+                    "is_deceased": "DECEASED" in (row.get("filerName") or "").upper(),
+                    "eff_dt": (row.get("filerEffStartDt") or "").strip(),
+                }
+            )
+
+    def make_filer_meta(item: dict[str, Any]) -> dict[str, Any]:
+        row = item["row"]
+        return {
+            "filerIdent": item["fid"],
+            "filerName": (row.get("filerName") or "").strip(),
+            "holdOffice": (row.get("filerHoldOfficeCd") or "").strip() or None,
+            "holdDistrict": parse_dist(row.get("filerHoldOfficeDistrict")),
+            "seekOffice": (row.get("ctaSeekOfficeCd") or row.get("contestSeekOfficeCd") or "").strip() or None,
+            "seekDistrict": parse_dist(row.get("ctaSeekOfficeDistrict") or row.get("contestSeekOfficeDistrict")),
+            "status": (row.get("filerFilerpersStatusCd") or "").strip() or None,
+        }
+
+    # Pass 1: strict seat + last + first/prefix/initial (skipping clearly deceased prior officeholders)
+    pass1_cands: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for item in leg_rows:
+        if item["is_deceased"]:
+            continue
+        seat_cands = set()
+        for st in item["filer_seats"]:
+            seat_cands.update(by_seat.get(st, []))
+        flast, flast_toks, ffirst, fall = item["flast"], item["flast_toks"], item["ffirst"], item["fall"]
+
+        matches = set()
+        for tkey in seat_cands:
+            for tfirst, tlast, tall in target_names[tkey]:
+                last_match = (tlast == flast) or (tlast in flast_toks) or (flast in tall)
+                if not last_match:
+                    continue
+                if not ffirst or tfirst == ffirst or tfirst[:3] == ffirst[:3] or (len(ffirst) == 1 and tfirst.startswith(ffirst)) or (tfirst in fall):
+                    matches.add(tkey)
+                    break
+
+        if not matches and ffirst:
+            cands2 = set()
+            for tkey in by_last.get(flast, []):
+                for tfirst, tlast, tall in target_names[tkey]:
+                    if tlast == flast and tfirst == ffirst:
+                        cands2.add(tkey)
+            if len(cands2) == 1:
+                matches = cands2
+
+        if len(matches) == 1:
+            tkey = next(iter(matches))
+            pass1_cands[tkey].append(item)
+
+    # Deduplicate Pass 1 candidates per target: prefer CURRENT_OFFICEHOLDER / holdOffice; keep multiple only if same person (no Sr/Jr or distinct middle-name conflict)
+    for tkey, items in pass1_cands.items():
+        if len(items) == 1:
+            chosen = items
+        else:
+            # Prefer CURRENT_OFFICEHOLDER, else has_hold, else highest filerIdent
+            oh_items = [it for it in items if it["is_current_oh"]]
+            if oh_items:
+                chosen = oh_items
+            else:
+                hold_items = [it for it in items if it["has_hold"]]
+                if len(hold_items) == 1:
+                    chosen = hold_items
+                elif len(hold_items) > 1:
+                    # e.g. Munoz Sr vs Munoz Jr -> keep highest filerIdent (most recent officeholder)
+                    chosen = [max(hold_items, key=lambda it: int(it["fid"]) if it["fid"].isdigit() else 0)]
+                else:
+                    chosen = [max(items, key=lambda it: int(it["fid"]) if it["fid"].isdigit() else 0)]
+        for it in chosen:
+            filer_to_target[it["fid"]] = tkey
+            target_to_filers[tkey].append(make_filer_meta(it))
+
+    # Pass 2: ONLY for targets STILL UNMATCHED after Pass 1 (legal-name vs nickname, e.g. Eugene Wu, Nathaniel Parker IV,
+    # Alan Thigpen, David Hardaway, Steve Ezeonu, Christian V. Hayes)
+    unmatched_targets = {tkey for tkey in targets if tkey not in target_to_filers}
+    pass2_cands: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for item in leg_rows:
+        if item["fid"] in filer_to_target or item["is_deceased"]:
+            continue
+        seat_cands = {tkey for st in item["filer_seats"] for tkey in by_seat.get(st, []) if tkey in unmatched_targets}
+        if not seat_cands:
+            continue
+        fid = item["fid"]
+        is_current_or_recent = (
+            item["is_current_oh"]
+            or item["has_hold"]
+            or item["eff_dt"] >= "20180101"
+            or (fid.isdigit() and int(fid) >= 82000)
+        )
+        if not is_current_or_recent:
+            continue
+
+        flast, flast_toks, ffirst = item["flast"], item["flast_toks"], item["ffirst"]
+        seat_last_cands = set()
+        for tkey in seat_cands:
+            for tfirst, tlast, tall in target_names[tkey]:
+                if (tlast == flast) or (tlast in flast_toks) or (flast in tall):
+                    seat_last_cands.add(tkey)
+                    break
+        if len(seat_last_cands) == 1:
+            pass2_cands[next(iter(seat_last_cands))].append(item)
+            continue
+
+        # Exact CURRENT_OFFICEHOLDER seat + first-name match (e.g. Christian Manuel -> Hayes, Christian V. in HD-22)
+        if item["is_current_oh"] and ffirst:
+            seat_first_cands = set()
+            for tkey in seat_cands:
+                for tfirst, tlast, tall in target_names[tkey]:
+                    if tfirst == ffirst:
+                        seat_first_cands.add(tkey)
+                        break
+            if len(seat_first_cands) == 1:
+                pass2_cands[next(iter(seat_first_cands))].append(item)
+
+    for tkey, items in pass2_cands.items():
+        oh_items = [it for it in items if it["is_current_oh"]]
+        if oh_items:
+            chosen = [max(oh_items, key=lambda it: int(it["fid"]) if it["fid"].isdigit() else 0)]
+        else:
+            # Prefer highest filerIdent (most recent filing account, avoids 1990s namesake)
+            chosen = [max(items, key=lambda it: int(it["fid"]) if it["fid"].isdigit() else 0)]
+        for it in chosen:
+            filer_to_target[it["fid"]] = tkey
+            target_to_filers[tkey].append(make_filer_meta(it))
+
+    return filer_to_target, target_to_filers
+
+
+def main() -> int:
+    t0 = time.time()
+    fetched_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert ZIP_PATH.exists(), f"Missing {ZIP_PATH}"
+
+    # Compute archive SHA-256
+    h = hashlib.sha256()
+    with open(ZIP_PATH, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    zip_sha = h.hexdigest()
+    zip_bytes = ZIP_PATH.stat().st_size
+    print(f"1) Archive {ZIP_PATH} ({zip_bytes:,} B, sha256={zip_sha[:16]}...)", flush=True)
+
+    targets = build_target_roster()
+    print(f"   Loaded {len(targets)} canonical targets (87R-89R LRL members + 90R incoming freshmen)", flush=True)
+
+    with zipfile.ZipFile(ZIP_PATH) as zf:
+        filer_to_target, target_to_filers = match_filers_to_targets(zf, targets)
+        matched_filers = set(filer_to_target.keys())
+        print(
+            f"2) Matched {len(matched_filers)} official TEC COH filers -> "
+            f"{len(target_to_filers)}/{len(targets)} targets "
+            f"(90R seats matched: {sum(1 for k, t in targets.items() if t['is90RMember'] and k in target_to_filers)}/179, "
+            f"freshmen matched: {sum(1 for k, t in targets.items() if t['status90R']=='incoming_freshman' and k in target_to_filers)}/28)",
+            flush=True,
+        )
+
+        # 3) Parse cover.csv for 2021-2026 official filing totals (deduplicating corrections/amendments by latest reportInfoIdent)
+        print("3) Parsing cover.csv (2021-2026 official COH filing totals)...", flush=True)
+        # Key: (filerIdent, periodStartDt, periodEndDt, reportTypeCd1) -> latest row
+        dedup_reports: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+        raw_cover_rows = 0
+        with zf.open("cover.csv") as f:
+            reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", errors="replace"))
+            for row in reader:
+                fid = (row.get("filerIdent") or "").strip()
+                if fid not in matched_filers:
+                    continue
+                p_end = (row.get("periodEndDt") or row.get("filedDt") or row.get("receivedDt") or "").strip()
+                cyc = cycle_for_date(p_end)
+                if not cyc:
+                    continue
+                raw_cover_rows += 1
+                p_start = (row.get("periodStartDt") or "").strip()
+                rtype = (row.get("reportTypeCd1") or "").strip()
+                rid = int(row.get("reportInfoIdent") or "0") if (row.get("reportInfoIdent") or "").isdigit() else 0
+                rcv = (row.get("receivedDt") or row.get("filedDt") or "").strip()
+                rkey = (fid, p_start, p_end, rtype)
+                prev = dedup_reports.get(rkey)
+                if prev is None or (rcv, rid) >= (prev["receivedDt"], prev["reportInfoIdent"]):
+                    dedup_reports[rkey] = {
+                        "filerIdent": fid,
+                        "cycle": cyc,
+                        "reportInfoIdent": rid,
+                        "receivedDt": rcv,
+                        "periodEndDt": p_end,
+                        "totalContrib": parse_money(row.get("totalContribAmount")),
+                        "totalExpend": parse_money(row.get("totalExpendAmount")),
+                        "cashOnHand": parse_money(row.get("contribsMaintainedAmount")),
+                        "hasCashOnHand": bool((row.get("contribsMaintainedAmount") or "").strip()),
+                        "loanBalance": parse_money(row.get("loanBalanceAmount")),
+                        "hasLoanBalance": bool((row.get("loanBalanceAmount") or "").strip()),
+                    }
+        print(f"   Parsed {raw_cover_rows:,} cover rows -> {len(dedup_reports):,} deduplicated 2021-2026 filings", flush=True)
+
+        # Aggregate cover totals per target
+        cycle_totals: dict[str, dict[str, dict[str, Any]]] = defaultdict(
+            lambda: {
+                "2021-2022": {"raised": 0.0, "spent": 0.0, "reports": 0, "latestCashOnHand": None, "latestLoanBalance": None, "latestPeriodEnd": None},
+                "2023-2024": {"raised": 0.0, "spent": 0.0, "reports": 0, "latestCashOnHand": None, "latestLoanBalance": None, "latestPeriodEnd": None},
+                "2025-2026": {"raised": 0.0, "spent": 0.0, "reports": 0, "latestCashOnHand": None, "latestLoanBalance": None, "latestPeriodEnd": None},
+            }
+        )
+        latest_overall: dict[str, tuple[str, float | None, float | None]] = {}
+
+        for rep in sorted(dedup_reports.values(), key=lambda x: (x["periodEndDt"], x["receivedDt"], x["reportInfoIdent"])):
+            tkey = filer_to_target[rep["filerIdent"]]
+            cb = cycle_totals[tkey][rep["cycle"]]
+            cb["raised"] += rep["totalContrib"]
+            cb["spent"] += rep["totalExpend"]
+            cb["reports"] += 1
+            if cb["latestPeriodEnd"] is None or rep["periodEndDt"] >= cb["latestPeriodEnd"]:
+                cb["latestPeriodEnd"] = rep["periodEndDt"]
+                if rep["hasCashOnHand"]:
+                    cb["latestCashOnHand"] = round(rep["cashOnHand"], 2)
+                if rep["hasLoanBalance"]:
+                    cb["latestLoanBalance"] = round(rep["loanBalance"], 2)
+            prev_ov = latest_overall.get(tkey)
+            if prev_ov is None or rep["periodEndDt"] >= prev_ov[0]:
+                latest_overall[tkey] = (
+                    rep["periodEndDt"],
+                    round(rep["cashOnHand"], 2) if rep["hasCashOnHand"] else (prev_ov[1] if prev_ov else None),
+                    round(rep["loanBalance"], 2) if rep["hasLoanBalance"] else (prev_ov[2] if prev_ov else None),
+                )
+
+        # 4) Stream all contribs_*.csv for matched filers (2021-2026) to compute top donors & gambling-industry donations!
+        contrib_files = sorted(n for n in zf.namelist() if n.startswith("contribs_") and n.endswith(".csv"))
+        print(f"4) Streaming {len(contrib_files)} contribs_*.csv shards for matched legislative filers (2021-2026)...", flush=True)
+
+        # Dedup by (filerIdent, contributionInfoId) so amended filings don't double-count itemized rows
+        seen_contrib_ids: set[tuple[str, str]] = set()
+        donor_agg: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
+        gambling_agg: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
+        itemized_counts: dict[str, int] = defaultdict(int)
+        itemized_sum: dict[str, float] = defaultdict(float)
+        total_itemized_kept = 0
+
+        for idx, cfile in enumerate(contrib_files, 1):
+            with zf.open(cfile) as f:
+                reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", errors="replace"))
+                for row in reader:
+                    fid = (row.get("filerIdent") or "").strip()
+                    if fid not in matched_filers:
+                        continue
+                    cdt = (row.get("contributionDt") or "").strip()
+                    if len(cdt) < 4 or cdt < "20210101":
+                        continue
+                    cid = (row.get("contributionInfoId") or "").strip()
+                    if cid:
+                        dk = (fid, cid)
+                        if dk in seen_contrib_ids:
+                            continue
+                        seen_contrib_ids.add(dk)
+                    amt = parse_money(row.get("contributionAmount"))
+                    if amt <= 0:
+                        continue
+
+                    tkey = filer_to_target[fid]
+                    org = (row.get("contributorNameOrganization") or "").strip()
+                    emp = (row.get("contributorEmployer") or "").strip()
+                    if org:
+                        donor_label = re.sub(r"\s+", " ", org).upper()
+                    else:
+                        fn = (row.get("contributorNameFirst") or "").strip()
+                        ln = (row.get("contributorNameLast") or "").strip()
+                        donor_label = re.sub(r"\s+", " ", f"{fn} {ln}").strip().upper() or "UNITEMIZED / UNKNOWN"
+
+                    d_rec = donor_agg[tkey][donor_label]
+                    d_rec[0] += amt
+                    d_rec[1] += 1
+                    itemized_counts[tkey] += 1
+                    itemized_sum[tkey] += amt
+                    total_itemized_kept += 1
+
+                    haystack = f"{donor_label} {emp}"
+                    if GAMBLING_DONOR_RE.search(haystack):
+                        g_label = donor_label if GAMBLING_DONOR_RE.search(donor_label) else f"{donor_label} ({emp.upper()})"
+                        g_rec = gambling_agg[tkey][g_label]
+                        g_rec[0] += amt
+                        g_rec[1] += 1
+
+            if idx % 25 == 0 or idx == len(contrib_files):
+                print(f"   Streamed {idx}/{len(contrib_files)} contrib files | {total_itemized_kept:,} matched 2021-2026 itemized rows ({time.time()-t0:.1f}s)", flush=True)
+
+    # Assemble final sorted records
+    members_out = []
+    for tkey in sorted(targets.keys()):
+        t = targets[tkey]
+        filers = target_to_filers.get(tkey) or []
+        cycs = cycle_totals.get(tkey)
+        cycles_clean = {}
+        total_raised = 0.0
+        total_spent = 0.0
+        total_reports = 0
+        if cycs:
+            for cname in ("2021-2022", "2023-2024", "2025-2026"):
+                c = cycs[cname]
+                r_val = round(c["raised"], 2)
+                s_val = round(c["spent"], 2)
+                total_raised += r_val
+                total_spent += s_val
+                total_reports += c["reports"]
+                cycles_clean[cname] = {
+                    "raised": r_val,
+                    "spent": s_val,
+                    "reports": c["reports"],
+                    "latestCashOnHand": c["latestCashOnHand"],
+                    "latestLoanBalance": c["latestLoanBalance"],
+                    "latestPeriodEnd": c["latestPeriodEnd"],
+                }
+
+        top_donors = [
+            {"donor": dn, "amount": round(vals[0], 2), "count": int(vals[1])}
+            for dn, vals in sorted(donor_agg.get(tkey, {}).items(), key=lambda x: (-x[1][0], x[0]))[:12]
+        ]
+        gambling_donors = [
+            {"donor": dn, "amount": round(vals[0], 2), "count": int(vals[1])}
+            for dn, vals in sorted(gambling_agg.get(tkey, {}).items(), key=lambda x: (-x[1][0], x[0]))[:15]
+        ]
+        gambling_total = round(sum(x["amount"] for x in gambling_donors), 2)
+        ov = latest_overall.get(tkey)
+
+        members_out.append(
+            {
+                "targetKey": tkey,
+                "lrlMemberId": t["lrlMemberId"],
+                "seatId90R": t["seatId90R"],
+                "fullName": t["fullName"],
+                "party": t["party"],
+                "is90RMember": t["is90RMember"],
+                "status90R": t["status90R"],
+                "tecFilers": filers,
+                "totals2021To2026": {
+                    "raised": round(total_raised, 2),
+                    "spent": round(total_spent, 2),
+                    "reports": total_reports,
+                    "itemizedContribCount": itemized_counts.get(tkey, 0),
+                    "itemizedContribAmount": round(itemized_sum.get(tkey, 0.0), 2),
+                    "latestPeriodEnd": ov[0] if ov else None,
+                    "latestCashOnHand": ov[1] if ov else None,
+                    "latestLoanBalance": ov[2] if ov else None,
+                    "gamblingIndustryContribAmount": gambling_total,
+                    "gamblingIndustryContribCount": sum(x["count"] for x in gambling_donors),
+                },
+                "byCycle": cycles_clean,
+                "topDonors": top_donors,
+                "gamblingIndustryDonors": gambling_donors,
+            }
+        )
+
+    members_with_filers = sum(1 for m in members_out if m["tecFilers"])
+    members_with_2021_26_activity = sum(1 for m in members_out if m["totals2021To2026"]["reports"] > 0)
+    members_with_gambling_donors = sum(1 for m in members_out if m["totals2021To2026"]["gamblingIndustryContribAmount"] > 0)
+    seats90_matched = sum(1 for m in members_out if m["is90RMember"] and m["tecFilers"])
+    freshmen_matched = sum(1 for m in members_out if m["status90R"] == "incoming_freshman" and m["tecFilers"])
+
+    payload = {
+        "schemaVersion": "texas-stage1-tec-campaign-finance-v1",
+        "jurisdiction": "us-tx",
+        "cycles": ["2021-2022", "2023-2024", "2025-2026"],
+        "collectedAtUtc": fetched_at,
+        "stage": "stage_1_evidence_collection",
+        "source": {
+            "publisher": "Texas Ethics Commission (Official Public Campaign Finance Bulk CSV Archive)",
+            "url": TEC_URL,
+            "archiveSha256": zip_sha,
+            "archiveBytes": zip_bytes,
+            "contribShardsProcessed": len(contrib_files),
+        },
+        "summary": {
+            "totalTargetMembers": len(members_out),
+            "membersMatchedToTecFiler": members_with_filers,
+            "membersWith2021To2026Filings": members_with_2021_26_activity,
+            "seats90RMatchedToTecFiler": seats90_matched,
+            "incomingFreshmenMatchedToTecFiler": freshmen_matched,
+            "uniqueTecFilersLinked": len(matched_filers),
+            "deduplicated2021To2026Reports": len(dedup_reports),
+            "itemized2021To2026ContributionsProcessed": total_itemized_kept,
+            "totalRaised2021To2026": round(sum(m["totals2021To2026"]["raised"] for m in members_out), 2),
+            "totalSpent2021To2026": round(sum(m["totals2021To2026"]["spent"] for m in members_out), 2),
+            "membersWithGamblingIndustryDonors": members_with_gambling_donors,
+            "totalGamblingIndustryContribs2021To2026": round(
+                sum(m["totals2021To2026"]["gamblingIndustryContribAmount"] for m in members_out), 2
+            ),
+        },
+        "members": members_out,
+    }
+
+    OUT_PATH.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"\nDONE in {time.time()-t0:.1f}s! Wrote {OUT_PATH.relative_to(REPO_ROOT)} ({OUT_PATH.stat().st_size:,} B)")
+    print("Summary:", json.dumps(payload["summary"], indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
