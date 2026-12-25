@@ -1,15 +1,15 @@
 {
-  "schemaVersion": "texas-stage1-inventory-v2",
+  "schemaVersion": "texas-stage1-inventory-v3",
   "jurisdiction": "us-tx",
-  "asOfUtc": "2026-12-25T03:52:00Z",
+  "asOfUtc": "2026-12-25T04:45:00Z",
   "stage": "stage_1_evidence_collection",
   "stageGateStatus": {
     "stage1SubstantiallyComplete": true,
     "stage2ReadyToBegin": true,
     "stage3Active": false,
     "remainingOptionalStage1Enrichments": [
-      "Full 87R-89R committee-level roll-call votes across non-gambling standing committees (committee rosters & gambling witness lists are collected)",
-      "Additional external campaign websites / media interviews / questionnaires for newly elected 90R incoming members once sworn in Jan 2027"
+      "Refresh SD-14 & SD-16 special election winners once Texas holds special elections to fill the Dec 7, 2026 Senate vacancies",
+      "Refresh 90R committee rosters and fresh member pages once the 90th Legislature convenes on January 12, 2027"
     ]
   },
   "artifacts": {
@@ -23,6 +23,39 @@
       "overallBallotResolutionRate": 1.0,
       "unresolvedPrintedNameCount": 0
     },
+    "districtElectionsAndPartisanship": {
+      "path": "data/texas/district-elections-partisanship-20261225.json",
+      "plans": {
+        "house": "PLANH2316",
+        "senate": "PLANS2168"
+      },
+      "totalDistricts": 181,
+      "houseDistricts": 150,
+      "senateDistricts": 31,
+      "electionYears": [2020, 2022, 2024],
+      "officialTlcSourceFiles": 6
+    },
+    "electedRoster90R": {
+      "path": "data/texas/90r-elected-roster-20261225.json",
+      "totalSeats": 181,
+      "house": {
+        "total": 150,
+        "democratic": 83,
+        "republican": 67,
+        "returningIncumbents": 110,
+        "incomingFreshmen": 28,
+        "returningPriorLegislators": 12,
+        "flippedSeatsVs89R": 21,
+        "lrlLinked": 122
+      },
+      "senate": {
+        "total": 31,
+        "republican": 19,
+        "democratic": 10,
+        "vacantPendingSpecial": 2,
+        "lrlLinked": 29
+      }
+    },
     "prefiles90R": {
       "path": "data/texas/90r-prefiles-20261225.json",
       "totalBills": 2243,
@@ -30,6 +63,23 @@
       "senateBills": 613,
       "uniqueAuthors": 138,
       "gamblingPrefileCount": 14
+    },
+    "billTexts90R": {
+      "manifestPath": "data/texas/90r-bill-texts-manifest-20261225.json",
+      "shardPath": "data/texas/90r-bill-texts-20261225.json.gz",
+      "totalBillsDownloaded": 2243,
+      "fetchErrors": 0,
+      "totalWordsExtracted": 1824206,
+      "gamblingPrefilesWithFullText": 14
+    },
+    "gamblingAnalysesAndFiscalNotes87Rto89R": {
+      "path": "data/texas/gambling-analyses-fiscalnotes-87r-89r-20261225.json",
+      "gamblingBillsChecked": 18,
+      "totalDocumentsCollected": 82,
+      "billAnalysesCount": 35,
+      "fiscalNotesCount": 47,
+      "uniqueBillsWithDocs": 18,
+      "fetchErrors": 0
     },
     "officialMemberWebsites": {
       "path": "data/texas/official-member-websites-20261225.json",
@@ -40,6 +90,20 @@
       "senatePressReleaseLinks": 274,
       "fetchErrors": 0
     },
+    "memberMediaAndCampaignProfiles": {
+      "path": "data/texas/member-media-and-campaigns-20261225.json",
+      "houseDistrictsScraped": 150,
+      "houseFetchErrors": 0,
+      "officialHouseNewsletterItems": 408,
+      "officialHouseMediaItems": 11,
+      "total90RSeatsProfiled": 181,
+      "seatsWithWikiBio": 149,
+      "seatsWithCampaignOrPersonalSite": 119,
+      "seatsWith2026PressCitations": 126,
+      "total2026PressCitations": 338,
+      "incomingFreshmenWithBioOrSummary": 28,
+      "incomingFreshmenWithPressOrExternalLinks": 28
+    },
     "committeeRosters89R": {
       "path": "data/texas/89r-committee-rosters-20261225.json",
       "totalCommittees": 80,
@@ -48,6 +112,19 @@
       "totalAssignments": 705,
       "uniqueMemberNames": 178,
       "fetchErrors": 0
+    },
+    "committeeVotes87Rto89R": {
+      "manifestPath": "data/texas/committee-votes-manifest-87r-89r-20261225.json",
+      "shardPath": "data/texas/committee-votes-87r-89r-20261225.json.gz",
+      "minutesFilesFetched": 3188,
+      "totalCommitteeRollCalls": 14782,
+      "houseCommitteeRollCalls": 9287,
+      "senateCommitteeRollCalls": 5495,
+      "houseTallyVerificationRate": 0.998708,
+      "totalHouseNamedBallots": 99809,
+      "lrlLinkedHouseBallots": 99788,
+      "lrlLinkRate": 0.99979,
+      "uniqueBillsVoted": 9091
     },
     "floorVotes87Rto89R": {
       "manifestPath": "data/texas/votes/manifest-87r-89r-20261225.json",
@@ -74,15 +151,26 @@
       "distinctBillsWithHearings": 16,
       "totalWitnessEntries": 160
     },
-    "scorecards88Rto89R": {
+    "scorecards87Rto89R": {
       "path": "data/texas/scorecards-88r-89r-20261225.json",
-      "totalScoreEntries": 538,
+      "publisherCount": 5,
+      "publishers": [
+        "Rice University Baker Institute / Mark Jones (Texas Tribune)",
+        "Texas Alliance for Life",
+        "Texans for Fiscal Responsibility",
+        "Young Conservatives of Texas",
+        "Environment Texas"
+      ],
+      "totalScoreEntries": 1810,
       "riceMarkJones89RCount": 180,
       "riceMarkJones88RCount": 179,
       "texasAllianceForLife89RCount": 179,
-      "lrlLinkedEntries": 538,
+      "texansForFiscalResponsibilityCount": 545,
+      "youngConservativesOfTexasCount": 547,
+      "environmentTexas89RCount": 180,
+      "lrlLinkedEntries": 1810,
       "lrlLinkRate": 1.0,
-      "uniqueLrlMembersScored": 215
+      "uniqueLrlMembersScored": 248
     },
     "archivedAndRecoveredBillHistories": {
       "archiveBranch": "research/texas-history-originals-20261215",
