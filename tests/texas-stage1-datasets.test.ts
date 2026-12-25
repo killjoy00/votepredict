@@ -184,3 +184,124 @@ test('Texas Stage 1 87R-89R gambling floor votes dataset captures key casino, sp
   assert.ok(gambling.summary.distinctBills.includes('88R:SB643'));
   assert.ok(gambling.summary.distinctBills.includes('89R:SB28'));
 });
+
+test('Texas Stage 1 deterministic identity crosswalk resolves 100% of all 1,226,241 official floor ballot choices', () => {
+  const cw = readJson<{
+    schemaVersion: string;
+    jurisdiction: string;
+    lrlRosterSources: Array<{ session: string; sha256: string; memberCount: number }>;
+    summary: {
+      totalUniqueMembers: number;
+      officialWebsitesMatched: number;
+      committee89RAssignmentsMatched: number;
+      totalFloorBallotChoicesChecked: number;
+      resolvedFloorBallotChoices: number;
+      overallBallotResolutionRate: number;
+      unresolvedPrintedNameCount: number;
+    };
+    members: Array<{ lrlMemberId: number; fullName: string }>;
+  }>('data/texas/identity-crosswalk-20261225.json');
+
+  assert.equal(cw.schemaVersion, 'texas-stage1-identity-crosswalk-v1');
+  assert.equal(cw.jurisdiction, 'us-tx');
+  assert.equal(cw.lrlRosterSources.length, 3);
+  for (const src of cw.lrlRosterSources) {
+    assert.match(src.sha256, SHA256_RE);
+    assert.ok(src.memberCount >= 180);
+  }
+  assert.equal(cw.summary.officialWebsitesMatched, 181);
+  assert.ok(cw.summary.committee89RAssignmentsMatched >= 700);
+  assert.equal(cw.summary.resolvedFloorBallotChoices, cw.summary.totalFloorBallotChoicesChecked);
+  assert.equal(cw.summary.overallBallotResolutionRate, 1.0);
+  assert.equal(cw.summary.unresolvedPrintedNameCount, 0);
+  assert.equal(cw.members.length, cw.summary.totalUniqueMembers);
+});
+
+test('Texas Stage 1 bill-history recovery closes all 721 remaining 86R-89R histories to 100%', () => {
+  const manifest = readJson<{
+    schemaVersion: string;
+    jurisdiction: string;
+    shardFile: string;
+    shardSha256: string;
+    summary: {
+      targetsAttempted: number;
+      recoveredTotal: number;
+      failedTotal: number;
+      cumulative87Rto89RComplete: number;
+      cumulative87Rto89RTotal: number;
+      cumulative86RComplete: number;
+      cumulative86RTotal: number;
+    };
+  }>('data/texas/bill-histories-recovery-manifest-20261225.json');
+
+  assert.equal(manifest.schemaVersion, 'texas-stage1-bill-histories-recovery-manifest-v1');
+  assert.equal(manifest.jurisdiction, 'us-tx');
+  assert.equal(manifest.summary.targetsAttempted, 721);
+  assert.equal(manifest.summary.recoveredTotal, 721);
+  assert.equal(manifest.summary.failedTotal, 0);
+  assert.equal(manifest.summary.cumulative87Rto89RComplete, manifest.summary.cumulative87Rto89RTotal);
+  assert.equal(manifest.summary.cumulative86RComplete, manifest.summary.cumulative86RTotal);
+
+  const rawGz = readFileSync(path.join(REPO_ROOT, manifest.shardFile));
+  assert.equal(createHash('sha256').update(rawGz).digest('hex'), manifest.shardSha256);
+  const parsed = JSON.parse(gunzipSync(rawGz).toString('utf8')) as {
+    bills: Array<{ session: string; bill: string; sourceSha256: string }>;
+  };
+  assert.equal(parsed.bills.length, 721);
+  for (const b of parsed.bills) {
+    assert.match(b.sourceSha256, SHA256_RE);
+  }
+});
+
+test('Texas Stage 1 88R-89R ideological & interest-group scorecards achieve 100% LRL linkage', () => {
+  const sc = readJson<{
+    schemaVersion: string;
+    jurisdiction: string;
+    sources: Array<{ sha256: string; rowCount: number }>;
+    summary: {
+      totalScoreEntries: number;
+      riceMarkJones89RCount: number;
+      riceMarkJones88RCount: number;
+      texasAllianceForLife89RCount: number;
+      lrlLinkedEntries: number;
+      lrlLinkRate: number;
+      uniqueLrlMembersScored: number;
+    };
+  }>('data/texas/scorecards-88r-89r-20261225.json');
+
+  assert.equal(sc.schemaVersion, 'texas-stage1-scorecards-88r-89r-v1');
+  assert.equal(sc.jurisdiction, 'us-tx');
+  assert.equal(sc.sources.length, 9);
+  for (const src of sc.sources) {
+    assert.match(src.sha256, SHA256_RE);
+    assert.ok(src.rowCount > 0);
+  }
+  assert.equal(sc.summary.riceMarkJones89RCount, 180);
+  assert.ok(sc.summary.riceMarkJones88RCount >= 175);
+  assert.ok(sc.summary.texasAllianceForLife89RCount >= 175);
+  assert.equal(sc.summary.lrlLinkedEntries, sc.summary.totalScoreEntries);
+  assert.equal(sc.summary.lrlLinkRate, 1.0);
+  assert.ok(sc.summary.uniqueLrlMembersScored >= 210);
+});
+
+test('Texas Stage 1 87R-89R gambling committee witness lists have verified SHA-256 provenance', () => {
+  const wl = readJson<{
+    schemaVersion: string;
+    jurisdiction: string;
+    summary: {
+      witnessListFilesCollected: number;
+      distinctBillsWithHearings: number;
+      totalWitnessEntries: number;
+    };
+    hearings: Array<{ sourceSha256: string; totalWitnesses: number }>;
+  }>('data/texas/gambling-witness-lists-87r-89r-20261225.json');
+
+  assert.equal(wl.schemaVersion, 'texas-stage1-gambling-witness-lists-v1');
+  assert.equal(wl.jurisdiction, 'us-tx');
+  assert.ok(wl.summary.witnessListFilesCollected >= 20);
+  assert.ok(wl.summary.distinctBillsWithHearings >= 15);
+  assert.ok(wl.summary.totalWitnessEntries >= 150);
+  for (const h of wl.hearings) {
+    assert.match(h.sourceSha256, SHA256_RE);
+  }
+});

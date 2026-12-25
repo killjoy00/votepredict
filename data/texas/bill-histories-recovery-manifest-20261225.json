@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "texas-stage1-bill-histories-recovery-manifest-v1",
+  "jurisdiction": "us-tx",
+  "collectedAtUtc": "2026-12-25T03:48:28Z",
+  "stage": "stage_1_evidence_collection",
+  "shardFile": "data/texas/bill-histories-recovery-20261225.json.gz",
+  "shardBytes": 181124,
+  "shardSha256": "ef753cfbab4aefe15f86f61e282fd356400918bb6b66d6a5ea18953f19128f22",
+  "summary": {
+    "targetsAttempted": 721,
+    "recoveredTotal": 721,
+    "failedTotal": 0,
+    "recoveredBySession": {
+      "86R": 346,
+      "87R": 92,
+      "88R": 52,
+      "89R": 231
+    },
+    "failedBySession": {},
+    "cumulative87Rto89RComplete": 23692,
+    "cumulative87Rto89RTotal": 23692,
+    "cumulative86RComplete": 4775,
+    "cumulative86RTotal": 4775
+  },
+  "failed": []
+}
