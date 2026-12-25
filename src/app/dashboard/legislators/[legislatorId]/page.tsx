@@ -562,41 +562,49 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
             <section className={styles.panel} aria-labelledby="unified-stage2-evidence">
               <header className={styles.panelHeader}>
                 <div>
-                  <span className={styles.kicker}>Unified evidence contract</span>
+                  <span className={styles.kicker}>Unified evidence contract ({profile.unifiedEvidence.contractVersion})</span>
                   <h3 id="unified-stage2-evidence">Stage 2 evidence coverage</h3>
                 </div>
               </header>
               <p className={styles.note}>
-                {profile.unifiedEvidence.total.toLocaleString('en-US')} total records ({profile.unifiedEvidence.canonicalDbCount.toLocaleString('en-US')} canonical DB · {profile.unifiedEvidence.verifiedReceiptCount.toLocaleString('en-US')} verified receipts) · shared with forecast shadow inputs.
+                {profile.unifiedEvidence.total.toLocaleString('en-US')} total records ({profile.unifiedEvidence.canonicalDbCount.toLocaleString('en-US')} canonical DB &amp; senate_evidence_v · {profile.unifiedEvidence.verifiedReceiptCount.toLocaleString('en-US')} verified receipts) · shared with forecast shadow inputs.
               </p>
               <div className={styles.financeSummary}>
                 <div>
-                  <span>Floor & committee votes</span>
+                  <span>Floor &amp; committee votes</span>
                   <strong>{profile.unifiedEvidence.countsByFamily.floor_vote + profile.unifiedEvidence.countsByFamily.committee_vote}</strong>
                 </div>
                 <div>
-                  <span>Authorship & statements</span>
+                  <span>Authorship, statements &amp; web</span>
                   <strong>{profile.unifiedEvidence.countsByFamily.authorship + profile.unifiedEvidence.countsByFamily.statement + profile.unifiedEvidence.countsByFamily.website}</strong>
                 </div>
                 <div>
-                  <span>Finance & context</span>
+                  <span>Questionnaires, scorecards &amp; roles</span>
+                  <strong>{profile.unifiedEvidence.countsByFamily.questionnaire_scorecard + profile.unifiedEvidence.countsByFamily.testimony_role}</strong>
+                </div>
+                <div>
+                  <span>Finance, municipal &amp; context</span>
                   <strong>{profile.unifiedEvidence.countsByFamily.campaign_finance + profile.unifiedEvidence.countsByFamily.municipal + profile.unifiedEvidence.countsByFamily.context}</strong>
                 </div>
               </div>
-              {profile.unifiedEvidence.recentRecords.filter((r) => r.origin === 'verified_receipt').length > 0 ? (
+              {profile.unifiedEvidence.recentRecords.length > 0 ? (
                 <div className={styles.financeList}>
                   {profile.unifiedEvidence.recentRecords
-                    .filter((r) => r.origin === 'verified_receipt')
-                    .slice(0, 6)
+                    .slice(0, 10)
                     .map((item) => (
                       <div className={styles.financeItem} key={item.key}>
                         <strong>{item.label}</strong>
                         <span>
                           {sourceKind(item.family)}
+                          {item.origin === 'verified_receipt' ? ' · verified receipt' : ' · canonical DB'}
                           {item.choice ? ` · ${item.choice.toUpperCase()}` : ''}
                           {item.usableAfter ? ` · ${date(item.usableAfter)}` : ''}
-                          {' · '}
-                          <a href={item.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>
+                          {item.sourceUrl ? (
+                            <>
+                              {' · '}
+                              <a href={item.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>
+                            </>
+                          ) : null}
                         </span>
                       </div>
                     ))}

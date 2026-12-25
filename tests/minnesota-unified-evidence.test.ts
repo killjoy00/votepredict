@@ -2,9 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CANONICAL_MN_EVIDENCE_SQL,
+  CANONICAL_MN_SENATE_EVIDENCE_V_SQL,
   CANONICAL_MN_VOTES_SQL,
+  MINNESOTA_STAGE2_WIRED_SOURCES,
   UNIFIED_MN_EVIDENCE_CONTRACT_VERSION,
+  UNIFIED_MN_EVIDENCE_FAMILIES,
+  classifySenateEvidenceViewFamily,
   extractLrlId,
+  loadMinnesotaUnifiedEvidenceCoverageForMemberships,
+  loadMinnesotaUnifiedMemberEvidence,
   readVerifiedMinnesotaGamblingReceipts,
   readVerifiedMinnesotaReceiptBridge,
   summarizeUnifiedMinnesotaEvidence,
@@ -20,37 +26,188 @@ test('extractLrlId parses strict lrl:<digits> keys and rejects foreign or malfor
   assert.equal(extractLrlId(null), null);
 });
 
-test('readVerifiedMinnesotaReceiptBridge bridges verified floor, committee, authorship, and finance receipts with strict as-of cutoff', () => {
-  // LRL 15507 (Rep. Zack Stephenson) appears in HF2000 committee roll (2023-02-27)
-  const all = readVerifiedMinnesotaReceiptBridge('15507');
-  assert.ok(all.length > 0);
-  assert.ok(all.some((r) => r.family === 'committee_vote' && r.billIdentifier === 'HF2000'));
+test('Stage 2 contract exposes all 10 families and accounts for all 28 Minnesota input modules', () => {
+  assert.equal(UNIFIED_MN_EVIDENCE_CONTRACT_VERSION, 'mn-unified-stage2-v2');
+  assert.equal(UNIFIED_MN_EVIDENCE_FAMILIES.length, 10);
+  assert.ok(UNIFIED_MN_EVIDENCE_FAMILIES.includes('questionnaire_scorecard'));
+  assert.ok(UNIFIED_MN_EVIDENCE_FAMILIES.includes('testimony_role'));
+  const totalModules =
+    MINNESOTA_STAGE2_WIRED_SOURCES.directReceiptBridgeModules.length +
+    MINNESOTA_STAGE2_WIRED_SOURCES.canonicalDbEnrichmentModules.length;
+  assert.ok(totalModules >= 28);
+});
 
-  // Cutoff before 2023-02-27 must exclude the 2023-02-27 committee roll
+test('readVerifiedMinnesotaReceiptBridge bridges all newly wired rolls, authorships, hearings, and publisher statements with strict as-of cutoff', () => {
+  // LRL 15507 (Rep. Zack Stephenson): HF2000 committee roll + HF2000 authorship original
+  const stephenson = readVerifiedMinnesotaReceiptBridge('15507');
+  assert.ok(stephenson.some((r) => r.family === 'committee_vote' && r.billIdentifier === 'HF2000'));
+  assert.ok(stephenson.some((r) => r.family === 'authorship' && r.billIdentifier === 'HF2000'));
+
+  // Strict as-of cutoff before 2023-02-27 excludes the 2023-02-27 committee roll
   const before = readVerifiedMinnesotaReceiptBridge('15507', { asOf: '2023-02-27T00:00:00Z' });
   assert.equal(before.some((r) => r.billIdentifier === 'HF2000' && r.family === 'committee_vote'), false);
-
-  // Cutoff after 2023-02-27 includes it
   const after = readVerifiedMinnesotaReceiptBridge('15507', { asOf: '2023-03-01T00:00:00Z' });
   assert.ok(after.some((r) => r.billIdentifier === 'HF2000' && r.family === 'committee_vote'));
 
-  // LRL 15486 (Sen. Matt Klein) has verified Senate gambling authorship + floor rolls
+  // LRL 15486 (Sen. Matt Klein): Senate gambling authorship + floor rolls + SF757 sports-betting authorship
   const klein = readVerifiedMinnesotaReceiptBridge('15486');
-  assert.ok(klein.some((r) => r.family === 'authorship'));
+  assert.ok(klein.some((r) => r.family === 'authorship' && r.billIdentifier === 'SF757'));
   assert.ok(klein.some((r) => r.family === 'floor_vote'));
+
+  // LRL 15473 (Sen. Erin Maye Quade): SF757 6-6 committee roll (nay) + SF757 hearing statement
+  const mayeQuade = readVerifiedMinnesotaReceiptBridge('15473');
+  assert.ok(mayeQuade.some((r) => r.key.startsWith('receipt:sf757-committee:') && r.choice === 'nay'));
+  assert.ok(mayeQuade.some((r) => r.key.startsWith('receipt:hearing-statement:SF757:') && r.family === 'statement'));
+
+  // LRL 10002 (Sen. Jim Abeler): SF4474 sweepstakes passage + HF3545 Senate passage
+  const abeler = readVerifiedMinnesotaReceiptBridge('10002');
+  assert.ok(abeler.some((r) => r.key.startsWith('receipt:sf4474-sweepstakes:') && r.choice === 'yea'));
+  assert.ok(abeler.some((r) => r.key.startsWith('receipt:hf3545-senate:') && r.choice === 'yea'));
+
+  // LRL 15513 (Rep. Patty Acomb): HF3545 House + HF1938 A35 pull-tab + SF4760 A12 prediction markets
+  const acomb = readVerifiedMinnesotaReceiptBridge('15513');
+  assert.ok(acomb.some((r) => r.key.startsWith('receipt:hf3545-house:') && r.choice === 'yea'));
+  assert.ok(acomb.some((r) => r.key.startsWith('receipt:hf1938-a35:') && r.choice === 'nay'));
+  assert.ok(acomb.some((r) => r.key.startsWith('receipt:sf4760-a12:') && r.choice === 'yea'));
+
+  // LRL 15301 (Rep. Paul Anderson): HF2540 2016 fantasy sports passage
+  const anderson = readVerifiedMinnesotaReceiptBridge('15301');
+  assert.ok(anderson.some((r) => r.key.startsWith('receipt:hf2540-fantasy:') && r.choice === 'yea'));
+
+  // LRL 15511 (Rep. Kelly Moller): HF778 2022 committee referral
+  const moller = readVerifiedMinnesotaReceiptBridge('15511');
+  assert.ok(moller.some((r) => r.key.startsWith('receipt:hf778-referral:') && r.choice === 'yea'));
+
+  // LRL 10403: source-only Senate committee roll
+  const sourceOnly = readVerifiedMinnesotaReceiptBridge('10403');
+  assert.ok(sourceOnly.some((r) => r.key.startsWith('receipt:senate-committee-source-only:') && r.family === 'committee_vote'));
+
+  // LRL 15555 (Sen. Ann Johnson Stewart): 2025-02-03 Senate coauthor addition + SF757 committee yea
+  const johnsonStewart = readVerifiedMinnesotaReceiptBridge('15555');
+  assert.ok(johnsonStewart.some((r) => r.key.startsWith('receipt:senate-journal-coauthor:') && r.billIdentifier === 'SF30'));
+  assert.ok(johnsonStewart.some((r) => r.key.startsWith('receipt:sf757-committee:') && r.choice === 'yea'));
+
+  // LRL 15649 (Sen. Doron Clark): archived publisher direct-speech excerpts
+  const clark = readVerifiedMinnesotaReceiptBridge('15649');
+  assert.ok(clark.some((r) => r.key.includes('publisher-archive:doron-mpr-jan2025') && r.family === 'statement'));
+
+  // LRL 15485 (Sen. Mark Johnson, District 1): verified Senate 2026 direct statement with conservative public-by clock
+  const johnsonBefore = readVerifiedMinnesotaReceiptBridge('15485', { asOf: '2026-10-01T00:00:00Z' });
+  assert.equal(johnsonBefore.some((r) => r.key.startsWith('receipt:verified-senate-statement:')), false);
+  const johnsonAfter = readVerifiedMinnesotaReceiptBridge('15485', { asOf: '2026-11-01T00:00:00Z' });
+  assert.ok(johnsonAfter.some((r) => r.key.startsWith('receipt:verified-senate-statement:') && r.family === 'statement'));
 });
 
-test('readVerifiedMinnesotaGamblingReceipts exposes non-empty UI presentation inventory', () => {
-  const summary = readVerifiedMinnesotaGamblingReceipts({ limit: 20 });
+test('readVerifiedMinnesotaGamblingReceipts exposes full expanded gambling presentation inventory', () => {
+  const summary = readVerifiedMinnesotaGamblingReceipts({ limit: 50 });
   assert.equal(summary.contractVersion, UNIFIED_MN_EVIDENCE_CONTRACT_VERSION);
-  assert.ok(summary.floorRollCount >= 4);
-  assert.ok(summary.committeeRollCount >= 7);
+  assert.ok(summary.floorRollCount >= 12);
+  assert.ok(summary.committeeRollCount >= 9);
   assert.ok(summary.authoredBillCount >= 40);
-  assert.ok(summary.coveredLegislatorCount >= 50);
-  assert.ok(summary.rolls.length > 0);
+  assert.equal(summary.statementCount, 1);
+  assert.ok(summary.coveredLegislatorCount >= 150);
+  assert.ok(summary.rolls.some((r) => r.bill === 'SF4474'));
+  assert.ok(summary.rolls.some((r) => r.bill === 'HF3545'));
+  assert.ok(summary.rolls.some((r) => r.bill === 'HF2540'));
+  assert.ok(summary.rolls.some((r) => r.bill === 'SF4760'));
+  assert.ok(summary.rolls.some((r) => r.bill === 'HF1938'));
+  assert.ok(summary.rolls.some((r) => r.bill === 'SF1524'));
+  assert.ok(summary.rolls.some((r) => r.bill === 'SF757'));
+  assert.ok(summary.rolls.some((r) => r.bill === 'HF778'));
 });
 
-test('summarizeUnifiedMinnesotaEvidence deduplicates deterministically and attaches cleanly to Quick Evidence shadow without changing probability', () => {
+test('classifySenateEvidenceViewFamily maps all 14 migration 0037 senate_evidence_v types cleanly', () => {
+  assert.equal(classifySenateEvidenceViewFamily('official_floor_vote'), 'floor_vote');
+  assert.equal(classifySenateEvidenceViewFamily('raw_floor_vote'), 'floor_vote');
+  assert.equal(classifySenateEvidenceViewFamily('committee_vote'), 'committee_vote');
+  assert.equal(classifySenateEvidenceViewFamily('committee_motion'), 'committee_vote');
+  assert.equal(classifySenateEvidenceViewFamily('bill_chief_author'), 'authorship');
+  assert.equal(classifySenateEvidenceViewFamily('bill_author_added'), 'authorship');
+  assert.equal(classifySenateEvidenceViewFamily('press_statement_member'), 'statement');
+  assert.equal(classifySenateEvidenceViewFamily('candidate_website_text'), 'website');
+  assert.equal(classifySenateEvidenceViewFamily('candidate_questionnaire'), 'questionnaire_scorecard');
+  assert.equal(classifySenateEvidenceViewFamily('scorecard_rating'), 'questionnaire_scorecard');
+  assert.equal(classifySenateEvidenceViewFamily('scorecard_member_vote'), 'questionnaire_scorecard');
+  assert.equal(classifySenateEvidenceViewFamily('committee_testimony'), 'testimony_role');
+  assert.equal(classifySenateEvidenceViewFamily('leadership_role'), 'testimony_role');
+  assert.equal(classifySenateEvidenceViewFamily('committee_role'), 'testimony_role');
+  assert.equal(classifySenateEvidenceViewFamily('election_result'), 'context');
+  assert.equal(classifySenateEvidenceViewFamily('district_partisanship'), 'context');
+});
+
+test('loadMinnesotaUnifiedMemberEvidence merges senate_evidence_v when present and stays resilient when absent', async () => {
+  const mockWithView = {
+    async query(sql: string) {
+      if (sql.includes("to_regclass('senate_evidence_v')")) {
+        return { rows: [{ has_senate_v: true }] };
+      }
+      if (sql.includes('FROM senate_evidence_v')) {
+        return {
+          rows: [
+            {
+              evidence_type: 'candidate_questionnaire',
+              observed_on: '2024-10-15',
+              observed_basis: 'questionnaire.archive_captured_at',
+              value_text: 'Q: Gaming? A: Supports tribal sovereignty.',
+              value_numeric: null,
+              detail: 'League of Women Voters',
+              source_table: 'mn_senate_questionnaire_captures',
+              source_row: 'q-1',
+              source_url: 'https://example.org/lwv',
+              bill_identifier: null,
+              session_slug: '2025-2026',
+            },
+            {
+              evidence_type: 'committee_role',
+              observed_on: '2025-01-14',
+              observed_basis: 'role.observed',
+              value_text: 'Chair, Commerce and Consumer Protection',
+              value_numeric: null,
+              detail: 'Commerce | Chair',
+              source_table: 'senate_role_observations',
+              source_row: 'role-1',
+              source_url: 'https://www.senate.mn/committees',
+              bill_identifier: null,
+              session_slug: '2025-2026',
+            },
+          ],
+        };
+      }
+      return { rows: [] };
+    },
+  };
+
+  const summary = await loadMinnesotaUnifiedMemberEvidence(mockWithView as never, {
+    legislatorId: '00000000-0000-0000-0000-000000000001',
+    lrlId: '15486',
+  });
+  assert.equal(summary.countsByFamily.questionnaire_scorecard, 1);
+  assert.equal(summary.countsByFamily.testimony_role, 1);
+  assert.ok(summary.canonicalDbCount >= 2);
+  assert.ok(summary.verifiedReceiptCount > 0);
+});
+
+test('loadMinnesotaUnifiedEvidenceCoverageForMemberships guards minimal schemas with unqualified to_regclass', async () => {
+  const queries: string[] = [];
+  const minimalDb = {
+    async query(sql: string) {
+      queries.push(sql);
+      return { rows: [{ ready: false, has_senate_v: false }] };
+    },
+  };
+  const coverage = await loadMinnesotaUnifiedEvidenceCoverageForMemberships(
+    minimalDb as never,
+    ['00000000-0000-0000-0000-000000000001'],
+    '2026-12-31T00:00:00Z',
+  );
+  assert.equal(coverage.size, 0);
+  assert.equal(queries.length, 1);
+  assert.match(queries[0], /to_regclass\('legislators'\)/);
+  assert.match(queries[0], /to_regclass\('senate_evidence_v'\)/);
+  assert.doesNotMatch(queries[0], /to_regclass\('public\./);
+});
+
+test('summarizeUnifiedMinnesotaEvidence deduplicates deterministically and attaches topRecordKeys to Quick Evidence shadow without changing probability', () => {
   const records = readVerifiedMinnesotaReceiptBridge('15507', { asOf: '2026-12-31T00:00:00Z' });
   const summaryA = summarizeUnifiedMinnesotaEvidence([...records, ...records], 5);
   const summaryB = summarizeUnifiedMinnesotaEvidence(records, 5);
@@ -59,6 +216,9 @@ test('summarizeUnifiedMinnesotaEvidence deduplicates deterministically and attac
   assert.ok(summaryA.recentRecords.length <= 5);
 
   const digest = toCoverageDigest(summaryA);
+  assert.ok(digest.topRecordKeys.length > 0);
+  assert.ok(digest.topRecordKeys.length <= 20);
+
   const withoutUnified = buildQuickEvidenceMemberShadow({
     baseProbability: 0.62,
     capturedAt: '2026-12-31T00:00:00Z',
@@ -75,9 +235,12 @@ test('summarizeUnifiedMinnesotaEvidence deduplicates deterministically and attac
   assert.equal(withUnified.candidateProbability, withoutUnified.candidateProbability);
 });
 
-test('canonical Minnesota SQL queries enforce us-mn jurisdiction scoping and as-of safety', () => {
+test('canonical Minnesota SQL queries enforce us-mn jurisdiction scoping, deduplication, and as-of safety', () => {
   assert.match(CANONICAL_MN_EVIDENCE_SQL, /j\.slug = 'us-mn'/);
   assert.match(CANONICAL_MN_EVIDENCE_SQL, /relation_kind = 'supersedes'/);
   assert.match(CANONICAL_MN_VOTES_SQL, /j\.slug = 'us-mn'/);
   assert.match(CANONICAL_MN_VOTES_SQL, /ve\.occurred_on < \$2::timestamptz::date/);
+  assert.match(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, /j\.slug = 'us-mn'/);
+  assert.match(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, /source_table NOT IN \('member_votes', 'evidence_items'\)/);
+  assert.match(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, /se\.observed_on < \$2::timestamptz::date/);
 });

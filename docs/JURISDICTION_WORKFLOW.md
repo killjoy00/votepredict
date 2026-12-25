@@ -44,12 +44,20 @@ Use the Stage 2 dataset and evidence contracts to generate, persist, and prospec
 - Provenance, leakage controls, and evaluation standards exist to make predictions **trustworthy**, not to keep forecasting permanently disabled or stuck at zero evidence weight indefinitely.
 - Every active jurisdiction must maintain a clear, executable path from wired evidence to live prospective predictions and outcome scoring.
 
+## Sequential Stage-Gate Rule
+
+Within each state jurisdiction, stages progress **sequentially**:
+
+- **Stage 1 must be substantially complete before investing in Stage 2 wiring**, and **Stages 1 & 2 must be substantially complete before activating Stage 3 live predictions**.
+- "Substantially complete" is a practical engineering standard, **not** a rigid numeric threshold (e.g. 99% is not a hard gate) — it means core legislator coverage across votes, committees, websites/statements, finance, and policy records is gathered and cleanly wired before spending effort on downstream stages.
+- Because states are completely independent, one state's stage hold never blocks another state from advancing through its own stages.
+
 ## Operating Rule for Agents and Contributors
 
 Before starting any new evidence, schema, UI, or modeling task for a state, identify:
 
 1. **Which state** the work serves (never mix jurisdictions);
-2. **Which stage (1, 2, or 3)** it advances; and
+2. **Which stage (1, 2, or 3)** it advances — and verify the prior stage for that state is substantially complete before starting a downstream stage; and
 3. **How it connects end-to-end** (if Stage 1, how it will enter the canonical store; if Stage 2, which UI and/or forecasting runtime path will actually consume it; if Stage 3, which model/evaluation/prospective surface uses it).
 
 Do not add dead-end research artifacts or disconnected preview adapters without an explicit path into the live application presentation layer and forecasting runtime.
