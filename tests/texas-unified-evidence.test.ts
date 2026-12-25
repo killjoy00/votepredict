@@ -1,0 +1,184 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  TEXAS_STAGE2_WIRED_SOURCES,
+  UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
+  UNIFIED_TX_EVIDENCE_FAMILIES,
+  extractTexasLrlId,
+  filterUnifiedTexasEvidence,
+  loadTexasUnifiedMemberEvidence,
+  normalizeTexasSeatId,
+  readTexas90RSeatDirectory,
+  readTexasStage2ReadinessSummary,
+  readVerifiedTexasBillReceipts,
+  readVerifiedTexasGamblingCorpus,
+  readVerifiedTexasMemberEvidence,
+  resolveTexasMemberTarget,
+  searchTexasStage1BillIndex,
+  texasSeatUrlSlug,
+} from '../src/sources/texas/unified-evidence.js';
+
+test('Texas identity parsers enforce strict us-tx scoping and reject Minnesota keys fail-closed', () => {
+  assert.equal(extractTexasLrlId('tx-lrl:109'), 109);
+  assert.equal(extractTexasLrlId('TX-LRL:5926'), 5926);
+  assert.equal(extractTexasLrlId('lrl:15486'), null);
+  assert.equal(extractTexasLrlId('tx-lrl:0'), null);
+  assert.equal(extractTexasLrlId(null), null);
+
+  assert.equal(normalizeTexasSeatId('house-1'), 'TX-H-001');
+  assert.equal(normalizeTexasSeatId('house:82'), 'TX-H-082');
+  assert.equal(normalizeTexasSeatId('TX-H-150'), 'TX-H-150');
+  assert.equal(normalizeTexasSeatId('senate-14'), 'TX-S-14');
+  assert.equal(normalizeTexasSeatId('house-151'), null);
+  assert.equal(normalizeTexasSeatId('senate-32'), null);
+  assert.equal(texasSeatUrlSlug('TX-H-082'), 'house-82');
+  assert.equal(texasSeatUrlSlug('TX-S-14'), 'senate-14');
+
+  assert.equal(resolveTexasMemberTarget('lrl:15486'), null);
+  assert.equal(readVerifiedTexasMemberEvidence('lrl:15486'), null);
+});
+
+test('readTexasStage2ReadinessSummary verifies 181/181 seats bridged, 179/179 TEC positive, all 10 families populated, and Stage 3 held', () => {
+  const readiness = readTexasStage2ReadinessSummary();
+  assert.equal(readiness.contractVersion, UNIFIED_TX_EVIDENCE_CONTRACT_VERSION);
+  assert.equal(readiness.jurisdiction, 'us-tx');
+  assert.equal(readiness.stage3ForecastingStatus, 'held');
+  assert.equal(UNIFIED_TX_EVIDENCE_FAMILIES.length, 10);
+  assert.ok(TEXAS_STAGE2_WIRED_SOURCES.stage1CorpusFiles.length >= 17);
+
+  assert.equal(readiness.totalSeats90R, 181);
+  assert.equal(readiness.filledSeats90R, 179);
+  assert.equal(readiness.vacantSeats90R, 2);
+  assert.equal(readiness.seatsWithBridgedEvidence, 181);
+  assert.equal(readiness.filledSeatsWithBridgedEvidence, 179);
+  assert.equal(readiness.filledSeatsWithPositiveTecFinance, 179);
+  assert.ok(readiness.seatsWithTecLobbying >= 140);
+  assert.ok(readiness.totalBridgedRecordsAcross181 >= 8000);
+
+  for (const family of UNIFIED_TX_EVIDENCE_FAMILIES) {
+    assert.ok(readiness.countsByFamilyAcross181[family] > 0, `Expected non-zero Texas Stage 2 family: ${family}`);
+  }
+
+  assert.ok(readiness.tecTotalRaised2021To2026 >= 500_000_000);
+  assert.ok(readiness.tecGamblingContribs2021To2026 >= 13_000_000);
+  assert.ok(readiness.tecLobbyActivityReports2021To2026 >= 60_000);
+  assert.ok(readiness.prefiles90RTotal >= 2200);
+  assert.ok(readiness.prefiles90RGambling >= 14);
+  assert.ok(readiness.indexedBills86Rto89R >= 48_000);
+  assert.equal(readiness.gamblingFloorRolls87Rto89R, 60);
+  assert.equal(readiness.gamblingAnalysesAndFiscalNotes, 82);
+  assert.equal(readiness.gamblingWitnessHearings, 24);
+  assert.ok(readiness.committeeVotes87Rto89R >= 14_000);
+  assert.ok(readiness.specialSessionFloorVotes >= 1100);
+  assert.ok(readiness.scorecardEntries >= 1800);
+  assert.ok(readiness.witnessListCatalogCount >= 11_000);
+});
+
+test('readVerifiedTexasMemberEvidence resolves veteran, incoming freshman, and vacant seats with strict as-of cutoffs', () => {
+  // Veteran House member Tom Craddick (HD-82, tx-lrl:109) populates all 10 families
+  const craddickBySlug = readVerifiedTexasMemberEvidence('house-82');
+  const craddickByLrl = readVerifiedTexasMemberEvidence('tx-lrl:109');
+  assert.ok(craddickBySlug);
+  assert.ok(craddickByLrl);
+  assert.equal(craddickBySlug.target.seatId, 'TX-H-082');
+  assert.equal(craddickByLrl.target.seatId, 'TX-H-082');
+  assert.equal(craddickBySlug.summary.coverageDigestSha256, craddickByLrl.summary.coverageDigestSha256);
+  for (const family of UNIFIED_TX_EVIDENCE_FAMILIES) {
+    assert.ok(craddickBySlug.summary.countsByFamily[family] > 0, `Craddick should have ${family}`);
+  }
+
+  // Strict as-of cutoff before 2026 excludes 90R prefiles and 2026 election context
+  const craddickEarly = readVerifiedTexasMemberEvidence('house-82', { asOf: '2025-06-01T00:00:00Z' });
+  assert.ok(craddickEarly);
+  assert.equal(craddickEarly.records.some((r) => r.key.startsWith('tx:90r-prefile:')), false);
+  assert.equal(craddickEarly.records.some((r) => r.key.startsWith('tx:roster-2026:')), false);
+
+  // Incoming 90R freshman Chris Spencer (HD-1) has TEC finance, 90R prefiles, ATPE questionnaire, captures, and context
+  const spencer = readVerifiedTexasMemberEvidence('house-1');
+  assert.ok(spencer);
+  assert.equal(spencer.target.status90R, 'incoming_freshman');
+  assert.ok((spencer.tecFinance?.totals2021To2026.raised ?? 0) > 0);
+  assert.ok(spencer.summary.countsByFamily.authorship > 0);
+  assert.ok(spencer.summary.countsByFamily.website > 0);
+  assert.ok(spencer.summary.countsByFamily.scorecard_questionnaire > 0);
+
+  // Vacant hold SD-14 preserves district partisanship and vacant seat hold
+  const vacant = readVerifiedTexasMemberEvidence('senate-14');
+  assert.ok(vacant);
+  assert.equal(vacant.target.vacant, true);
+  assert.equal(vacant.summary.countsByFamily.context, 2);
+});
+
+test('readTexas90RSeatDirectory, gambling corpus, bill index search, and fail-closed filter work cleanly', () => {
+  const all = readTexas90RSeatDirectory({}, 181);
+  assert.equal(all.total, 181);
+
+  const freshmen = readTexas90RSeatDirectory({ status: 'freshman' }, 50);
+  assert.ok(freshmen.total >= 28);
+  assert.ok(freshmen.rows.every((r) => !r.vacant));
+
+  const vacant = readTexas90RSeatDirectory({ status: 'vacant' }, 10);
+  assert.equal(vacant.total, 2);
+  assert.deepEqual(vacant.rows.map((r) => r.seatId).sort(), ['TX-S-14', 'TX-S-16']);
+
+  const hjr102 = readVerifiedTexasBillReceipts('HJR 102', '88R');
+  assert.equal(hjr102.billIdentifier, 'HJR102');
+  assert.equal(hjr102.indexedHistories.length, 1);
+  assert.ok(hjr102.gamblingVotes.length >= 1);
+  assert.ok(hjr102.analysesAndFiscalNotes.length >= 1);
+
+  const billSearch = searchTexasStage1BillIndex({ q: 'casino', gamblingOnly: true });
+  assert.ok(billSearch.total >= 2);
+
+  const gambling = readVerifiedTexasGamblingCorpus();
+  assert.ok(gambling.prefiles90R.length >= 14);
+  assert.equal(gambling.floorRolls87Rto89R.length, 60);
+  assert.equal(gambling.analysesAndFiscalNotes.length, 82);
+  assert.equal(gambling.witnessHearings.length, 24);
+  assert.ok(gambling.topGamblingRecipients.length > 0);
+
+  const dossier = readVerifiedTexasMemberEvidence('house-82')!;
+  const invalid = filterUnifiedTexasEvidence(dossier.records, { family: 'invalid_family', page: -10 });
+  assert.equal(invalid.family, 'all');
+  assert.equal(invalid.page, 1);
+  const gamblingOnly = filterUnifiedTexasEvidence(dossier.records, { gamblingOnly: true });
+  assert.ok(gamblingOnly.total > 0);
+  assert.ok(gamblingOnly.rows.every((r) => r.gamblingRelated));
+});
+
+test('loadTexasUnifiedMemberEvidence merges canonical us-tx DB evidence and degrades gracefully when DB is empty or unavailable', async () => {
+  const failingDb = {
+    async query() {
+      throw new Error('database unavailable');
+    },
+  };
+  const fallback = await loadTexasUnifiedMemberEvidence(failingDb as never, { identifier: 'house-82' });
+  assert.ok(fallback);
+  assert.equal(fallback.summary.canonicalDbCount, 0);
+  assert.ok(fallback.summary.stage1CorpusCount > 0);
+
+  const mockDb = {
+    async query() {
+      return {
+        rows: [
+          {
+            id: 'tx-ev-1',
+            claim: 'Official statement on Texas sports wagering',
+            excerpt: 'Supports voter referendum.',
+            stance: 'supports',
+            source_kind: 'texas_gambling_position',
+            source_url: 'https://capitol.texas.gov/example',
+            source_sha256: null,
+            usable_after: '2026-10-01T00:00:00Z',
+            bill_identifier: 'HJR102',
+            session_slug: '89r',
+          },
+        ],
+      };
+    },
+  };
+  const merged = await loadTexasUnifiedMemberEvidence(mockDb as never, { identifier: 'tx-lrl:109' });
+  assert.ok(merged);
+  assert.equal(merged.summary.canonicalDbCount, 1);
+  assert.ok(merged.records.some((r) => r.key === 'tx:db:evidence:tx-ev-1' && r.gamblingRelated));
+});

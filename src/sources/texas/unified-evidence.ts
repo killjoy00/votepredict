@@ -1,0 +1,2048 @@
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import type { Pool } from 'pg';
+
+type Queryable = Pick<Pool, 'query'>;
+
+export const UNIFIED_TX_EVIDENCE_CONTRACT_VERSION = 'tx-unified-stage2-v1' as const;
+
+export const UNIFIED_TX_EVIDENCE_FAMILIES = [
+  'floor_vote',
+  'committee_vote',
+  'authorship',
+  'statement',
+  'website',
+  'campaign_finance',
+  'lobbying',
+  'scorecard_questionnaire',
+  'testimony_role',
+  'context',
+] as const;
+
+export type UnifiedTexasEvidenceFamily = (typeof UNIFIED_TX_EVIDENCE_FAMILIES)[number];
+
+/**
+ * Complete Stage 2 manifest documenting all verified Texas Stage 1 datasets
+ * wired into the unified `us-tx` evidence reader (strictly isolated from `us-mn`,
+ * read-only, zero Stage 3 serving probability mutations).
+ */
+export const TEXAS_STAGE2_WIRED_SOURCES = {
+  jurisdiction: 'us-tx' as const,
+  canonicalDatabaseTables: [
+    'evidence_items (us-tx, non-superseded, as-of filtered)',
+    'member_votes + vote_events (us-tx, as-of filtered)',
+    'bills + bill_versions (us-tx catalog)',
+  ],
+  stage1CorpusFiles: [
+    '90r-elected-roster-20261225.json',
+    'identity-crosswalk-20261225.json',
+    'official-member-websites-20261225.json',
+    'member-media-and-campaigns-20261225.json',
+    'tec-campaign-finance-2021-2026-20261225.json',
+    'tec-lobbying-2021-2026-20261225.json',
+    'scorecards-88r-89r-20261225.json',
+    'district-elections-partisanship-20261225.json',
+    '89r-committee-rosters-20261225.json',
+    '90r-prefiles-20261225.json',
+    'gambling-87r-89r-votes-20261225.json',
+    'gambling-analyses-fiscalnotes-87r-89r-20261225.json',
+    'gambling-witness-lists-87r-89r-20261225.json',
+    'committee-votes-87r-89r-20261225.json.gz',
+    'special-sessions-votes-87-89-20261225.json.gz',
+    'bill-histories-index-86r-89r-20261225.json.gz',
+    'witness-lists-catalog-87r-89r-20261225.json.gz',
+    'votes/87r-89r-{house,senate}-votes.json.gz',
+  ],
+} as const;
+
+export interface UnifiedTexasEvidenceRecord {
+  key: string;
+  family: UnifiedTexasEvidenceFamily;
+  origin: 'canonical_db' | 'stage1_corpus';
+  seatId: string | null;
+  lrlId: number | null;
+  billIdentifier: string | null;
+  sessionSlug: string | null;
+  label: string;
+  excerpt: string | null;
+  choice: 'yea' | 'nay' | 'other' | null;
+  stance: string | null;
+  sourceUrl: string;
+  sourceSha256: string | null;
+  usableAfter: string | null;
+  gamblingRelated: boolean;
+}
+
+export interface UnifiedTexasEvidenceSummary {
+  contractVersion: typeof UNIFIED_TX_EVIDENCE_CONTRACT_VERSION;
+  jurisdiction: 'us-tx';
+  total: number;
+  canonicalDbCount: number;
+  stage1CorpusCount: number;
+  countsByFamily: Record<UnifiedTexasEvidenceFamily, number>;
+  latestUsableAfter: string | null;
+  coverageDigestSha256: string;
+  recentRecords: UnifiedTexasEvidenceRecord[];
+}
+
+export interface TexasStage2ReadinessSummary {
+  contractVersion: typeof UNIFIED_TX_EVIDENCE_CONTRACT_VERSION;
+  jurisdiction: 'us-tx';
+  totalSeats90R: number;
+  filledSeats90R: number;
+  vacantSeats90R: number;
+  seatsWithBridgedEvidence: number;
+  filledSeatsWithBridgedEvidence: number;
+  filledSeatsWithPositiveTecFinance: number;
+  seatsWithTecLobbying: number;
+  totalBridgedRecordsAcross181: number;
+  countsByFamilyAcross181: Record<UnifiedTexasEvidenceFamily, number>;
+  tecTotalRaised2021To2026: number;
+  tecGamblingContribs2021To2026: number;
+  tecLobbyActivityReports2021To2026: number;
+  prefiles90RTotal: number;
+  prefiles90RGambling: number;
+  indexedBills86Rto89R: number;
+  gamblingFloorRolls87Rto89R: number;
+  gamblingAnalysesAndFiscalNotes: number;
+  gamblingWitnessHearings: number;
+  gamblingWitnessEntries: number;
+  committeeVotes87Rto89R: number;
+  specialSessionFloorVotes: number;
+  scorecardEntries: number;
+  witnessListCatalogCount: number;
+  stage3ForecastingStatus: 'held';
+}
+
+// ---------------------------------------------------------------------------
+// Raw Stage 1 JSON shapes (read lazily from data/texas/* on server only)
+// ---------------------------------------------------------------------------
+
+interface RawRosterSeat {
+  seatId: string;
+  chamber: 'house' | 'senate';
+  district: number;
+  electedMemberName: string | null;
+  party: string | null;
+  status: string;
+  vacant: boolean;
+  lrlMemberId: number | null;
+  wikiSlug: string | null;
+  prior89RMember: { name: string; party: string; lrlMemberId: number | null } | null;
+  flippedParty: boolean;
+  election2026: {
+    upIn2026?: boolean;
+    uncontested?: boolean;
+    winnerVotes?: number | null;
+    winnerPct?: number | null;
+    runnerUpName?: string | null;
+    runnerUpParty?: string | null;
+    runnerUpVotes?: number | null;
+    marginPct?: number | null;
+    totalVotes?: number | null;
+  } | null;
+  filed90RBillCount: number;
+  districtPartisanship: {
+    pres2024RepMinusDemPct?: number | null;
+    sen2024RepMinusDemPct?: number | null;
+    gov2022RepMinusDemPct?: number | null;
+    composite2020To2024TopTicketRepMinusDemPct?: number | null;
+    partisanBand?: string | null;
+  } | null;
+}
+
+interface RawCrosswalkMember {
+  lrlMemberId: number;
+  fullName: string;
+  sortName: string;
+  party: string | null;
+  latestChamber: string | null;
+  latestDistrict: number | null;
+  sessionsServed: string[];
+  homeCityCounty: string | null;
+  lrlProfileUrl: string | null;
+  officialPageUrl: string | null;
+  committees89R: Array<{ committeeCode: string; committeeName: string; role: string }>;
+  journalPrintedNames: Record<string, string[]>;
+  is90RVerifiedReference: boolean;
+}
+
+interface RawOfficialWebsiteMember {
+  chamber: 'house' | 'senate';
+  district: number;
+  memberCode: string;
+  name: string;
+  active: boolean;
+  party: string | null;
+  hometown: string | null;
+  legislativeExperience: string | null;
+  officialPageUrl: string;
+  officialPageSha256: string | null;
+  biographyUrl: string | null;
+  biographySha256: string | null;
+  biographyExcerpt: string | null;
+  fetchedAtUtc: string;
+  committees: string[];
+  pressReleases: Array<{ date?: string | null; title: string; url: string }>;
+}
+
+interface RawMediaSeatProfile {
+  seatId: string;
+  chamber: 'house' | 'senate';
+  district: number;
+  electedMemberName: string | null;
+  party: string | null;
+  status: string;
+  vacant: boolean;
+  lrlMemberId: number | null;
+  wikiUrl: string | null;
+  bioSummary: string | null;
+  campaignOrPersonalSites: string[];
+  ballotpediaUrl: string | null;
+  votesmartUrl: string | null;
+  texasTribuneUrl: string | null;
+  pressCitations2026: Array<{ url: string; title: string; date?: string | null; publisher?: string | null }>;
+  officialHouseMediaCount: number;
+  officialHouseNewsletterCount: number;
+  officialSenatePressReleaseCount: number;
+  atpeQuestionnaireUrl?: string | null;
+  verifiedCampaignPageCaptures?: Array<{
+    url: string;
+    finalUrl?: string;
+    sha256: string;
+    bytes: number;
+    title?: string | null;
+    excerpt?: string | null;
+    category?: string | null;
+    capturedAtUtc?: string | null;
+  }>;
+}
+
+interface RawHouseMediaEntry {
+  district: number;
+  name: string;
+  mediaUrl: string;
+  newslettersUrl: string;
+  mediaItems: Array<{ title: string; url: string; date?: string | null }>;
+  newsletterItems: Array<{ title: string; url: string; date?: string | null }>;
+  mediaSha256?: string | null;
+  newslettersSha256?: string | null;
+}
+
+interface RawTecFinanceMember {
+  targetKey: string;
+  lrlMemberId: number | null;
+  seatId90R: string | null;
+  fullName: string;
+  party: string | null;
+  is90RMember: boolean;
+  status90R: string | null;
+  tecFilers: Array<{
+    filerIdent: string;
+    filerTypeCd: string;
+    filerName: string;
+    status: string;
+  }>;
+  totals2021To2026: {
+    raised: number;
+    spent: number;
+    reports: number;
+    itemizedContribCount: number;
+    itemizedContribAmount: number;
+    latestPeriodEnd: string | null;
+    latestCashOnHand: number | null;
+    gamblingIndustryContribAmount: number;
+    gamblingIndustryContribCount: number;
+  };
+  byCycle: Record<string, { raised: number; spent: number; reports: number; latestPeriodEnd: string | null }>;
+  topDonors: Array<{ donor: string; amount: number; count: number }>;
+  gamblingIndustryDonors: Array<{ donor: string; amount: number; count: number }>;
+}
+
+interface RawTecLobbyMember {
+  targetKey: string;
+  lrlMemberId: number | null;
+  seatId90R: string | null;
+  fullName: string;
+  party: string | null;
+  is90RMember: boolean;
+  totalLobbyRecipientItems: number;
+  totalLobbyRecipientAmount: number;
+  byKind: Record<string, number>;
+  byYear: Record<string, number>;
+  topLobbyists: Array<{ name: string; count: number }>;
+  topClients: Array<{ client: string; count: number }>;
+  gamblingRelatedItems: number;
+  gamblingRelatedAmount: number;
+  gamblingClients: Array<{ client: string; count: number }>;
+}
+
+interface RawScorecardEntry {
+  scorecardKey: string;
+  organization: string;
+  session: string;
+  chamber: string;
+  district: number | null;
+  memberName: string;
+  party: string | null;
+  lrlMemberId: number | null;
+  metric: string;
+  scoreNumeric: number | null;
+  lifetimeScoreNumeric: number | null;
+  scoreRaw: string | null;
+  sourceUrl: string;
+  datasetUrl: string | null;
+}
+
+interface RawGamblingVote {
+  eventKey: string;
+  session: string;
+  chamber: 'house' | 'senate';
+  occurredOn: string;
+  recordNumber: number | null;
+  billIdentifier: string;
+  questionKind: string;
+  isPassage: boolean;
+  passed: boolean | null;
+  motionText: string;
+  printedYeas: number;
+  printedNays: number;
+  printedPresentNotVoting: number;
+  namedVotesPrinted: boolean;
+  tallyVerified: boolean;
+  yeas: string[];
+  nays: string[];
+  presentNotVoting: string[];
+  absentExcused: string[];
+  absent: string[];
+  sourceUrl: string;
+  sourceSha256: string | null;
+}
+
+interface RawPrefileBill {
+  billIdentifier: string;
+  displayIdentifier: string;
+  billType: string;
+  chamber: 'house' | 'senate';
+  authors: string[];
+  filedDate: string | null;
+  lastAction: string;
+  caption: string;
+  sourceUrl: string;
+  gamblingRelated: boolean;
+  gamblingTopics: string[];
+}
+
+interface RawGamblingAnalysisDoc {
+  session: string;
+  billId: string;
+  docType: string;
+  stageCode: string;
+  url: string;
+  rawSha256: string;
+  wordCount: number;
+  text: string;
+}
+
+interface RawGamblingWitnessHearing {
+  key: string;
+  session: string;
+  billIdentifier: string;
+  chamber: string;
+  committee: string;
+  hearingDate: string | null;
+  counts: { for?: number; against?: number; on?: number };
+  totalWitnesses: number;
+  sourceUrl: string;
+  sourceSha256: string;
+}
+
+interface RawIndexedBill {
+  session: string;
+  billId: string;
+  billCode?: string;
+  chamber: string;
+  authors: string[];
+  sponsors?: string[];
+  lastActionDate: string | null;
+  lastAction: string;
+  caption: string;
+  historyUrl: string;
+  passedBothChambers?: boolean;
+  disposition: string | null;
+}
+
+interface RawWitnessCatalogEntry {
+  session: string;
+  billId: string;
+  billType: string;
+  originChamber: string;
+  hearingChamber: string;
+  fileName: string;
+  tloUrl: string;
+}
+
+// ---------------------------------------------------------------------------
+// Lazy server-side JSON / gzip loaders (zero client bundle impact)
+// ---------------------------------------------------------------------------
+
+const TEXAS_DATA_DIR = path.resolve(process.cwd(), 'data', 'texas');
+const jsonCache = new Map<string, unknown>();
+
+function readTexasJson<T>(relativeFile: string): T {
+  const cached = jsonCache.get(relativeFile);
+  if (cached !== undefined) return cached as T;
+  const fullPath = path.join(TEXAS_DATA_DIR, relativeFile);
+  const raw = fs.readFileSync(fullPath);
+  const text = relativeFile.endsWith('.gz')
+    ? zlib.gunzipSync(raw).toString('utf8')
+    : raw.toString('utf8');
+  const parsed = JSON.parse(text) as T;
+  jsonCache.set(relativeFile, parsed);
+  return parsed;
+}
+
+// ---------------------------------------------------------------------------
+// Normalization & strict Texas-only identity helpers
+// ---------------------------------------------------------------------------
+
+const GAMBLING_TEXT = /\b(gambl(?:ing|e)|sports?\s+(?:betting|wager(?:ing)?)|casino|destination\s+resort|lottery|pari-?mutuel|horse\s+rac(?:ing|e)|bingo|charitable\s+raffle|eight-?liner|sweepstakes|fantasy\s+sports?|prediction\s+markets?|gaming)\b/i;
+
+/**
+ * Strict Texas LRL parser: accepts ONLY `tx-lrl:<digits>`.
+ * Deliberately rejects Minnesota `lrl:<digits>` keys to enforce state isolation.
+ */
+export function extractTexasLrlId(externalKey: string | null | undefined): number | null {
+  if (!externalKey) return null;
+  const match = externalKey.trim().match(/^tx-lrl:([1-9]\d*)$/i);
+  return match ? Number(match[1]) : null;
+}
+
+/**
+ * Normalizes Texas 90R seat identifiers across URL slugs (`house-1`, `senate-14`),
+ * colon keys (`house:1`), or canonical `TX-H-001` / `TX-S-14` IDs.
+ */
+export function normalizeTexasSeatId(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim().toUpperCase();
+  let match = trimmed.match(/^TX-H-0*(\d{1,3})$/);
+  if (match) {
+    const num = Number(match[1]);
+    if (num >= 1 && num <= 150) return `TX-H-${String(num).padStart(3, '0')}`;
+  }
+  match = trimmed.match(/^TX-S-0*(\d{1,2})$/);
+  if (match) {
+    const num = Number(match[1]);
+    if (num >= 1 && num <= 31) return `TX-S-${String(num).padStart(2, '0')}`;
+  }
+  match = trimmed.match(/^HOUSE[-:]0*(\d{1,3})$/);
+  if (match) {
+    const num = Number(match[1]);
+    if (num >= 1 && num <= 150) return `TX-H-${String(num).padStart(3, '0')}`;
+  }
+  match = trimmed.match(/^SENATE[-:]0*(\d{1,2})$/);
+  if (match) {
+    const num = Number(match[1]);
+    if (num >= 1 && num <= 31) return `TX-S-${String(num).padStart(2, '0')}`;
+  }
+  return null;
+}
+
+export function texasSeatUrlSlug(seatId: string): string {
+  const norm = normalizeTexasSeatId(seatId);
+  if (!norm) return encodeURIComponent(seatId);
+  const m = norm.match(/^TX-([HS])-0*(\d+)$/);
+  if (!m) return encodeURIComponent(norm);
+  return `${m[1] === 'H' ? 'house' : 'senate'}-${m[2]}`;
+}
+
+export function normalizeTexasBillIdentifier(value: string | null | undefined): string {
+  if (!value) return '';
+  return value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+function normalizePersonName(value: string | null | undefined): string {
+  if (!value) return '';
+  let raw = value.replace(/"[^"]*"/g, ' ').trim();
+  if (raw.includes(',')) {
+    const [last, rest] = raw.split(',', 2);
+    if (rest && rest.trim()) raw = `${rest.trim()} ${last.trim()}`;
+  }
+  const cleaned = raw
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\b(rep|sen|representative|senator|hon|the|jr|sr|ii|iii|iv)\b\.?/g, ' ')
+    .replace(/[^a-z\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const parts = cleaned.split(' ').filter((p) => p.length > 1);
+  if (parts.length >= 2) return `${parts[0]} ${parts[parts.length - 1]}`;
+  return cleaned;
+}
+
+function extractSurname(value: string | null | undefined): string {
+  if (!value) return '';
+  let raw = value.replace(/"[^"]*"/g, ' ').trim();
+  if (raw.includes(',')) {
+    raw = raw.split(',', 1)[0].trim();
+  }
+  const cleaned = raw
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\b(rep|sen|representative|senator|hon|the|jr|sr|ii|iii|iv)\b\.?/g, ' ')
+    .replace(/[^a-z\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const parts = cleaned.split(' ').filter(Boolean);
+  return parts.length ? parts[parts.length - 1] : '';
+}
+
+function emptyCounts(): Record<UnifiedTexasEvidenceFamily, number> {
+  return {
+    floor_vote: 0,
+    committee_vote: 0,
+    authorship: 0,
+    statement: 0,
+    website: 0,
+    campaign_finance: 0,
+    lobbying: 0,
+    scorecard_questionnaire: 0,
+    testimony_role: 0,
+    context: 0,
+  };
+}
+
+function parseInstant(value: string | null | undefined): number | null {
+  if (!value) return null;
+  const t = Date.parse(value);
+  return Number.isFinite(t) ? t : null;
+}
+
+function toIsoDateFloor(dateStr: string | null | undefined): string | null {
+  if (!dateStr) return null;
+  const trimmed = dateStr.trim();
+  if (/^\d{4}-\d{2}-\d{2}T/.test(trimmed)) return trimmed;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return `${trimmed}T00:00:00Z`;
+  const compact = trimmed.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (compact) return `${compact[1]}-${compact[2]}-${compact[3]}T00:00:00Z`;
+  const parsed = Date.parse(trimmed);
+  return Number.isFinite(parsed) ? new Date(parsed).toISOString() : null;
+}
+
+function isAvailableAsOf(usableAfter: string | null, asOfMs: number | null): boolean {
+  if (asOfMs === null) return true;
+  const at = parseInstant(usableAfter);
+  if (at === null) return false;
+  return at < asOfMs;
+}
+
+// ---------------------------------------------------------------------------
+// Cached indexed corpus (built once per process on first server call)
+// ---------------------------------------------------------------------------
+
+interface TexasStage1Indexes {
+  roster: { collectedAtUtc?: string; seats: RawRosterSeat[]; sources: Array<{ url: string; sha256: string }> };
+  seatById: Map<string, RawRosterSeat>;
+  seatByLrl: Map<number, RawRosterSeat>;
+  crosswalkByLrl: Map<number, RawCrosswalkMember>;
+  crosswalkByNormName: Map<string, RawCrosswalkMember[]>;
+  officialWebsiteByChamberDist: Map<string, RawOfficialWebsiteMember>;
+  mediaBySeat: Map<string, RawMediaSeatProfile>;
+  houseMediaByDistrict: Map<number, RawHouseMediaEntry>;
+  tecFinanceBySeat: Map<string, RawTecFinanceMember>;
+  tecFinanceByLrl: Map<number, RawTecFinanceMember>;
+  tecFinanceMeta: { url: string; sha256: string; totalRaised: number; totalGambling: number };
+  tecLobbyBySeat: Map<string, RawTecLobbyMember>;
+  tecLobbyByLrl: Map<number, RawTecLobbyMember>;
+  tecLobbyMeta: { url: string; sha256: string; totalReports: number; topGamblingClients: Array<{ client: string; count: number }> };
+  scorecardsByLrl: Map<number, RawScorecardEntry[]>;
+  scorecardsByNormName: Map<string, RawScorecardEntry[]>;
+  scorecardSourceSha: Map<string, string>;
+  scorecardTotalCount: number;
+  prefiles: RawPrefileBill[];
+  gamblingPrefiles: RawPrefileBill[];
+  prefilesBySurnameChamber: Map<string, RawPrefileBill[]>;
+  gamblingVotes: RawGamblingVote[];
+  gamblingAnalyses: RawGamblingAnalysisDoc[];
+  gamblingWitnessHearings: RawGamblingWitnessHearing[];
+  gamblingWitnessTotalEntries: number;
+  stage1InventorySummary: {
+    committeeVotes87Rto89R: number;
+    specialSessionFloorVotes: number;
+    indexedBills86Rto89R: number;
+    witnessListCatalogCount: number;
+  };
+}
+
+let cachedIndexes: TexasStage1Indexes | null = null;
+
+function getIndexes(): TexasStage1Indexes {
+  if (cachedIndexes) return cachedIndexes;
+
+  const roster = readTexasJson<{
+    collectedAtUtc?: string;
+    sources: Array<{ url: string; sha256: string }>;
+    seats: RawRosterSeat[];
+  }>('90r-elected-roster-20261225.json');
+
+  const crosswalk = readTexasJson<{ members: RawCrosswalkMember[] }>('identity-crosswalk-20261225.json');
+  const websites = readTexasJson<{ members: RawOfficialWebsiteMember[] }>('official-member-websites-20261225.json');
+  const media = readTexasJson<{
+    houseOfficialMediaAndNewsletters: RawHouseMediaEntry[];
+    seatProfiles90R: RawMediaSeatProfile[];
+  }>('member-media-and-campaigns-20261225.json');
+  const tecFin = readTexasJson<{
+    source: { url: string; archiveSha256: string };
+    summary: { totalRaised2021To2026: number; totalGamblingIndustryContribs2021To2026: number };
+    members: RawTecFinanceMember[];
+  }>('tec-campaign-finance-2021-2026-20261225.json');
+  const tecLob = readTexasJson<{
+    source: { url: string; archiveSha256: string };
+    summary: { totalActivityReports2021To2026: number };
+    topGamblingLobbyClients: Array<{ client: string; count: number }>;
+    members: RawTecLobbyMember[];
+  }>('tec-lobbying-2021-2026-20261225.json');
+  const scorecards = readTexasJson<{
+    sources: Array<{ key: string; sha256: string }>;
+    entries: RawScorecardEntry[];
+  }>('scorecards-88r-89r-20261225.json');
+  const prefilesDoc = readTexasJson<{
+    gamblingBills: RawPrefileBill[];
+    bills: RawPrefileBill[];
+  }>('90r-prefiles-20261225.json');
+  const gamblingVotesDoc = readTexasJson<{ votes: RawGamblingVote[] }>('gambling-87r-89r-votes-20261225.json');
+  const gamblingAnalysesDoc = readTexasJson<{ documents: RawGamblingAnalysisDoc[] }>(
+    'gambling-analyses-fiscalnotes-87r-89r-20261225.json',
+  );
+  const gamblingWitnessDoc = readTexasJson<{
+    summary: { totalWitnessEntries: number };
+    hearings: RawGamblingWitnessHearing[];
+  }>('gambling-witness-lists-87r-89r-20261225.json');
+  const inv = readTexasJson<{
+    datasets?: Record<string, Record<string, unknown>>;
+  }>('stage1-inventory-20261225.json');
+
+  const seatById = new Map<string, RawRosterSeat>();
+  const seatByLrl = new Map<number, RawRosterSeat>();
+  for (const seat of roster.seats) {
+    seatById.set(seat.seatId, seat);
+    if (seat.lrlMemberId) seatByLrl.set(seat.lrlMemberId, seat);
+  }
+
+  const crosswalkByLrl = new Map<number, RawCrosswalkMember>();
+  const crosswalkByNormName = new Map<string, RawCrosswalkMember[]>();
+  for (const m of crosswalk.members) {
+    crosswalkByLrl.set(m.lrlMemberId, m);
+    const norm = normalizePersonName(m.fullName);
+    if (norm) {
+      const list = crosswalkByNormName.get(norm) ?? [];
+      list.push(m);
+      crosswalkByNormName.set(norm, list);
+    }
+  }
+
+  const officialWebsiteByChamberDist = new Map<string, RawOfficialWebsiteMember>();
+  for (const w of websites.members) {
+    officialWebsiteByChamberDist.set(`${w.chamber}:${w.district}`, w);
+  }
+
+  const mediaBySeat = new Map<string, RawMediaSeatProfile>();
+  for (const mp of media.seatProfiles90R) {
+    mediaBySeat.set(mp.seatId, mp);
+  }
+
+  const houseMediaByDistrict = new Map<number, RawHouseMediaEntry>();
+  for (const hm of media.houseOfficialMediaAndNewsletters) {
+    houseMediaByDistrict.set(hm.district, hm);
+  }
+
+  const tecFinanceBySeat = new Map<string, RawTecFinanceMember>();
+  const tecFinanceByLrl = new Map<number, RawTecFinanceMember>();
+  for (const fm of tecFin.members) {
+    if (fm.seatId90R) tecFinanceBySeat.set(fm.seatId90R, fm);
+    if (fm.lrlMemberId) tecFinanceByLrl.set(fm.lrlMemberId, fm);
+  }
+
+  const tecLobbyBySeat = new Map<string, RawTecLobbyMember>();
+  const tecLobbyByLrl = new Map<number, RawTecLobbyMember>();
+  for (const lm of tecLob.members) {
+    if (lm.seatId90R) tecLobbyBySeat.set(lm.seatId90R, lm);
+    if (lm.lrlMemberId) tecLobbyByLrl.set(lm.lrlMemberId, lm);
+  }
+
+  const scorecardsByLrl = new Map<number, RawScorecardEntry[]>();
+  const scorecardsByNormName = new Map<string, RawScorecardEntry[]>();
+  for (const entry of scorecards.entries) {
+    if (entry.lrlMemberId) {
+      const list = scorecardsByLrl.get(entry.lrlMemberId) ?? [];
+      list.push(entry);
+      scorecardsByLrl.set(entry.lrlMemberId, list);
+    }
+    const norm = normalizePersonName(entry.memberName);
+    if (norm) {
+      const list = scorecardsByNormName.get(norm) ?? [];
+      list.push(entry);
+      scorecardsByNormName.set(norm, list);
+    }
+  }
+  const scorecardSourceSha = new Map<string, string>(scorecards.sources.map((s) => [s.key, s.sha256]));
+
+  const prefilesBySurnameChamber = new Map<string, RawPrefileBill[]>();
+  for (const bill of prefilesDoc.bills) {
+    for (const rawAuthor of bill.authors) {
+      const sur = extractSurname(rawAuthor);
+      if (!sur) continue;
+      const key = `${bill.chamber}:${sur}`;
+      const list = prefilesBySurnameChamber.get(key) ?? [];
+      list.push(bill);
+      prefilesBySurnameChamber.set(key, list);
+    }
+  }
+
+  const committeeVotesManifest = readTexasJson<{ summary?: { totalCommitteeRollCalls?: number } }>(
+    'committee-votes-manifest-87r-89r-20261225.json',
+  );
+  const specialManifest = readTexasJson<{ summary?: { totalFloorRollCalls?: number } }>(
+    'special-sessions-manifest-87-89-20261225.json',
+  );
+  const billHistoryManifest = readTexasJson<{ summary?: { grandTotalBillsIndexed?: number } }>(
+    'bill-histories-index-manifest-86r-89r-20261225.json',
+  );
+  const witnessCatalogManifest = readTexasJson<{ summary?: { totalWitnessListFiles?: number } }>(
+    'witness-lists-catalog-manifest-87r-89r-20261225.json',
+  );
+
+  void inv;
+
+  cachedIndexes = {
+    roster,
+    seatById,
+    seatByLrl,
+    crosswalkByLrl,
+    crosswalkByNormName,
+    officialWebsiteByChamberDist,
+    mediaBySeat,
+    houseMediaByDistrict,
+    tecFinanceBySeat,
+    tecFinanceByLrl,
+    tecFinanceMeta: {
+      url: tecFin.source.url,
+      sha256: tecFin.source.archiveSha256,
+      totalRaised: tecFin.summary.totalRaised2021To2026,
+      totalGambling: tecFin.summary.totalGamblingIndustryContribs2021To2026,
+    },
+    tecLobbyBySeat,
+    tecLobbyByLrl,
+    tecLobbyMeta: {
+      url: tecLob.source.url,
+      sha256: tecLob.source.archiveSha256,
+      totalReports: tecLob.summary.totalActivityReports2021To2026,
+      topGamblingClients: tecLob.topGamblingLobbyClients,
+    },
+    scorecardsByLrl,
+    scorecardsByNormName,
+    scorecardSourceSha,
+    scorecardTotalCount: scorecards.entries.length,
+    prefiles: prefilesDoc.bills,
+    gamblingPrefiles: prefilesDoc.gamblingBills,
+    prefilesBySurnameChamber,
+    gamblingVotes: gamblingVotesDoc.votes,
+    gamblingAnalyses: gamblingAnalysesDoc.documents,
+    gamblingWitnessHearings: gamblingWitnessDoc.hearings,
+    gamblingWitnessTotalEntries: gamblingWitnessDoc.summary.totalWitnessEntries,
+    stage1InventorySummary: {
+      committeeVotes87Rto89R: committeeVotesManifest.summary?.totalCommitteeRollCalls ?? 0,
+      specialSessionFloorVotes: specialManifest.summary?.totalFloorRollCalls ?? 0,
+      indexedBills86Rto89R: billHistoryManifest.summary?.grandTotalBillsIndexed ?? 0,
+      witnessListCatalogCount: witnessCatalogManifest.summary?.totalWitnessListFiles ?? 0,
+    },
+  };
+
+  return cachedIndexes;
+}
+
+// ---------------------------------------------------------------------------
+// Resolve member identity cleanly across seatId, tx-lrl:<id>, or LRL integer
+// ---------------------------------------------------------------------------
+
+export interface ResolvedTexasTarget {
+  seatId: string | null;
+  lrlId: number | null;
+  name: string;
+  party: string | null;
+  chamber: 'house' | 'senate' | null;
+  district: number | null;
+  status90R: string | null;
+  vacant: boolean;
+  seat: RawRosterSeat | null;
+  crosswalk: RawCrosswalkMember | null;
+}
+
+export function resolveTexasMemberTarget(identifier: string): ResolvedTexasTarget | null {
+  const idx = getIndexes();
+  const trimmed = identifier.trim();
+  if (!trimmed) return null;
+
+  // Reject Minnesota keys fail-closed
+  if (/^lrl:/i.test(trimmed)) return null;
+
+  // 1. Canonical seatId or URL slug (`TX-H-001`, `house-1`, `senate-14`, `house:1`)
+  const seatId = normalizeTexasSeatId(trimmed);
+  if (seatId) {
+    const seat = idx.seatById.get(seatId);
+    if (!seat) return null;
+    const crosswalk = seat.lrlMemberId ? (idx.crosswalkByLrl.get(seat.lrlMemberId) ?? null) : null;
+    return {
+      seatId: seat.seatId,
+      lrlId: seat.lrlMemberId,
+      name: seat.vacant ? `Vacant (${seat.chamber === 'senate' ? 'SD' : 'HD'}-${seat.district})` : (seat.electedMemberName ?? crosswalk?.fullName ?? seat.seatId),
+      party: seat.party,
+      chamber: seat.chamber,
+      district: seat.district,
+      status90R: seat.status,
+      vacant: seat.vacant,
+      seat,
+      crosswalk,
+    };
+  }
+
+  // 2. Strict `tx-lrl:<digits>` or pure positive LRL integer
+  const lrlId = extractTexasLrlId(trimmed) ?? (/^[1-9]\d{1,6}$/.test(trimmed) ? Number(trimmed) : null);
+  if (lrlId !== null) {
+    const seat = idx.seatByLrl.get(lrlId) ?? null;
+    const crosswalk = idx.crosswalkByLrl.get(lrlId) ?? null;
+    if (!seat && !crosswalk) return null;
+    const chamberRaw = seat?.chamber ?? (crosswalk?.latestChamber === 'senate' ? 'senate' : crosswalk?.latestChamber === 'house' ? 'house' : null);
+    return {
+      seatId: seat?.seatId ?? null,
+      lrlId,
+      name: seat?.electedMemberName ?? crosswalk?.fullName ?? `tx-lrl:${lrlId}`,
+      party: seat?.party ?? crosswalk?.party ?? null,
+      chamber: chamberRaw,
+      district: seat?.district ?? crosswalk?.latestDistrict ?? null,
+      status90R: seat?.status ?? 'former_member',
+      vacant: seat?.vacant ?? false,
+      seat,
+      crosswalk,
+    };
+  }
+
+  return null;
+}
+
+function matchPrintedNameInRoll(
+  rollNames: readonly string[],
+  printedSet: ReadonlySet<string>,
+  fallbackSurname: string,
+): boolean {
+  for (const raw of rollNames) {
+    const clean = raw.trim().toLowerCase();
+    if (printedSet.has(clean)) return true;
+    if (fallbackSurname && clean === fallbackSurname) return true;
+  }
+  return false;
+}
+
+function deduplicateAndSort(records: readonly UnifiedTexasEvidenceRecord[]): UnifiedTexasEvidenceRecord[] {
+  const seen = new Map<string, UnifiedTexasEvidenceRecord>();
+  for (const r of records) {
+    if (!seen.has(r.key)) seen.set(r.key, r);
+  }
+  return [...seen.values()].sort((a, b) => {
+    const ta = parseInstant(a.usableAfter) ?? 0;
+    const tb = parseInstant(b.usableAfter) ?? 0;
+    if (tb !== ta) return tb - ta;
+    return a.key.localeCompare(b.key);
+  });
+}
+
+export function summarizeUnifiedTexasEvidence(
+  records: readonly UnifiedTexasEvidenceRecord[],
+  maxRecent = 20,
+): UnifiedTexasEvidenceSummary {
+  const deduped = deduplicateAndSort(records);
+  const countsByFamily = emptyCounts();
+  let canonicalDbCount = 0;
+  let stage1CorpusCount = 0;
+  let latestMs: number | null = null;
+
+  for (const record of deduped) {
+    countsByFamily[record.family] += 1;
+    if (record.origin === 'canonical_db') canonicalDbCount += 1;
+    else stage1CorpusCount += 1;
+    const at = parseInstant(record.usableAfter);
+    if (at !== null && (latestMs === null || at > latestMs)) latestMs = at;
+  }
+
+  const latestUsableAfter = latestMs !== null ? new Date(latestMs).toISOString() : null;
+  const digestPayload = deduped
+    .map((r) => `${r.key}|${r.family}|${r.sourceSha256 ?? ''}|${r.usableAfter ?? ''}`)
+    .join('\n');
+  const coverageDigestSha256 = createHash('sha256').update(digestPayload).digest('hex');
+
+  return {
+    contractVersion: UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
+    jurisdiction: 'us-tx',
+    total: deduped.length,
+    canonicalDbCount,
+    stage1CorpusCount,
+    countsByFamily,
+    latestUsableAfter,
+    coverageDigestSha256,
+    recentRecords: deduped.slice(0, Math.max(0, maxRecent)),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Core Stage 2 Member Evidence Reader (strictly as-of safe)
+// ---------------------------------------------------------------------------
+
+export interface TexasMemberCommitteeVoteSessionSummary {
+  session: string;
+  totalVotes: number;
+  ayes: number;
+  nays: number;
+  other: number;
+  committees: string[];
+  latestDate: string;
+  sampleSourceUrl: string;
+}
+
+let cachedCommitteeVotesByLrl: Map<number, TexasMemberCommitteeVoteSessionSummary[]> | null = null;
+
+function getCommitteeVotesByLrl(): Map<number, TexasMemberCommitteeVoteSessionSummary[]> {
+  if (cachedCommitteeVotesByLrl) return cachedCommitteeVotesByLrl;
+  const doc = readTexasJson<{
+    votes: Array<{
+      session: string;
+      committeeName: string;
+      date: string;
+      hasNamedBallots: boolean;
+      ballots: Array<{ v: string; id?: number | null }>;
+      sourcePath?: string;
+    }>;
+  }>('committee-votes-87r-89r-20261225.json.gz');
+
+  const agg = new Map<
+    string,
+    {
+      lrlId: number;
+      session: string;
+      totalVotes: number;
+      ayes: number;
+      nays: number;
+      other: number;
+      committees: Set<string>;
+      latestDate: string;
+      sampleSourceUrl: string;
+    }
+  >();
+
+  for (const vote of doc.votes) {
+    if (!vote.hasNamedBallots || !Array.isArray(vote.ballots)) continue;
+    const url = vote.sourcePath ? `https://capitol.texas.gov/${vote.sourcePath.replace(/^\/+/, '')}` : 'https://capitol.texas.gov/';
+    for (const b of vote.ballots) {
+      if (typeof b.id !== 'number' || b.id <= 0) continue;
+      const key = `${b.id}:${vote.session}`;
+      let cur = agg.get(key);
+      if (!cur) {
+        cur = {
+          lrlId: b.id,
+          session: vote.session,
+          totalVotes: 0,
+          ayes: 0,
+          nays: 0,
+          other: 0,
+          committees: new Set<string>(),
+          latestDate: vote.date,
+          sampleSourceUrl: url,
+        };
+        agg.set(key, cur);
+      }
+      cur.totalVotes += 1;
+      const vNorm = b.v.toLowerCase();
+      if (vNorm === 'aye' || vNorm === 'yea') cur.ayes += 1;
+      else if (vNorm === 'nay' || vNorm === 'no') cur.nays += 1;
+      else cur.other += 1;
+      if (vote.committeeName) cur.committees.add(vote.committeeName);
+      if (vote.date && vote.date > cur.latestDate) {
+        cur.latestDate = vote.date;
+        cur.sampleSourceUrl = url;
+      }
+    }
+  }
+
+  const out = new Map<number, TexasMemberCommitteeVoteSessionSummary[]>();
+  for (const entry of agg.values()) {
+    const list = out.get(entry.lrlId) ?? [];
+    list.push({
+      session: entry.session,
+      totalVotes: entry.totalVotes,
+      ayes: entry.ayes,
+      nays: entry.nays,
+      other: entry.other,
+      committees: [...entry.committees].sort(),
+      latestDate: entry.latestDate,
+      sampleSourceUrl: entry.sampleSourceUrl,
+    });
+    out.set(entry.lrlId, list);
+  }
+  for (const list of out.values()) {
+    list.sort((a, b) => b.session.localeCompare(a.session));
+  }
+  cachedCommitteeVotesByLrl = out;
+  return out;
+}
+
+export interface VerifiedTexasMemberDossier {
+  target: ResolvedTexasTarget;
+  summary: UnifiedTexasEvidenceSummary;
+  records: UnifiedTexasEvidenceRecord[];
+  tecFinance: RawTecFinanceMember | null;
+  tecLobbying: RawTecLobbyMember | null;
+  scorecards: RawScorecardEntry[];
+  committees89R: Array<{ committeeCode: string; committeeName: string; role: string }>;
+  committeeVoteSessions: TexasMemberCommitteeVoteSessionSummary[];
+  prefiles90R: RawPrefileBill[];
+  gamblingVotes: Array<{
+    eventKey: string;
+    session: string;
+    chamber: 'house' | 'senate';
+    occurredOn: string;
+    billIdentifier: string;
+    motionText: string;
+    choice: 'yea' | 'nay' | 'other';
+    tally: string;
+    sourceUrl: string;
+  }>;
+  officialWebsite: RawOfficialWebsiteMember | null;
+  mediaProfile: RawMediaSeatProfile | null;
+}
+
+/**
+ * Reads all verified Stage 1 Texas evidence records for a single Texas seat or
+ * LRL legislator, applying strict `asOf` temporal filtering when provided.
+ */
+export function readVerifiedTexasMemberEvidence(
+  identifier: string,
+  options: { asOf?: string } = {},
+): VerifiedTexasMemberDossier | null {
+  const target = resolveTexasMemberTarget(identifier);
+  if (!target) return null;
+  const idx = getIndexes();
+  const asOfMs = parseInstant(options.asOf);
+  const out: UnifiedTexasEvidenceRecord[] = [];
+
+  const pushIfAvailable = (rec: UnifiedTexasEvidenceRecord) => {
+    if (isAvailableAsOf(rec.usableAfter, asOfMs)) out.push(rec);
+  };
+
+  const seat = target.seat;
+  const crosswalk = target.crosswalk;
+  const seatId = target.seatId;
+  const lrlId = target.lrlId;
+
+  // 1. 90R Seat context, 2026 election result, and TLC district partisanship
+  if (seat) {
+    const rosterSrc = idx.roster.sources[0];
+    if (seat.election2026 && !seat.vacant) {
+      const e = seat.election2026;
+      const excerpt = e.uncontested
+        ? `Uncontested (${seat.party ?? '—'}) · ${e.winnerVotes ? e.winnerVotes.toLocaleString('en-US') + ' votes' : 'uncontested'}`
+        : e.upIn2026 === false
+          ? `Senate holdover (${seat.party ?? '—'}) — not on 2026 ballot`
+          : `${seat.electedMemberName} (${seat.party ?? '—'}) ${e.winnerPct?.toFixed(1) ?? '—'}% (${e.winnerVotes?.toLocaleString('en-US') ?? '—'} votes)${e.runnerUpName ? ` vs ${e.runnerUpName} (${e.runnerUpParty ?? '—'}) · margin +${e.marginPct?.toFixed(1) ?? '—'} pts` : ''}`;
+      pushIfAvailable({
+        key: `tx:roster-2026:${seat.seatId}`,
+        family: 'context',
+        origin: 'stage1_corpus',
+        seatId,
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: '90r',
+        label: `90R Texas seat & 2026 election (${seat.seatId} · ${seat.status.replaceAll('_', ' ')})`,
+        excerpt,
+        choice: null,
+        stance: null,
+        sourceUrl: rosterSrc?.url ?? 'https://lrl.texas.gov/',
+        sourceSha256: rosterSrc?.sha256 ?? null,
+        usableAfter: toIsoDateFloor('2026-11-15'),
+        gamblingRelated: false,
+      });
+    } else if (seat.vacant) {
+      pushIfAvailable({
+        key: `tx:roster-vacant:${seat.seatId}`,
+        family: 'context',
+        origin: 'stage1_corpus',
+        seatId,
+        lrlId: null,
+        billIdentifier: null,
+        sessionSlug: '90r',
+        label: `90R Texas vacant seat hold (${seat.seatId})`,
+        excerpt: `Seat currently vacant pending special election / swearing-in · prior 89R member: ${seat.prior89RMember?.name ?? 'recorded'}`,
+        choice: null,
+        stance: null,
+        sourceUrl: rosterSrc?.url ?? 'https://lrl.texas.gov/',
+        sourceSha256: rosterSrc?.sha256 ?? null,
+        usableAfter: toIsoDateFloor('2026-11-15'),
+        gamblingRelated: false,
+      });
+    }
+
+    if (seat.districtPartisanship) {
+      const dp = seat.districtPartisanship;
+      const parts = [
+        dp.partisanBand ? `Band: ${dp.partisanBand.replaceAll('_', ' ')}` : null,
+        typeof dp.pres2024RepMinusDemPct === 'number' ? `2024 Pres R−D: ${dp.pres2024RepMinusDemPct > 0 ? '+' : ''}${dp.pres2024RepMinusDemPct.toFixed(1)}` : null,
+        typeof dp.gov2022RepMinusDemPct === 'number' ? `2022 Gov R−D: ${dp.gov2022RepMinusDemPct > 0 ? '+' : ''}${dp.gov2022RepMinusDemPct.toFixed(1)}` : null,
+        typeof dp.composite2020To2024TopTicketRepMinusDemPct === 'number'
+          ? `2020–24 composite R−D: ${dp.composite2020To2024TopTicketRepMinusDemPct > 0 ? '+' : ''}${dp.composite2020To2024TopTicketRepMinusDemPct.toFixed(1)}`
+          : null,
+      ].filter(Boolean);
+      pushIfAvailable({
+        key: `tx:district-partisanship:${seat.seatId}`,
+        family: 'context',
+        origin: 'stage1_corpus',
+        seatId,
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: '90r',
+        label: `Texas Legislative Council district partisanship (${seat.chamber === 'senate' ? 'SD' : 'HD'}-${seat.district})`,
+        excerpt: parts.join(' · '),
+        choice: null,
+        stance: null,
+        sourceUrl: 'https://data.capitol.texas.gov/dataset/comprehensive-election-datasets-redistricting',
+        sourceSha256: null,
+        usableAfter: toIsoDateFloor('2025-01-15'),
+        gamblingRelated: false,
+      });
+    }
+  }
+
+  // 2. Official TEC Campaign Finance 2021-2026 (COH + SPAC + statewide)
+  const tecFinance =
+    (seatId ? idx.tecFinanceBySeat.get(seatId) : undefined) ??
+    (lrlId ? idx.tecFinanceByLrl.get(lrlId) : undefined) ??
+    null;
+  if (tecFinance && tecFinance.tecFilers.length > 0) {
+    const t = tecFinance.totals2021To2026;
+    const filerTypes = [...new Set(tecFinance.tecFilers.map((f) => f.filerTypeCd))].join('/');
+    const topDonor = tecFinance.topDonors[0];
+    const parts = [
+      `Raised $${Math.round(t.raised).toLocaleString('en-US')} · Spent $${Math.round(t.spent).toLocaleString('en-US')} (${t.reports} reports, ${t.itemizedContribCount} itemized receipts)`,
+      t.latestCashOnHand !== null ? `Cash on hand $${Math.round(t.latestCashOnHand).toLocaleString('en-US')}` : null,
+      topDonor ? `Top donor: ${topDonor.donor} ($${Math.round(topDonor.amount).toLocaleString('en-US')})` : null,
+      t.gamblingIndustryContribAmount > 0
+        ? `Gambling-industry donors: $${Math.round(t.gamblingIndustryContribAmount).toLocaleString('en-US')} (${t.gamblingIndustryContribCount} receipts — non-inferential context)`
+        : null,
+    ].filter(Boolean);
+
+    pushIfAvailable({
+      key: `tx:tec-finance:${tecFinance.targetKey}`,
+      family: 'campaign_finance',
+      origin: 'stage1_corpus',
+      seatId,
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: '89r',
+      label: `TEC 2021–2026 campaign finance (${tecFinance.tecFilers.length} ${filerTypes} filer${tecFinance.tecFilers.length === 1 ? '' : 's'})`,
+      excerpt: parts.join(' · '),
+      choice: null,
+      stance: null,
+      sourceUrl: idx.tecFinanceMeta.url,
+      sourceSha256: idx.tecFinanceMeta.sha256,
+      usableAfter: toIsoDateFloor(t.latestPeriodEnd ?? '2026-10-24'),
+      gamblingRelated: t.gamblingIndustryContribAmount > 0,
+    });
+  }
+
+  // 3. Official TEC Lobbying Disclosures 2021-2026
+  const tecLobbying =
+    (seatId ? idx.tecLobbyBySeat.get(seatId) : undefined) ??
+    (lrlId ? idx.tecLobbyByLrl.get(lrlId) : undefined) ??
+    null;
+  if (tecLobbying && tecLobbying.totalLobbyRecipientItems > 0) {
+    const years = Object.keys(tecLobbying.byYear).sort();
+    const latestYear = years[years.length - 1] ?? '2026';
+    const topClient = tecLobbying.topClients[0];
+    const parts = [
+      `${tecLobbying.totalLobbyRecipientItems} recipient-named lobby items ($${Math.round(tecLobbying.totalLobbyRecipientAmount).toLocaleString('en-US')}) across ${years.join(', ')}`,
+      topClient ? `Top client: ${topClient.client} (${topClient.count})` : null,
+      tecLobbying.gamblingRelatedItems > 0
+        ? `Gambling-related lobby items: ${tecLobbying.gamblingRelatedItems} ($${Math.round(tecLobbying.gamblingRelatedAmount).toLocaleString('en-US')})`
+        : null,
+    ].filter(Boolean);
+    pushIfAvailable({
+      key: `tx:tec-lobby:${tecLobbying.targetKey}`,
+      family: 'lobbying',
+      origin: 'stage1_corpus',
+      seatId,
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: '89r',
+      label: `TEC 2021–2026 lobbying recipient disclosures`,
+      excerpt: parts.join(' · '),
+      choice: null,
+      stance: null,
+      sourceUrl: idx.tecLobbyMeta.url,
+      sourceSha256: idx.tecLobbyMeta.sha256,
+      usableAfter: toIsoDateFloor(`${latestYear}-12-01`),
+      gamblingRelated: tecLobbying.gamblingRelatedItems > 0,
+    });
+  }
+
+  // 4. Scorecards (87R-89R Rice/Mark Jones, TAL, TFR, YCT, Environment Texas)
+  const scorecards = lrlId
+    ? (idx.scorecardsByLrl.get(lrlId) ?? [])
+    : (idx.scorecardsByNormName.get(normalizePersonName(target.name)) ?? []);
+  for (const sc of scorecards) {
+    const sessionYear = sc.session === '89R' ? '2025-09-01' : sc.session === '88R' ? '2023-09-01' : '2021-09-01';
+    const scoreDisplay = sc.scoreRaw ?? (sc.scoreNumeric !== null ? String(sc.scoreNumeric) : 'recorded');
+    pushIfAvailable({
+      key: `tx:scorecard:${sc.scorecardKey}:${lrlId ?? seatId ?? sc.memberName}`,
+      family: 'scorecard_questionnaire',
+      origin: 'stage1_corpus',
+      seatId,
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: sc.session.toLowerCase(),
+      label: `${sc.organization} (${sc.session}) · ${sc.metric.replaceAll('_', ' ')}`,
+      excerpt: `Score: ${scoreDisplay}${sc.lifetimeScoreNumeric !== null ? ` · Lifetime: ${sc.lifetimeScoreNumeric}` : ''}`,
+      choice: null,
+      stance: null,
+      sourceUrl: sc.sourceUrl,
+      sourceSha256: idx.scorecardSourceSha.get(sc.scorecardKey) ?? null,
+      usableAfter: toIsoDateFloor(sessionYear),
+      gamblingRelated: false,
+    });
+  }
+
+  // 5. 89R Committee Assignments (from identity crosswalk)
+  const committees89R = crosswalk?.committees89R ?? [];
+  for (const cmte of committees89R) {
+    pushIfAvailable({
+      key: `tx:committee-role-89r:${cmte.committeeCode}:${lrlId ?? seatId}`,
+      family: 'testimony_role',
+      origin: 'stage1_corpus',
+      seatId,
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: '89r',
+      label: `89R Committee role · ${cmte.committeeName}`,
+      excerpt: `Role: ${cmte.role.replaceAll('_', ' ')} (${cmte.committeeCode})`,
+      choice: null,
+      stance: null,
+      sourceUrl: `https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=${cmte.committeeCode}`,
+      sourceSha256: null,
+      usableAfter: toIsoDateFloor('2025-02-15'),
+      gamblingRelated: /state affairs|licensing|ways & means|finance/i.test(cmte.committeeName),
+    });
+  }
+
+  // 6. Official Texas House/Senate Website, Biography, & Senate Press Releases
+  const officialWebsite =
+    target.chamber && target.district && !target.vacant
+      ? (idx.officialWebsiteByChamberDist.get(`${target.chamber}:${target.district}`) ?? null)
+      : null;
+  const websiteMatchesMember =
+    officialWebsite &&
+    (normalizePersonName(officialWebsite.name) === normalizePersonName(target.name) ||
+      extractSurname(officialWebsite.name) === extractSurname(target.name));
+  if (officialWebsite && websiteMatchesMember) {
+    pushIfAvailable({
+      key: `tx:official-site:${officialWebsite.chamber}:${officialWebsite.district}`,
+      family: 'website',
+      origin: 'stage1_corpus',
+      seatId,
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: '89r',
+      label: `Official Texas ${officialWebsite.chamber === 'senate' ? 'Senate' : 'House'} member page (${officialWebsite.name})`,
+      excerpt: officialWebsite.biographyExcerpt
+        ? officialWebsite.biographyExcerpt.slice(0, 260)
+        : [officialWebsite.hometown ? `Hometown: ${officialWebsite.hometown}` : null, officialWebsite.committees.length ? `${officialWebsite.committees.length} committees listed` : null]
+            .filter(Boolean)
+            .join(' · ') || 'Official legislative biography & profile',
+      choice: null,
+      stance: null,
+      sourceUrl: officialWebsite.officialPageUrl,
+      sourceSha256: officialWebsite.officialPageSha256,
+      usableAfter: toIsoDateFloor('2025-01-14'),
+      gamblingRelated: GAMBLING_TEXT.test(officialWebsite.biographyExcerpt ?? ''),
+    });
+
+    for (const pr of officialWebsite.pressReleases.slice(0, 15)) {
+      pushIfAvailable({
+        key: `tx:senate-press:${officialWebsite.district}:${pr.url}`,
+        family: 'statement',
+        origin: 'stage1_corpus',
+        seatId,
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: '89r',
+        label: `Official Senate press release · ${pr.title}`,
+        excerpt: pr.date ? `Published ${pr.date}` : null,
+        choice: null,
+        stance: null,
+        sourceUrl: pr.url,
+        sourceSha256: null,
+        usableAfter: toIsoDateFloor(pr.date ?? '2025-06-01'),
+        gamblingRelated: GAMBLING_TEXT.test(pr.title),
+      });
+    }
+  }
+
+  // 7. Campaign sites, ATPE questionnaires, verified captures, press citations, & House media/newsletters
+  const mediaProfile = seatId ? (idx.mediaBySeat.get(seatId) ?? null) : null;
+  if (mediaProfile && !mediaProfile.vacant) {
+    for (const cap of mediaProfile.verifiedCampaignPageCaptures ?? []) {
+      const isQuest = cap.category === 'atpe_questionnaire' || cap.url.includes('atpe.org');
+      pushIfAvailable({
+        key: `tx:capture:${cap.sha256.slice(0, 16)}:${seatId}`,
+        family: isQuest ? 'scorecard_questionnaire' : 'website',
+        origin: 'stage1_corpus',
+        seatId,
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: '90r',
+        label: isQuest
+          ? `ATPE Teach the Vote 2026 questionnaire (${target.name})`
+          : `Verified ${cap.category?.replaceAll('_', ' ') ?? 'campaign website'} capture · ${cap.title ?? target.name}`,
+        excerpt: cap.excerpt ? cap.excerpt.slice(0, 260) : `Live verified capture (${cap.bytes.toLocaleString('en-US')} B)`,
+        choice: null,
+        stance: null,
+        sourceUrl: cap.finalUrl ?? cap.url,
+        sourceSha256: cap.sha256,
+        usableAfter: toIsoDateFloor(cap.capturedAtUtc ?? '2026-12-25'),
+        gamblingRelated: GAMBLING_TEXT.test(`${cap.title ?? ''} ${cap.excerpt ?? ''}`),
+      });
+    }
+
+    for (const siteUrl of mediaProfile.campaignOrPersonalSites ?? []) {
+      if ((mediaProfile.verifiedCampaignPageCaptures ?? []).some((c) => c.url === siteUrl || c.finalUrl === siteUrl)) {
+        continue;
+      }
+      pushIfAvailable({
+        key: `tx:campaign-site:${siteUrl}:${seatId}`,
+        family: 'website',
+        origin: 'stage1_corpus',
+        seatId,
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: '90r',
+        label: `Campaign / personal website (${target.name})`,
+        excerpt: mediaProfile.bioSummary ? mediaProfile.bioSummary.slice(0, 220) : null,
+        choice: null,
+        stance: null,
+        sourceUrl: siteUrl,
+        sourceSha256: null,
+        usableAfter: toIsoDateFloor('2026-11-01'),
+        gamblingRelated: GAMBLING_TEXT.test(mediaProfile.bioSummary ?? ''),
+      });
+    }
+
+    for (const cite of (mediaProfile.pressCitations2026 ?? []).slice(0, 10)) {
+      if (!/^https?:\/\//.test(cite.url)) continue;
+      pushIfAvailable({
+        key: `tx:press-2026:${cite.url}:${seatId}`,
+        family: 'statement',
+        origin: 'stage1_corpus',
+        seatId,
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: '90r',
+        label: `${cite.publisher ? `${cite.publisher.replace(/^\[\[|\([^)]*\)/g, '').trim()} · ` : ''}${cite.title}`,
+        excerpt: cite.date ? `Published ${cite.date}` : '2026 Texas election / legislative press citation',
+        choice: null,
+        stance: null,
+        sourceUrl: cite.url.split(',')[0].trim(),
+        sourceSha256: null,
+        usableAfter: toIsoDateFloor(cite.date ?? '2026-11-01'),
+        gamblingRelated: GAMBLING_TEXT.test(cite.title),
+      });
+    }
+
+    if (target.chamber === 'house' && target.district && websiteMatchesMember) {
+      const hm = idx.houseMediaByDistrict.get(target.district);
+      if (hm) {
+        for (const item of [...(hm.mediaItems ?? []).slice(0, 8), ...(hm.newsletterItems ?? []).slice(0, 6)]) {
+          if (!item.url) continue;
+          pushIfAvailable({
+            key: `tx:house-media:${target.district}:${item.url}`,
+            family: 'statement',
+            origin: 'stage1_corpus',
+            seatId,
+            lrlId,
+            billIdentifier: null,
+            sessionSlug: '89r',
+            label: `Official Texas House media / newsletter · ${item.title}`,
+            excerpt: item.date ? `Date: ${item.date}` : null,
+            choice: null,
+            stance: null,
+            sourceUrl: item.url,
+            sourceSha256: hm.mediaSha256 ?? hm.newslettersSha256 ?? null,
+            usableAfter: toIsoDateFloor(item.date ?? '2025-06-01'),
+            gamblingRelated: GAMBLING_TEXT.test(item.title),
+          });
+        }
+      }
+    }
+  }
+
+  // 8. 90R Prefiled Bills authored by this member
+  const memberSurname = extractSurname(target.name);
+  const prefiles90R: RawPrefileBill[] = [];
+  if (!target.vacant && target.chamber && memberSurname) {
+    const candidates = idx.prefilesBySurnameChamber.get(`${target.chamber}:${memberSurname}`) ?? [];
+    for (const bill of candidates) {
+      // Disambiguate common surnames using first initial if bill author includes one (e.g. "Bell, Cecil" vs "Bell, Keith")
+      const memberFirst = normalizePersonName(target.name).split(' ')[0] ?? '';
+      const matched = bill.authors.some((a) => {
+        if (extractSurname(a) !== memberSurname) return false;
+        if (a.includes(',')) {
+          const afterComma = a.split(',')[1]?.trim().toLowerCase() ?? '';
+          if (afterComma && memberFirst && !afterComma.startsWith(memberFirst[0])) return false;
+        }
+        return true;
+      });
+      if (!matched) continue;
+      prefiles90R.push(bill);
+      pushIfAvailable({
+        key: `tx:90r-prefile:${bill.billIdentifier}:${seatId ?? lrlId}`,
+        family: 'authorship',
+        origin: 'stage1_corpus',
+        seatId,
+        lrlId,
+        billIdentifier: bill.billIdentifier,
+        sessionSlug: '90r',
+        label: `90R Prefiled ${bill.displayIdentifier} · ${bill.caption.slice(0, 140)}`,
+        excerpt: `Filed ${bill.filedDate ?? '2026-11'} · Authors: ${bill.authors.join('; ')}${bill.gamblingTopics.length ? ` · Gambling topics: ${bill.gamblingTopics.join(', ')}` : ''}`,
+        choice: null,
+        stance: null,
+        sourceUrl: bill.sourceUrl,
+        sourceSha256: null,
+        usableAfter: toIsoDateFloor(bill.filedDate ?? '2026-11-09'),
+        gamblingRelated: bill.gamblingRelated,
+      });
+    }
+  }
+
+  // 9. Verified 87R-89R Gambling Floor Roll-Call Votes (matched via official crosswalk printed names)
+  const gamblingVotes: VerifiedTexasMemberDossier['gamblingVotes'] = [];
+  if (crosswalk) {
+    const printedByShard = new Map<string, Set<string>>();
+    for (const [shardKey, names] of Object.entries(crosswalk.journalPrintedNames)) {
+      printedByShard.set(shardKey, new Set(names.map((n) => n.trim().toLowerCase())));
+    }
+    const fallbackSur = extractSurname(crosswalk.fullName);
+
+    for (const v of idx.gamblingVotes) {
+      if (!v.namedVotesPrinted) continue;
+      const shardKey = `${v.session}:${v.chamber}`;
+      const printedSet = printedByShard.get(shardKey);
+      if (!printedSet || printedSet.size === 0) continue;
+
+      let choice: 'yea' | 'nay' | 'other' | null = null;
+      if (matchPrintedNameInRoll(v.yeas, printedSet, '')) choice = 'yea';
+      else if (matchPrintedNameInRoll(v.nays, printedSet, '')) choice = 'nay';
+      else if (
+        matchPrintedNameInRoll(v.presentNotVoting, printedSet, '') ||
+        matchPrintedNameInRoll(v.absentExcused, printedSet, '') ||
+        matchPrintedNameInRoll(v.absent, printedSet, '')
+      ) {
+        choice = 'other';
+      } else if (fallbackSur && printedSet.has(fallbackSur)) {
+        // Already covered by printedSet above
+      }
+      if (!choice) continue;
+
+      const tally = `${v.printedYeas}–${v.printedNays}`;
+      gamblingVotes.push({
+        eventKey: v.eventKey,
+        session: v.session,
+        chamber: v.chamber,
+        occurredOn: v.occurredOn,
+        billIdentifier: v.billIdentifier,
+        motionText: v.motionText,
+        choice,
+        tally,
+        sourceUrl: v.sourceUrl,
+      });
+
+      pushIfAvailable({
+        key: `tx:gambling-vote:${v.eventKey}:${lrlId}`,
+        family: 'floor_vote',
+        origin: 'stage1_corpus',
+        seatId,
+        lrlId,
+        billIdentifier: v.billIdentifier,
+        sessionSlug: v.session.toLowerCase(),
+        label: `${v.billIdentifier} (${v.session} ${v.chamber}) · ${v.questionKind.replaceAll('_', ' ')} (${choice.toUpperCase()})`,
+        excerpt: `${v.occurredOn} · Tally ${tally} · ${v.motionText.slice(0, 220)}`,
+        choice,
+        stance: null,
+        sourceUrl: v.sourceUrl,
+        sourceSha256: v.sourceSha256,
+        usableAfter: toIsoDateFloor(v.occurredOn),
+        gamblingRelated: true,
+      });
+    }
+  }
+
+  // 10. Official 87R-89R House Committee Minutes Votes (LRL-linked from committee-votes-87r-89r-20261225.json.gz)
+  const committeeVoteSessions = lrlId ? (getCommitteeVotesByLrl().get(lrlId) ?? []) : [];
+  for (const cv of committeeVoteSessions) {
+    pushIfAvailable({
+      key: `tx:committee-votes:${cv.session}:${lrlId}`,
+      family: 'committee_vote',
+      origin: 'stage1_corpus',
+      seatId,
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: cv.session.toLowerCase(),
+      label: `${cv.session} House committee minutes votes (${cv.totalVotes} recorded ballots)`,
+      excerpt: `${cv.ayes} Aye · ${cv.nays} Nay · ${cv.other} Other/Absent across ${cv.committees.slice(0, 4).join(', ')}${cv.committees.length > 4 ? ` (+${cv.committees.length - 4} more)` : ''}`,
+      choice: null,
+      stance: null,
+      sourceUrl: cv.sampleSourceUrl,
+      sourceSha256: null,
+      usableAfter: toIsoDateFloor(cv.latestDate),
+      gamblingRelated: cv.committees.some((c) => /state affairs|licensing|ways & means|finance/i.test(c)),
+    });
+  }
+
+  const deduped = deduplicateAndSort(out);
+  const summary = summarizeUnifiedTexasEvidence(deduped, 25);
+
+  return {
+    target,
+    summary,
+    records: deduped,
+    tecFinance,
+    tecLobbying,
+    scorecards,
+    committees89R,
+    committeeVoteSessions,
+    prefiles90R,
+    gamblingVotes,
+    officialWebsite: websiteMatchesMember ? officialWebsite : null,
+    mediaProfile,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 181-Seat 90R Directory, Gambling Corpus, Bill Index Search, & Readiness Summary
+// ---------------------------------------------------------------------------
+
+export interface Texas90RSeatDirectoryRow {
+  seatId: string;
+  urlSlug: string;
+  chamber: 'house' | 'senate';
+  district: number;
+  name: string;
+  party: string | null;
+  status: string;
+  vacant: boolean;
+  lrlMemberId: number | null;
+  flippedParty: boolean;
+  partisanBand: string | null;
+  tecRaised2021To2026: number;
+  tecGamblingRaised: number;
+  tecLobbyItems: number;
+  scorecardCount: number;
+  prefiles90RCount: number;
+  gamblingVoteCount: number;
+  verifiedEvidenceCount: number;
+  officialPageUrl: string | null;
+}
+
+export interface Texas90RDirectoryFilters {
+  chamber: '' | 'house' | 'senate';
+  party: '' | 'R' | 'D';
+  status: '' | 'returning' | 'freshman' | 'vacant';
+  q: string;
+  page: number;
+}
+
+let cachedDirectoryRows: Texas90RSeatDirectoryRow[] | null = null;
+
+function buildDirectoryRows(): Texas90RSeatDirectoryRow[] {
+  if (cachedDirectoryRows) return cachedDirectoryRows;
+  const idx = getIndexes();
+  const rows: Texas90RSeatDirectoryRow[] = [];
+
+  for (const seat of idx.roster.seats) {
+    const dossier = readVerifiedTexasMemberEvidence(seat.seatId);
+    rows.push({
+      seatId: seat.seatId,
+      urlSlug: texasSeatUrlSlug(seat.seatId),
+      chamber: seat.chamber,
+      district: seat.district,
+      name: seat.vacant
+        ? `Vacant (${seat.chamber === 'senate' ? 'SD' : 'HD'}-${seat.district})`
+        : (seat.electedMemberName ?? seat.seatId),
+      party: seat.party,
+      status: seat.status,
+      vacant: seat.vacant,
+      lrlMemberId: seat.lrlMemberId,
+      flippedParty: seat.flippedParty,
+      partisanBand: seat.districtPartisanship?.partisanBand ?? null,
+      tecRaised2021To2026: dossier?.tecFinance?.totals2021To2026.raised ?? 0,
+      tecGamblingRaised: dossier?.tecFinance?.totals2021To2026.gamblingIndustryContribAmount ?? 0,
+      tecLobbyItems: dossier?.tecLobbying?.totalLobbyRecipientItems ?? 0,
+      scorecardCount: dossier?.scorecards.length ?? 0,
+      prefiles90RCount: dossier?.prefiles90R.length ?? seat.filed90RBillCount ?? 0,
+      gamblingVoteCount: dossier?.gamblingVotes.length ?? 0,
+      verifiedEvidenceCount: dossier?.summary.total ?? 0,
+      officialPageUrl: dossier?.officialWebsite?.officialPageUrl ?? null,
+    });
+  }
+
+  rows.sort((a, b) => {
+    if (a.chamber !== b.chamber) return a.chamber === 'senate' ? -1 : 1;
+    return a.district - b.district;
+  });
+  cachedDirectoryRows = rows;
+  return rows;
+}
+
+export function readTexas90RSeatDirectory(
+  filters: Partial<Texas90RDirectoryFilters> = {},
+  pageSize = 30,
+) {
+  const all = buildDirectoryRows();
+  const chamber = filters.chamber === 'house' || filters.chamber === 'senate' ? filters.chamber : '';
+  const rawParty = (filters.party ?? '').toUpperCase();
+  const party: '' | 'R' | 'D' = rawParty === 'R' || rawParty === 'REP' ? 'R' : rawParty === 'D' || rawParty === 'DEM' ? 'D' : '';
+  const status = filters.status === 'returning' || filters.status === 'freshman' || filters.status === 'vacant' ? filters.status : '';
+  const q = (filters.q ?? '').trim().toLowerCase().slice(0, 120);
+
+  const filtered = all.filter((row) => {
+    if (chamber && row.chamber !== chamber) return false;
+    if (party && row.party !== party) return false;
+    if (status === 'vacant' && !row.vacant) return false;
+    if (status === 'freshman' && !row.status.includes('freshman') && !row.status.includes('incoming')) return false;
+    if (status === 'returning' && (row.vacant || row.status.includes('freshman'))) return false;
+    if (q) {
+      const hay = `${row.name} ${row.seatId} ${row.chamber} ${row.district} ${row.party ?? ''} tx-lrl:${row.lrlMemberId ?? ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const safePageSize = Math.min(181, Math.max(1, pageSize));
+  const total = filtered.length;
+  const pages = Math.max(1, Math.ceil(total / safePageSize));
+  const page = Math.min(pages, Math.max(1, Math.trunc(filters.page ?? 1)));
+  const offset = (page - 1) * safePageSize;
+
+  return {
+    total,
+    page,
+    pages,
+    rows: filtered.slice(offset, offset + safePageSize),
+  };
+}
+
+let cachedReadiness: TexasStage2ReadinessSummary | null = null;
+
+export function readTexasStage2ReadinessSummary(): TexasStage2ReadinessSummary {
+  if (cachedReadiness) return cachedReadiness;
+  const idx = getIndexes();
+  const countsByFamilyAcross181 = emptyCounts();
+  let filledSeats90R = 0;
+  let vacantSeats90R = 0;
+  let seatsWithBridgedEvidence = 0;
+  let filledSeatsWithBridgedEvidence = 0;
+  let filledSeatsWithPositiveTecFinance = 0;
+  let seatsWithTecLobbying = 0;
+  let totalBridgedRecordsAcross181 = 0;
+
+  for (const seat of idx.roster.seats) {
+    if (seat.vacant) vacantSeats90R += 1;
+    else filledSeats90R += 1;
+    const dossier = readVerifiedTexasMemberEvidence(seat.seatId);
+    if (!dossier) continue;
+    if (dossier.summary.total > 0) {
+      seatsWithBridgedEvidence += 1;
+      if (!seat.vacant) filledSeatsWithBridgedEvidence += 1;
+    }
+    if (!seat.vacant && (dossier.tecFinance?.totals2021To2026.raised ?? 0) > 0) {
+      filledSeatsWithPositiveTecFinance += 1;
+    }
+    if ((dossier.tecLobbying?.totalLobbyRecipientItems ?? 0) > 0) {
+      seatsWithTecLobbying += 1;
+    }
+    totalBridgedRecordsAcross181 += dossier.summary.total;
+    for (const fam of UNIFIED_TX_EVIDENCE_FAMILIES) {
+      countsByFamilyAcross181[fam] += dossier.summary.countsByFamily[fam];
+    }
+  }
+
+  cachedReadiness = {
+    contractVersion: UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
+    jurisdiction: 'us-tx',
+    totalSeats90R: idx.roster.seats.length,
+    filledSeats90R,
+    vacantSeats90R,
+    seatsWithBridgedEvidence,
+    filledSeatsWithBridgedEvidence,
+    filledSeatsWithPositiveTecFinance,
+    seatsWithTecLobbying,
+    totalBridgedRecordsAcross181,
+    countsByFamilyAcross181,
+    tecTotalRaised2021To2026: Math.round(idx.tecFinanceMeta.totalRaised),
+    tecGamblingContribs2021To2026: Math.round(idx.tecFinanceMeta.totalGambling),
+    tecLobbyActivityReports2021To2026: idx.tecLobbyMeta.totalReports,
+    prefiles90RTotal: idx.prefiles.length,
+    prefiles90RGambling: idx.gamblingPrefiles.length,
+    indexedBills86Rto89R: idx.stage1InventorySummary.indexedBills86Rto89R,
+    gamblingFloorRolls87Rto89R: idx.gamblingVotes.length,
+    gamblingAnalysesAndFiscalNotes: idx.gamblingAnalyses.length,
+    gamblingWitnessHearings: idx.gamblingWitnessHearings.length,
+    gamblingWitnessEntries: idx.gamblingWitnessTotalEntries,
+    committeeVotes87Rto89R: idx.stage1InventorySummary.committeeVotes87Rto89R,
+    specialSessionFloorVotes: idx.stage1InventorySummary.specialSessionFloorVotes,
+    scorecardEntries: idx.scorecardTotalCount,
+    witnessListCatalogCount: idx.stage1InventorySummary.witnessListCatalogCount,
+    stage3ForecastingStatus: 'held',
+  };
+  return cachedReadiness;
+}
+
+export function readVerifiedTexasGamblingCorpus() {
+  const idx = getIndexes();
+  const topGamblingRecipients = buildDirectoryRows()
+    .filter((r) => !r.vacant && r.tecGamblingRaised > 0)
+    .sort((a, b) => b.tecGamblingRaised - a.tecGamblingRaised)
+    .slice(0, 20);
+
+  return {
+    contractVersion: UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
+    prefiles90R: idx.gamblingPrefiles,
+    floorRolls87Rto89R: idx.gamblingVotes,
+    analysesAndFiscalNotes: idx.gamblingAnalyses.map((d) => ({
+      session: d.session,
+      billId: d.billId,
+      docType: d.docType,
+      stageCode: d.stageCode,
+      url: d.url,
+      rawSha256: d.rawSha256,
+      wordCount: d.wordCount,
+    })),
+    witnessHearings: idx.gamblingWitnessHearings,
+    totalWitnessEntries: idx.gamblingWitnessTotalEntries,
+    tecGamblingContribs2021To2026: Math.round(idx.tecFinanceMeta.totalGambling),
+    topGamblingRecipients,
+    topGamblingLobbyClients: idx.tecLobbyMeta.topGamblingClients,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Lazy bill-level lookup & search across 90R prefiles + 48,607 86R-89R bills
+// ---------------------------------------------------------------------------
+
+function getBillIndex(): RawIndexedBill[] {
+  const doc = readTexasJson<{ bills: RawIndexedBill[] }>('bill-histories-index-86r-89r-20261225.json.gz');
+  return doc.bills;
+}
+
+function getWitnessCatalog(): RawWitnessCatalogEntry[] {
+  const doc = readTexasJson<{ records: RawWitnessCatalogEntry[] }>('witness-lists-catalog-87r-89r-20261225.json.gz');
+  return doc.records;
+}
+
+export function readVerifiedTexasBillReceipts(billIdentifier: string, session?: string) {
+  const idx = getIndexes();
+  const normBill = normalizeTexasBillIdentifier(billIdentifier);
+  const normSession = session ? session.trim().toUpperCase() : null;
+  if (!normBill) {
+    return {
+      billIdentifier: '',
+      prefiles90R: [] as RawPrefileBill[],
+      indexedHistories: [] as RawIndexedBill[],
+      gamblingVotes: [] as RawGamblingVote[],
+      analysesAndFiscalNotes: [] as Omit<RawGamblingAnalysisDoc, 'text'>[],
+      witnessHearings: [] as RawGamblingWitnessHearing[],
+      witnessCatalogCount: 0,
+    };
+  }
+
+  const prefiles90R =
+    !normSession || normSession === '90R'
+      ? idx.prefiles.filter((b) => normalizeTexasBillIdentifier(b.billIdentifier) === normBill)
+      : [];
+  const indexedHistories = getBillIndex().filter(
+    (b) => normalizeTexasBillIdentifier(b.billId) === normBill && (!normSession || b.session.toUpperCase() === normSession),
+  );
+  const gamblingVotes = idx.gamblingVotes.filter(
+    (v) => normalizeTexasBillIdentifier(v.billIdentifier) === normBill && (!normSession || v.session.toUpperCase() === normSession),
+  );
+  const analysesAndFiscalNotes = idx.gamblingAnalyses
+    .filter((d) => normalizeTexasBillIdentifier(d.billId) === normBill && (!normSession || d.session.toUpperCase() === normSession))
+    .map(({ text: _text, ...rest }) => rest);
+  const witnessHearings = idx.gamblingWitnessHearings.filter(
+    (h) => normalizeTexasBillIdentifier(h.billIdentifier) === normBill && (!normSession || h.session.toUpperCase() === normSession),
+  );
+  const witnessCatalogCount = getWitnessCatalog().filter(
+    (w) => normalizeTexasBillIdentifier(w.billId) === normBill && (!normSession || w.session.toUpperCase() === normSession),
+  ).length;
+
+  return {
+    billIdentifier: normBill,
+    prefiles90R,
+    indexedHistories,
+    gamblingVotes,
+    analysesAndFiscalNotes,
+    witnessHearings,
+    witnessCatalogCount,
+  };
+}
+
+export interface TexasStage1BillSearchResult {
+  session: string;
+  billIdentifier: string;
+  chamber: string;
+  authors: string[];
+  caption: string;
+  lastActionDate: string | null;
+  lastAction: string;
+  disposition: string | null;
+  sourceUrl: string;
+  gamblingRelated: boolean;
+}
+
+export function searchTexasStage1BillIndex(options: {
+  q?: string;
+  session?: string;
+  chamber?: string;
+  gamblingOnly?: boolean;
+  page?: number;
+  pageSize?: number;
+} = {}) {
+  const idx = getIndexes();
+  const q = (options.q ?? '').trim().toLowerCase().slice(0, 140);
+  const qCompact = q.replace(/[^a-z0-9]/g, '');
+  const session = (options.session ?? '').trim().toUpperCase();
+  const chamber = (options.chamber ?? '').trim().toLowerCase();
+  const gamblingOnly = Boolean(options.gamblingOnly);
+  const pageSize = Math.min(50, Math.max(1, Math.trunc(options.pageSize ?? 20)));
+  const matches: TexasStage1BillSearchResult[] = [];
+
+  if (!session || session === '90R') {
+    for (const b of idx.prefiles) {
+      if (chamber && b.chamber !== chamber) continue;
+      if (gamblingOnly && !b.gamblingRelated) continue;
+      if (q) {
+        const hay = `${b.billIdentifier} ${b.displayIdentifier} ${b.caption} ${b.authors.join(' ')}`.toLowerCase();
+        if (!hay.includes(q) && (!qCompact || !b.billIdentifier.toLowerCase().includes(qCompact))) continue;
+      }
+      matches.push({
+        session: '90R',
+        billIdentifier: b.displayIdentifier,
+        chamber: b.chamber,
+        authors: b.authors,
+        caption: b.caption,
+        lastActionDate: b.filedDate,
+        lastAction: b.lastAction,
+        disposition: 'prefiled',
+        sourceUrl: b.sourceUrl,
+        gamblingRelated: b.gamblingRelated,
+      });
+    }
+  }
+
+  if (session !== '90R') {
+    for (const b of getBillIndex()) {
+      if (session && b.session.toUpperCase() !== session) continue;
+      if (chamber && b.chamber.toLowerCase() !== chamber) continue;
+      const isGambling = GAMBLING_TEXT.test(b.caption);
+      if (gamblingOnly && !isGambling) continue;
+      if (q) {
+        const hay = `${b.billId} ${b.caption} ${(b.authors ?? []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q) && (!qCompact || !b.billId.toLowerCase().includes(qCompact))) continue;
+      }
+      matches.push({
+        session: b.session,
+        billIdentifier: b.billId,
+        chamber: b.chamber,
+        authors: b.authors ?? [],
+        caption: b.caption,
+        lastActionDate: b.lastActionDate,
+        lastAction: b.lastAction,
+        disposition: b.disposition,
+        sourceUrl: b.historyUrl,
+        gamblingRelated: isGambling,
+      });
+    }
+  }
+
+  const total = matches.length;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(pages, Math.max(1, Math.trunc(options.page ?? 1)));
+  const offset = (page - 1) * pageSize;
+
+  return {
+    total,
+    page,
+    pages,
+    rows: matches.slice(offset, offset + pageSize),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Pure fail-closed filter/paginator for Texas Unified Evidence explorer
+// ---------------------------------------------------------------------------
+
+export function filterUnifiedTexasEvidence(
+  records: readonly UnifiedTexasEvidenceRecord[],
+  options: {
+    family?: string;
+    gamblingOnly?: boolean;
+    query?: string;
+    page?: number;
+    pageSize?: number;
+  } = {},
+) {
+  const allowed = new Set<string>(UNIFIED_TX_EVIDENCE_FAMILIES);
+  const family: UnifiedTexasEvidenceFamily | 'all' =
+    options.family && allowed.has(options.family) ? (options.family as UnifiedTexasEvidenceFamily) : 'all';
+  const gamblingOnly = Boolean(options.gamblingOnly);
+  const query = (options.query ?? '').trim().slice(0, 120);
+  const qLower = query.toLowerCase();
+
+  const filtered = records.filter((r) => {
+    if (family !== 'all' && r.family !== family) return false;
+    if (gamblingOnly && !r.gamblingRelated) return false;
+    if (qLower) {
+      const hay = `${r.label} ${r.excerpt ?? ''} ${r.billIdentifier ?? ''} ${r.sessionSlug ?? ''} ${r.family}`.toLowerCase();
+      if (!hay.includes(qLower)) return false;
+    }
+    return true;
+  });
+
+  const pageSize = Math.min(100, Math.max(1, Math.trunc(options.pageSize ?? 25)));
+  const total = filtered.length;
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const rawPage = Number.isFinite(options.page) ? Math.trunc(options.page as number) : 1;
+  const page = Math.min(pageCount, Math.max(1, rawPage));
+  const offset = (page - 1) * pageSize;
+
+  return {
+    family,
+    gamblingOnly,
+    query,
+    total,
+    page,
+    pageCount,
+    offset,
+    rows: filtered.slice(offset, offset + pageSize),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Canonical DB + Stage 1 Corpus Unified Merger (us-tx scoped only)
+// ---------------------------------------------------------------------------
+
+export async function loadTexasUnifiedMemberEvidence(
+  db: Queryable,
+  input: {
+    identifier: string;
+    asOf?: string;
+    limit?: number;
+  },
+): Promise<VerifiedTexasMemberDossier | null> {
+  const dossier = readVerifiedTexasMemberEvidence(input.identifier, { asOf: input.asOf });
+  if (!dossier) return null;
+  if (!dossier.target.lrlId) return dossier;
+
+  const limit = Math.min(500, Math.max(1, input.limit ?? 200));
+  const asOf = input.asOf ?? null;
+
+  try {
+    const evRes = await db.query<{
+      id: string;
+      claim: string;
+      excerpt: string | null;
+      stance: string | null;
+      source_kind: string;
+      source_url: string;
+      source_sha256: string | null;
+      usable_after: string | null;
+      bill_identifier: string | null;
+      session_slug: string | null;
+    }>(
+      `SELECT ei.id::text,
+              ei.claim,
+              ei.excerpt,
+              ei.stance,
+              sd.source_kind,
+              sd.source_url,
+              sd.content_sha256 AS source_sha256,
+              COALESCE(ei.published_at, sd.fetched_at)::text AS usable_after,
+              b.identifier AS bill_identifier,
+              s.slug AS session_slug
+         FROM evidence_items ei
+         JOIN memberships m ON m.id = ei.membership_id
+         JOIN legislators l ON l.id = m.legislator_id
+         JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-tx'
+         JOIN source_documents sd ON sd.id = ei.source_document_id AND sd.jurisdiction_id = j.id
+         LEFT JOIN bills b ON b.id = ei.bill_id
+         LEFT JOIN legislative_sessions s ON s.id = m.session_id
+        WHERE l.external_key = $1
+          AND ($2::timestamptz IS NULL OR COALESCE(ei.published_at, sd.fetched_at) < $2::timestamptz)
+          AND NOT EXISTS (
+            SELECT 1 FROM evidence_relationships er
+             WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
+          )
+        ORDER BY COALESCE(ei.published_at, sd.fetched_at) DESC
+        LIMIT $3`,
+      [`tx-lrl:${dossier.target.lrlId}`, asOf, limit],
+    );
+
+    if (evRes.rows.length > 0) {
+      const merged: UnifiedTexasEvidenceRecord[] = [...dossier.records];
+      for (const row of evRes.rows) {
+        const family: UnifiedTexasEvidenceFamily =
+          row.source_kind.includes('finance') || row.source_kind.includes('tec')
+            ? 'campaign_finance'
+            : row.source_kind.includes('website')
+              ? 'website'
+              : row.source_kind.includes('media') || row.source_kind.includes('press') || row.source_kind.includes('gambling')
+                ? 'statement'
+                : 'context';
+        merged.push({
+          key: `tx:db:evidence:${row.id}`,
+          family,
+          origin: 'canonical_db',
+          seatId: dossier.target.seatId,
+          lrlId: dossier.target.lrlId,
+          billIdentifier: row.bill_identifier,
+          sessionSlug: row.session_slug,
+          label: row.claim,
+          excerpt: row.excerpt,
+          choice: null,
+          stance: row.stance,
+          sourceUrl: row.source_url,
+          sourceSha256: row.source_sha256,
+          usableAfter: row.usable_after,
+          gamblingRelated: GAMBLING_TEXT.test(`${row.claim} ${row.excerpt ?? ''}`),
+        });
+      }
+      const deduped = deduplicateAndSort(merged);
+      return {
+        ...dossier,
+        records: deduped,
+        summary: summarizeUnifiedTexasEvidence(deduped, 25),
+      };
+    }
+  } catch {
+    // Graceful fallback to verified Stage 1 corpus when PostgreSQL tables are unavailable or unadmitted
+  }
+
+  return dossier;
+}
