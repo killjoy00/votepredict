@@ -6,6 +6,7 @@ import { isIncoming, PREVIEW_DATE, PREVIEW_TARGET, previewRoster } from '@/legis
 import { loadComposition, loadCurrentSession, loadFreshness, loadRecentActivity, readSection } from '@/dashboard/command-center';
 import { chamberComposition, formatRecordDate, safeSourceHref, SESSION_STATE_LABELS, storedSessionState } from '@/dashboard/command-center-model';
 import { DASHBOARD_ROUTES as routes, billComparisonHref } from '@/dashboard/navigation';
+import { readMinnesotaStage2ReadinessSummary } from '@/evidence/minnesota-unified-evidence';
 import styles from './command-center.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -16,6 +17,7 @@ function Empty({ children }: { children: ReactNode }) {
 
 export default async function DashboardPage() {
   const user = await requireOwner();
+  const stage2 = readMinnesotaStage2ReadinessSummary();
   const [sessionResult, forecastsResult, projectionResult] = await Promise.all([
     readSection(loadCurrentSession),
     readSection(() => listOwnedForecasts(user.id, 5)),
@@ -64,7 +66,11 @@ export default async function DashboardPage() {
           <div className={styles.panelHeading}><div><p className={styles.eyebrow}>2027–28 planning</p><h2 id="preseason-heading">2027 legislator profiles</h2></div><Link prefetch={false} href={routes.preseason}>View profiles →</Link></div>
           <p className={styles.note}>Projection as of {formatRecordDate(PREVIEW_DATE, true)} for {formatRecordDate(PREVIEW_TARGET, true)}. Not an official seating count.</p>
           {projected && projectionComposition ? <>
-            <div className={styles.projectedStats}><div><strong>{projected.length}</strong><span>Projected seats</span></div><div><strong>{projected.filter(isIncoming).length}</strong><span>Incoming members</span></div></div>
+            <div className={styles.projectedStats}>
+              <div><strong>{projected.length}</strong><span>Projected seats</span></div>
+              <div><strong>{projected.filter(isIncoming).length}</strong><span>Incoming members</span></div>
+              <div><strong>{stage2.projectedSeatsWithBridgedEvidence}/{stage2.projectedSeatsTotal}</strong><span>Seats with bridged evidence</span></div>
+            </div>
             <div className={styles.chambers}>{projectionComposition.map(chamber => <article className={styles.chamber} key={chamber.slug}><div className={styles.chamberTitle}><Link prefetch={false} href={routes.preseason + '?chamber=' + chamber.slug}>{chamber.name} projection →</Link><strong>{chamber.total}</strong></div><dl className={styles.parties}>{chamber.parties.map(p => <div key={p.party}><dt>{p.party}</dt><dd>{p.count}</dd></div>)}</dl></article>)}</div>
           </> : <Empty>Projection unavailable.</Empty>}
         </section>
@@ -111,6 +117,8 @@ export default async function DashboardPage() {
           {!freshness.ok ? <Empty>Update history unavailable.</Empty> : <dl className={styles.readiness}>
             <div><dt>Latest session data</dt><dd>{formatRecordDate(freshness.data?.latest_source_at)}{freshness.data?.latest_source_at ? ' CT' : ''}</dd></div>
             <div><dt>Last data update attempt</dt><dd>{formatRecordDate(freshness.data?.last_ingestion_at)}{freshness.data?.last_ingestion_at ? ' CT' : ''}{freshness.data?.last_ingestion_status ? ' · ' + freshness.data.last_ingestion_status : ''}</dd></div>
+            <div><dt>Unified Stage 2 evidence bridge</dt><dd>{stage2.totalBridgedRecordsAcross201.toLocaleString('en-US')} receipts across {stage2.projectedSeatsWithBridgedEvidence}/{stage2.projectedSeatsTotal} seats · {stage2.corpusJournalProofsCount} journal proofs</dd></div>
+            <div><dt>MN CFB 2025–26 snapshot</dt><dd>{stage2.cfb20252026Committees} committees · refreshed {stage2.cfb20252026GeneratedAt.slice(0, 10)}</dd></div>
           </dl>}
           <p className={styles.note}>Forecast automation is paused. Data update dates do not guarantee full coverage. See Operations for details.</p>
         </section>

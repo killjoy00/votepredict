@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { requireOwner } from '@/lib/auth/guard';
 import { db } from '@/lib/db';
 import { bills, legislativeSessions, jurisdictions } from '@/lib/db/schema';
+import { readVerifiedMinnesotaBillReceipts } from '@/evidence/minnesota-unified-evidence';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,5 +45,18 @@ export async function GET(request: Request) {
     .orderBy(asc(bills.identifier))
     .limit(8);
 
-  return NextResponse.json({ bills: matches });
+  const enriched = matches.map((bill) => {
+    const receipts = readVerifiedMinnesotaBillReceipts(bill.identifier);
+    return {
+      ...bill,
+      verifiedReceipts: {
+        rollCount: receipts.rolls.length,
+        journalProofCount: receipts.journalProofs.length,
+        authoredSessionCount: receipts.authoredSessions.length,
+        recoveredMinuteCount: receipts.recoveredMinuteDocuments.length,
+      },
+    };
+  });
+
+  return NextResponse.json({ bills: enriched });
 }

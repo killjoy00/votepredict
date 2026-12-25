@@ -8,6 +8,10 @@ import {
   VOTING_RECORD_SQL, VOTING_TERMS_SQL, MIN_PARTY_PEERS, VOTES_PER_PAGE,
   type SearchValues, type VotingRecordRow, type VotingTerm,
 } from '@/legislators/voting-record';
+import {
+  extractLrlId,
+  readVerifiedMinnesotaReceiptBridge,
+} from '@/evidence/minnesota-unified-evidence';
 import styles from './voting-record.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -33,8 +37,8 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
   const { legislatorId } = await params;
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(legislatorId)) notFound();
 
-  const identity = (await pool.query<{ name: string }>(
-    "SELECT l.name FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1", [legislatorId],
+  const identity = (await pool.query<{ name: string; external_key: string | null }>(
+    "SELECT l.name, l.external_key FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1", [legislatorId],
   )).rows[0];
   if (!identity) notFound();
 
@@ -45,6 +49,10 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
   ]);
   const terms = termResult.rows;
   const votes = voteResult.rows;
+  const lrlId = extractLrlId(identity.external_key);
+  const bridgedFloorVotes = lrlId
+    ? readVerifiedMinnesotaReceiptBridge(lrlId, { memberName: identity.name }).filter((r) => r.family === 'floor_vote')
+    : [];
   const summaries = summarizeVotingTerms(terms, votes);
   const filters = parseVotingFilters(query, terms);
   const result = paginateVotingRecords(filterVotingRecords(votes, filters), filters.page);
@@ -72,6 +80,9 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
           <div><span>Recorded terms</span><strong>{terms.length}</strong><small>{summaries.filter((s) => s.recorded > 0).length} with recorded votes</small></div>
           <div><span>Votes against party majority</span><strong>{departures}</strong><small>of {comparable} comparable binary votes</small></div>
           <div><span>Party-majority alignment</span><strong>{pct(fraction(comparable - departures, comparable))}</strong><small>Excludes ties and insufficient comparisons</small></div>
+          {bridgedFloorVotes.length > 0 ? (
+            <div><span>Verified journal receipts</span><strong>{bridgedFloorVotes.length}</strong><small>Stage 2 bridged floor &amp; amendment rolls</small></div>
+          ) : null}
         </div>
       </header>
 
@@ -107,6 +118,29 @@ export default async function VotingRecordPage({ params, searchParams }: PagePro
           <p>Duplicate votes are counted once. Conflicting, other and missing votes are not counted as No votes or absences.</p>
         </details>
       </section>
+
+      {bridgedFloorVotes.length > 0 ? (
+        <section className={styles.panel} id="bridged-floor" aria-labelledby="bridged-floor-heading">
+          <span className={styles.kicker}>Unified evidence bridge</span>
+          <h2 id="bridged-floor-heading">Verified journal &amp; amendment floor receipts ({bridgedFloorVotes.length})</h2>
+          <div className={styles.records}>
+            {bridgedFloorVotes.map((receipt) => {
+              const source = publicSourceUrl(receipt.sourceUrl);
+              return (
+                <article className={styles.record} key={receipt.key}>
+                  <div className={styles.recordTop}>
+                    <span>{receipt.usableAfter ? receipt.usableAfter.slice(0, 10) : 'Verified receipt'}{receipt.sessionSlug ? ' · ' + receipt.sessionSlug : ''}{receipt.billIdentifier ? ' · ' + receipt.billIdentifier : ''}</span>
+                    <strong className={receipt.choice === 'yea' ? styles.yes : receipt.choice === 'nay' ? styles.no : styles.neutral}>{voteLabel(receipt.choice)}</strong>
+                  </div>
+                  <h3>{receipt.label}</h3>
+                  {receipt.excerpt ? <p>{receipt.excerpt}</p> : null}
+                  {source ? <a href={source} target="_blank" rel="noreferrer">Open official journal source ↗</a> : <span>Source link unavailable</span>}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       <section className={styles.panel} id="ledger" aria-labelledby="ledger-heading">
         <span className={styles.kicker}>Voting history</span>

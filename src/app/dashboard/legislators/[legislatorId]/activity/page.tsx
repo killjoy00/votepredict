@@ -8,6 +8,10 @@ import {
   groupAuthorship, summarizeActivity, activityFilters, filterAuthorship, activityPage, activityQuery,
   type ActivityParams, type ActivityTerm, type AuthorReceipt, type RoleObservation,
 } from '@/legislators/activity';
+import {
+  extractLrlId,
+  readVerifiedMinnesotaReceiptBridge,
+} from '@/evidence/minnesota-unified-evidence';
 import styles from '../evidence/evidence-library.module.css';
 import activityStyles from './activity.module.css';
 
@@ -18,12 +22,12 @@ async function loadActivity(id: string) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    const identity = (await client.query<{ name: string }>("SELECT l.name FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1", [id])).rows[0];
+    const identity = (await client.query<{ name: string; external_key: string | null }>("SELECT l.name, l.external_key FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1", [id])).rows[0];
     if (!identity) return undefined;
     const terms = (await client.query<ActivityTerm>(ACTIVITY_TERMS_SQL,[id])).rows;
     const receipts = (await client.query<AuthorReceipt>(AUTHOR_RECEIPTS_SQL,[id])).rows;
     const roles = (await client.query<RoleObservation>(ROLE_OBSERVATIONS_SQL,[id])).rows;
-    return { name: identity.name, terms, bills: groupAuthorship(receipts), roles };
+    return { name: identity.name, externalKey: identity.external_key, terms, bills: groupAuthorship(receipts), roles };
   } finally {
     try { await client.query('ROLLBACK'); }
     finally { client.release(); }
@@ -45,6 +49,12 @@ export default async function ActivityPage({ params, searchParams }: PageProps) 
   const activity = await loadActivity(legislatorId);
   if (!activity) notFound();
   const { terms, bills, roles } = activity;
+  const lrlId = extractLrlId(activity.externalKey);
+  const bridgedActivity = lrlId
+    ? readVerifiedMinnesotaReceiptBridge(lrlId, { memberName: activity.name }).filter(
+        (r) => r.family === 'authorship' || r.family === 'testimony_role' || r.family === 'context',
+      )
+    : [];
   const termMap = new Map(terms.map((term) => [term.membership_id,term]));
   const filters = activityFilters(await searchParams,terms);
   const summaries = summarizeActivity(terms,bills,roles);
@@ -69,6 +79,9 @@ export default async function ActivityPage({ params, searchParams }: PageProps) 
           <div><span>Bills with authorship records</span><strong>{bills.length.toLocaleString('en-US')}</strong><small>Across {terms.length} stored memberships</small></div>
           <div><span>Chamber passage recorded</span><strong>{bills.filter((b) => b.recordedSourcePassage).length.toLocaleString('en-US')}</strong><small>Not necessarily enacted</small></div>
           <div><span>Senate role records</span><strong>{roles.length.toLocaleString('en-US')}</strong><small>Reported roles, not confirmed appointments</small></div>
+          {bridgedActivity.length > 0 ? (
+            <div><span>Verified bridged receipts</span><strong>{bridgedActivity.length.toLocaleString('en-US')}</strong><small>Stage 2 journal authorships, hearings &amp; context</small></div>
+          ) : null}
         </div>
       </header>
 
@@ -138,6 +151,26 @@ export default async function ActivityPage({ params, searchParams }: PageProps) 
         </nav>
         <p className={styles.note}>Each bill is counted once per term. Author changes apply to the recorded date; bill titles may differ from earlier versions.</p>
       </section>
+
+      {bridgedActivity.length > 0 ? (
+        <section className={styles.panel} id="bridged-activity" aria-labelledby="bridged-activity-heading">
+          <span className={styles.kicker}>Unified evidence bridge</span>
+          <h2 id="bridged-activity-heading">Verified bridged authorship, hearing &amp; context records ({bridgedActivity.length})</h2>
+          <div className={styles.records}>
+            {bridgedActivity.map((item) => (
+              <article key={item.key} className={styles.record}>
+                <div className={styles.recordTop}>
+                  <span>{item.family.replaceAll('_', ' ')}{item.sessionSlug ? ' · ' + item.sessionSlug : ''}{item.usableAfter ? ' · ' + item.usableAfter.slice(0, 10) : ''}</span>
+                  <strong>{item.billIdentifier ?? 'Verified receipt'}</strong>
+                </div>
+                <h3>{item.label}</h3>
+                {item.excerpt ? <p>{item.excerpt}</p> : null}
+                {sourceLink(item.sourceUrl, 'Open official receipt source')}
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className={styles.panel} id="roles" aria-labelledby="roles-heading">
         <span className={styles.kicker}>Senate records</span>

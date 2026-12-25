@@ -101,6 +101,7 @@ export {
   MINNESOTA_STAGE2_WIRED_SOURCES,
   readVerifiedMinnesotaReceiptBridge,
   readVerifiedMinnesotaBillReceipts,
+  readMinnesotaStage2ReadinessSummary,
   loadMinnesotaUnifiedMemberEvidence,
   loadMinnesotaUnifiedEvidenceCoverageForMemberships,
 } from './minnesota-unified-evidence';
