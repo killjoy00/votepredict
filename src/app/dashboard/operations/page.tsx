@@ -10,6 +10,7 @@ import { getProspectiveServingResults } from '@/operations/prospective-serving-r
 import { ProspectiveServingResults } from './prospective-serving-results';
 import { ProductionReadinessPanel } from './production-readiness-panel';
 import { executionPosture } from '@/operations/release-readiness';
+import { readMinnesotaStage2ReadinessSummary } from '@/evidence/minnesota-unified-evidence';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,6 +34,7 @@ function shortHash(value: string) {
 
 export default async function OperationsPage() {
   const user = await requireOwner();
+  const stage2 = readMinnesotaStage2ReadinessSummary();
   const [health, floorScorecard, queue, introductionResult, readiness, prospectiveServingResults] = await Promise.all([
     getOperationalHealth(),
     getLeakageSafeProductionScorecard(user.id),
@@ -68,6 +70,23 @@ export default async function OperationsPage() {
         }}
         sourceWarningCount={sourceWarningCount}
       />
+
+      <section className="panel" aria-labelledby="mn-stage2-readiness-heading">
+        <div className="panel-heading">
+          <div><span className="kicker">Stage 2 unified evidence</span><h2 id="mn-stage2-readiness-heading">Minnesota Stage 2 coverage</h2></div>
+          <span>{stage2.contractVersion} · refreshed {stage2.cfb20252026GeneratedAt.slice(0, 10)}</span>
+        </div>
+        <div className="intro-strip">
+          <div><span>2027 seats bridged</span><strong className="good">{stage2.projectedSeatsWithBridgedEvidence} / {stage2.projectedSeatsTotal}</strong></div>
+          <div><span>Live 2025–26 CFB matched</span><strong className="good">{stage2.projectedSeatsWithLiveCfb20252026} / {stage2.projectedSeatsTotal}</strong></div>
+          <div><span>Total bridged records</span><strong>{stage2.totalBridgedRecordsAcross201.toLocaleString('en-US')}</strong></div>
+          <div><span>Incoming freshmen covered</span><strong>{stage2.incomingMembersCovered} / 51</strong></div>
+          <div><span>Certified 2026 recounts</span><strong>{stage2.certifiedRecountsResolved} / 3</strong></div>
+          <div><span>Corpus journal proofs</span><strong>{stage2.corpusJournalProofsCount}</strong></div>
+          <div><span>CFB 2025–26 committees</span><strong>{stage2.cfb20252026Committees}</strong></div>
+          <div><span>Source catalogs</span><strong>{stage2.questionnaireCatalogSources + stage2.scorecardCatalogSources + stage2.senatePressCatalogSources}</strong></div>
+        </div>
+      </section>
 
       <section className={`panel intro-scorecard ${introductionResult.error ? 'intro-failed' : ''}`}>
         <div className="panel-heading">
