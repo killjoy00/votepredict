@@ -489,13 +489,13 @@ test('Texas Stage 1 House media/newsletters & 90R multi-issue campaign profiles 
   assert.equal(mc.summary.total90RSeatsProfiled, 181);
   assert.equal(mc.summary.filled90RSeats, 179);
   assert.ok(mc.summary.seatsWithWikiBio >= 165);
-  assert.ok(mc.summary.seatsWithCampaignOrPersonalSite >= 125);
+  assert.ok(mc.summary.seatsWithCampaignOrPersonalSite >= 135);
   assert.ok(mc.summary.total2026PressCitations >= 300);
   assert.equal(mc.summary.incomingFreshmenWithBioOrSummary, mc.summary.incomingFreshmenTotal);
   assert.equal(mc.summary.incomingFreshmenWithPressOrExternalLinks, mc.summary.incomingFreshmenTotal);
-  assert.ok(mc.summary.incomingFreshmenWithCampaignSite >= 15);
-  assert.ok(mc.summary.incomingFreshmenWithBallotpediaOrQuestionnaire >= 24);
-  assert.ok(mc.summary.incomingFreshmenWithVerifiedCaptures >= 20);
+  assert.ok(mc.summary.incomingFreshmenWithCampaignSite >= 26);
+  assert.equal(mc.summary.incomingFreshmenWithBallotpediaOrQuestionnaire, mc.summary.incomingFreshmenTotal);
+  assert.ok(mc.summary.incomingFreshmenWithVerifiedCaptures >= 26);
 });
 
 test('Texas Stage 1 90R full prefile bill texts and 87R-89R gambling analyses & fiscal notes pass SHA-256 and completeness checks', () => {
@@ -559,7 +559,7 @@ test('Texas Stage 1 90R full prefile bill texts and 87R-89R gambling analyses & 
   }
 });
 
-test('Texas Stage 1 official TEC 2021-2026 campaign finance covers 100% of filled 90R seats and incoming freshmen with verified archive provenance', () => {
+test('Texas Stage 1 official TEC 2021-2026 campaign finance (COH + supporting SPACs) covers 100% of filled 90R seats with zero $0-raised SPAC blind spots', () => {
   const tec = readJson<{
     schemaVersion: string;
     jurisdiction: string;
@@ -578,9 +578,11 @@ test('Texas Stage 1 official TEC 2021-2026 campaign finance covers 100% of fille
       totalGamblingIndustryContribs2021To2026: number;
     };
     members: Array<{
+      fullName: string;
       is90RMember: boolean;
       status90R: string | null;
-      tecFilers: Array<{ filerIdent: string }>;
+      tecFilers: Array<{ filerIdent: string; filerTypeCd?: string }>;
+      totals2021To2026: { raised: number };
     }>;
   }>('data/texas/tec-campaign-finance-2021-2026-20261225.json');
 
@@ -592,21 +594,54 @@ test('Texas Stage 1 official TEC 2021-2026 campaign finance covers 100% of fille
   assert.ok(tec.source.contribShardsProcessed >= 100);
   assert.equal(tec.summary.seats90RMatchedToTecFiler, 179);
   assert.equal(tec.summary.incomingFreshmenMatchedToTecFiler, 28);
-  assert.ok(tec.summary.membersMatchedToTecFiler >= 285);
-  assert.equal(tec.summary.uniqueTecFilersLinked, tec.summary.membersMatchedToTecFiler);
-  assert.ok(tec.summary.deduplicated2021To2026Reports >= 4000);
-  assert.ok(tec.summary.itemized2021To2026ContributionsProcessed >= 1_000_000);
-  assert.ok(tec.summary.totalRaised2021To2026 >= 400_000_000);
-  assert.ok(tec.summary.membersWithGamblingIndustryDonors >= 200);
-  assert.ok(tec.summary.totalGamblingIndustryContribs2021To2026 >= 10_000_000);
+  assert.ok(tec.summary.membersMatchedToTecFiler >= 292);
+  assert.ok(tec.summary.uniqueTecFilersLinked > tec.summary.membersMatchedToTecFiler, 'Supporting SPACs should be linked alongside COH accounts');
+  assert.ok(tec.summary.deduplicated2021To2026Reports >= 4200);
+  assert.ok(tec.summary.itemized2021To2026ContributionsProcessed >= 1_450_000);
+  assert.ok(tec.summary.totalRaised2021To2026 >= 530_000_000);
+  assert.ok(tec.summary.membersWithGamblingIndustryDonors >= 230);
+  assert.ok(tec.summary.totalGamblingIndustryContribs2021To2026 >= 13_500_000);
   for (const m of tec.members) {
     if (m.is90RMember) {
-      assert.equal(m.tecFilers.length, 1, 'Each filled 90R seat should bind cleanly to one canonical TEC COH filer');
+      assert.ok(m.tecFilers.length >= 1, `Missing TEC filer for 90R member ${m.fullName}`);
+      assert.ok(m.totals2021To2026.raised > 0, `Expected positive 2021-2026 fundraising (COH+SPAC) for 90R member ${m.fullName}`);
     }
+  }
+  for (const spacMember of ['Joan Huffman', 'Paul Bettencourt', 'Donna Campbell', 'Greg Bonnen', 'Tom Oliverson']) {
+    const rec = tec.members.find((m) => m.fullName === spacMember);
+    assert.ok(rec && rec.totals2021To2026.raised > 1_000_000, `SPAC-funded legislator ${spacMember} should exceed $1M raised`);
   }
 });
 
-test('Texas Stage 1 87th-89th special sessions (871-892) floor and committee votes pass SHA-256 and zero-fabrication checks', () => {
+test('Texas Stage 1 official TEC 2021-2026 lobbying disclosures pass archive SHA-256 and legislator-matching checks', () => {
+  const lob = readJson<{
+    schemaVersion: string;
+    jurisdiction: string;
+    years: string[];
+    source: { archiveSha256: string; archiveBytes: number };
+    summary: {
+      totalActivityReports2021To2026: number;
+      totalBenefitStateSen2021To2026: number;
+      totalBenefitStateRep2021To2026: number;
+      legislatorMatchedDetailRows: number;
+      membersWithLobbyRecipientRecords: number;
+      seats90RWithLobbyRecipientRecords: number;
+    };
+  }>('data/texas/tec-lobbying-2021-2026-20261225.json');
+
+  assert.equal(lob.schemaVersion, 'texas-stage1-tec-lobbying-v1');
+  assert.equal(lob.jurisdiction, 'us-tx');
+  assert.deepEqual(lob.years, ['2021', '2022', '2023', '2024', '2025', '2026']);
+  assert.match(lob.source.archiveSha256, SHA256_RE);
+  assert.ok(lob.source.archiveBytes > 10_000_000);
+  assert.ok(lob.summary.totalActivityReports2021To2026 >= 60000);
+  assert.ok(lob.summary.totalBenefitStateRep2021To2026 >= 4_000_000);
+  assert.ok(lob.summary.legislatorMatchedDetailRows >= 1500);
+  assert.ok(lob.summary.membersWithLobbyRecipientRecords >= 220);
+  assert.ok(lob.summary.seats90RWithLobbyRecipientRecords >= 130);
+});
+
+test('Texas Stage 1 87th-89th special sessions (871-892) floor votes pass SHA-256, 100% crosswalk linkage, zero-duplication, and zero-fabrication checks', () => {
   const man = readJson<{
     schemaVersion: string;
     jurisdiction: string;
@@ -620,6 +655,7 @@ test('Texas Stage 1 87th-89th special sessions (871-892) floor and committee vot
       senateFloorRollCalls: number;
       houseFloorTallyVerificationRate: number;
       totalFloorBallotChoices: number;
+      committeeMinutesFetched: number;
     };
   }>('data/texas/special-sessions-manifest-87-89-20261225.json');
 
@@ -631,13 +667,16 @@ test('Texas Stage 1 87th-89th special sessions (871-892) floor and committee vot
   assert.ok(man.summary.totalFloorRollCalls >= 1100);
   assert.equal(man.summary.houseFloorTallyVerificationRate, 1.0);
   assert.ok(man.summary.totalFloorBallotChoices >= 80000);
+  assert.equal(man.summary.committeeMinutesFetched, 0, 'Biennium committee minutes should not be duplicated in the special-sessions shard');
 
   const rawGz = readFileSync(path.join(REPO_ROOT, man.shard.path));
   assert.equal(createHash('sha256').update(rawGz).digest('hex'), man.shard.sha256);
   const parsed = JSON.parse(gunzipSync(rawGz).toString('utf8')) as {
     floorVotes: Array<{ namedVotesPrinted: boolean; dissentOnlyPrinted?: boolean; yeas: string[]; nays: string[] }>;
+    committeeMinutesFiles: unknown[];
   };
   assert.equal(parsed.floorVotes.length, man.summary.totalFloorRollCalls);
+  assert.equal(parsed.committeeMinutesFiles.length, 0);
   for (const v of parsed.floorVotes) {
     if (!v.namedVotesPrinted) {
       assert.equal(v.yeas.length, 0);
@@ -647,9 +686,15 @@ test('Texas Stage 1 87th-89th special sessions (871-892) floor and committee vot
       assert.equal(v.yeas.length, 0);
     }
   }
+
+  const cw = readJson<{
+    summary: { specialSessionBallotResolutionRate?: number; specialSessionResolvedBallotChoices?: number; specialSessionFloorBallotChoicesChecked?: number };
+  }>('data/texas/identity-crosswalk-20261225.json');
+  assert.equal(cw.summary.specialSessionBallotResolutionRate, 1.0);
+  assert.equal(cw.summary.specialSessionResolvedBallotChoices, cw.summary.specialSessionFloorBallotChoicesChecked);
 });
 
-test('Texas Stage 1 compact 86R-89R + special-sessions bill-history index and 87R-89R witness-list catalog pass SHA-256 checks', () => {
+test('Texas Stage 1 compact 86R-89R + special-sessions bill-history index (incl. HTML5 892 & live 88R dispositions) and 87R-89R witness-list catalog pass SHA-256 checks', () => {
   const bhMan = readJson<{
     schemaVersion: string;
     jurisdiction: string;
@@ -660,6 +705,7 @@ test('Texas Stage 1 compact 86R-89R + special-sessions bill-history index and 87
       grandTotalBillsIndexed: number;
       totalPassedBothChambers: number;
       totalSignedByGov: number;
+      bySession: Record<string, { totalFiled: number; signedByGov: number; vetoedByGov: number }>;
     };
     sourceFiles: Array<{ sha256: string; bytes: number }>;
   }>('data/texas/bill-histories-index-manifest-86r-89r-20261225.json');
@@ -667,9 +713,12 @@ test('Texas Stage 1 compact 86R-89R + special-sessions bill-history index and 87
   assert.equal(bhMan.schemaVersion, 'texas-stage1-bill-histories-index-manifest-v1');
   assert.equal(bhMan.jurisdiction, 'us-tx');
   assert.ok(bhMan.summary.regularSessionsTotalFiled >= 44000);
-  assert.ok(bhMan.summary.specialSessionsTotalFiled >= 3500);
-  assert.ok(bhMan.summary.grandTotalBillsIndexed >= 47000);
-  assert.ok(bhMan.sourceFiles.length >= 40);
+  assert.ok(bhMan.summary.specialSessionsTotalFiled >= 4400);
+  assert.ok(bhMan.summary.grandTotalBillsIndexed >= 48500);
+  assert.ok(bhMan.summary.bySession['892'].totalFiled >= 650, 'Session 892 HTML5 reports must be parsed');
+  assert.ok(bhMan.summary.bySession['88R'].signedByGov >= 1100, 'Session 88R post-deadline signed count must be reconciled');
+  assert.ok(bhMan.summary.bySession['88R'].vetoedByGov >= 70, 'Session 88R post-deadline vetoed count must be reconciled');
+  assert.ok(bhMan.sourceFiles.length >= 60);
   for (const sf of bhMan.sourceFiles) {
     assert.match(sf.sha256, SHA256_RE);
     assert.ok(sf.bytes > 0);
@@ -704,5 +753,6 @@ test('Texas Stage 1 compact 86R-89R + special-sessions bill-history index and 87
   assert.ok(parsedWl.records.some((r) => r.billId === 'HJR 102'));
   assert.ok(parsedWl.records.every((r) => !['HC', 'HJ', 'SC', 'SJ'].includes(r.billType)));
 });
+
 
 

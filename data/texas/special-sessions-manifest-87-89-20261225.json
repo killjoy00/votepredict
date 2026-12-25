@@ -16,9 +16,9 @@
   "stage": "stage_1_evidence_collection",
   "shard": {
     "path": "data/texas/special-sessions-votes-87-89-20261225.json.gz",
-    "sha256": "405f85ebcd2a705178da2a4ae5d5f7824b5b2425898d29b05bf151af673005c3",
-    "compressedBytes": 104136,
-    "uncompressedBytes": 1867504
+    "sha256": "66eaf95f3d18f8820e9945f38b6b0f2312aeed8ab7600ccba89b9dbae2b137cd",
+    "compressedBytes": 102311,
+    "uncompressedBytes": 1816077
   },
   "summary": {
     "floorJournalsFetched": 232,
@@ -29,17 +29,17 @@
     "houseFloorTallyVerificationRate": 1.0,
     "senateDissentOnlyShorthandRolls": 13,
     "totalFloorBallotChoices": 86453,
-    "committeeMinutesFetched": 3,
+    "committeeMinutesFetched": 0,
     "committeeFetchErrors": 0,
-    "totalCommitteeRollCalls": 52,
-    "totalCommitteeNamedBallots": 604,
+    "totalCommitteeRollCalls": 0,
+    "totalCommitteeNamedBallots": 0,
     "committeeBallotLrlLinkRate": 1.0,
     "bySession": {
       "871": {
         "floorJournals": 16,
         "floorRollCalls": 80,
-        "committeeMinutesFiles": 3,
-        "committeeRollCalls": 52
+        "committeeMinutesFiles": 0,
+        "committeeRollCalls": 0
       },
       "872": {
         "floorJournals": 29,
@@ -89,6 +89,8 @@
         "committeeMinutesFiles": 0,
         "committeeRollCalls": 0
       }
-    }
-  }
+    },
+    "committeeMinutesDeduplicatedAgainstBienniumShard": 3
+  },
+  "deduplicationNote": "All 3,191 regular + called special-session + interim biennium committee minutes live deduplicated in data/texas/committee-votes-87r-89r-20261225.json.gz; this shard stores non-overlapping special-session floor roll-call votes (plus any committee minutes absent from the biennium shard)."
 }

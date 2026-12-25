@@ -38,7 +38,10 @@
     "totalFloorBallotChoicesChecked": 1226241,
     "resolvedFloorBallotChoices": 1226241,
     "overallBallotResolutionRate": 1.0,
-    "unresolvedPrintedNameCount": 0
+    "unresolvedPrintedNameCount": 0,
+    "specialSessionFloorBallotChoicesChecked": 86453,
+    "specialSessionResolvedBallotChoices": 86453,
+    "specialSessionBallotResolutionRate": 1.0
   },
   "ballotResolutionByShard": [
     {
@@ -1191,8 +1194,8 @@
     },
     {
       "lrlMemberId": 210,
-      "fullName": "Jos\u00e9 Men\u00e9ndez",
-      "sortName": "Men\u00e9ndez Jos\u00e9",
+      "fullName": "José Menéndez",
+      "sortName": "Menéndez José",
       "party": "D",
       "latestChamber": "senate",
       "latestDistrict": 26,
@@ -1264,13 +1267,13 @@
       ],
       "journalPrintedNames": {
         "87R:senate": [
-          "Men\u00e9ndez"
+          "Menéndez"
         ],
         "88R:senate": [
-          "Men\u00e9ndez"
+          "Menéndez"
         ],
         "89R:senate": [
-          "Men\u00e9ndez"
+          "Menéndez"
         ]
       },
       "is90RVerifiedReference": true
@@ -1314,7 +1317,7 @@
     },
     {
       "lrlMemberId": 228,
-      "fullName": "Richard Pe\u00f1a Raymond",
+      "fullName": "Richard Peña Raymond",
       "sortName": "Raymond Richard",
       "party": "D",
       "latestChamber": "house",
@@ -2127,8 +2130,8 @@
     },
     {
       "lrlMemberId": 5608,
-      "fullName": "Rafael Anch\u00eda",
-      "sortName": "Anch\u00eda Rafael",
+      "fullName": "Rafael Anchía",
+      "sortName": "Anchía Rafael",
       "party": "D",
       "latestChamber": "house",
       "latestDistrict": 103,
@@ -2178,10 +2181,10 @@
           "Anchia"
         ],
         "88R:house": [
-          "Anch\u00eda"
+          "Anchía"
         ],
         "89R:house": [
-          "Anch\u00eda"
+          "Anchía"
         ]
       },
       "is90RVerifiedReference": true,
@@ -3691,8 +3694,8 @@
     },
     {
       "lrlMemberId": 5691,
-      "fullName": "Sergio Mu\u00f1oz, Jr.",
-      "sortName": "Mu\u00f1oz Sergio",
+      "fullName": "Sergio Muñoz, Jr.",
+      "sortName": "Muñoz Sergio",
       "party": "D",
       "latestChamber": "house",
       "latestDistrict": 36,
@@ -3734,13 +3737,13 @@
       ],
       "journalPrintedNames": {
         "87R:house": [
-          "Mu\u00f1oz"
+          "Muñoz"
         ],
         "88R:house": [
-          "Mu\u00f1oz"
+          "Muñoz"
         ],
         "89R:house": [
-          "Mu\u00f1oz"
+          "Muñoz"
         ]
       },
       "is90RVerifiedReference": true,
@@ -3760,7 +3763,7 @@
     {
       "lrlMemberId": 5692,
       "fullName": "J.M. Lozano",
-      "sortName": "Lozano Jos\u00e9",
+      "sortName": "Lozano José",
       "party": "R",
       "latestChamber": "house",
       "latestDistrict": 43,
@@ -5052,8 +5055,8 @@
     },
     {
       "lrlMemberId": 5742,
-      "fullName": "Mary E. Gonz\u00e1lez",
-      "sortName": "Gonz\u00e1lez Mary",
+      "fullName": "Mary E. González",
+      "sortName": "González Mary",
       "party": "D",
       "latestChamber": "house",
       "latestDistrict": 75,
@@ -5105,13 +5108,13 @@
       ],
       "journalPrintedNames": {
         "87R:house": [
-          "Gonz\u00e1lez, M"
+          "González, M"
         ],
         "88R:house": [
-          "Gonz\u00e1lez, M"
+          "González, M"
         ],
         "89R:house": [
-          "Gonz\u00e1lez, M"
+          "González, M"
         ]
       },
       "is90RVerifiedReference": true,
@@ -6268,8 +6271,8 @@
     },
     {
       "lrlMemberId": 5776,
-      "fullName": "C\u00e9sar Blanco",
-      "sortName": "Blanco C\u00e9sar",
+      "fullName": "César Blanco",
+      "sortName": "Blanco César",
       "party": "D",
       "latestChamber": "senate",
       "latestDistrict": 29,
@@ -8920,8 +8923,8 @@
     },
     {
       "lrlMemberId": 5836,
-      "fullName": "Ana-Mar\u00eda Rodr\u00edguez Ramos",
-      "sortName": "Rodr\u00edguez Ramos Ana-Mar\u00eda",
+      "fullName": "Ana-María Rodríguez Ramos",
+      "sortName": "Rodríguez Ramos Ana-María",
       "party": "D",
       "latestChamber": "house",
       "latestDistrict": 102,
@@ -8969,7 +8972,7 @@
           "Ramos"
         ],
         "89R:house": [
-          "Rodr\u00edguez Ramos"
+          "Rodríguez Ramos"
         ]
       },
       "is90RVerifiedReference": true,
@@ -8988,8 +8991,8 @@
     },
     {
       "lrlMemberId": 5837,
-      "fullName": "Jessica Gonz\u00e1lez",
-      "sortName": "Gonz\u00e1lez Jessica",
+      "fullName": "Jessica González",
+      "sortName": "González Jessica",
       "party": "D",
       "latestChamber": "house",
       "latestDistrict": 104,
@@ -9041,13 +9044,13 @@
       ],
       "journalPrintedNames": {
         "87R:house": [
-          "Gonz\u00e1lez, J"
+          "González, J"
         ],
         "88R:house": [
-          "Gonz\u00e1lez, J"
+          "González, J"
         ],
         "89R:house": [
-          "Gonz\u00e1lez, J"
+          "González, J"
         ]
       },
       "is90RVerifiedReference": true,
@@ -9907,8 +9910,8 @@
     },
     {
       "lrlMemberId": 5854,
-      "fullName": "Ray L\u00f3pez",
-      "sortName": "L\u00f3pez Reynaldo",
+      "fullName": "Ray López",
+      "sortName": "López Reynaldo",
       "party": "D",
       "latestChamber": "house",
       "latestDistrict": 125,
@@ -11088,6 +11091,9 @@
         ],
         "89R:house": [
           "Harrison"
+        ],
+        "87R:house": [
+          "Harrison"
         ]
       },
       "is90RVerifiedReference": true,
@@ -11106,8 +11112,8 @@
     },
     {
       "lrlMemberId": 5876,
-      "fullName": "Erin Elizabeth G\u00e1mez",
-      "sortName": "G\u00e1mez Erin",
+      "fullName": "Erin Elizabeth Gámez",
+      "sortName": "Gámez Erin",
       "party": "D",
       "latestChamber": "house",
       "latestDistrict": 38,
@@ -11159,10 +11165,10 @@
       ],
       "journalPrintedNames": {
         "88R:house": [
-          "G\u00e1mez"
+          "Gámez"
         ],
         "89R:house": [
-          "G\u00e1mez"
+          "Gámez"
         ]
       },
       "is90RVerifiedReference": true,
@@ -12854,7 +12860,11 @@
       "houseMemberCode": null,
       "officialPageUrl": null,
       "committees89R": [],
-      "journalPrintedNames": {},
+      "journalPrintedNames": {
+        "88R:house": [
+          "Jetton, F"
+        ]
+      },
       "is90RVerifiedReference": false
     },
     {

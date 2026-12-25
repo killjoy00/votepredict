@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "texas-stage1-inventory-v4",
+  "schemaVersion": "texas-stage1-inventory-v5",
   "jurisdiction": "us-tx",
-  "asOfUtc": "2026-12-25T14:27:00Z",
+  "asOfUtc": "2026-12-25T15:18:00Z",
   "stage": "stage_1_evidence_collection",
   "stageGateStatus": {
     "stage1SubstantiallyComplete": true,
@@ -22,6 +22,9 @@
       "totalFloorBallotChoicesChecked": 1226241,
       "resolvedFloorBallotChoices": 1226241,
       "overallBallotResolutionRate": 1.0,
+      "specialSessionFloorBallotChoicesChecked": 86453,
+      "specialSessionResolvedBallotChoices": 86453,
+      "specialSessionBallotResolutionRate": 1.0,
       "unresolvedPrintedNameCount": 0
     },
     "districtElectionsAndPartisanship": {
@@ -78,11 +81,12 @@
       "shardPath": "data/texas/bill-histories-index-86r-89r-20261225.json.gz",
       "totalSessionsCovered": 13,
       "regularSessionsTotalFiled": 44186,
-      "specialSessionsTotalFiled": 3729,
-      "grandTotalBillsIndexed": 47915,
-      "totalPassedBothChambers": 17275,
-      "totalSignedByGov": 3870,
-      "totalVetoedByGov": 106
+      "specialSessionsTotalFiled": 4421,
+      "session892Filed": 692,
+      "grandTotalBillsIndexed": 48607,
+      "totalPassedBothChambers": 17577,
+      "totalSignedByGov": 4745,
+      "totalVetoedByGov": 181
     },
     "gamblingAnalysesAndFiscalNotes87Rto89R": {
       "path": "data/texas/gambling-analyses-fiscalnotes-87r-89r-20261225.json",
@@ -110,18 +114,18 @@
       "officialHouseMediaItems": 11,
       "total90RSeatsProfiled": 181,
       "filled90RSeats": 179,
-      "seatsWithWikiBio": 167,
+      "seatsWithWikiBio": 168,
       "seatsWithExternalLinks": 156,
-      "seatsWithCampaignOrPersonalSite": 130,
-      "seatsWithBallotpedia": 74,
+      "seatsWithCampaignOrPersonalSite": 140,
+      "seatsWithBallotpedia": 77,
       "seatsWith2026PressCitations": 126,
       "total2026PressCitations": 338,
       "incomingFreshmenTotal": 28,
       "incomingFreshmenWithBioOrSummary": 28,
       "incomingFreshmenWithPressOrExternalLinks": 28,
-      "incomingFreshmenWithCampaignSite": 17,
-      "incomingFreshmenWithBallotpediaOrQuestionnaire": 25,
-      "incomingFreshmenWithVerifiedCaptures": 21
+      "incomingFreshmenWithCampaignSite": 27,
+      "incomingFreshmenWithBallotpediaOrQuestionnaire": 28,
+      "incomingFreshmenWithVerifiedCaptures": 27
     },
     "committeeRosters89R": {
       "path": "data/texas/89r-committee-rosters-20261225.json",
@@ -172,7 +176,8 @@
       "senateFloorRollCalls": 550,
       "houseFloorTallyVerificationRate": 1.0,
       "senateDissentOnlyShorthandRolls": 13,
-      "totalFloorBallotChoices": 86453
+      "totalFloorBallotChoices": 86453,
+      "committeeMinutesDeduplicatedAgainstBienniumShard": 3
     },
     "gamblingVotes87Rto89R": {
       "path": "data/texas/gambling-87r-89r-votes-20261225.json",
@@ -238,19 +243,31 @@
     "tecCampaignFinance2021to2026": {
       "path": "data/texas/tec-campaign-finance-2021-2026-20261225.json",
       "cycles": ["2021-2022", "2023-2024", "2025-2026"],
+      "includesSupportingSpacs": true,
       "totalTargetMembers": 293,
-      "membersMatchedToTecFiler": 290,
+      "membersMatchedToTecFiler": 292,
       "seats90RMatchedToTecFiler": 179,
+      "seats90RWithPositiveFundraising": 179,
       "incomingFreshmenMatchedToTecFiler": 28,
-      "uniqueTecFilersLinked": 290,
-      "deduplicated2021To2026Reports": 4072,
-      "itemized2021To2026ContributionsProcessed": 1450950,
-      "totalRaised2021To2026": 492095885.27,
-      "totalSpent2021To2026": 432531047.18,
-      "membersWithGamblingIndustryDonors": 222,
-      "totalGamblingIndustryContribs2021To2026": 13208016.17,
+      "uniqueTecFilersLinked": 320,
+      "deduplicated2021To2026Reports": 4347,
+      "itemized2021To2026ContributionsProcessed": 1473490,
+      "totalRaised2021To2026": 538457436.19,
+      "totalSpent2021To2026": 475841408.24,
+      "membersWithGamblingIndustryDonors": 233,
+      "totalGamblingIndustryContribs2021To2026": 13811599.17,
       "legacyReceiptPath": "research/texas-tec-private-join-aggregate-receipt-20261215.json",
       "stagingSchemaPath": "research/texas-staging-postgres-schema.sql"
+    },
+    "tecLobbyingDisclosures2021to2026": {
+      "path": "data/texas/tec-lobbying-2021-2026-20261225.json",
+      "years": ["2021", "2022", "2023", "2024", "2025", "2026"],
+      "totalActivityReports2021To2026": 68359,
+      "totalBenefitStateSen2021To2026": 903702.9,
+      "totalBenefitStateRep2021To2026": 4543998.04,
+      "legislatorMatchedDetailRows": 1621,
+      "membersWithLobbyRecipientRecords": 236,
+      "seats90RWithLobbyRecipientRecords": 142
     }
   }
 }
