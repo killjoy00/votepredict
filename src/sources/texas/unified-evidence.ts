@@ -46,12 +46,14 @@ export const TEXAS_STAGE2_WIRED_SOURCES = {
     'district-elections-partisanship-20261225.json',
     '89r-committee-rosters-20261225.json',
     '90r-prefiles-20261225.json',
+    '90r-bill-texts-20261225.json.gz',
     'gambling-87r-89r-votes-20261225.json',
     'gambling-analyses-fiscalnotes-87r-89r-20261225.json',
     'gambling-witness-lists-87r-89r-20261225.json',
     'committee-votes-87r-89r-20261225.json.gz',
     'special-sessions-votes-87-89-20261225.json.gz',
     'bill-histories-index-86r-89r-20261225.json.gz',
+    'bill-histories-recovery-20261225.json.gz',
     'witness-lists-catalog-87r-89r-20261225.json.gz',
     'votes/87r-89r-{house,senate}-votes.json.gz',
   ],
@@ -319,6 +321,7 @@ interface RawGamblingVote {
   absent: string[];
   sourceUrl: string;
   sourceSha256: string | null;
+  dissentOnlyPrinted?: boolean;
 }
 
 interface RawPrefileBill {
@@ -473,9 +476,11 @@ function normalizePersonName(value: string | null | undefined): string {
   const cleaned = raw
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’`]/g, '')
+    .replace(/-/g, ' ')
     .toLowerCase()
-    .replace(/\b(rep|sen|representative|senator|hon|the|jr|sr|ii|iii|iv)\b\.?/g, ' ')
-    .replace(/[^a-z\s-]/g, ' ')
+    .replace(/\b(rep|sen|representative|senator|hon|the|jr|sr|ii|iii|iv|lll)\b\.?/g, ' ')
+    .replace(/[^a-z\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   const parts = cleaned.split(' ').filter((p) => p.length > 1);
@@ -492,13 +497,38 @@ function extractSurname(value: string | null | undefined): string {
   const cleaned = raw
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’`]/g, '')
+    .replace(/-/g, ' ')
     .toLowerCase()
-    .replace(/\b(rep|sen|representative|senator|hon|the|jr|sr|ii|iii|iv)\b\.?/g, ' ')
-    .replace(/[^a-z\s-]/g, ' ')
+    .replace(/\b(rep|sen|representative|senator|hon|the|jr|sr|ii|iii|iv|lll)\b\.?/g, ' ')
+    .replace(/[^a-z\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   const parts = cleaned.split(' ').filter(Boolean);
   return parts.length ? parts[parts.length - 1] : '';
+}
+
+function cleanAuthorTokens(raw: string): string[] {
+  return raw
+    .replace(/"[^"]*"/g, ' ')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’`]/g, '')
+    .replace(/-/g, ' ')
+    .toLowerCase()
+    .replace(/\b(rep|sen|representative|senator|hon|the|jr|sr|ii|iii|iv|lll)\b\.?/g, ' ')
+    .replace(/[^a-z?\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter(Boolean);
+}
+
+function wildcardPhraseMatches(patternPhrase: string, targetPhrase: string): boolean {
+  if (!patternPhrase || !targetPhrase) return false;
+  if (!patternPhrase.includes('?')) return patternPhrase === targetPhrase;
+  const escaped = patternPhrase.replace(/[.*+^${}()|[\]\\]/g, '\\$&').replace(/\?/g, '[a-z]');
+  return new RegExp(`^${escaped}$`).test(targetPhrase);
 }
 
 function emptyCounts(): Record<UnifiedTexasEvidenceFamily, number> {
@@ -522,13 +552,26 @@ function parseInstant(value: string | null | undefined): number | null {
   return Number.isFinite(t) ? t : null;
 }
 
-function toIsoDateFloor(dateStr: string | null | undefined): string | null {
+function toIsoDateFloor(dateStr: string | null | undefined, maxCapIso?: string | null): string | null {
   if (!dateStr) return null;
   const trimmed = dateStr.trim();
   if (/^\d{4}-\d{2}-\d{2}T/.test(trimmed)) return trimmed;
   if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return `${trimmed}T00:00:00Z`;
   const compact = trimmed.match(/^(\d{4})(\d{2})(\d{2})$/);
   if (compact) return `${compact[1]}-${compact[2]}-${compact[3]}T00:00:00Z`;
+  // Handle biennium year ranges (e.g., "2025-2026", "2015-2016", "2026-2027") conservatively
+  const biennium = trimmed.match(/^(\d{4})\s*[-–]\s*(\d{4})$/);
+  if (biennium) {
+    const endIso = `${biennium[2]}-12-31T00:00:00Z`;
+    const capMs = parseInstant(maxCapIso);
+    const endMs = parseInstant(endIso);
+    if (capMs !== null && endMs !== null && endMs > capMs) {
+      return new Date(capMs).toISOString();
+    }
+    return endIso;
+  }
+  const yearOnly = trimmed.match(/^(\d{4})$/);
+  if (yearOnly) return `${yearOnly[1]}-12-31T00:00:00Z`;
   const parsed = Date.parse(trimmed);
   return Number.isFinite(parsed) ? new Date(parsed).toISOString() : null;
 }
@@ -565,7 +608,7 @@ interface TexasStage1Indexes {
   scorecardTotalCount: number;
   prefiles: RawPrefileBill[];
   gamblingPrefiles: RawPrefileBill[];
-  prefilesBySurnameChamber: Map<string, RawPrefileBill[]>;
+  prefilesBySeatId: Map<string, RawPrefileBill[]>;
   gamblingVotes: RawGamblingVote[];
   gamblingAnalyses: RawGamblingAnalysisDoc[];
   gamblingWitnessHearings: RawGamblingWitnessHearing[];
@@ -691,15 +734,83 @@ function getIndexes(): TexasStage1Indexes {
   }
   const scorecardSourceSha = new Map<string, string>(scorecards.sources.map((s) => [s.key, s.sha256]));
 
-  const prefilesBySurnameChamber = new Map<string, RawPrefileBill[]>();
+  const prefilesBySeatId = new Map<string, RawPrefileBill[]>();
+  const rosterCandidatesByChamber: Record<
+    'house' | 'senate',
+    Array<{ seatId: string; first: string; tokens: string[]; last1: string; last2: string; tail: string }>
+  > = { house: [], senate: [] };
+  for (const s of roster.seats) {
+    if (s.vacant || !s.electedMemberName) continue;
+    const tokens = cleanAuthorTokens(s.electedMemberName);
+    const first = tokens[0] ?? '';
+    const last1 = tokens[tokens.length - 1] ?? '';
+    const last2 = tokens.length >= 3 ? `${tokens[tokens.length - 2]} ${last1}` : '';
+    const tail = tokens.slice(1).join(' ');
+    rosterCandidatesByChamber[s.chamber].push({ seatId: s.seatId, first, tokens, last1, last2, tail });
+  }
+
+  // First pass: detect seats that file using an explicit compound/first-name variant (e.g. "Garcia Hernandez, Cassandra")
+  const explicitDisambiguatedSeatIds = new Set<string>();
+  const resolvePrefileAuthor = (chamber: 'house' | 'senate', rawAuthor: string, allowImplicitResidual: boolean): string | null => {
+    const candidates = rosterCandidatesByChamber[chamber];
+    const hasComma = rawAuthor.includes(',');
+    const [lastRaw, firstRaw] = hasComma ? rawAuthor.split(',', 2) : [rawAuthor, ''];
+    const lastTokens = cleanAuthorTokens(lastRaw);
+    const firstTokens = cleanAuthorTokens(firstRaw);
+    const lastPhrase = lastTokens.join(' ');
+    const firstHint = firstTokens[0] ?? '';
+    if (!lastPhrase || lastPhrase === 'et al') return null;
+
+    const exact = candidates.filter((c) => {
+      const surnameMatch =
+        wildcardPhraseMatches(lastPhrase, c.tail) ||
+        wildcardPhraseMatches(lastPhrase, c.last2) ||
+        wildcardPhraseMatches(lastPhrase, c.last1);
+      if (surnameMatch) {
+        if (firstHint) return c.first.startsWith(firstHint) || firstHint.startsWith(c.first) || c.tokens.includes(firstHint);
+        return true;
+      }
+      if (firstHint && lastTokens.length >= 2 && wildcardPhraseMatches(lastTokens[lastTokens.length - 1], c.last1)) {
+        return c.first.startsWith(firstHint) || firstHint.startsWith(c.first);
+      }
+      return false;
+    });
+
+    if (exact.length === 1) return exact[0].seatId;
+    if (exact.length > 1) {
+      const strictTail = exact.filter((c) => wildcardPhraseMatches(lastPhrase, c.tail));
+      if (strictTail.length === 1) return strictTail[0].seatId;
+      if (firstHint) {
+        const byFirst = exact.filter((c) => c.first.startsWith(firstHint) || firstHint.startsWith(c.first));
+        if (byFirst.length === 1) return byFirst[0].seatId;
+      }
+      if (allowImplicitResidual && !firstHint) {
+        const residual = exact.filter((c) => !explicitDisambiguatedSeatIds.has(c.seatId));
+        if (residual.length === 1) return residual[0].seatId;
+      }
+    }
+
+    const authorLast1 = lastTokens[lastTokens.length - 1];
+    const byLast1 = candidates.filter((c) => wildcardPhraseMatches(authorLast1, c.last1));
+    if (byLast1.length === 1) return byLast1[0].seatId;
+    return null;
+  };
+
   for (const bill of prefilesDoc.bills) {
     for (const rawAuthor of bill.authors) {
-      const sur = extractSurname(rawAuthor);
-      if (!sur) continue;
-      const key = `${bill.chamber}:${sur}`;
-      const list = prefilesBySurnameChamber.get(key) ?? [];
-      list.push(bill);
-      prefilesBySurnameChamber.set(key, list);
+      if (rawAuthor.includes(',')) {
+        const sid = resolvePrefileAuthor(bill.chamber, rawAuthor, false);
+        if (sid) explicitDisambiguatedSeatIds.add(sid);
+      }
+    }
+  }
+  for (const bill of prefilesDoc.bills) {
+    for (const rawAuthor of bill.authors) {
+      const sid = resolvePrefileAuthor(bill.chamber, rawAuthor, true);
+      if (!sid) continue;
+      const list = prefilesBySeatId.get(sid) ?? [];
+      if (!list.includes(bill)) list.push(bill);
+      prefilesBySeatId.set(sid, list);
     }
   }
 
@@ -749,7 +860,7 @@ function getIndexes(): TexasStage1Indexes {
     scorecardTotalCount: scorecards.entries.length,
     prefiles: prefilesDoc.bills,
     gamblingPrefiles: prefilesDoc.gamblingBills,
-    prefilesBySurnameChamber,
+    prefilesBySeatId,
     gamblingVotes: gamblingVotesDoc.votes,
     gamblingAnalyses: gamblingAnalysesDoc.documents,
     gamblingWitnessHearings: gamblingWitnessDoc.hearings,
@@ -1290,7 +1401,7 @@ export function readVerifiedTexasMemberEvidence(
         stance: null,
         sourceUrl: pr.url,
         sourceSha256: null,
-        usableAfter: toIsoDateFloor(pr.date ?? '2025-06-01'),
+        usableAfter: toIsoDateFloor(pr.date ?? '2025-06-01', officialWebsite.fetchedAtUtc) ?? toIsoDateFloor(officialWebsite.fetchedAtUtc),
         gamblingRelated: GAMBLING_TEXT.test(pr.title),
       });
     }
@@ -1361,7 +1472,7 @@ export function readVerifiedTexasMemberEvidence(
         stance: null,
         sourceUrl: cite.url.split(',')[0].trim(),
         sourceSha256: null,
-        usableAfter: toIsoDateFloor(cite.date ?? '2026-11-01'),
+        usableAfter: toIsoDateFloor(cite.date ?? '2026-11-01', '2026-12-25T00:00:00Z') ?? toIsoDateFloor('2026-11-01'),
         gamblingRelated: GAMBLING_TEXT.test(cite.title),
       });
     }
@@ -1385,7 +1496,7 @@ export function readVerifiedTexasMemberEvidence(
             stance: null,
             sourceUrl: item.url,
             sourceSha256: hm.mediaSha256 ?? hm.newslettersSha256 ?? null,
-            usableAfter: toIsoDateFloor(item.date ?? '2025-06-01'),
+            usableAfter: toIsoDateFloor(item.date ?? '2025-06-01', '2026-12-25T00:00:00Z') ?? toIsoDateFloor('2025-06-01'),
             gamblingRelated: GAMBLING_TEXT.test(item.title),
           });
         }
@@ -1393,42 +1504,26 @@ export function readVerifiedTexasMemberEvidence(
     }
   }
 
-  // 8. 90R Prefiled Bills authored by this member
-  const memberSurname = extractSurname(target.name);
-  const prefiles90R: RawPrefileBill[] = [];
-  if (!target.vacant && target.chamber && memberSurname) {
-    const candidates = idx.prefilesBySurnameChamber.get(`${target.chamber}:${memberSurname}`) ?? [];
-    for (const bill of candidates) {
-      // Disambiguate common surnames using first initial if bill author includes one (e.g. "Bell, Cecil" vs "Bell, Keith")
-      const memberFirst = normalizePersonName(target.name).split(' ')[0] ?? '';
-      const matched = bill.authors.some((a) => {
-        if (extractSurname(a) !== memberSurname) return false;
-        if (a.includes(',')) {
-          const afterComma = a.split(',')[1]?.trim().toLowerCase() ?? '';
-          if (afterComma && memberFirst && !afterComma.startsWith(memberFirst[0])) return false;
-        }
-        return true;
-      });
-      if (!matched) continue;
-      prefiles90R.push(bill);
-      pushIfAvailable({
-        key: `tx:90r-prefile:${bill.billIdentifier}:${seatId ?? lrlId}`,
-        family: 'authorship',
-        origin: 'stage1_corpus',
-        seatId,
-        lrlId,
-        billIdentifier: bill.billIdentifier,
-        sessionSlug: '90r',
-        label: `90R Prefiled ${bill.displayIdentifier} · ${bill.caption.slice(0, 140)}`,
-        excerpt: `Filed ${bill.filedDate ?? '2026-11'} · Authors: ${bill.authors.join('; ')}${bill.gamblingTopics.length ? ` · Gambling topics: ${bill.gamblingTopics.join(', ')}` : ''}`,
-        choice: null,
-        stance: null,
-        sourceUrl: bill.sourceUrl,
-        sourceSha256: null,
-        usableAfter: toIsoDateFloor(bill.filedDate ?? '2026-11-09'),
-        gamblingRelated: bill.gamblingRelated,
-      });
-    }
+  // 8. 90R Prefiled Bills authored by this member (exact compound-surname & Latin-1 wildcard resolved per 90R seat)
+  const prefiles90R: RawPrefileBill[] = !target.vacant && seatId ? [...(idx.prefilesBySeatId.get(seatId) ?? [])] : [];
+  for (const bill of prefiles90R) {
+    pushIfAvailable({
+      key: `tx:90r-prefile:${bill.billIdentifier}:${seatId ?? lrlId}`,
+      family: 'authorship',
+      origin: 'stage1_corpus',
+      seatId,
+      lrlId,
+      billIdentifier: bill.billIdentifier,
+      sessionSlug: '90r',
+      label: `90R Prefiled ${bill.displayIdentifier} · ${bill.caption.slice(0, 140)}`,
+      excerpt: `Filed ${bill.filedDate ?? '2026-11'} · Authors: ${bill.authors.join('; ')}${bill.gamblingTopics.length ? ` · Gambling topics: ${bill.gamblingTopics.join(', ')}` : ''}`,
+      choice: null,
+      stance: null,
+      sourceUrl: bill.sourceUrl,
+      sourceSha256: null,
+      usableAfter: toIsoDateFloor(bill.filedDate ?? '2026-11-09'),
+      gamblingRelated: bill.gamblingRelated,
+    });
   }
 
   // 9. Verified 87R-89R Gambling Floor Roll-Call Votes (matched via official crosswalk printed names)
@@ -2104,6 +2199,7 @@ export interface TexasMemberFloorVoteRow {
   questionKind: string;
   isPassage: boolean;
   passed: boolean | null;
+  dissentOnlyPrinted: boolean;
   motionText: string;
   choice: 'yea' | 'nay' | 'other';
   tally: string;
@@ -2119,6 +2215,7 @@ export interface TexasMemberFloorVoteSessionSummary {
   nayVotes: number;
   otherVotes: number;
   passageVotes: number;
+  dissentOnlyVotes: number;
 }
 
 function collectMemberFloorVotes(
@@ -2166,6 +2263,7 @@ function collectMemberFloorVotes(
       questionKind: v.questionKind,
       isPassage: Boolean(v.isPassage),
       passed: v.passed ?? null,
+      dissentOnlyPrinted: Boolean(v.dissentOnlyPrinted),
       motionText: v.motionText,
       choice,
       tally: `${v.printedYeas}–${v.printedNays}`,
@@ -2206,6 +2304,7 @@ export function readVerifiedTexasMemberFloorVotes(
         nayVotes: 0,
         otherVotes: 0,
         passageVotes: 0,
+        dissentOnlyVotes: 0,
       };
       bySessionMap.set(r.session, cur);
     }
@@ -2214,6 +2313,7 @@ export function readVerifiedTexasMemberFloorVotes(
     else if (r.choice === 'nay') cur.nayVotes += 1;
     else cur.otherVotes += 1;
     if (r.isPassage) cur.passageVotes += 1;
+    if (r.dissentOnlyPrinted) cur.dissentOnlyVotes += 1;
   }
   const sessions = [...bySessionMap.values()].sort((a, b) => b.session.localeCompare(a.session));
 
@@ -2385,6 +2485,7 @@ export interface TexasLegislatorComparisonResult {
   left: VerifiedTexasMemberDossier;
   right: VerifiedTexasMemberDossier;
   sharedBinaryRolls: number;
+  dissentOnlyRollsExcluded: number;
   agreements: number;
   disagreements: number;
   agreementRate: number | null;
@@ -2426,6 +2527,7 @@ export function compareTexasLegislators(
   }
 
   let sharedBinaryRolls = 0;
+  let dissentOnlyRollsExcluded = 0;
   let agreements = 0;
   let disagreements = 0;
   let sharedGamblingBinaryRolls = 0;
@@ -2437,9 +2539,13 @@ export function compareTexasLegislators(
 
   for (const lv of leftVotes) {
     if (sessionFilter && lv.session.toUpperCase() !== sessionFilter) continue;
+    if (lv.dissentOnlyPrinted) {
+      dissentOnlyRollsExcluded += 1;
+      continue;
+    }
     if (lv.choice !== 'yea' && lv.choice !== 'nay') continue;
     const rv = rightByEvent.get(lv.eventKey);
-    if (!rv || (rv.choice !== 'yea' && rv.choice !== 'nay')) continue;
+    if (!rv || rv.dissentOnlyPrinted || (rv.choice !== 'yea' && rv.choice !== 'nay')) continue;
 
     sharedBinaryRolls += 1;
     const isGambling = gamblingEventKeys.has(lv.eventKey) || GAMBLING_TEXT.test(`${lv.billIdentifier ?? ''} ${lv.motionText}`);
@@ -2471,6 +2577,7 @@ export function compareTexasLegislators(
     left,
     right,
     sharedBinaryRolls,
+    dissentOnlyRollsExcluded,
     agreements,
     disagreements,
     agreementRate: sharedBinaryRolls > 0 ? agreements / sharedBinaryRolls : null,
@@ -2481,6 +2588,57 @@ export function compareTexasLegislators(
   };
 }
 
+interface Raw90RBillText {
+  billId?: string;
+  billIdentifier?: string;
+  stageCode?: string;
+  url: string;
+  rawSha256: string;
+  wordCount: number;
+  text: string;
+}
+
+interface RawRecoveredBillHistory {
+  session: string;
+  bill: string;
+  caption?: string;
+  committees?: string[];
+  subjects?: string[];
+  actionCount: number;
+  actions?: Array<{ date?: string; action?: string; description?: string }>;
+  sourceUrl: string;
+  sourceSha256: string;
+}
+
+let cached90RBillTextById: Map<string, Raw90RBillText> | null = null;
+function get90RBillTextById(): Map<string, Raw90RBillText> {
+  if (cached90RBillTextById) return cached90RBillTextById;
+  const doc = readTexasJson<{ bills: Raw90RBillText[] }>('90r-bill-texts-20261225.json.gz');
+  const map = new Map<string, Raw90RBillText>();
+  for (const b of doc.bills) {
+    const key = normalizeTexasBillIdentifier(b.billIdentifier ?? b.billId);
+    if (key) map.set(key, b);
+  }
+  cached90RBillTextById = map;
+  return map;
+}
+
+let cachedRecoveredHistoriesByKey: Map<string, RawRecoveredBillHistory[]> | null = null;
+function getRecoveredHistoriesByBill(): Map<string, RawRecoveredBillHistory[]> {
+  if (cachedRecoveredHistoriesByKey) return cachedRecoveredHistoriesByKey;
+  const doc = readTexasJson<{ bills: RawRecoveredBillHistory[] }>('bill-histories-recovery-20261225.json.gz');
+  const map = new Map<string, RawRecoveredBillHistory[]>();
+  for (const b of doc.bills) {
+    const key = normalizeTexasBillIdentifier(b.bill);
+    if (!key) continue;
+    const list = map.get(key) ?? [];
+    list.push(b);
+    map.set(key, list);
+  }
+  cachedRecoveredHistoriesByKey = map;
+  return map;
+}
+
 export function readVerifiedTexasBillDetail(billIdentifier: string, session?: string) {
   const base = readVerifiedTexasBillReceipts(billIdentifier, session);
   const normBill = base.billIdentifier;
@@ -2488,6 +2646,21 @@ export function readVerifiedTexasBillDetail(billIdentifier: string, session?: st
   if (!normBill) {
     return {
       ...base,
+      prefile90RText: null as {
+        stageCode: string | null;
+        wordCount: number;
+        excerpt: string;
+        sourceUrl: string;
+        sourceSha256: string;
+      } | null,
+      recoveredHistories: [] as Array<{
+        session: string;
+        actionCount: number;
+        committees: string[];
+        subjects: string[];
+        sourceUrl: string;
+        sourceSha256: string;
+      }>,
       floorRollCalls: [] as Array<{
         eventKey: string;
         session: string;
@@ -2496,6 +2669,7 @@ export function readVerifiedTexasBillDetail(billIdentifier: string, session?: st
         motionText: string;
         tally: string;
         passed: boolean | null;
+        dissentOnlyPrinted: boolean;
         sourceUrl: string;
       }>,
       committeeRollCalls: [] as Array<{
@@ -2509,6 +2683,28 @@ export function readVerifiedTexasBillDetail(billIdentifier: string, session?: st
       }>,
     };
   }
+
+  const rawText = !normSession || normSession === '90R' ? get90RBillTextById().get(normBill) ?? null : null;
+  const prefile90RText = rawText
+    ? {
+        stageCode: rawText.stageCode ?? null,
+        wordCount: rawText.wordCount,
+        excerpt: rawText.text.slice(0, 1200),
+        sourceUrl: rawText.url,
+        sourceSha256: rawText.rawSha256,
+      }
+    : null;
+
+  const recoveredHistories = (getRecoveredHistoriesByBill().get(normBill) ?? [])
+    .filter((h) => !normSession || h.session.toUpperCase() === normSession)
+    .map((h) => ({
+      session: h.session,
+      actionCount: h.actionCount,
+      committees: h.committees ?? [],
+      subjects: h.subjects ?? [],
+      sourceUrl: h.sourceUrl,
+      sourceSha256: h.sourceSha256,
+    }));
 
   const floorRollCalls = getAllTexasFloorVotes()
     .filter(
@@ -2525,6 +2721,7 @@ export function readVerifiedTexasBillDetail(billIdentifier: string, session?: st
       motionText: v.motionText,
       tally: `${v.printedYeas}–${v.printedNays}`,
       passed: v.passed ?? null,
+      dissentOnlyPrinted: Boolean(v.dissentOnlyPrinted),
       sourceUrl: v.sourceUrl,
     }));
 
@@ -2560,6 +2757,8 @@ export function readVerifiedTexasBillDetail(billIdentifier: string, session?: st
 
   return {
     ...base,
+    prefile90RText,
+    recoveredHistories,
     floorRollCalls,
     committeeRollCalls,
   };
