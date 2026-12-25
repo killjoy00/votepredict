@@ -118,6 +118,18 @@ export interface UnifiedMinnesotaEvidenceSummary {
   recentRecords: UnifiedMinnesotaEvidenceRecord[];
 }
 
+export interface UnifiedForecastEvidenceItem {
+  key: string;
+  family: UnifiedMinnesotaEvidenceFamily;
+  origin: 'canonical_db' | 'verified_receipt';
+  billIdentifier: string | null;
+  choice: 'yea' | 'nay' | 'other' | null;
+  stance: string | null;
+  usableAfter: string | null;
+  gamblingRelated: boolean;
+  sourceSha256: string | null;
+}
+
 export interface UnifiedEvidenceCoverageDigest {
   contractVersion: typeof UNIFIED_MN_EVIDENCE_CONTRACT_VERSION;
   total: number;
@@ -127,6 +139,7 @@ export interface UnifiedEvidenceCoverageDigest {
   latestUsableAfter: string | null;
   coverageDigestSha256: string;
   topRecordKeys: string[];
+  items: UnifiedForecastEvidenceItem[];
 }
 
 type Queryable = Pick<Pool, 'query'> | Pick<PoolClient, 'query'>;
@@ -1151,7 +1164,22 @@ export function summarizeUnifiedMinnesotaEvidence(
   };
 }
 
+function toForecastEvidenceItem(record: UnifiedMinnesotaEvidenceRecord): UnifiedForecastEvidenceItem {
+  return {
+    key: record.key,
+    family: record.family,
+    origin: record.origin,
+    billIdentifier: record.billIdentifier,
+    choice: record.choice,
+    stance: record.stance,
+    usableAfter: record.usableAfter,
+    gamblingRelated: record.gamblingRelated,
+    sourceSha256: record.sourceSha256,
+  };
+}
+
 export function toCoverageDigest(summary: UnifiedMinnesotaEvidenceSummary): UnifiedEvidenceCoverageDigest {
+  const top = summary.recentRecords.slice(0, 25);
   return {
     contractVersion: summary.contractVersion,
     total: summary.total,
@@ -1160,7 +1188,123 @@ export function toCoverageDigest(summary: UnifiedMinnesotaEvidenceSummary): Unif
     countsByFamily: summary.countsByFamily,
     latestUsableAfter: summary.latestUsableAfter,
     coverageDigestSha256: summary.coverageDigestSha256,
-    topRecordKeys: summary.recentRecords.slice(0, 20).map((r) => r.key),
+    topRecordKeys: top.slice(0, 20).map((r) => r.key),
+    items: top.map(toForecastEvidenceItem),
+  };
+}
+
+export interface UnifiedEvidenceFilterOptions {
+  family?: string;
+  origin?: string;
+  gamblingOnly?: boolean;
+  query?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface FilteredUnifiedMinnesotaEvidence {
+  family: UnifiedMinnesotaEvidenceFamily | 'all';
+  origin: 'canonical_db' | 'verified_receipt' | 'all';
+  gamblingOnly: boolean;
+  query: string;
+  total: number;
+  page: number;
+  pageCount: number;
+  offset: number;
+  rows: UnifiedMinnesotaEvidenceRecord[];
+}
+
+/**
+ * Pure, fail-closed filter and paginator for the Stage 2 Unified Evidence
+ * explorer UI (used by Legislator Evidence Library and Preseason profiles).
+ */
+export function filterUnifiedMinnesotaEvidence(
+  records: readonly UnifiedMinnesotaEvidenceRecord[],
+  options: UnifiedEvidenceFilterOptions = {},
+): FilteredUnifiedMinnesotaEvidence {
+  const allowedFamilies = new Set<string>(UNIFIED_MN_EVIDENCE_FAMILIES);
+  const family: UnifiedMinnesotaEvidenceFamily | 'all' =
+    options.family && allowedFamilies.has(options.family)
+      ? (options.family as UnifiedMinnesotaEvidenceFamily)
+      : 'all';
+  const origin: 'canonical_db' | 'verified_receipt' | 'all' =
+    options.origin === 'canonical_db' || options.origin === 'verified_receipt'
+      ? options.origin
+      : 'all';
+  const gamblingOnly = Boolean(options.gamblingOnly);
+  const query = (options.query ?? '').trim().slice(0, 120);
+  const qLower = query.toLowerCase();
+
+  const filtered = records.filter((r) => {
+    if (family !== 'all' && r.family !== family) return false;
+    if (origin !== 'all' && r.origin !== origin) return false;
+    if (gamblingOnly && !r.gamblingRelated) return false;
+    if (qLower) {
+      const haystack = `${r.label} ${r.excerpt ?? ''} ${r.billIdentifier ?? ''} ${r.sessionSlug ?? ''} ${r.family}`.toLowerCase();
+      if (!haystack.includes(qLower)) return false;
+    }
+    return true;
+  });
+
+  const pageSize = Math.min(100, Math.max(1, Math.trunc(options.pageSize ?? 20)));
+  const total = filtered.length;
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const rawPage = Number.isFinite(options.page) ? Math.trunc(options.page as number) : 1;
+  const page = Math.min(pageCount, Math.max(1, rawPage));
+  const offset = (page - 1) * pageSize;
+
+  return {
+    family,
+    origin,
+    gamblingOnly,
+    query,
+    total,
+    page,
+    pageCount,
+    offset,
+    rows: filtered.slice(offset, offset + pageSize),
+  };
+}
+
+function normalizeMinnesotaBillIdentifier(value: string): string {
+  return value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+/**
+ * Bill-level Stage 2 lookup across all verified Minnesota receipt sets
+ * (rolls, committee votes, authorships, and hearing statements).
+ */
+export function readVerifiedMinnesotaBillReceipts(billIdentifier: string) {
+  const target = normalizeMinnesotaBillIdentifier(billIdentifier);
+  if (!target) {
+    return {
+      billIdentifier: '',
+      rolls: [] as ReturnType<typeof readVerifiedMinnesotaGamblingReceipts>['rolls'],
+      authoredSessions: [] as string[],
+      hearingStatementCount: 0,
+    };
+  }
+  const gambling = readVerifiedMinnesotaGamblingReceipts({ limit: 500 });
+  const rolls = gambling.rolls.filter((r) => normalizeMinnesotaBillIdentifier(r.bill) === target);
+  const authoredSessions = [...new Set([
+    ...AUTHORSHIP_RECEIPT_SETS
+      .filter((b) => normalizeMinnesotaBillIdentifier(b.identifier) === target)
+      .map((b) => b.session),
+    ...authorshipOriginals.events
+      .filter((e) => normalizeMinnesotaBillIdentifier(e.bill) === target)
+      .map(() => authorshipOriginals.session),
+    ...senateSportsBettingAuthorships.actions
+      .filter((a) => normalizeMinnesotaBillIdentifier(a.identifier) === target)
+      .map((a) => a.session),
+  ])].sort();
+  const hearingStatementCount =
+    normalizeMinnesotaBillIdentifier(sf757HearingStatement.bill) === target ? 1 : 0;
+
+  return {
+    billIdentifier: target,
+    rolls,
+    authoredSessions,
+    hearingStatementCount,
   };
 }
 
@@ -1378,7 +1522,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
   for (const row of identityRes.rows) {
     const lrlId = extractLrlId(row.external_key);
     const receipts = lrlId ? readVerifiedMinnesotaReceiptBridge(lrlId, { asOf }) : [];
-    const receiptSummary = summarizeUnifiedMinnesotaEvidence(receipts, 20);
+    const receiptSummary = summarizeUnifiedMinnesotaEvidence(receipts, 25);
     const dbCounts = dbByMember.get(row.membership_id);
     const dbEvidence = dbCounts?.evidence_count ?? 0;
     const dbVotes = dbCounts?.vote_count ?? 0;
@@ -1399,6 +1543,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
       .update(`${row.membership_id}|${canonicalDbCount}|${JSON.stringify(countsByFamily)}|${receiptSummary.coverageDigestSha256}`)
       .digest('hex');
 
+    const topItems = receiptSummary.recentRecords.slice(0, 25);
     result.set(row.membership_id, {
       contractVersion: UNIFIED_MN_EVIDENCE_CONTRACT_VERSION,
       total,
@@ -1407,7 +1552,8 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
       countsByFamily,
       latestUsableAfter: receiptSummary.latestUsableAfter,
       coverageDigestSha256: digest,
-      topRecordKeys: receiptSummary.recentRecords.slice(0, 20).map((r) => r.key),
+      topRecordKeys: topItems.slice(0, 20).map((r) => r.key),
+      items: topItems.map(toForecastEvidenceItem),
     });
   }
 

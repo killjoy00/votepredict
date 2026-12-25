@@ -21,6 +21,7 @@ import MinnesotaVoteBrowser from '../minnesota-vote-browser';
 import MinnesotaPairedBrowser from '../minnesota-paired-browser';
 import {isMinnesotaPairedMember,readMinnesotaPairedVotes,withoutPairedLegacy} from '@/legislators/preseason-minnesota-paired-reader';
 import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay,sampledEmptyMessage,hasDisputedTally} from '@/legislators/preseason-minnesota-display';
+import {readVerifiedMinnesotaReceiptBridge,summarizeUnifiedMinnesotaEvidence} from '@/evidence/minnesota-unified-evidence';
 
 export const dynamic='force-dynamic';
 const money=(v:number|undefined)=>v===undefined?'Not verified':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v/100);
@@ -95,6 +96,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   }
   const educationSource=archive?.policies.find(p=>p.sourceKind==='published_candidate_questionnaire'&&educationOriginalHref(member.lrlId,p.source))?.source;
   const educationHref=educationSource?educationOriginalHref(member.lrlId,educationSource):undefined;
+  const unifiedReceipts=summarizeUnifiedMinnesotaEvidence(readVerifiedMinnesotaReceiptBridge(member.lrlId),20);
   return (
     <main className={styles.shell}>
       <nav className={preview.nav} aria-label="Workspace navigation">
@@ -115,6 +117,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         <a href="#gambling-research"><span>Gambling research</span><strong>13 topics</strong><small>Historical evidence →</small></a>
         <a href="#policy"><span>Policy positions</span><strong>{archive?archive.policies.length:'Unavailable'}</strong><small>Candidate statements →</small></a>
         <a href="#finance"><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
+        {unifiedReceipts.total>0?<a href="#unified-stage2"><span>Unified Stage 2 receipts</span><strong>{unifiedReceipts.total}</strong><small>Verified cross-module records →</small></a>:null}
         {pairedMember?<a href="#paired-votes"><span>Paired historical votes</span><strong>{paired?paired.votes.length:'Unavailable'}</strong><small>Reviewed historical questions →</small></a>:null}
         <a href="#prior-votes"><span>{originalSampleCount>(history?.votes.length??0)?'Additional sampled votes':'Prior votes'}</span><strong>{history?history.votes.length:'Unavailable'}</strong><small>Sampled voting records →</small></a>
         {isIncoming(member)?<a href="#government-originals"><span>Recovered originals</span><strong>{recovered?recovered.houseDocuments+recovered.documents.length:'Unavailable'}</strong><small>Retained source documents →</small></a>:null}
@@ -249,6 +252,24 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
             </>}
             {member.lrlId==='15701'?<OlsonReviewedDecisions result={expandedOlson} noteClassName={preview.note}
               renderDecisions={records=><OlsonDecisionBrowser records={records} originalMemberId={member.lrlId}/>}/>:null}
+          </section>:null}
+          {unifiedReceipts.total>0?<section id="unified-stage2" className={preview.panel}>
+            <span className={styles.kicker}>Unified Stage 2 contract ({unifiedReceipts.contractVersion})</span>
+            <h2>Verified Stage 2 evidence receipts</h2>
+            <p className={preview.note}>Verified receipts bridged across all 28 Minnesota input modules for LRL {member.lrlId}. Reference evidence shared with forecast shadow coverage; does not alter serving probabilities.</p>
+            <div className={preview.metrics}>
+              <div><span>Total verified receipts</span><strong>{unifiedReceipts.total}</strong><small>Deduplicated across sources</small></div>
+              <div><span>Floor &amp; committee rolls</span><strong>{unifiedReceipts.countsByFamily.floor_vote+unifiedReceipts.countsByFamily.committee_vote}</strong><small>Official verified rolls</small></div>
+              <div><span>Authorship, statements &amp; web</span><strong>{unifiedReceipts.countsByFamily.authorship+unifiedReceipts.countsByFamily.statement+unifiedReceipts.countsByFamily.website}</strong><small>Direct &amp; archived records</small></div>
+              <div><span>Finance, questionnaires &amp; local</span><strong>{unifiedReceipts.countsByFamily.campaign_finance+unifiedReceipts.countsByFamily.questionnaire_scorecard+unifiedReceipts.countsByFamily.municipal}</strong><small>CFB, questionnaires &amp; municipal</small></div>
+            </div>
+            {unifiedReceipts.recentRecords.map(item=>(
+              <details className={preview.record} key={item.key}>
+                <summary><strong>{item.label}</strong> · {label(item.family)}{item.choice?' · '+item.choice.toUpperCase():''}</summary>
+                {item.excerpt?<p>{item.excerpt}</p>:null}
+                <p className={preview.note}>Usable after: {item.usableAfter?item.usableAfter.slice(0,10):'Not recorded'}{item.sourceUrl?<> · <a href={item.sourceUrl} target="_blank" rel="noreferrer">Verified source ↗</a></>:null}</p>
+              </details>
+            ))}
           </section>:null}
     </main>
   );

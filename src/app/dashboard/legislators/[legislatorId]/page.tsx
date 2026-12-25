@@ -610,6 +610,11 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                     ))}
                 </div>
               ) : null}
+              <p className={styles.note}>
+                <Link href={`/dashboard/legislators/${legislatorId}/evidence#unified-stage2`}>
+                  Open full unified Stage 2 evidence explorer →
+                </Link>
+              </p>
             </section>
           ) : null}
 
