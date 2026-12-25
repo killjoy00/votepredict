@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import type { PoolClient } from 'pg';
 import publicEvidence from '../../../research/texas-public-source-evidence-20261216.json';
 import { getTexasRegularSession, TEXAS_CHAMBER_SEATS, TEXAS_JURISDICTION_SLUG, type TexasRegularSessionCode } from './sessions';
@@ -508,3 +510,211 @@ export function buildPublicTexasProfileBundle(): TexasProfileFinanceBundle {
     priorOffices,
   };
 }
+
+/**
+ * Builds a validated Stage 2 DB admission bundle from the full verified
+ * `data/texas/*` Stage 1 corpus (`90r-elected-roster-20261225.json`,
+ * `identity-crosswalk-20261225.json`, and `tec-campaign-finance-2021-2026-20261225.json`),
+ * preserving explicit unresolved holds for incoming 90R freshmen awaiting
+ * opening-day LRL member IDs and the two vacant Senate seats (`TX-S-14`, `TX-S-16`).
+ */
+export function buildStage1TexasProfileFinanceBundle(): {
+  bundle: TexasProfileFinanceBundle;
+  unresolvedFreshmenPendingLrlId: Array<{ seatId: string; name: string; party: string | null; chamber: string; district: number }>;
+  vacantSeats: string[];
+} {
+  const txDir = path.resolve(process.cwd(), 'data', 'texas');
+  const roster = JSON.parse(readFileSync(path.join(txDir, '90r-elected-roster-20261225.json'), 'utf8')) as {
+    collectedAtUtc?: string;
+    sources: Array<{ url: string; sha256: string }>;
+    seats: Array<{
+      seatId: string;
+      chamber: 'house' | 'senate';
+      district: number;
+      electedMemberName: string | null;
+      party: string | null;
+      status: string;
+      vacant: boolean;
+      lrlMemberId: number | null;
+    }>;
+  };
+  const crosswalk = JSON.parse(readFileSync(path.join(txDir, 'identity-crosswalk-20261225.json'), 'utf8')) as {
+    members: Array<{
+      lrlMemberId: number;
+      fullName: string;
+      party: string | null;
+      latestChamber: string | null;
+      latestDistrict: number | null;
+      sessionsServed: string[];
+      sessionSeats?: Record<string, { chamber?: string; district?: number }>;
+      lrlProfileUrl: string | null;
+    }>;
+  };
+  const tecFin = JSON.parse(readFileSync(path.join(txDir, 'tec-campaign-finance-2021-2026-20261225.json'), 'utf8')) as {
+    collectedAtUtc?: string;
+    source: { url: string; archiveSha256: string };
+    members: Array<{
+      lrlMemberId: number | null;
+      is90RMember: boolean;
+      tecFilers: Array<{ filerIdent: string; filerTypeCd: string }>;
+      totals2021To2026: {
+        raised: number;
+        spent: number;
+        reports: number;
+        itemizedContribCount: number;
+        latestLoanBalance?: number | null;
+        latestPeriodEnd?: string | null;
+      };
+    }>;
+  };
+
+  const crosswalkByLrl = new Map(crosswalk.members.map((m) => [m.lrlMemberId, m]));
+  const rosterSha = roster.sources[0]?.sha256 ?? createHash('sha256').update(JSON.stringify(roster.seats)).digest('hex');
+  const fetchedAt = roster.collectedAtUtc ?? '2026-12-25T00:00:00Z';
+
+  const profiles: TexasLegislatorProfileInput[] = [];
+  const historicalTerms: TexasHistoricalTermInput[] = [];
+  const unresolvedFreshmenPendingLrlId: Array<{ seatId: string; name: string; party: string | null; chamber: string; district: number }> = [];
+  const vacantSeats: string[] = [];
+  const admittedLrlIds = new Set<number>();
+
+  for (const seat of roster.seats) {
+    if (seat.vacant) {
+      vacantSeats.push(seat.seatId);
+      continue;
+    }
+    if (!seat.lrlMemberId) {
+      unresolvedFreshmenPendingLrlId.push({
+        seatId: seat.seatId,
+        name: seat.electedMemberName ?? seat.seatId,
+        party: seat.party,
+        chamber: seat.chamber,
+        district: seat.district,
+      });
+      continue;
+    }
+    const cw = crosswalkByLrl.get(seat.lrlMemberId);
+    const officialUrl =
+      cw?.lrlProfileUrl && /^https?:\/\//.test(cw.lrlProfileUrl)
+        ? cw.lrlProfileUrl
+        : `https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=${seat.lrlMemberId}`;
+    const partyNorm = seat.party === 'R' ? 'REP' : seat.party === 'D' ? 'DEM' : (seat.party ?? 'UNVERIFIED');
+    profiles.push({
+      lrlId: seat.lrlMemberId,
+      name: seat.electedMemberName ?? cw?.fullName ?? `tx-lrl:${seat.lrlMemberId}`,
+      party: partyNorm,
+      chamber: seat.chamber,
+      district: seat.district,
+      session: '90R',
+      status: seat.status,
+      qualificationHold: null,
+      officialUrl,
+      sourceSha256: rosterSha,
+      sourceFetchedAt: fetchedAt,
+    });
+    admittedLrlIds.add(seat.lrlMemberId);
+  }
+
+  for (const m of crosswalk.members) {
+    const partyNorm = m.party === 'R' ? 'REP' : m.party === 'D' ? 'DEM' : (m.party ?? 'UNVERIFIED');
+    const officialUrl =
+      m.lrlProfileUrl && /^https?:\/\//.test(m.lrlProfileUrl)
+        ? m.lrlProfileUrl
+        : `https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=${m.lrlMemberId}`;
+    const validSessions = (m.sessionsServed ?? []).filter((s): s is TexasRegularSessionCode =>
+      ['87R', '88R', '89R'].includes(s),
+    );
+    if (!admittedLrlIds.has(m.lrlMemberId)) {
+      const latestSession = validSessions[validSessions.length - 1];
+      const chamber = m.latestChamber === 'senate' ? 'senate' : m.latestChamber === 'house' ? 'house' : null;
+      const district = m.latestDistrict;
+      if (latestSession && chamber && typeof district === 'number' && district >= 1 && district <= TEXAS_CHAMBER_SEATS[chamber]) {
+        profiles.push({
+          lrlId: m.lrlMemberId,
+          name: m.fullName,
+          party: partyNorm,
+          chamber,
+          district,
+          session: latestSession,
+          status: 'historical_verified',
+          qualificationHold: null,
+          officialUrl,
+          sourceSha256: rosterSha,
+          sourceFetchedAt: fetchedAt,
+        });
+        admittedLrlIds.add(m.lrlMemberId);
+      }
+    }
+    for (const sCode of validSessions) {
+      const seatInfo = m.sessionSeats?.[sCode];
+      const chamber =
+        seatInfo?.chamber === 'senate'
+          ? 'senate'
+          : seatInfo?.chamber === 'house'
+            ? 'house'
+            : m.latestChamber === 'senate'
+              ? 'senate'
+              : m.latestChamber === 'house'
+                ? 'house'
+                : null;
+      const district = seatInfo?.district ?? m.latestDistrict;
+      if (chamber && typeof district === 'number' && district >= 1 && district <= TEXAS_CHAMBER_SEATS[chamber]) {
+        historicalTerms.push({
+          lrlId: m.lrlMemberId,
+          session: sCode,
+          chamber,
+          district,
+          party: partyNorm,
+          officialUrl,
+        });
+      }
+    }
+  }
+
+  const tecFinance: TexasTecFinanceSummaryInput[] = [];
+  const seenFilerPairs = new Set<string>();
+  const tecFetchedAt = tecFin.collectedAtUtc ?? fetchedAt;
+  for (const fm of tecFin.members) {
+    if (!fm.lrlMemberId || !admittedLrlIds.has(fm.lrlMemberId)) continue;
+    const totals = fm.totals2021To2026;
+    for (const filer of fm.tecFilers) {
+      if (!FILER_ID_RE.test(filer.filerIdent)) continue;
+      const dedupKey = `${fm.lrlMemberId}:${filer.filerIdent}`;
+      if (seenFilerPairs.has(dedupKey)) continue;
+      seenFilerPairs.add(dedupKey);
+      const relationship =
+        filer.filerTypeCd === 'SPAC'
+          ? 'associated_specific_purpose_committee_separate'
+          : 'direct_candidate_or_officeholder';
+      tecFinance.push({
+        lrlId: fm.lrlMemberId,
+        session: fm.is90RMember ? '90R' : '89R',
+        filerId: filer.filerIdent,
+        relationship,
+        reportCount: Math.max(0, Math.trunc(totals.reports ?? 0)),
+        contributionRows: Math.max(0, Math.trunc(totals.itemizedContribCount ?? 0)),
+        expenditureRows: 0,
+        loanRows: 0,
+        totalContributionsCents: Math.round((totals.raised ?? 0) * 100),
+        totalExpendituresCents: Math.round((totals.spent ?? 0) * 100),
+        totalLoansCents: totals.latestLoanBalance ? Math.round(totals.latestLoanBalance * 100) : 0,
+        periodLabel: `2021-2026 (through ${totals.latestPeriodEnd ?? '20261024'})`,
+        sourceUrl: tecFin.source.url,
+        sourceSha256: tecFin.source.archiveSha256,
+        fetchedAt: tecFetchedAt,
+      });
+    }
+  }
+
+  return {
+    bundle: {
+      snapshotId: 'texas-stage1-corpus-20261225',
+      profiles,
+      historicalTerms,
+      tecFinance,
+    },
+    unresolvedFreshmenPendingLrlId,
+    vacantSeats,
+  };
+}
+

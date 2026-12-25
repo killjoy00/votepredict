@@ -182,3 +182,89 @@ test('loadTexasUnifiedMemberEvidence merges canonical us-tx DB evidence and degr
   assert.equal(merged.summary.canonicalDbCount, 1);
   assert.ok(merged.records.some((r) => r.key === 'tx:db:evidence:tx-ev-1' && r.gamblingRelated));
 });
+
+test('regular + 9-special-session floor votes, committee votes, legislator compare, and bill detail work with strict as-of cutoffs', async () => {
+  const unified = await import('../src/sources/texas/unified-evidence.js');
+
+  // Tom Craddick (house-82): 87R-89R + 9 special sessions floor votes & 87R-89R House committee votes
+  const floorAll = unified.readVerifiedTexasMemberFloorVotes('house-82');
+  assert.ok(floorAll);
+  assert.ok(floorAll.totalAllVotes > 7000);
+  assert.ok(floorAll.specialSessionVotes > 400);
+  assert.ok(floorAll.sessions.some((s) => s.session === '892' && s.isSpecialSession));
+
+  // Strict asOf before 2025 excludes 89R & 892
+  const floorPre89 = unified.readVerifiedTexasMemberFloorVotes('house-82', { asOf: '2025-01-01T00:00:00Z' });
+  assert.ok(floorPre89);
+  assert.equal(floorPre89.sessions.some((s) => s.session === '89R' || s.session === '892'), false);
+  assert.ok(floorPre89.totalAllVotes > 3000);
+
+  const cmteAll = unified.readVerifiedTexasMemberCommitteeVotes('house-82');
+  assert.ok(cmteAll);
+  assert.ok(cmteAll.totalAllVotes > 500);
+  assert.ok(cmteAll.committees.includes('Ways & Means'));
+
+  // Side-by-side comparison across shared binary floor rolls + gambling rolls
+  const cmp = unified.compareTexasLegislators('house-82', 'house-137');
+  assert.ok(cmp);
+  assert.ok(cmp.sharedBinaryRolls > 5000);
+  assert.ok(cmp.sharedGamblingBinaryRolls >= 1);
+  assert.ok(cmp.agreementRate !== null && cmp.agreementRate > 0 && cmp.agreementRate < 1);
+  assert.ok(cmp.recentDisagreements.length > 0);
+
+  // Full bill detail receipts
+  const hjr102 = unified.readVerifiedTexasBillDetail('HJR 102', '88R');
+  assert.equal(hjr102.billIdentifier, 'HJR102');
+  assert.ok(hjr102.floorRollCalls.length >= 1);
+  assert.ok(hjr102.committeeRollCalls.length >= 1);
+  assert.ok(hjr102.analysesAndFiscalNotes.length >= 1);
+});
+
+test('Texas Stage 2 forecast-evidence-access enforces us-tx isolation, as-of safety, minimal-schema guards, and Stage 3 hold', async () => {
+  const access = await import('../src/sources/texas/forecast-evidence-access.js');
+  assert.equal(access.TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION, 'tx-forecast-evidence-access-v1');
+  assert.equal(access.UNIFIED_TX_EVIDENCE_CONTRACT_VERSION, UNIFIED_TX_EVIDENCE_CONTRACT_VERSION);
+
+  // Offline digest for house-82 at strict asOf
+  const digest = access.readTexasSeatEvidenceCoverageDigest('house-82', '2026-12-31T00:00:00Z');
+  assert.ok(digest);
+  assert.equal(digest.jurisdiction, 'us-tx');
+  assert.equal(digest.stage3ForecastingStatus, 'held');
+  assert.ok(digest.floorVoteSummary.totalRecorded > 7000);
+  assert.ok(digest.committeeVoteSummary.totalRecorded > 500);
+  assert.match(digest.coverageDigestSha256, /^[a-f0-9]{64}$/);
+  assert.equal(access.readTexasSeatEvidenceCoverageDigest('lrl:15486', '2026-12-31T00:00:00Z'), null);
+
+  // Minimal-schema guard with unqualified to_regclass
+  const queries: string[] = [];
+  const minimalDb = {
+    async query(sql: string) {
+      queries.push(sql);
+      return { rows: [{ ready: false }] };
+    },
+  };
+  const cov = await access.loadTexasUnifiedEvidenceCoverageForMemberships(
+    minimalDb as never,
+    ['00000000-0000-0000-0000-000000000001'],
+    '2026-12-31T00:00:00Z',
+  );
+  assert.equal(cov.size, 0);
+  assert.equal(queries.length, 1);
+  assert.match(queries[0], /to_regclass\('legislators'\)/);
+  assert.doesNotMatch(queries[0], /to_regclass\('public\./);
+});
+
+test('buildStage1TexasProfileFinanceBundle produces fully validated profiles, historical terms, TEC COH/SPAC summaries, and explicit holds', async () => {
+  const adm = await import('../src/sources/texas/profile-finance-admission.js');
+  const { bundle, unresolvedFreshmenPendingLrlId, vacantSeats } = adm.buildStage1TexasProfileFinanceBundle();
+  assert.equal(bundle.snapshotId, 'texas-stage1-corpus-20261225');
+  assert.ok(bundle.profiles.length >= 250);
+  assert.ok((bundle.historicalTerms?.length ?? 0) >= 500);
+  assert.ok((bundle.tecFinance?.length ?? 0) >= 250);
+  assert.equal(unresolvedFreshmenPendingLrlId.length, 28);
+  assert.deepEqual([...vacantSeats].sort(), ['TX-S-14', 'TX-S-16']);
+
+  for (const p of bundle.profiles) adm.validateTexasProfileInput(p);
+  for (const f of bundle.tecFinance ?? []) adm.validateTexasTecFinanceInput(f);
+});
+

@@ -122,6 +122,19 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
             {dossier?.tecLobbying?.totalLobbyRecipientItems ?? 0} items
           </small>
           <small>Stage 3 forecasting disabled (research only)</small>
+          <div>
+            <Link prefetch={false} href={`${baseHref}/votes`}>
+              Floor votes →
+            </Link>{' '}
+            ·{' '}
+            <Link prefetch={false} href={`${baseHref}/committee-votes`}>
+              Committee votes →
+            </Link>{' '}
+            ·{' '}
+            <Link prefetch={false} href={`${routes.legislators}/compare?a=${encodeURIComponent(decoded)}`}>
+              Compare →
+            </Link>
+          </div>
           <Link prefetch={false} href={routes.legislators}>
             ← Texas legislators
           </Link>

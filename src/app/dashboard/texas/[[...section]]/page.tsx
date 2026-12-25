@@ -758,6 +758,10 @@ export default async function TexasWorkspacePage({
             <p className={styles.note}>
               <Link prefetch={false} href={routes.preseason}>
                 2027 legislator profiles →
+              </Link>{' '}
+              ·{' '}
+              <Link prefetch={false} href={`${routes.legislators}/compare`}>
+                Compare two Texas legislators →
               </Link>
             </p>
           )}
