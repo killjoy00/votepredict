@@ -64,6 +64,17 @@ export interface DeepRuntimeResult extends Omit<ForecastRuntimeResult, 'research
     chamberPassageMovement?: number;
     sources: Array<{ id: string; url: string; title?: string }>;
     providerDiagnostics?: Record<string, unknown>;
+    unifiedEvidenceContext?: {
+      version: string;
+      jurisdiction: 'us-mn' | 'us-tx';
+      stage3ForecastingStatus: 'held';
+      servesProbabilityWeights: false;
+      membersCovered: number;
+      totalRecords: number;
+      totalCanonicalDbRecords: number;
+      totalOfflineBridgeRecords: number;
+      paginatedAccessor: 'loadDeepRuntimeUnifiedEvidencePage';
+    };
   };
 }
 
@@ -289,6 +300,7 @@ async function finalizeDeepRevision(
   researchRunId: string,
   execution: Awaited<ReturnType<typeof runPersistedDeepResearch>>['execution'],
   members: readonly DeepRuntimeMember[],
+  unifiedEvidenceContext?: DeepRuntimeResult['research']['unifiedEvidenceContext'],
 ): Promise<void> {
   const simulation = execution.chamberAfter;
   const modelVersion = `${base.modelVersion}+${execution.providerVersion ?? execution.provider}`;
@@ -312,6 +324,7 @@ async function finalizeDeepRevision(
     providerVersion: execution.providerVersion,
     targets: execution.targets,
     diagnostics: execution.diagnostics,
+    ...(unifiedEvidenceContext ? { unifiedEvidenceContext } : {}),
     chamberBefore: execution.chamberBefore ? {
       passageProbability: execution.chamberBefore.passageProbability,
       expectedYes: execution.chamberBefore.expectedYes,
@@ -384,6 +397,31 @@ export async function executeDeepRuntimeForecast(
   const provider = new AiGatewayDeepResearchProvider();
 
   try {
+    // Strictly read-only Stage 2 unified evidence coverage observability (zero weight mutation).
+    let unifiedEvidenceContext: DeepRuntimeResult['research']['unifiedEvidenceContext'];
+    try {
+      const { loadForecastRuntimeUnifiedEvidenceCoverage } = await import('./unified-evidence-runtime');
+      const coverage = await loadForecastRuntimeUnifiedEvidenceCoverage(pool, {
+        jurisdiction: 'us-mn',
+        membershipIds: base.members.map((m) => m.membershipId),
+        asOf: base.asOf,
+        maxItems: 25,
+      });
+      unifiedEvidenceContext = {
+        version: coverage.version,
+        jurisdiction: coverage.jurisdiction,
+        stage3ForecastingStatus: coverage.stage3ForecastingStatus,
+        servesProbabilityWeights: false,
+        membersCovered: coverage.membersCovered,
+        totalRecords: coverage.totalRecords,
+        totalCanonicalDbRecords: coverage.totalCanonicalDbRecords,
+        totalOfflineBridgeRecords: coverage.totalOfflineBridgeRecords,
+        paginatedAccessor: 'loadDeepRuntimeUnifiedEvidencePage',
+      };
+    } catch {
+      // Non-fatal on minimal schemas without full unified evidence tables.
+    }
+
     const persisted = await runPersistedDeepResearch(deepMembers, {
       forecastId: request.forecastId,
       billId: request.subject.kind === 'bill' ? request.subject.billId : undefined,
@@ -407,7 +445,15 @@ export async function executeDeepRuntimeForecast(
 
     const members = memberResearchRows(base, persisted.execution);
     try {
-      await finalizeDeepRevision(request, skeleton, base, persisted.researchRunId, persisted.execution, members);
+      await finalizeDeepRevision(
+        request,
+        skeleton,
+        base,
+        persisted.researchRunId,
+        persisted.execution,
+        members,
+        unifiedEvidenceContext,
+      );
     } catch (error) {
       await failResearchRun(persisted.researchRunId, error);
       throw error;
@@ -450,6 +496,7 @@ export async function executeDeepRuntimeForecast(
         chamberPassageMovement,
         sources: persisted.execution.sourceReferences,
         providerDiagnostics: persisted.execution.diagnostics.providerDiagnostics,
+        ...(unifiedEvidenceContext ? { unifiedEvidenceContext } : {}),
       },
     };
   } catch (error) {
@@ -460,17 +507,21 @@ export async function executeDeepRuntimeForecast(
 
 /**
  * Read-only Stage 2 unified evidence accessor for Deep research consumers.
- * Returns paginated, strictly as-of-filtered Minnesota canonical + receipt
- * evidence without modifying any serving probabilities or model weights.
+ * Returns paginated, strictly as-of-filtered canonical + offline evidence across
+ * `us-mn` and `us-tx` (Stage 3 held) without modifying serving probabilities or weights.
  */
 export async function loadDeepRuntimeUnifiedEvidencePage(input: {
+  jurisdiction?: 'us-mn' | 'us-tx';
   membershipId: string;
   asOf: string;
-  family?: Parameters<typeof import('@/evidence/forecast-evidence-access').queryMinnesotaUnifiedForecastEvidence>[1]['family'];
+  family?: Parameters<typeof import('./unified-evidence-runtime').queryForecastRuntimeUnifiedEvidencePage>[1]['family'];
   billIdentifier?: string | null;
   limit?: number;
   offset?: number;
 }, db: Pick<PoolClient, 'query'> = pool) {
-  const { queryMinnesotaUnifiedForecastEvidence } = await import('@/evidence/forecast-evidence-access');
-  return queryMinnesotaUnifiedForecastEvidence(db, input);
+  const { queryForecastRuntimeUnifiedEvidencePage } = await import('./unified-evidence-runtime');
+  return queryForecastRuntimeUnifiedEvidencePage(db, {
+    ...input,
+    jurisdiction: input.jurisdiction ?? 'us-mn',
+  });
 }

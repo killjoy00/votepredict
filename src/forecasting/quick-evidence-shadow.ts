@@ -13,10 +13,12 @@ import {
   authorshipMembershipIdsAsOf,
   type StoredRevisorAuthorship,
 } from './quick-evidence-authorship';
+import type { UnifiedEvidenceCoverageDigest } from '@/evidence/minnesota-unified-evidence';
 import {
-  loadMinnesotaUnifiedEvidenceCoverageForMemberships,
-  type UnifiedEvidenceCoverageDigest,
-} from '@/evidence/minnesota-unified-evidence';
+  loadForecastRuntimeUnifiedEvidenceCoverage,
+  queryForecastRuntimeUnifiedEvidencePage,
+  type SupportedForecastEvidenceJurisdiction,
+} from './unified-evidence-runtime';
 import type { ForecastRuntimeRequest, ForecastRuntimeResult } from './runtime';
 
 export const QUICK_EVIDENCE_SHADOW_VERSION = 'quick-evidence-v1' as const;
@@ -835,14 +837,19 @@ export async function captureQuickEvidenceShadow(
     // Read and persist one consistent evidence snapshot. Never assemble a receipt
     // by re-querying mutable source tables after the shadow was calculated.
     await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ');
-    const [availability, evidence, priorVotes, authorship, structuredPublic, unifiedCoverage] = await Promise.all([
+    const [availability, evidence, priorVotes, authorship, structuredPublic, unifiedCoverageSummary] = await Promise.all([
     loadAvailability(client, membershipIds, quick.asOf),
     loadDirectionalEvidence(client, membershipIds, request.subject.billId, quick.asOf),
     loadPriorVotes(client, membershipIds, request.subject.billId, quick.asOf),
     loadAuthorship(client, request.subject.billId, quick.asOf),
     loadStructuredPublic(client, membershipIds, request.subject.billId, quick.asOf),
-    loadMinnesotaUnifiedEvidenceCoverageForMemberships(client, membershipIds, quick.asOf),
+    loadForecastRuntimeUnifiedEvidenceCoverage(client, {
+      jurisdiction: 'us-mn',
+      membershipIds,
+      asOf: quick.asOf,
+    }),
   ]);
+  const unifiedCoverage = unifiedCoverageSummary.digests;
   const shadows = quick.members.map((member) => ({
     membershipId: member.membershipId,
     shadow: buildQuickEvidenceMemberShadow({
@@ -930,5 +937,26 @@ export async function captureQuickEvidenceShadow(
   } finally {
     client.release();
   }
+}
 
+/**
+ * Read-only Stage 2 paginated evidence accessor for Quick Evidence shadow
+ * consumers across both `us-mn` and `us-tx` (Stage 3 held, zero serving weight).
+ */
+export async function loadQuickShadowUnifiedEvidencePage(
+  input: {
+    jurisdiction?: SupportedForecastEvidenceJurisdiction;
+    membershipId: string;
+    asOf: string;
+    family?: Parameters<typeof queryForecastRuntimeUnifiedEvidencePage>[1]['family'];
+    billIdentifier?: string | null;
+    limit?: number;
+    offset?: number;
+  },
+  db: Pick<PoolClient, 'query'> = pool,
+) {
+  return queryForecastRuntimeUnifiedEvidencePage(db, {
+    ...input,
+    jurisdiction: input.jurisdiction ?? 'us-mn',
+  });
 }
