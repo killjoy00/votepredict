@@ -451,9 +451,21 @@ test('Re-audit TX regressions: C2 no Ericka Lomick 89R service, April 2025 media
   const { bundle } = adm.buildStage1TexasProfileFinanceBundle();
   assert.equal(bundle.profiles.some((p) => p.lrlId === 5985), false, 'Ericka Lomick (5985) must not be admitted as a serving profile');
   assert.equal((bundle.historicalTerms ?? []).some((h) => h.lrlId === 5985), false, 'Ericka Lomick (5985) must not receive fabricated 89R service');
-  const rehmet89R = (bundle.historicalTerms ?? []).find((h) => h.lrlId === 5941 && h.session === '89R');
-  assert.ok(rehmet89R);
-  assert.equal(rehmet89R.startsOn, '2026-01-01');
+
+  // Exact official Texas LRL day-level partial-term & special-election dates + Drew Springer 87R SD-30 fix
+  const findTerm = (lrlId: number, session: string) =>
+    (bundle.historicalTerms ?? []).find((h) => h.lrlId === lrlId && h.session === session);
+  assert.equal(findTerm(5941, '89R')?.startsOn, '2026-02-13', 'Taylor Rehmet (5941) 89R oath date');
+  assert.equal(findTerm(5942, '89R')?.startsOn, '2026-05-19', 'Brett Ligon (5942) 89R oath date');
+  assert.equal(findTerm(92, '87R')?.endsOn, '2022-02-28', 'Garnet Coleman (92) 87R resignation date');
+  assert.equal(findTerm(5604, '88R')?.endsOn, '2024-08-15', 'Doc Anderson (5604) 88R resignation date');
+  assert.equal(findTerm(5678, '89R')?.endsOn, '2026-05-26', 'Brian Birdwell (5678) 89R resignation date');
+  const springer87R = findTerm(5723, '87R');
+  assert.ok(springer87R, 'Drew Springer (5723) 87R Senate term must be admitted');
+  assert.equal(springer87R.chamber, 'senate');
+  assert.equal(springer87R.district, 30);
+  assert.equal(springer87R.startsOn, '2021-01-06');
+  assert.equal(springer87R.endsOn, '2023-01-09');
 
   // 2. Temporal safety: April 2025 cutoff leaks ZERO 2026 mediaProfile bio/sites; 1900 cutoff leaks ZERO 2026 election target data; scorecards/committees do not use hardcoded Sept 1 / Feb 15
   const allSeats = unified.readTexas90RSeatDirectory({}, 200).rows;
