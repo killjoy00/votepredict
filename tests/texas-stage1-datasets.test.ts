@@ -837,6 +837,81 @@ test('Texas Stage 1 adversarial audit regressions: 0 duplicate vote eventKeys (H
   }
 });
 
+test('Texas Stage 1 Senate journal-reference recovery resolves all 1,267 exact (Same as previous roll call) contested rolls (974 passage) with strict provenance', () => {
+  type SenateVoteRow = {
+    eventKey: string;
+    chamber: string;
+    billIdentifier: string | null;
+    isPassage: boolean;
+    motionText: string;
+    printedYeas: number;
+    printedNays: number;
+    namedVotesPrinted: boolean;
+    dissentOnlyPrinted?: boolean;
+    tallyVerified: boolean;
+    yeas: string[];
+    nays: string[];
+    sourceUrl: string;
+    resolvedViaJournalReference?: string;
+    referencedRollEventKey?: string;
+  };
+
+  function auditShard(votes: SenateVoteRow[]) {
+    const byKey = new Map(votes.map((v) => [v.eventKey, v]));
+    const recovered = votes.filter((v) => v.resolvedViaJournalReference === 'same_as_previous_roll_call');
+    let passage = 0;
+    for (const v of recovered) {
+      assert.equal(v.chamber, 'senate');
+      assert.equal(v.namedVotesPrinted, true);
+      assert.equal(v.dissentOnlyPrinted, false);
+      assert.equal(v.tallyVerified, true);
+      assert.ok(v.printedYeas > 0 && v.printedNays > 0, `Unanimous/non-contested roll must not be resolved: ${v.eventKey}`);
+      assert.match(v.motionText, /\(Same as previous roll(?:\s+call)?\)/i);
+      assert.equal(v.yeas.length, v.printedYeas);
+      assert.equal(v.nays.length, v.printedNays);
+      assert.ok(v.referencedRollEventKey, `Missing referencedRollEventKey on ${v.eventKey}`);
+      const ref = byKey.get(v.referencedRollEventKey);
+      assert.ok(ref, `Referenced roll ${v.referencedRollEventKey} missing for ${v.eventKey}`);
+      assert.equal(ref.sourceUrl, v.sourceUrl);
+      assert.equal(ref.billIdentifier, v.billIdentifier);
+      assert.equal(ref.printedYeas, v.printedYeas);
+      assert.equal(ref.printedNays, v.printedNays);
+      assert.deepEqual(ref.yeas, v.yeas);
+      assert.deepEqual(ref.nays, v.nays);
+      if (v.isPassage) passage += 1;
+    }
+    return { total: recovered.length, passage };
+  }
+
+  let regTotal = 0;
+  let regPassage = 0;
+  for (const rel of [
+    'data/texas/votes/87r-senate-votes.json.gz',
+    'data/texas/votes/88r-senate-votes.json.gz',
+    'data/texas/votes/89r-senate-votes.json.gz',
+  ]) {
+    const doc = JSON.parse(gunzipSync(readFileSync(path.join(REPO_ROOT, rel))).toString('utf8')) as {
+      votes: SenateVoteRow[];
+    };
+    const r = auditShard(doc.votes);
+    regTotal += r.total;
+    regPassage += r.passage;
+  }
+
+  const specDoc = JSON.parse(
+    gunzipSync(readFileSync(path.join(REPO_ROOT, 'data/texas/special-sessions-votes-87-89-20261225.json.gz'))).toString('utf8'),
+  ) as { floorVotes: SenateVoteRow[] };
+  const spec = auditShard(specDoc.floorVotes);
+
+  assert.equal(regTotal, 1215);
+  assert.equal(regPassage, 938);
+  assert.equal(spec.total, 52);
+  assert.equal(spec.passage, 36);
+  assert.equal(regTotal + spec.total, 1267);
+  assert.equal(regPassage + spec.passage, 974);
+});
+
+
 
 
 

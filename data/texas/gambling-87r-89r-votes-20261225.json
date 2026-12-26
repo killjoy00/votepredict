@@ -10,9 +10,9 @@
   "stage": "stage_1_evidence_collection",
   "summary": {
     "totalRollCalls": 60,
-    "namedRollCalls": 45,
-    "tallyVerifiedRollCalls": 43,
-    "individualMemberChoices": 5081,
+    "namedRollCalls": 47,
+    "tallyVerifiedRollCalls": 45,
+    "individualMemberChoices": 5143,
     "distinctBills": [
       "87R:HB1565",
       "87R:HB3394",
@@ -55,7 +55,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/87R/HTML/87RSJ04-20-F.HTM",
-      "sourceSha256": "c36a09614de60cff720a335fd6e61dd1aa2f8d9518b86c94b7f50fdc7eabf144"
+      "sourceSha256": "c36a09614de60cff720a335fd6e61dd1aa2f8d9518b86c94b7f50fdc7eabf144",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "87R:S:2021-04-20:87RSJ0420F:V12",
@@ -79,7 +80,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/87R/HTML/87RSJ04-20-F.HTM",
-      "sourceSha256": "c36a09614de60cff720a335fd6e61dd1aa2f8d9518b86c94b7f50fdc7eabf144"
+      "sourceSha256": "c36a09614de60cff720a335fd6e61dd1aa2f8d9518b86c94b7f50fdc7eabf144",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "87R:H:2021-04-21:R358",
@@ -142,8 +144,8 @@
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -190,7 +192,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murphy",
         "Murr",
         "Neave",
@@ -256,7 +258,8 @@
         "White"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/87R/HTML/87RDAY30FINAL.HTM",
-      "sourceSha256": "d1e6af359ebe59f26e74e2ecc7931579c58b5a21b5476d77ee71ad49d0526bfb"
+      "sourceSha256": "d1e6af359ebe59f26e74e2ecc7931579c58b5a21b5476d77ee71ad49d0526bfb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "87R:H:2021-04-29:R552",
@@ -320,8 +323,8 @@
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -367,7 +370,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murphy",
         "Murr",
         "Neave",
@@ -434,7 +437,8 @@
         "Moody"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/87R/HTML/87RDAY36FINAL.HTM",
-      "sourceSha256": "0a507fc70e34aa881af006cde18f8626be7428a11ab62a16fbdff5eefd6c03b2"
+      "sourceSha256": "0a507fc70e34aa881af006cde18f8626be7428a11ab62a16fbdff5eefd6c03b2",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "87R:H:2021-05-04:R689",
@@ -496,8 +500,8 @@
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -543,7 +547,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murphy",
         "Murr",
         "Neave",
@@ -613,7 +617,8 @@
         "Campos"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/87R/HTML/87RDAY39FINAL.HTM",
-      "sourceSha256": "280b0aec691ec2992c31a307a60dbf644aab95e768f2c1779c1c916643971088"
+      "sourceSha256": "280b0aec691ec2992c31a307a60dbf644aab95e768f2c1779c1c916643971088",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "87R:S:2021-05-21:87RSJ0521F:V28",
@@ -637,7 +642,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/87R/HTML/87RSJ05-21-F.HTM",
-      "sourceSha256": "91ad8b800cd6706fc2051248fc46b18ea1c5810557f72ddf56d4e2fb9f2dcc70"
+      "sourceSha256": "91ad8b800cd6706fc2051248fc46b18ea1c5810557f72ddf56d4e2fb9f2dcc70",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "87R:S:2021-05-21:87RSJ0521F:V29",
@@ -661,7 +667,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/87R/HTML/87RSJ05-21-F.HTM",
-      "sourceSha256": "91ad8b800cd6706fc2051248fc46b18ea1c5810557f72ddf56d4e2fb9f2dcc70"
+      "sourceSha256": "91ad8b800cd6706fc2051248fc46b18ea1c5810557f72ddf56d4e2fb9f2dcc70",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:S:2023-03-16:88RSJ0316F:V11",
@@ -687,7 +694,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/88R/HTML/88RSJ03-16-F.HTM",
-      "sourceSha256": "c74cfdec8e2cab4868dc2b0c1ab127d9000abf35b7f6e3e4810c9170d30e4fa1"
+      "sourceSha256": "c74cfdec8e2cab4868dc2b0c1ab127d9000abf35b7f6e3e4810c9170d30e4fa1",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:S:2023-03-16:88RSJ0316F:V12",
@@ -715,7 +723,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/88R/HTML/88RSJ03-16-F.HTM",
-      "sourceSha256": "c74cfdec8e2cab4868dc2b0c1ab127d9000abf35b7f6e3e4810c9170d30e4fa1"
+      "sourceSha256": "c74cfdec8e2cab4868dc2b0c1ab127d9000abf35b7f6e3e4810c9170d30e4fa1",
+      "dissentOnlyPrinted": true
     },
     {
       "eventKey": "88R:H:2023-04-26:R542",
@@ -736,7 +745,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Anderson",
         "Ashby",
         "Bailes",
@@ -770,15 +779,15 @@
         "Flores",
         "Frank",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gates",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -828,7 +837,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Noble",
@@ -893,7 +902,8 @@
         "Spiller"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY49FINAL.HTM",
-      "sourceSha256": "fb2449d8d583a0928e78d0d21267930e4959f443fee969f146c81007e61f7468"
+      "sourceSha256": "fb2449d8d583a0928e78d0d21267930e4959f443fee969f146c81007e61f7468",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-05:R1116",
@@ -946,14 +956,14 @@
         "Dorazio",
         "Frank",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gates",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
+        "Gonz\u00e1lez, J",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -1000,7 +1010,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Noble",
@@ -1047,7 +1057,7 @@
         "Bryant",
         "Bucy",
         "Dutton",
-        "González, M",
+        "Gonz\u00e1lez, M",
         "Hinojosa",
         "Johnson, J.E",
         "Jones, J",
@@ -1064,14 +1074,15 @@
         "Mr. Speaker"
       ],
       "absentExcused": [
-        "Anchía",
+        "Anch\u00eda",
         "Flores",
         "Sherman",
         "Thompson, E"
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY56FINAL.HTM",
-      "sourceSha256": "77850e1bb3c9e44a874169753ed93e5601dce0166b61b4c2b8290ec0a9634f9c"
+      "sourceSha256": "77850e1bb3c9e44a874169753ed93e5601dce0166b61b4c2b8290ec0a9634f9c",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-08:R1239",
@@ -1092,7 +1103,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Anderson",
         "Ashby",
         "Bailes",
@@ -1127,15 +1138,15 @@
         "Flores",
         "Frank",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gates",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guillen",
         "Harless",
@@ -1180,7 +1191,7 @@
         "Morales, C",
         "Morales, E",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Noble",
@@ -1250,7 +1261,8 @@
         "Slaton"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY58FINAL.HTM",
-      "sourceSha256": "91a7e6e95f4afa0f7ecda77192887925e95fc28bdcf8620cb3107e31897a1e8a"
+      "sourceSha256": "91a7e6e95f4afa0f7ecda77192887925e95fc28bdcf8620cb3107e31897a1e8a",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1440",
@@ -1270,7 +1282,7 @@
       "tallyVerified": true,
       "yeas": [
         "Allen",
-        "Anchía",
+        "Anch\u00eda",
         "Anderson",
         "Bernal",
         "Bonnen",
@@ -1279,11 +1291,11 @@
         "Campos",
         "Cortez",
         "Flores",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gervin-Hawkins",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Hefner",
         "Hernandez",
@@ -1304,7 +1316,7 @@
         "Morales, C",
         "Morales, E",
         "Morales Shaw",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Noble",
         "Ordaz",
         "Ortega",
@@ -1428,7 +1440,8 @@
         "Toth"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1441",
@@ -1449,7 +1462,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Bailes",
         "Bell, C",
         "Bell, K",
@@ -1478,14 +1491,14 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -1525,7 +1538,7 @@
         "Morales, C",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Oliverson",
@@ -1606,7 +1619,8 @@
         "Vo"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1442",
@@ -1627,7 +1641,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Ashby",
         "Bailes",
         "Bell, C",
@@ -1662,7 +1676,7 @@
         "Flores",
         "Frank",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gates",
         "Gerdes",
@@ -1711,7 +1725,7 @@
         "Metcalf",
         "Meyer",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Orr",
@@ -1753,8 +1767,8 @@
       "nays": [
         "Anderson",
         "Collier",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Hinojosa",
         "Manuel",
         "Meza",
@@ -1784,7 +1798,8 @@
         "Schofield"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1443",
@@ -1805,7 +1820,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Bailes",
         "Bell, C",
         "Bell, K",
@@ -1830,12 +1845,12 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, M",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -1871,7 +1886,7 @@
         "Meza",
         "Moody",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Ordaz",
@@ -1957,12 +1972,13 @@
         "Sherman"
       ],
       "absent": [
-        "González, J",
+        "Gonz\u00e1lez, J",
         "Jetton",
         "Plesa"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1444",
@@ -1982,7 +1998,7 @@
       "tallyVerified": true,
       "yeas": [
         "Allen",
-        "Anchía",
+        "Anch\u00eda",
         "Bailes",
         "Bernal",
         "Bhojani",
@@ -1997,11 +2013,11 @@
         "Darby",
         "Dutton",
         "Flores",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gervin-Hawkins",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Hernandez",
@@ -2023,7 +2039,7 @@
         "Morales, C",
         "Morales, E",
         "Morales Shaw",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Neave Criado",
         "Ordaz",
         "Ortega",
@@ -2127,7 +2143,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1445",
@@ -2148,7 +2165,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Bailes",
         "Bell, K",
         "Bernal",
@@ -2172,14 +2189,14 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gates",
         "Gerdes",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -2216,7 +2233,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Neave Criado",
         "Ordaz",
         "Orr",
@@ -2290,7 +2307,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1446",
@@ -2337,7 +2355,7 @@
         "Dorazio",
         "Dutton",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gates",
         "Gerdes",
@@ -2383,7 +2401,7 @@
         "Moody",
         "Morales, E",
         "Morales Shaw",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Neave Criado",
         "Oliverson",
         "Ordaz",
@@ -2424,13 +2442,13 @@
         "Wilson"
       ],
       "nays": [
-        "Anchía",
+        "Anch\u00eda",
         "Anderson",
         "Bryant",
         "Capriglione",
         "Collier",
         "Frank",
-        "González, M",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Hinojosa",
         "Morales, C",
@@ -2450,7 +2468,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1447",
@@ -2471,7 +2490,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Bailes",
         "Bernal",
         "Bhojani",
@@ -2493,13 +2512,13 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, M",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -2539,7 +2558,7 @@
         "Moody",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Orr",
@@ -2621,14 +2640,15 @@
       ],
       "absent": [
         "Davis",
-        "González, J",
+        "Gonz\u00e1lez, J",
         "Hinojosa",
         "Jetton",
         "Noble",
         "Wu"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1448",
@@ -2649,7 +2669,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Ashby",
         "Bailes",
         "Bell, C",
@@ -2676,13 +2696,13 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gerdes",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Guerra",
         "Guillen",
         "Harless",
@@ -2715,7 +2735,7 @@
         "Moody",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Oliverson",
         "Orr",
@@ -2806,7 +2826,8 @@
         "Walle"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1449",
@@ -2851,13 +2872,13 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -2897,7 +2918,7 @@
         "Moody",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Oliverson",
         "Orr",
@@ -2969,7 +2990,7 @@
         "Sherman"
       ],
       "absent": [
-        "Anchía",
+        "Anch\u00eda",
         "Davis",
         "Harrison",
         "Manuel",
@@ -2984,7 +3005,8 @@
         "Wu"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1450",
@@ -3005,7 +3027,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Bailes",
         "Bell, C",
         "Bell, K",
@@ -3032,13 +3054,13 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -3075,7 +3097,7 @@
         "Meza",
         "Moody",
         "Morales Shaw",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Orr",
         "Ortega",
@@ -3162,7 +3184,8 @@
         "Thierry"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-10:R1451",
@@ -3203,14 +3226,14 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -3244,7 +3267,7 @@
         "Moody",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Orr",
@@ -3327,7 +3350,7 @@
         "Sherman"
       ],
       "absent": [
-        "Anchía",
+        "Anch\u00eda",
         "Cole",
         "Hefner",
         "Hernandez",
@@ -3340,7 +3363,8 @@
         "Wu"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY60FINAL.HTM",
-      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb"
+      "sourceSha256": "36c62e5f79bfd107b5993119849f8c1cbb2510fef56a97b0abce11b0a38b9dbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-11:R1537",
@@ -3361,7 +3385,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Bailes",
         "Bell, C",
         "Bernal",
@@ -3385,14 +3409,14 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Guerra",
         "Guillen",
         "Harless",
@@ -3428,7 +3452,7 @@
         "Meza",
         "Moody",
         "Morales Shaw",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Ordaz",
@@ -3513,7 +3537,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY61FINAL.HTM",
-      "sourceSha256": "fedcbb358933c805ce37022a3a1446dfb625ac42cfbc47ece6999bf26d66e595"
+      "sourceSha256": "fedcbb358933c805ce37022a3a1446dfb625ac42cfbc47ece6999bf26d66e595",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-11:R1538",
@@ -3534,7 +3559,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Bailes",
         "Bernal",
         "Bhojani",
@@ -3556,12 +3581,12 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, M",
+        "Gonz\u00e1lez, M",
         "Guerra",
         "Harless",
         "Hernandez",
@@ -3677,7 +3702,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY61FINAL.HTM",
-      "sourceSha256": "fedcbb358933c805ce37022a3a1446dfb625ac42cfbc47ece6999bf26d66e595"
+      "sourceSha256": "fedcbb358933c805ce37022a3a1446dfb625ac42cfbc47ece6999bf26d66e595",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-11:R1539",
@@ -3698,7 +3724,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Anderson",
         "Bailes",
         "Bell, K",
@@ -3723,8 +3749,8 @@
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -3757,7 +3783,7 @@
         "Moody",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Ordaz",
@@ -3840,7 +3866,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY61FINAL.HTM",
-      "sourceSha256": "fedcbb358933c805ce37022a3a1446dfb625ac42cfbc47ece6999bf26d66e595"
+      "sourceSha256": "fedcbb358933c805ce37022a3a1446dfb625ac42cfbc47ece6999bf26d66e595",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-11:R1540",
@@ -3861,7 +3888,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Bailes",
         "Bell, K",
         "Bernal",
@@ -3886,14 +3913,14 @@
         "DeAyala",
         "Dutton",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -3929,7 +3956,7 @@
         "Morales, C",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Murr",
         "Neave Criado",
         "Ordaz",
@@ -4004,7 +4031,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY61FINAL.HTM",
-      "sourceSha256": "fedcbb358933c805ce37022a3a1446dfb625ac42cfbc47ece6999bf26d66e595"
+      "sourceSha256": "fedcbb358933c805ce37022a3a1446dfb625ac42cfbc47ece6999bf26d66e595",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-11:R1541",
@@ -4025,7 +4053,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Ashby",
         "Bailes",
         "Bell, K",
@@ -4050,7 +4078,7 @@
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, M",
+        "Gonz\u00e1lez, M",
         "Harless",
         "Howard",
         "Hull",
@@ -4115,7 +4143,7 @@
         "Meza",
         "Morales, C",
         "Morales, E",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Noble",
         "Oliverson",
         "Paul",
@@ -4149,7 +4177,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY61FINAL.HTM",
-      "sourceSha256": "fedcbb358933c805ce37022a3a1446dfb625ac42cfbc47ece6999bf26d66e595"
+      "sourceSha256": "fedcbb358933c805ce37022a3a1446dfb625ac42cfbc47ece6999bf26d66e595",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:S:2023-05-18:88RSJ0518F:V73",
@@ -4173,7 +4202,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/88R/HTML/88RSJ05-18-F.HTM",
-      "sourceSha256": "16e61cb48a2cf47ad11f0c58db063a3460e2a968558e0073de294e35efcb85f3"
+      "sourceSha256": "16e61cb48a2cf47ad11f0c58db063a3460e2a968558e0073de294e35efcb85f3",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:S:2023-05-18:88RSJ0518F:V74",
@@ -4197,7 +4227,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/88R/HTML/88RSJ05-18-F.HTM",
-      "sourceSha256": "16e61cb48a2cf47ad11f0c58db063a3460e2a968558e0073de294e35efcb85f3"
+      "sourceSha256": "16e61cb48a2cf47ad11f0c58db063a3460e2a968558e0073de294e35efcb85f3",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:S:2023-05-18:88RSJ0518F:V83",
@@ -4230,7 +4261,7 @@
         "King",
         "Kolkhorst",
         "LaMantia",
-        "Menéndez",
+        "Men\u00e9ndez",
         "Middleton",
         "Miles",
         "Nichols",
@@ -4254,7 +4285,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/88R/HTML/88RSJ05-18-F.HTM",
-      "sourceSha256": "16e61cb48a2cf47ad11f0c58db063a3460e2a968558e0073de294e35efcb85f3"
+      "sourceSha256": "16e61cb48a2cf47ad11f0c58db063a3460e2a968558e0073de294e35efcb85f3",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:S:2023-05-18:88RSJ0518F:V84",
@@ -4270,15 +4302,51 @@
       "printedYeas": 27,
       "printedNays": 4,
       "printedPresentNotVoting": 0,
-      "namedVotesPrinted": false,
-      "tallyVerified": false,
-      "yeas": [],
-      "nays": [],
+      "namedVotesPrinted": true,
+      "tallyVerified": true,
+      "yeas": [
+        "Alvarado",
+        "Bettencourt",
+        "Birdwell",
+        "Campbell",
+        "Creighton",
+        "Flores",
+        "Hall",
+        "Hancock",
+        "Hinojosa",
+        "Huffman",
+        "Hughes",
+        "King",
+        "Kolkhorst",
+        "LaMantia",
+        "Men\u00e9ndez",
+        "Middleton",
+        "Miles",
+        "Nichols",
+        "Parker",
+        "Paxton",
+        "Perry",
+        "Schwertner",
+        "Sparks",
+        "Springer",
+        "West",
+        "Whitmire",
+        "Zaffirini"
+      ],
+      "nays": [
+        "Blanco",
+        "Eckhardt",
+        "Gutierrez",
+        "Johnson"
+      ],
       "presentNotVoting": [],
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/88R/HTML/88RSJ05-18-F.HTM",
-      "sourceSha256": "16e61cb48a2cf47ad11f0c58db063a3460e2a968558e0073de294e35efcb85f3"
+      "sourceSha256": "16e61cb48a2cf47ad11f0c58db063a3460e2a968558e0073de294e35efcb85f3",
+      "dissentOnlyPrinted": false,
+      "resolvedViaJournalReference": "same_as_previous_roll_call",
+      "referencedRollEventKey": "88R:S:2023-05-18:88RSJ0518F:V83"
     },
     {
       "eventKey": "88R:S:2023-05-18:88RSJ0518F:V106",
@@ -4309,7 +4377,7 @@
         "King",
         "Kolkhorst",
         "LaMantia",
-        "Menéndez",
+        "Men\u00e9ndez",
         "Miles",
         "Parker",
         "Perry",
@@ -4335,7 +4403,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/88R/HTML/88RSJ05-18-F.HTM",
-      "sourceSha256": "16e61cb48a2cf47ad11f0c58db063a3460e2a968558e0073de294e35efcb85f3"
+      "sourceSha256": "16e61cb48a2cf47ad11f0c58db063a3460e2a968558e0073de294e35efcb85f3",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-22:R1962",
@@ -4356,7 +4425,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Anderson",
         "Bailes",
         "Bell, K",
@@ -4381,14 +4450,14 @@
         "DeAyala",
         "Dutton",
         "Flores",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -4429,7 +4498,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Neave Criado",
         "Ordaz",
         "Orr",
@@ -4513,7 +4582,8 @@
         "Walle"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY68FINAL.HTM",
-      "sourceSha256": "d4ab959281c69b5d4076abd95d603970a3b87bc2c78f8bef5390b66df97ba070"
+      "sourceSha256": "d4ab959281c69b5d4076abd95d603970a3b87bc2c78f8bef5390b66df97ba070",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:H:2023-05-23:R1987",
@@ -4534,7 +4604,7 @@
       "yeas": [
         "Allen",
         "Allison",
-        "Anchía",
+        "Anch\u00eda",
         "Anderson",
         "Bailes",
         "Bell, K",
@@ -4563,12 +4633,12 @@
         "Dutton",
         "Flores",
         "Frazier",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia",
         "Gerdes",
         "Gervin-Hawkins",
         "Goldman",
-        "González, J",
+        "Gonz\u00e1lez, J",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -4602,7 +4672,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morrison",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Neave Criado",
         "Ordaz",
         "Orr",
@@ -4681,7 +4751,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/88R/HTML/88RDAY69FINAL.HTM",
-      "sourceSha256": "78bb3799c96c69ccbefefa7c5baed7df77b9713730a4ad9cdf48d9dfcc3b8e8e"
+      "sourceSha256": "78bb3799c96c69ccbefefa7c5baed7df77b9713730a4ad9cdf48d9dfcc3b8e8e",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:S:2023-05-23:88RSJ0523F1:V131",
@@ -4714,7 +4785,7 @@
         "King",
         "Kolkhorst",
         "LaMantia",
-        "Menéndez",
+        "Men\u00e9ndez",
         "Miles",
         "Nichols",
         "Parker",
@@ -4738,7 +4809,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/88R/HTML/88RSJ05-23-F1.HTM",
-      "sourceSha256": "ed3a481a0dcf25302ca627f0ecfa770e5f861d249190750447e8d1caa54abdbb"
+      "sourceSha256": "ed3a481a0dcf25302ca627f0ecfa770e5f861d249190750447e8d1caa54abdbb",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "88R:S:2023-05-25:88RSJ0525F:V6",
@@ -4774,7 +4846,7 @@
         "King",
         "Kolkhorst",
         "LaMantia",
-        "Menéndez",
+        "Men\u00e9ndez",
         "Miles",
         "Nichols",
         "Parker",
@@ -4795,7 +4867,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/88R/HTML/88RSJ05-25-F.HTM",
-      "sourceSha256": "0e1fca0095c67e8bf4bac66a8d990372de4bc446eb0bf9f5dc586bf1a326d834"
+      "sourceSha256": "0e1fca0095c67e8bf4bac66a8d990372de4bc446eb0bf9f5dc586bf1a326d834",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:S:2025-02-27:89RSJ0227F:V1",
@@ -4821,7 +4894,7 @@
         "Gutierrez",
         "J. Hinojosa",
         "Johnson",
-        "Menéndez",
+        "Men\u00e9ndez",
         "Miles",
         "West",
         "Zaffirini"
@@ -4852,7 +4925,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ02-27-F.HTM",
-      "sourceSha256": "c109cbc1502427ef1d15e521a6c636fee5ac573ed0b7ff4b8c0a51c6fdf20568"
+      "sourceSha256": "c109cbc1502427ef1d15e521a6c636fee5ac573ed0b7ff4b8c0a51c6fdf20568",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:S:2025-02-27:89RSJ0227F:V2",
@@ -4876,7 +4950,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ02-27-F.HTM",
-      "sourceSha256": "c109cbc1502427ef1d15e521a6c636fee5ac573ed0b7ff4b8c0a51c6fdf20568"
+      "sourceSha256": "c109cbc1502427ef1d15e521a6c636fee5ac573ed0b7ff4b8c0a51c6fdf20568",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:S:2025-02-27:89RSJ0227F:V3",
@@ -4900,7 +4975,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ02-27-F.HTM",
-      "sourceSha256": "c109cbc1502427ef1d15e521a6c636fee5ac573ed0b7ff4b8c0a51c6fdf20568"
+      "sourceSha256": "c109cbc1502427ef1d15e521a6c636fee5ac573ed0b7ff4b8c0a51c6fdf20568",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:H:2025-04-29:R883",
@@ -4921,7 +4997,7 @@
       "yeas": [
         "Alders",
         "Allen",
-        "Anchía",
+        "Anch\u00eda",
         "Ashby",
         "Barry",
         "Bell, C",
@@ -4955,7 +5031,7 @@
         "Fairly",
         "Flores",
         "Frank",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia, J",
         "Garcia, L",
         "Garcia Hernandez",
@@ -4963,8 +5039,8 @@
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -5008,7 +5084,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morgan",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Noble",
         "Oliverson",
         "Ordaz",
@@ -5022,7 +5098,7 @@
         "Plesa",
         "Raymond",
         "Reynolds",
-        "Rodríguez Ramos",
+        "Rodr\u00edguez Ramos",
         "Romero",
         "Rose",
         "Rosenthal",
@@ -5078,7 +5154,8 @@
         "Schofield"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY52FINAL.HTM",
-      "sourceSha256": "123c494507b6cc2a3e12831e8f168afb099a8fe6beedbc8a25a1f82c566ead78"
+      "sourceSha256": "123c494507b6cc2a3e12831e8f168afb099a8fe6beedbc8a25a1f82c566ead78",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:H:2025-04-30:R1027",
@@ -5099,7 +5176,7 @@
       "yeas": [
         "Alders",
         "Allen",
-        "Anchía",
+        "Anch\u00eda",
         "Barry",
         "Bell, C",
         "Bell, K",
@@ -5125,15 +5202,15 @@
         "Dutton",
         "Dyson",
         "Flores",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia, J",
         "Garcia, L",
         "Garcia Hernandez",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -5173,7 +5250,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morgan",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Noble",
         "Oliverson",
         "Ordaz",
@@ -5187,7 +5264,7 @@
         "Plesa",
         "Raymond",
         "Reynolds",
-        "Rodríguez Ramos",
+        "Rodr\u00edguez Ramos",
         "Romero",
         "Rose",
         "Rosenthal",
@@ -5245,7 +5322,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY53FINAL.HTM",
-      "sourceSha256": "17219ed512d0429cb5281a773c19e8b355e89033bbc085a9f33904ed66b1cb97"
+      "sourceSha256": "17219ed512d0429cb5281a773c19e8b355e89033bbc085a9f33904ed66b1cb97",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:H:2025-05-06:R1541",
@@ -5266,7 +5344,7 @@
       "yeas": [
         "Alders",
         "Allen",
-        "Anchía",
+        "Anch\u00eda",
         "Ashby",
         "Barry",
         "Bell, C",
@@ -5297,7 +5375,7 @@
         "Fairly",
         "Flores",
         "Frank",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia, J",
         "Garcia, L",
         "Garcia Hernandez",
@@ -5305,7 +5383,7 @@
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
-        "González, M",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -5345,7 +5423,7 @@
         "Morales, C",
         "Morales, E",
         "Morales Shaw",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Noble",
         "Ordaz",
         "Paul",
@@ -5355,7 +5433,7 @@
         "Pierson",
         "Plesa",
         "Raymond",
-        "Rodríguez Ramos",
+        "Rodr\u00edguez Ramos",
         "Romero",
         "Rosenthal",
         "Schofield",
@@ -5385,7 +5463,7 @@
         "Canales",
         "Collier",
         "Dorazio",
-        "González, J",
+        "Gonz\u00e1lez, J",
         "Harris Davila",
         "Harrison",
         "Hayes",
@@ -5422,7 +5500,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY57FINAL.HTM",
-      "sourceSha256": "4e6be976c0d1d9428ba66923a0849fc408e0990f3eb11e3cb7cc719a34f8981a"
+      "sourceSha256": "4e6be976c0d1d9428ba66923a0849fc408e0990f3eb11e3cb7cc719a34f8981a",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:H:2025-05-07:R1614",
@@ -5443,7 +5522,7 @@
       "yeas": [
         "Alders",
         "Allen",
-        "Anchía",
+        "Anch\u00eda",
         "Ashby",
         "Barry",
         "Bell, C",
@@ -5465,12 +5544,12 @@
         "Dutton",
         "Fairly",
         "Flores",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia, J",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
-        "González, J",
+        "Gonz\u00e1lez, J",
         "Goodwin",
         "Guillen",
         "Harless",
@@ -5504,7 +5583,7 @@
         "Meyer",
         "Morales, C",
         "Morales Shaw",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Noble",
         "Oliverson",
         "Ordaz",
@@ -5514,7 +5593,7 @@
         "Plesa",
         "Raymond",
         "Reynolds",
-        "Rodríguez Ramos",
+        "Rodr\u00edguez Ramos",
         "Romero",
         "Rose",
         "Schofield",
@@ -5565,7 +5644,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY58FINAL.HTM",
-      "sourceSha256": "c0e8bde5e3a75e31558d8b35d280ebdc21fbccbb5e6d1ca8f1ce5c4a792e9e58"
+      "sourceSha256": "c0e8bde5e3a75e31558d8b35d280ebdc21fbccbb5e6d1ca8f1ce5c4a792e9e58",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:S:2025-05-15:89RSJ0515F:V49",
@@ -5589,7 +5669,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-15-F.HTM",
-      "sourceSha256": "30a81cf530b82e250fc992d862691d8704ca460a70bc71d14068dd9ce9e5a7ba"
+      "sourceSha256": "30a81cf530b82e250fc992d862691d8704ca460a70bc71d14068dd9ce9e5a7ba",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:S:2025-05-15:89RSJ0515F:V50",
@@ -5613,7 +5694,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-15-F.HTM",
-      "sourceSha256": "30a81cf530b82e250fc992d862691d8704ca460a70bc71d14068dd9ce9e5a7ba"
+      "sourceSha256": "30a81cf530b82e250fc992d862691d8704ca460a70bc71d14068dd9ce9e5a7ba",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:H:2025-05-25:R3536",
@@ -5633,7 +5715,7 @@
       "tallyVerified": true,
       "yeas": [
         "Allen",
-        "Anchía",
+        "Anch\u00eda",
         "Ashby",
         "Barry",
         "Bell, C",
@@ -5663,7 +5745,7 @@
         "Dyson",
         "Fairly",
         "Flores",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia, J",
         "Garcia, L",
         "Garcia Hernandez",
@@ -5671,8 +5753,8 @@
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -5786,7 +5868,8 @@
       ],
       "absent": [],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY73FINAL.HTM",
-      "sourceSha256": "cd170b80f91a7bd203fdf1d5d79e8084022701516f853f1732946deda6c770fc"
+      "sourceSha256": "cd170b80f91a7bd203fdf1d5d79e8084022701516f853f1732946deda6c770fc",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:H:2025-05-25:R3537",
@@ -5828,14 +5911,14 @@
         "Dyson",
         "Fairly",
         "Flores",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia, J",
         "Garcia, L",
         "Garcia Hernandez",
         "Geren",
         "Gervin-Hawkins",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Harless",
         "Harris",
@@ -5950,7 +6033,7 @@
         "Reynolds"
       ],
       "absent": [
-        "Anchía",
+        "Anch\u00eda",
         "Craddick",
         "Curry",
         "Davis, A",
@@ -5960,12 +6043,13 @@
         "Hull",
         "Longoria",
         "Morales Shaw",
-        "Muñoz",
-        "Rodríguez Ramos",
+        "Mu\u00f1oz",
+        "Rodr\u00edguez Ramos",
         "Wu"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY73FINAL.HTM",
-      "sourceSha256": "cd170b80f91a7bd203fdf1d5d79e8084022701516f853f1732946deda6c770fc"
+      "sourceSha256": "cd170b80f91a7bd203fdf1d5d79e8084022701516f853f1732946deda6c770fc",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:H:2025-05-25:R3538",
@@ -5985,7 +6069,7 @@
       "tallyVerified": true,
       "yeas": [
         "Allen",
-        "Anchía",
+        "Anch\u00eda",
         "Ashby",
         "Barry",
         "Bell, C",
@@ -6011,15 +6095,15 @@
         "Dutton",
         "Dyson",
         "Flores",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia, J",
         "Garcia, L",
         "Garcia Hernandez",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guillen",
         "Harless",
@@ -6140,11 +6224,12 @@
         "Hull",
         "Manuel",
         "Morales, C",
-        "Muñoz",
-        "Rodríguez Ramos"
+        "Mu\u00f1oz",
+        "Rodr\u00edguez Ramos"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY73FINAL.HTM",
-      "sourceSha256": "cd170b80f91a7bd203fdf1d5d79e8084022701516f853f1732946deda6c770fc"
+      "sourceSha256": "cd170b80f91a7bd203fdf1d5d79e8084022701516f853f1732946deda6c770fc",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:H:2025-05-25:R3539",
@@ -6164,7 +6249,7 @@
       "tallyVerified": true,
       "yeas": [
         "Allen",
-        "Anchía",
+        "Anch\u00eda",
         "Barry",
         "Bell, C",
         "Bell, K",
@@ -6190,7 +6275,7 @@
         "Dyson",
         "Fairly",
         "Flores",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia, J",
         "Garcia, L",
         "Garcia Hernandez",
@@ -6198,8 +6283,8 @@
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -6239,7 +6324,7 @@
         "Morales, E",
         "Morales Shaw",
         "Morgan",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Noble",
         "Ordaz",
         "Orr",
@@ -6250,7 +6335,7 @@
         "Phelan",
         "Raymond",
         "Richardson",
-        "Rodríguez Ramos",
+        "Rodr\u00edguez Ramos",
         "Romero",
         "Rose",
         "Rosenthal",
@@ -6323,7 +6408,8 @@
         "Virdell"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY73FINAL.HTM",
-      "sourceSha256": "cd170b80f91a7bd203fdf1d5d79e8084022701516f853f1732946deda6c770fc"
+      "sourceSha256": "cd170b80f91a7bd203fdf1d5d79e8084022701516f853f1732946deda6c770fc",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:H:2025-05-26:R3544",
@@ -6343,7 +6429,7 @@
       "tallyVerified": true,
       "yeas": [
         "Allen",
-        "Anchía",
+        "Anch\u00eda",
         "Barry",
         "Bell, C",
         "Bell, K",
@@ -6370,15 +6456,15 @@
         "Dutton",
         "Dyson",
         "Flores",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia, J",
         "Garcia, L",
         "Garcia Hernandez",
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
-        "González, J",
-        "González, M",
+        "Gonz\u00e1lez, J",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -6495,14 +6581,15 @@
         "Gates",
         "Lopez, J",
         "Luther",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Oliverson",
         "Orr",
-        "Rodríguez Ramos",
+        "Rodr\u00edguez Ramos",
         "Virdell"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY74FINAL.HTM",
-      "sourceSha256": "810c49508dbd546bb1ae0e272a374b315f83f0e538b5b83fc7db7ce305eefaa3"
+      "sourceSha256": "810c49508dbd546bb1ae0e272a374b315f83f0e538b5b83fc7db7ce305eefaa3",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:S:2025-05-26:89RSJ0526F:V204",
@@ -6536,7 +6623,7 @@
         "J. Hinojosa",
         "Johnson",
         "King",
-        "Menéndez",
+        "Men\u00e9ndez",
         "Miles",
         "Nichols",
         "Parker",
@@ -6559,7 +6646,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-26-F.HTM",
-      "sourceSha256": "f0af0ecdea82c325a8b6be44a8acebb0f398dc6c24d96d696f348500e292975f"
+      "sourceSha256": "f0af0ecdea82c325a8b6be44a8acebb0f398dc6c24d96d696f348500e292975f",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:S:2025-05-26:89RSJ0526F:V205",
@@ -6593,7 +6681,7 @@
         "J. Hinojosa",
         "Johnson",
         "King",
-        "Menéndez",
+        "Men\u00e9ndez",
         "Miles",
         "Nichols",
         "Parker",
@@ -6616,7 +6704,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-26-F.HTM",
-      "sourceSha256": "f0af0ecdea82c325a8b6be44a8acebb0f398dc6c24d96d696f348500e292975f"
+      "sourceSha256": "f0af0ecdea82c325a8b6be44a8acebb0f398dc6c24d96d696f348500e292975f",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:S:2025-05-26:89RSJ0526F:V206",
@@ -6650,7 +6739,7 @@
         "J. Hinojosa",
         "Johnson",
         "King",
-        "Menéndez",
+        "Men\u00e9ndez",
         "Miles",
         "Nichols",
         "Parker",
@@ -6673,7 +6762,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-26-F.HTM",
-      "sourceSha256": "f0af0ecdea82c325a8b6be44a8acebb0f398dc6c24d96d696f348500e292975f"
+      "sourceSha256": "f0af0ecdea82c325a8b6be44a8acebb0f398dc6c24d96d696f348500e292975f",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:S:2025-05-26:89RSJ0526F:V207",
@@ -6689,15 +6779,51 @@
       "printedYeas": 25,
       "printedNays": 6,
       "printedPresentNotVoting": 0,
-      "namedVotesPrinted": false,
-      "tallyVerified": false,
-      "yeas": [],
-      "nays": [],
+      "namedVotesPrinted": true,
+      "tallyVerified": true,
+      "yeas": [
+        "Alvarado",
+        "Bettencourt",
+        "Birdwell",
+        "Blanco",
+        "Campbell",
+        "Cook",
+        "Eckhardt",
+        "Flores",
+        "Gutierrez",
+        "Hagenbuch",
+        "Hall",
+        "Hancock",
+        "J. Hinojosa",
+        "Johnson",
+        "King",
+        "Men\u00e9ndez",
+        "Miles",
+        "Nichols",
+        "Parker",
+        "Paxton",
+        "Perry",
+        "Schwertner",
+        "Sparks",
+        "West",
+        "Zaffirini"
+      ],
+      "nays": [
+        "Creighton",
+        "A. Hinojosa",
+        "Huffman",
+        "Hughes",
+        "Kolkhorst",
+        "Middleton"
+      ],
       "presentNotVoting": [],
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-26-F.HTM",
-      "sourceSha256": "f0af0ecdea82c325a8b6be44a8acebb0f398dc6c24d96d696f348500e292975f"
+      "sourceSha256": "f0af0ecdea82c325a8b6be44a8acebb0f398dc6c24d96d696f348500e292975f",
+      "dissentOnlyPrinted": false,
+      "resolvedViaJournalReference": "same_as_previous_roll_call",
+      "referencedRollEventKey": "89R:S:2025-05-26:89RSJ0526F:V206"
     },
     {
       "eventKey": "89R:S:2025-05-28:89RSJ0528F:V91",
@@ -6723,7 +6849,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-28-F.HTM",
-      "sourceSha256": "a1507fc78c42dceca2938aaa006b2c7c33f3a9ec82577d6bfbeaeb85096cec15"
+      "sourceSha256": "a1507fc78c42dceca2938aaa006b2c7c33f3a9ec82577d6bfbeaeb85096cec15",
+      "dissentOnlyPrinted": true
     },
     {
       "eventKey": "89R:S:2025-05-28:89RSJ0528F:V92",
@@ -6747,7 +6874,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-28-F.HTM",
-      "sourceSha256": "a1507fc78c42dceca2938aaa006b2c7c33f3a9ec82577d6bfbeaeb85096cec15"
+      "sourceSha256": "a1507fc78c42dceca2938aaa006b2c7c33f3a9ec82577d6bfbeaeb85096cec15",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:H:2025-05-29:R4046",
@@ -6798,7 +6926,7 @@
         "Fairly",
         "Flores",
         "Frank",
-        "Gámez",
+        "G\u00e1mez",
         "Garcia, J",
         "Garcia, L",
         "Garcia Hernandez",
@@ -6806,7 +6934,7 @@
         "Gerdes",
         "Geren",
         "Gervin-Hawkins",
-        "González, M",
+        "Gonz\u00e1lez, M",
         "Goodwin",
         "Guerra",
         "Guillen",
@@ -6840,7 +6968,7 @@
         "Moody",
         "Morales, E",
         "Morales Shaw",
-        "Muñoz",
+        "Mu\u00f1oz",
         "Noble",
         "Oliverson",
         "Ordaz",
@@ -6873,11 +7001,11 @@
         "Zwiener"
       ],
       "nays": [
-        "Anchía",
+        "Anch\u00eda",
         "Bryant",
         "Cook",
         "Davis, Y",
-        "González, J",
+        "Gonz\u00e1lez, J",
         "Harrison",
         "Hayes",
         "Holt",
@@ -6894,7 +7022,7 @@
         "Patterson",
         "Pierson",
         "Richardson",
-        "Rodríguez Ramos",
+        "Rodr\u00edguez Ramos",
         "Rose",
         "Schatzline",
         "Schofield",
@@ -6926,7 +7054,8 @@
         "Manuel"
       ],
       "sourceUrl": "https://journals.house.texas.gov/HJRNL/89R/HTML/89RDAY77FINAL.HTM",
-      "sourceSha256": "bb6075c8a16cbac7fd1d03c091159ea0c43d387b16ba0a3e809e5558459a79be"
+      "sourceSha256": "bb6075c8a16cbac7fd1d03c091159ea0c43d387b16ba0a3e809e5558459a79be",
+      "dissentOnlyPrinted": false
     },
     {
       "eventKey": "89R:S:2025-05-30:89RSJ0530F:V46",
@@ -6950,7 +7079,8 @@
       "absentExcused": [],
       "absent": [],
       "sourceUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ05-30-F.HTM",
-      "sourceSha256": "3a563a53be02e3499217855f9e7587b604cd5576076e57556c5b621dc6e2e0f3"
+      "sourceSha256": "3a563a53be02e3499217855f9e7587b604cd5576076e57556c5b621dc6e2e0f3",
+      "dissentOnlyPrinted": false
     }
   ]
 }

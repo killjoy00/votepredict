@@ -16,9 +16,10 @@
   "stage": "stage_1_evidence_collection",
   "shard": {
     "path": "data/texas/special-sessions-votes-87-89-20261225.json.gz",
-    "sha256": "d59049c2b5b65209120debe393cdfecefcf47c4a682e16545f75ac0206d052e3",
+    "sha256": "3454704f06ad3392ad841513319966ee941cb7924d76703a2c349985e390e313",
     "compressedBytes": 102713,
-    "uncompressedBytes": 1822355
+    "uncompressedBytes": 1822355,
+    "bytes": 103581
   },
   "summary": {
     "floorJournalsFetched": 232,
@@ -90,7 +91,11 @@
         "committeeRollCalls": 0
       }
     },
-    "committeeMinutesDeduplicatedAgainstBienniumShard": 3
+    "committeeMinutesDeduplicatedAgainstBienniumShard": 3,
+    "namedFloorRollCalls": 971,
+    "journalReferenceRecoveredRolls": 52,
+    "journalReferenceRecoveredPassageRolls": 36,
+    "individualFloorMemberChoices": 87861
   },
   "deduplicationNote": "All 3,191 regular + called special-session + interim biennium committee minutes live deduplicated in data/texas/committee-votes-87r-89r-20261225.json.gz; this shard stores non-overlapping special-session floor roll-call votes (plus any committee minutes absent from the biennium shard)."
 }
