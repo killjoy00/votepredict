@@ -12,9 +12,9 @@
   "zeroFabricationNote": "House committee minutes contain printed named roll-call ballots (verified against printed tallies); Senate committee minutes record aggregate roll-call tallies only, so individual Senate committee ballots are intentionally left empty rather than fabricated.",
   "shard": {
     "path": "data/texas/committee-votes-87r-89r-20261225.json.gz",
-    "sha256": "aaff357e87cc30835fb34b9c9e980828fa8ef7c60234043e57de083a5050fd1c",
-    "compressedBytes": 533157,
-    "uncompressedBytes": 12775985
+    "sha256": "4aa2c779214d795fafeb332dbfe6b25aa20e5036714b0dadc1a98e423e2c3b82",
+    "compressedBytes": 541207,
+    "uncompressedBytes": 13439520
   },
   "summary": {
     "totalMinutesFilesAttempted": 3191,
@@ -96,7 +96,8 @@
         "89R:Wu and Moody",
         1
       ]
-    ]
+    ],
+    "quarantinedNamedRollCalls": 15
   },
   "retryAudit": {
     "auditedAtUtc": "2026-12-25T14:20:37Z",

@@ -380,13 +380,15 @@ test('Texas Stage 1 90th Legislature elected roster covers all 181 seats with ve
     sources: Array<{ sha256: string; bytes: number }>;
     summary: {
       totalSeats: number;
-      house: { total: number; democratic: number; republican: number; flippedSeatsVs89R: number; lrlLinked: number };
+      house: { total: number; democratic: number; republican: number; vacant: number; returningPriorLegislators: number; flippedSeatsVs89R: number; lrlLinked: number };
       senate: { total: number; republican: number; democratic: number; vacant: number; lrlLinked: number };
     };
     seats: Array<{
       seatId: string;
       electedMemberName: string | null;
+      status: string;
       vacant: boolean;
+      vacancyProclamation?: { url: string; sha256: string; issuedOn: string };
       prior89RMember: { lrlMemberId: number } | null;
       districtPartisanship: { pres2024RepMinusDemPct: number } | null;
     }>;
@@ -396,9 +398,11 @@ test('Texas Stage 1 90th Legislature elected roster covers all 181 seats with ve
   assert.equal(roster.session, '90R');
   assert.equal(roster.summary.totalSeats, 181);
   assert.equal(roster.summary.house.total, 150);
-  assert.equal(roster.summary.house.democratic, 83);
+  assert.equal(roster.summary.house.democratic, 82);
   assert.equal(roster.summary.house.republican, 67);
-  assert.equal(roster.summary.house.flippedSeatsVs89R, 21);
+  assert.equal(roster.summary.house.vacant, 1);
+  assert.equal(roster.summary.house.returningPriorLegislators, 0);
+  assert.equal(roster.summary.house.flippedSeatsVs89R, 20);
   assert.equal(roster.summary.senate.total, 31);
   assert.equal(roster.summary.senate.republican, 19);
   assert.equal(roster.summary.senate.democratic, 10);
@@ -408,6 +412,12 @@ test('Texas Stage 1 90th Legislature elected roster covers all 181 seats with ve
     assert.match(src.sha256, SHA256_RE);
   }
   assert.equal(roster.seats.length, 181);
+  const vacantSeats = roster.seats.filter((s) => s.vacant);
+  assert.deepEqual(vacantSeats.map((s) => s.seatId).sort(), ['TX-H-093', 'TX-S-14', 'TX-S-16']);
+  const hd93 = roster.seats.find((s) => s.seatId === 'TX-H-093');
+  assert.ok(hd93?.vacant && hd93.electedMemberName === null && hd93.vacancyProclamation);
+  assert.equal(hd93.vacancyProclamation.issuedOn, '2026-12-21');
+  assert.match(hd93.vacancyProclamation.sha256, SHA256_RE);
   for (const s of roster.seats) {
     assert.ok(s.prior89RMember, `Missing prior89RMember for ${s.seatId}`);
     assert.ok(s.districtPartisanship, `Missing districtPartisanship for ${s.seatId}`);
@@ -487,7 +497,7 @@ test('Texas Stage 1 House media/newsletters & 90R multi-issue campaign profiles 
   assert.equal(mc.summary.houseFetchErrors, 0);
   assert.ok(mc.summary.officialHouseNewsletterItems >= 400);
   assert.equal(mc.summary.total90RSeatsProfiled, 181);
-  assert.equal(mc.summary.filled90RSeats, 179);
+  assert.equal(mc.summary.filled90RSeats, 178);
   assert.ok(mc.summary.seatsWithWikiBio >= 165);
   assert.ok(mc.summary.seatsWithCampaignOrPersonalSite >= 135);
   assert.ok(mc.summary.total2026PressCitations >= 300);
@@ -559,7 +569,7 @@ test('Texas Stage 1 90R full prefile bill texts and 87R-89R gambling analyses & 
   }
 });
 
-test('Texas Stage 1 official TEC 2021-2026 campaign finance (COH + supporting SPACs) covers 100% of filled 90R seats with zero $0-raised SPAC blind spots', () => {
+test('Texas Stage 1 official TEC 2021-2026 campaign finance (COH + supporting SPACs) covers 100% of filled 90R seats with superseded reports excluded and per-filer reconciliation', () => {
   const tec = readJson<{
     schemaVersion: string;
     jurisdiction: string;
@@ -572,6 +582,8 @@ test('Texas Stage 1 official TEC 2021-2026 campaign finance (COH + supporting SP
       incomingFreshmenMatchedToTecFiler: number;
       uniqueTecFilersLinked: number;
       deduplicated2021To2026Reports: number;
+      supersededInfoOnlyCoverRowsExcluded: number;
+      supersededItemizedContribsExcluded: number;
       itemized2021To2026ContributionsProcessed: number;
       totalRaised2021To2026: number;
       membersWithGamblingIndustryDonors: number;
@@ -581,8 +593,8 @@ test('Texas Stage 1 official TEC 2021-2026 campaign finance (COH + supporting SP
       fullName: string;
       is90RMember: boolean;
       status90R: string | null;
-      tecFilers: Array<{ filerIdent: string; filerTypeCd?: string }>;
-      totals2021To2026: { raised: number };
+      tecFilers: Array<{ filerIdent: string; filerTypeCd?: string; raised: number; spent: number; reports: number }>;
+      totals2021To2026: { raised: number; spent: number; reports: number; latestReceivedDt: string | null };
     }>;
   }>('data/texas/tec-campaign-finance-2021-2026-20261225.json');
 
@@ -592,16 +604,23 @@ test('Texas Stage 1 official TEC 2021-2026 campaign finance (COH + supporting SP
   assert.match(tec.source.archiveSha256, SHA256_RE);
   assert.ok(tec.source.archiveBytes > 1_000_000_000);
   assert.ok(tec.source.contribShardsProcessed >= 100);
-  assert.equal(tec.summary.seats90RMatchedToTecFiler, 179);
-  assert.equal(tec.summary.incomingFreshmenMatchedToTecFiler, 28);
+  assert.equal(tec.summary.seats90RMatchedToTecFiler, 178);
+  assert.equal(tec.summary.incomingFreshmenMatchedToTecFiler, 40);
   assert.ok(tec.summary.membersMatchedToTecFiler >= 292);
   assert.ok(tec.summary.uniqueTecFilersLinked > tec.summary.membersMatchedToTecFiler, 'Supporting SPACs should be linked alongside COH accounts');
   assert.ok(tec.summary.deduplicated2021To2026Reports >= 4200);
-  assert.ok(tec.summary.itemized2021To2026ContributionsProcessed >= 1_450_000);
-  assert.ok(tec.summary.totalRaised2021To2026 >= 530_000_000);
+  assert.ok(tec.summary.supersededInfoOnlyCoverRowsExcluded >= 1500);
+  assert.ok(tec.summary.supersededItemizedContribsExcluded >= 250_000);
+  assert.ok(tec.summary.itemized2021To2026ContributionsProcessed >= 1_150_000);
+  assert.equal(tec.summary.totalRaised2021To2026, 537196743.86);
   assert.ok(tec.summary.membersWithGamblingIndustryDonors >= 230);
-  assert.ok(tec.summary.totalGamblingIndustryContribs2021To2026 >= 13_500_000);
+  assert.ok(tec.summary.totalGamblingIndustryContribs2021To2026 >= 12_000_000);
   for (const m of tec.members) {
+    const perFilerRaised = Number(m.tecFilers.reduce((sum, f) => sum + f.raised, 0).toFixed(2));
+    assert.ok(
+      Math.abs(perFilerRaised - m.totals2021To2026.raised) <= 0.02,
+      `Per-filer raised sum mismatch for ${m.fullName}: ${perFilerRaised} vs ${m.totals2021To2026.raised}`,
+    );
     if (m.is90RMember) {
       assert.ok(m.tecFilers.length >= 1, `Missing TEC filer for 90R member ${m.fullName}`);
       assert.ok(m.totals2021To2026.raised > 0, `Expected positive 2021-2026 fundraising (COH+SPAC) for 90R member ${m.fullName}`);
@@ -753,6 +772,71 @@ test('Texas Stage 1 compact 86R-89R + special-sessions bill-history index (incl.
   assert.ok(parsedWl.records.some((r) => r.billId === 'HJR 102'));
   assert.ok(parsedWl.records.every((r) => !['HC', 'HJ', 'SC', 'SJ'].includes(r.billType)));
 });
+
+test('Texas Stage 1 adversarial audit regressions: 0 duplicate vote eventKeys (H3), 15 quarantined committee rolls (H4), and 48,607/48,607 bill captions & dates (H5)', () => {
+  // H5: Every single one of the 48,607 indexed historical bills has caption & lastActionDate, plus >= 25,000 XML SHA-256s
+  const bhMan = readJson<{
+    shard: { path: string };
+    summary: {
+      grandTotalBillsIndexed: number;
+      billsWithCaption: number;
+      billsWithLastActionDate: number;
+      billsWithVerifiedXmlSha256: number;
+    };
+  }>('data/texas/bill-histories-index-manifest-86r-89r-20261225.json');
+  assert.equal(bhMan.summary.grandTotalBillsIndexed, 48607);
+  assert.equal(bhMan.summary.billsWithCaption, 48607);
+  assert.equal(bhMan.summary.billsWithLastActionDate, 48607);
+  assert.ok(bhMan.summary.billsWithVerifiedXmlSha256 >= 25000);
+
+  // H3: Zero duplicate eventKeys across all regular (87R-89R) and special (871-892) vote shards
+  const voteShards = [
+    'data/texas/votes/87r-house-votes.json.gz',
+    'data/texas/votes/87r-senate-votes.json.gz',
+    'data/texas/votes/88r-house-votes.json.gz',
+    'data/texas/votes/88r-senate-votes.json.gz',
+    'data/texas/votes/89r-house-votes.json.gz',
+    'data/texas/votes/89r-senate-votes.json.gz',
+  ];
+  for (const rel of voteShards) {
+    const doc = JSON.parse(gunzipSync(readFileSync(path.join(REPO_ROOT, rel))).toString('utf8')) as {
+      votes: Array<{ eventKey: string }>;
+    };
+    const keys = new Set(doc.votes.map((v) => v.eventKey));
+    assert.equal(keys.size, doc.votes.length, `Duplicate eventKeys found in ${rel}`);
+  }
+  const specDoc = JSON.parse(
+    gunzipSync(readFileSync(path.join(REPO_ROOT, 'data/texas/special-sessions-votes-87-89-20261225.json.gz'))).toString('utf8'),
+  ) as { floorVotes: Array<{ eventKey: string }> };
+  assert.equal(
+    new Set(specDoc.floorVotes.map((v) => v.eventKey)).size,
+    specDoc.floorVotes.length,
+    'Duplicate eventKeys found in special-sessions-votes-87-89-20261225.json.gz',
+  );
+
+  // H4: All failed-tally or duplicate-member-choice committee rolls are explicitly quarantined
+  const cvDoc = JSON.parse(
+    gunzipSync(readFileSync(path.join(REPO_ROOT, 'data/texas/committee-votes-87r-89r-20261225.json.gz'))).toString('utf8'),
+  ) as {
+    votes: Array<{
+      hasNamedBallots: boolean;
+      tallyVerified?: boolean;
+      uniqueMemberChoices?: boolean;
+      quarantined?: boolean;
+      ballots?: Array<{ id?: number | null }>;
+    }>;
+  };
+  const quarantined = cvDoc.votes.filter((v) => v.quarantined);
+  assert.equal(quarantined.length, 15);
+  for (const v of cvDoc.votes) {
+    if (!v.hasNamedBallots || v.quarantined) continue;
+    assert.equal(v.tallyVerified, true);
+    assert.equal(v.uniqueMemberChoices, true);
+    const ids = (v.ballots ?? []).map((b) => b.id).filter((id): id is number => typeof id === 'number');
+    assert.equal(new Set(ids).size, ids.length);
+  }
+});
+
 
 
 
