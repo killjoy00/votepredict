@@ -76,9 +76,9 @@ TARGET_SUPPLEMENTS: list[dict[str, Any]] = [
         "name": "Krishnan Subrahmanian",
         "party": "DFL",
         "priorPilotStatus": "unattempted",
-        "campaignWebsite": "https://krishformn.com/",
+        "campaignWebsite": "https://www.krishforsenate.com/",
         "ballotpediaUrl": "https://ballotpedia.org/Krish_Subrahmanian",
-        "captureUrls": ["https://krishformn.com/", "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695"],
+        "captureUrls": ["https://www.krishforsenate.com/", "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695"],
     },
     {
         "seat": "senate:50",
@@ -116,9 +116,9 @@ TARGET_SUPPLEMENTS: list[dict[str, Any]] = [
         "name": "Richard Olson",
         "party": "DFL",
         "priorPilotStatus": "unattempted",
-        "campaignWebsite": "https://olsonfor54.com/",
+        "campaignWebsite": "https://rickformn.com/",
         "ballotpediaUrl": "https://ballotpedia.org/Rick_Olson_(Minnesota)",
-        "captureUrls": ["https://olsonfor54.com/", "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"],
+        "captureUrls": ["https://rickformn.com/", "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701"],
     },
     {
         "seat": "senate:58",
@@ -138,7 +138,10 @@ TARGET_SUPPLEMENTS: list[dict[str, Any]] = [
         "priorPilotStatus": "unattempted",
         "campaignWebsite": "https://www.robyngulley.com/",
         "ballotpediaUrl": "https://ballotpedia.org/Robyn_Gulley",
-        "captureUrls": ["https://www.robyngulley.com/", "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700"],
+        "captureUrls": [
+            "https://web.archive.org/web/20261119153849/https://robyngulley.com/",
+            "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700",
+        ],
     },
     {
         "seat": "senate:22",
@@ -146,9 +149,12 @@ TARGET_SUPPLEMENTS: list[dict[str, Any]] = [
         "name": "Jeremy Munson",
         "party": "R",
         "priorPilotStatus": "unattempted_returning",
-        "campaignWebsite": "https://jeremymunson.com/",
+        "campaignWebsite": "https://www.jeremymunson.com/",
         "ballotpediaUrl": "https://ballotpedia.org/Jeremy_Munson",
-        "captureUrls": ["https://jeremymunson.com/", "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496"],
+        "captureUrls": [
+            "https://web.archive.org/web/20261202031804/https://www.jeremymunson.com/",
+            "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496",
+        ],
     },
     # 5 previously failed House incoming captures (retry with full browser UA + official LRL detail fallback)
     {
