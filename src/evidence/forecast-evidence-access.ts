@@ -110,3 +110,12 @@ export {
 
 export { MN_SENATE_MEDIA_ARCHIVE_SOURCE_VERSION } from './minnesota-senate-media-archive';
 
+export {
+  TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION,
+  UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
+  readTexasSeatEvidenceCoverageDigest,
+  loadTexasUnifiedEvidenceCoverageForMemberships,
+  queryTexasUnifiedForecastEvidence,
+  type PaginatedTexasForecastEvidencePage,
+} from '../sources/texas/forecast-evidence-access';
+
