@@ -6,6 +6,7 @@ import {
   UNIFIED_TX_EVIDENCE_FAMILIES,
   extractTexasLrlId,
   loadTexasUnifiedMemberEvidence,
+  parseTexasCutoffInstant,
   readTexasStage2ReadinessSummary,
   readVerifiedTexasBillDetail,
   readVerifiedTexasBillReceipts,
@@ -39,6 +40,7 @@ export interface UnifiedTexasEvidenceCoverageDigest {
   canonicalDbCount: number;
   stage1CorpusCount: number;
   countsByFamily: Record<UnifiedTexasEvidenceFamily, number>;
+  /** Complete named floor roll-call summary (excludes dissent-only shorthand rolls). */
   floorVoteSummary: {
     totalRecorded: number;
     yea: number;
@@ -46,11 +48,18 @@ export interface UnifiedTexasEvidenceCoverageDigest {
     other: number;
     specialSessionVotes: number;
   };
+  /** Separate summary for Texas Senate dissent-only shorthand rolls where only nays/absences were printed. */
+  dissentOnlyShorthandSummary: {
+    totalRecorded: number;
+    nay: number;
+    other: number;
+  };
   committeeVoteSummary: {
     totalRecorded: number;
     yea: number;
     nay: number;
     other: number;
+    quarantinedExcluded: number;
   };
   latestUsableAfter: string | null;
   coverageDigestSha256: string;
@@ -90,22 +99,28 @@ function toForecastItem(r: UnifiedTexasEvidenceRecord): UnifiedTexasForecastEvid
 /**
  * Pure, offline Stage 2 coverage digest reader for a single Texas seat or
  * `tx-lrl:<id>` at a strict `asOf` timestamp. Read-only — never produces
- * Stage 3 serving probabilities.
+ * Stage 3 serving probabilities. Fails closed (returns null) if `asOf` is invalid.
  */
 export function readTexasSeatEvidenceCoverageDigest(
   identifier: string,
   asOf: string,
+  options: { maxItems?: number } = {},
 ): UnifiedTexasEvidenceCoverageDigest | null {
-  const dossier = readVerifiedTexasMemberEvidence(identifier, { asOf });
+  const cutoff = parseTexasCutoffInstant(asOf);
+  if (!cutoff.valid || cutoff.ms === null) return null;
+  const isoAsOf = new Date(cutoff.ms).toISOString();
+
+  const dossier = readVerifiedTexasMemberEvidence(identifier, { asOf: isoAsOf });
   if (!dossier) return null;
 
-  const floorVotes = readVerifiedTexasMemberFloorVotes(identifier, { asOf, pageSize: 1 });
-  const committeeVotes = readVerifiedTexasMemberCommitteeVotes(identifier, { asOf, pageSize: 1 });
-  const top = dossier.summary.recentRecords.slice(0, 25);
+  const floorVotes = readVerifiedTexasMemberFloorVotes(identifier, { asOf: isoAsOf, pageSize: 1 });
+  const committeeVotes = readVerifiedTexasMemberCommitteeVotes(identifier, { asOf: isoAsOf, pageSize: 1 });
+  const maxItems = Math.min(200, Math.max(1, Math.trunc(options.maxItems ?? 50)));
+  const top = dossier.records.slice(0, maxItems);
 
   const digest = createHash('sha256')
     .update(
-      `${identifier}|${asOf}|${dossier.summary.coverageDigestSha256}|fv:${floorVotes?.totalAllVotes ?? 0}|cv:${committeeVotes?.totalAllVotes ?? 0}`,
+      `${identifier}|${isoAsOf}|${dossier.summary.coverageDigestSha256}|fv:${floorVotes?.completeRollCount ?? 0}|do:${floorVotes?.dissentOnlyCount ?? 0}|cv:${committeeVotes?.totalAllVotes ?? 0}`,
     )
     .digest('hex');
 
@@ -119,17 +134,23 @@ export function readTexasSeatEvidenceCoverageDigest(
     stage1CorpusCount: dossier.summary.stage1CorpusCount,
     countsByFamily: { ...dossier.summary.countsByFamily },
     floorVoteSummary: {
-      totalRecorded: floorVotes?.totalAllVotes ?? 0,
-      yea: floorVotes?.yeaTotal ?? 0,
-      nay: floorVotes?.nayTotal ?? 0,
-      other: floorVotes?.otherTotal ?? 0,
-      specialSessionVotes: floorVotes?.specialSessionVotes ?? 0,
+      totalRecorded: floorVotes?.completeRollCount ?? 0,
+      yea: floorVotes?.completeYeaTotal ?? 0,
+      nay: floorVotes?.completeNayTotal ?? 0,
+      other: floorVotes?.completeOtherTotal ?? 0,
+      specialSessionVotes: floorVotes?.completeSpecialSessionVotes ?? 0,
+    },
+    dissentOnlyShorthandSummary: {
+      totalRecorded: floorVotes?.dissentOnlyCount ?? 0,
+      nay: floorVotes?.dissentOnlyNayTotal ?? 0,
+      other: floorVotes?.dissentOnlyOtherTotal ?? 0,
     },
     committeeVoteSummary: {
       totalRecorded: committeeVotes?.totalAllVotes ?? 0,
       yea: committeeVotes?.yeaTotal ?? 0,
       nay: committeeVotes?.nayTotal ?? 0,
       other: committeeVotes?.otherTotal ?? 0,
+      quarantinedExcluded: committeeVotes?.quarantinedRollCount ?? 0,
     },
     latestUsableAfter: dossier.summary.latestUsableAfter,
     coverageDigestSha256: digest,
@@ -142,15 +163,19 @@ export function readTexasSeatEvidenceCoverageDigest(
  * Strictly `us-tx`-scoped, strictly `asOf`-filtered batch coverage digest loader
  * mirroring Minnesota's `loadMinnesotaUnifiedEvidenceCoverageForMemberships`.
  * Guards minimal schemas with unqualified `to_regclass(...)`, rejects non-Texas
- * memberships, and carries `stage3ForecastingStatus: 'held'`.
+ * memberships, fails closed on invalid `asOf`, and carries `stage3ForecastingStatus: 'held'`.
  */
 export async function loadTexasUnifiedEvidenceCoverageForMemberships(
   client: Pick<PoolClient, 'query'>,
   membershipIds: readonly string[],
   asOf: string,
+  options: { maxItems?: number } = {},
 ): Promise<Map<string, UnifiedTexasEvidenceCoverageDigest>> {
   const result = new Map<string, UnifiedTexasEvidenceCoverageDigest>();
   if (membershipIds.length === 0) return result;
+  const cutoff = parseTexasCutoffInstant(asOf);
+  if (!cutoff.valid || cutoff.ms === null) return result;
+  const isoAsOf = new Date(cutoff.ms).toISOString();
 
   const schemaCheck = await client.query<{ ready: boolean }>(
     "SELECT (to_regclass('legislators') IS NOT NULL AND to_regclass('jurisdictions') IS NOT NULL) AS ready",
@@ -204,18 +229,18 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
                JOIN vote_events ve ON ve.id = mv.vote_event_id
                JOIN source_documents sd ON sd.id = ve.source_document_id
                JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
-              WHERE ve.occurred_on < $2::timestamptz::date
+              WHERE ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
                 AND sd.fetched_at < $2::timestamptz
                 AND mv.created_at < $2::timestamptz) AS vote_count
        FROM targets t`,
-    [membershipIds, asOf],
+    [membershipIds, isoAsOf],
   );
 
   const dbByMember = new Map(countsRes.rows.map((r) => [r.membership_id, r]));
 
   for (const row of identityRes.rows) {
     const lrlId = extractTexasLrlId(row.external_key);
-    const offline = lrlId ? readTexasSeatEvidenceCoverageDigest(`tx-lrl:${lrlId}`, asOf) : null;
+    const offline = lrlId ? readTexasSeatEvidenceCoverageDigest(`tx-lrl:${lrlId}`, isoAsOf, options) : null;
     const dbCounts = dbByMember.get(row.membership_id);
     const dbEvidence = dbCounts?.evidence_count ?? 0;
     const dbVotes = dbCounts?.vote_count ?? 0;
@@ -247,11 +272,17 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
         other: 0,
         specialSessionVotes: 0,
       },
+      dissentOnlyShorthandSummary: offline?.dissentOnlyShorthandSummary ?? {
+        totalRecorded: 0,
+        nay: 0,
+        other: 0,
+      },
       committeeVoteSummary: offline?.committeeVoteSummary ?? {
         totalRecorded: 0,
         yea: 0,
         nay: 0,
         other: 0,
+        quarantinedExcluded: 0,
       },
       latestUsableAfter: offline?.latestUsableAfter ?? null,
       coverageDigestSha256: digest,

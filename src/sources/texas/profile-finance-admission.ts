@@ -56,18 +56,32 @@ export interface TexasPriorOfficeInput {
   fetchedAt: string;
 }
 
+export interface TexasSeatHoldInput {
+  seatId: string;
+  session: TexasRegularSessionCode;
+  chamber: 'house' | 'senate';
+  district: number;
+  holdKind: 'vacant_seat' | 'unresolved_freshman_lrl_pending';
+  reason: string;
+  sourceUrl: string;
+  sourceSha256: string;
+  fetchedAt: string;
+}
+
 export interface TexasProfileFinanceBundle {
   snapshotId: string;
   profiles: readonly TexasLegislatorProfileInput[];
   historicalTerms?: readonly TexasHistoricalTermInput[];
   tecFinance?: readonly TexasTecFinanceSummaryInput[];
   priorOffices?: readonly TexasPriorOfficeInput[];
+  seatHolds?: readonly TexasSeatHoldInput[];
 }
 
 export interface TexasAdmissionSummary {
   jurisdiction: typeof TEXAS_JURISDICTION_SLUG;
   legislatorsUpserted: number;
   membershipsUpserted: number;
+  financeEvidencePrepared: number;
   financeEvidenceInserted: number;
   priorOfficeEvidenceInserted: number;
   heldSeatsRecorded: number;
@@ -306,10 +320,15 @@ export async function admitTexasProfilesAndFinance(
     membershipsUpserted += 1;
   }
 
+  const financeEvidencePrepared = (bundle.tecFinance ?? []).length;
   let financeEvidenceInserted = 0;
   for (const fin of bundle.tecFinance ?? []) {
     const membershipId = membershipIdByKey.get(`${fin.lrlId}:${fin.session}`);
-    if (!membershipId) continue;
+    if (!membershipId) {
+      throw new Error(
+        `Texas DB admission reconciliation failed: TEC finance row for tx-lrl:${fin.lrlId} (filer ${fin.filerId}, session ${fin.session}) has no matching admitted membership.`,
+      );
+    }
     const sessionId = await getSessionId(fin.session);
     const sourceDocId = await ensureSourceDocument(client, {
       jurisdictionId,
@@ -368,6 +387,30 @@ export async function admitTexasProfilesAndFinance(
     }
   }
 
+  for (const hold of bundle.seatHolds ?? []) {
+    validateTexasDistrict(hold.chamber, hold.district);
+    const sessionId = await getSessionId(hold.session);
+    const chamberId = chambers[hold.chamber];
+    await ensureSourceDocument(client, {
+      jurisdictionId,
+      sessionId,
+      chamberId,
+      sourceKind: 'texas_seat_qualification_hold',
+      sourceUrl: hold.sourceUrl,
+      fetchedAt: hold.fetchedAt,
+      contentSha256: hold.sourceSha256,
+      metadata: {
+        snapshotId: bundle.snapshotId,
+        seatId: hold.seatId,
+        district: hold.district,
+        holdKind: hold.holdKind,
+        reason: hold.reason,
+        servingEligible: false,
+      },
+    });
+    heldSeatsRecorded += 1;
+  }
+
   let priorOfficeEvidenceInserted = 0;
   for (const office of bundle.priorOffices ?? []) {
     const membershipId = membershipIdByKey.get(`${office.lrlId}:90R`)
@@ -416,6 +459,7 @@ export async function admitTexasProfilesAndFinance(
     jurisdiction: TEXAS_JURISDICTION_SLUG,
     legislatorsUpserted,
     membershipsUpserted,
+    financeEvidencePrepared,
     financeEvidenceInserted,
     priorOfficeEvidenceInserted,
     heldSeatsRecorded,
@@ -526,7 +570,8 @@ export function buildStage1TexasProfileFinanceBundle(): {
   const txDir = path.resolve(process.cwd(), 'data', 'texas');
   const roster = JSON.parse(readFileSync(path.join(txDir, '90r-elected-roster-20261225.json'), 'utf8')) as {
     collectedAtUtc?: string;
-    sources: Array<{ url: string; sha256: string }>;
+    generatedAt?: string;
+    sources: Array<{ url: string; sha256: string; title?: string }>;
     seats: Array<{
       seatId: string;
       chamber: 'house' | 'senate';
@@ -535,6 +580,8 @@ export function buildStage1TexasProfileFinanceBundle(): {
       party: string | null;
       status: string;
       vacant: boolean;
+      vacancyNote?: string | null;
+      vacancyProclamation?: { url: string; sha256: string; issuedOn: string };
       lrlMemberId: number | null;
     }>;
   };
@@ -556,7 +603,16 @@ export function buildStage1TexasProfileFinanceBundle(): {
     members: Array<{
       lrlMemberId: number | null;
       is90RMember: boolean;
-      tecFilers: Array<{ filerIdent: string; filerTypeCd: string }>;
+      tecFilers: Array<{
+        filerIdent: string;
+        filerTypeCd: string;
+        raised: number;
+        spent: number;
+        reports: number;
+        itemizedContribCount: number;
+        latestLoanBalance?: number | null;
+        latestPeriodEnd?: string | null;
+      }>;
       totals2021To2026: {
         raised: number;
         spent: number;
@@ -569,18 +625,35 @@ export function buildStage1TexasProfileFinanceBundle(): {
   };
 
   const crosswalkByLrl = new Map(crosswalk.members.map((m) => [m.lrlMemberId, m]));
-  const rosterSha = roster.sources[0]?.sha256 ?? createHash('sha256').update(JSON.stringify(roster.seats)).digest('hex');
-  const fetchedAt = roster.collectedAtUtc ?? '2026-12-25T00:00:00Z';
+  const houseRosterSource =
+    roster.sources.find((s) => /house/i.test(s.url) && !/proc12212026/i.test(s.url)) ?? roster.sources[0];
+  const senateRosterSource =
+    roster.sources.find((s) => /senate/i.test(s.url)) ?? roster.sources[0];
+  const rosterSha = houseRosterSource?.sha256 ?? createHash('sha256').update(JSON.stringify(roster.seats)).digest('hex');
+  const fetchedAt = roster.collectedAtUtc ?? roster.generatedAt ?? '2026-12-25T00:00:00Z';
 
   const profiles: TexasLegislatorProfileInput[] = [];
   const historicalTerms: TexasHistoricalTermInput[] = [];
+  const seatHolds: TexasSeatHoldInput[] = [];
   const unresolvedFreshmenPendingLrlId: Array<{ seatId: string; name: string; party: string | null; chamber: string; district: number }> = [];
   const vacantSeats: string[] = [];
-  const admittedLrlIds = new Set<number>();
+  const admittedLatestSessionByLrl = new Map<number, TexasRegularSessionCode>();
 
   for (const seat of roster.seats) {
+    const chamberSource = seat.chamber === 'senate' ? senateRosterSource : houseRosterSource;
     if (seat.vacant) {
       vacantSeats.push(seat.seatId);
+      seatHolds.push({
+        seatId: seat.seatId,
+        session: '90R',
+        chamber: seat.chamber,
+        district: seat.district,
+        holdKind: 'vacant_seat',
+        reason: seat.vacancyNote ?? `Vacant 90R seat ${seat.seatId} pending special election.`,
+        sourceUrl: seat.vacancyProclamation?.url ?? chamberSource?.url ?? 'https://lrl.texas.gov/',
+        sourceSha256: seat.vacancyProclamation?.sha256 ?? chamberSource?.sha256 ?? rosterSha,
+        fetchedAt,
+      });
       continue;
     }
     if (!seat.lrlMemberId) {
@@ -590,6 +663,17 @@ export function buildStage1TexasProfileFinanceBundle(): {
         party: seat.party,
         chamber: seat.chamber,
         district: seat.district,
+      });
+      seatHolds.push({
+        seatId: seat.seatId,
+        session: '90R',
+        chamber: seat.chamber,
+        district: seat.district,
+        holdKind: 'unresolved_freshman_lrl_pending',
+        reason: `Incoming 90R freshman ${seat.electedMemberName ?? seat.seatId} awaiting official LRL memberID assignment.`,
+        sourceUrl: chamberSource?.url ?? 'https://lrl.texas.gov/',
+        sourceSha256: chamberSource?.sha256 ?? rosterSha,
+        fetchedAt,
       });
       continue;
     }
@@ -609,10 +693,10 @@ export function buildStage1TexasProfileFinanceBundle(): {
       status: seat.status,
       qualificationHold: null,
       officialUrl,
-      sourceSha256: rosterSha,
+      sourceSha256: chamberSource?.sha256 ?? rosterSha,
       sourceFetchedAt: fetchedAt,
     });
-    admittedLrlIds.add(seat.lrlMemberId);
+    admittedLatestSessionByLrl.set(seat.lrlMemberId, '90R');
   }
 
   for (const m of crosswalk.members) {
@@ -624,7 +708,7 @@ export function buildStage1TexasProfileFinanceBundle(): {
     const validSessions = (m.sessionsServed ?? []).filter((s): s is TexasRegularSessionCode =>
       ['87R', '88R', '89R'].includes(s),
     );
-    if (!admittedLrlIds.has(m.lrlMemberId)) {
+    if (!admittedLatestSessionByLrl.has(m.lrlMemberId)) {
       const latestSession = validSessions[validSessions.length - 1];
       const chamber = m.latestChamber === 'senate' ? 'senate' : m.latestChamber === 'house' ? 'house' : null;
       const district = m.latestDistrict;
@@ -642,7 +726,7 @@ export function buildStage1TexasProfileFinanceBundle(): {
           sourceSha256: rosterSha,
           sourceFetchedAt: fetchedAt,
         });
-        admittedLrlIds.add(m.lrlMemberId);
+        admittedLatestSessionByLrl.set(m.lrlMemberId, latestSession);
       }
     }
     for (const sCode of validSessions) {
@@ -675,8 +759,9 @@ export function buildStage1TexasProfileFinanceBundle(): {
   const seenFilerPairs = new Set<string>();
   const tecFetchedAt = tecFin.collectedAtUtc ?? fetchedAt;
   for (const fm of tecFin.members) {
-    if (!fm.lrlMemberId || !admittedLrlIds.has(fm.lrlMemberId)) continue;
-    const totals = fm.totals2021To2026;
+    if (!fm.lrlMemberId) continue;
+    const admittedSession = admittedLatestSessionByLrl.get(fm.lrlMemberId);
+    if (!admittedSession) continue;
     for (const filer of fm.tecFilers) {
       if (!FILER_ID_RE.test(filer.filerIdent)) continue;
       const dedupKey = `${fm.lrlMemberId}:${filer.filerIdent}`;
@@ -688,17 +773,17 @@ export function buildStage1TexasProfileFinanceBundle(): {
           : 'direct_candidate_or_officeholder';
       tecFinance.push({
         lrlId: fm.lrlMemberId,
-        session: fm.is90RMember ? '90R' : '89R',
+        session: admittedSession,
         filerId: filer.filerIdent,
         relationship,
-        reportCount: Math.max(0, Math.trunc(totals.reports ?? 0)),
-        contributionRows: Math.max(0, Math.trunc(totals.itemizedContribCount ?? 0)),
+        reportCount: Math.max(0, Math.trunc(filer.reports ?? 0)),
+        contributionRows: Math.max(0, Math.trunc(filer.itemizedContribCount ?? 0)),
         expenditureRows: 0,
         loanRows: 0,
-        totalContributionsCents: Math.round((totals.raised ?? 0) * 100),
-        totalExpendituresCents: Math.round((totals.spent ?? 0) * 100),
-        totalLoansCents: totals.latestLoanBalance ? Math.round(totals.latestLoanBalance * 100) : 0,
-        periodLabel: `2021-2026 (through ${totals.latestPeriodEnd ?? '20261024'})`,
+        totalContributionsCents: Math.round((filer.raised ?? 0) * 100),
+        totalExpendituresCents: Math.round((filer.spent ?? 0) * 100),
+        totalLoansCents: filer.latestLoanBalance ? Math.round(filer.latestLoanBalance * 100) : 0,
+        periodLabel: `2021-2026 (through ${filer.latestPeriodEnd ?? fm.totals2021To2026.latestPeriodEnd ?? '20261024'})`,
         sourceUrl: tecFin.source.url,
         sourceSha256: tecFin.source.archiveSha256,
         fetchedAt: tecFetchedAt,
@@ -712,6 +797,7 @@ export function buildStage1TexasProfileFinanceBundle(): {
       profiles,
       historicalTerms,
       tecFinance,
+      seatHolds,
     },
     unresolvedFreshmenPendingLrlId,
     vacantSeats,

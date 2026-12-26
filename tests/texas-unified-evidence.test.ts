@@ -312,4 +312,124 @@ test('TX Stage 2 audit regressions: zero prefile collisions, Latin-1 recovery, z
   assert.match(prefileDetail.prefile90RText.sourceSha256, /^[a-f0-9]{64}$/);
 });
 
+test('Independent technical audit regressions: fail-closed asOf, zero null SHA-256, 575 committee roles, compare symmetry, quarantined committee rolls, dissent-only separation, HD-93/M7, compact search, and C3 admission reconciliation', async () => {
+  const fs = await import('node:fs');
+  const unified = await import('../src/sources/texas/unified-evidence.js');
+  const access = await import('../src/sources/texas/forecast-evidence-access.js');
+  const adm = await import('../src/sources/texas/profile-finance-admission.js');
+
+  const allSeats = unified.readTexas90RSeatDirectory({}, 181).rows;
+  assert.equal(allSeats.length, 181);
+
+  // C5: Invalid asOf fails closed across all 181 seats (0 records, 0 nested objects) and forecast digest returns null
+  for (const row of allSeats) {
+    const bad = unified.readVerifiedTexasMemberEvidence(row.seatId, { asOf: 'bad' })!;
+    assert.equal(bad.records.length, 0, `${row.seatId} leaked records on invalid asOf`);
+    assert.equal(bad.tecFinance, null, `${row.seatId} leaked tecFinance on invalid asOf`);
+    assert.equal(bad.tecLobbying, null, `${row.seatId} leaked tecLobbying on invalid asOf`);
+    assert.equal(bad.mediaProfile, null, `${row.seatId} leaked mediaProfile on invalid asOf`);
+    assert.equal(bad.officialWebsite, null, `${row.seatId} leaked officialWebsite on invalid asOf`);
+    assert.equal(bad.scorecards.length, 0, `${row.seatId} leaked scorecards on invalid asOf`);
+    assert.equal(bad.committees89R.length, 0, `${row.seatId} leaked committees89R on invalid asOf`);
+
+    // 1900-01-01 cutoff must leak 0 records and 0 nested objects
+    const old = unified.readVerifiedTexasMemberEvidence(row.seatId, { asOf: '1900-01-01' })!;
+    assert.equal(old.records.length, 0, `${row.seatId} leaked records at 1900-01-01`);
+    assert.equal(old.tecFinance, null, `${row.seatId} leaked tecFinance at 1900-01-01`);
+    assert.equal(old.tecLobbying, null, `${row.seatId} leaked tecLobbying at 1900-01-01`);
+    assert.equal(old.mediaProfile, null, `${row.seatId} leaked mediaProfile at 1900-01-01`);
+    assert.equal(old.officialWebsite, null, `${row.seatId} leaked officialWebsite at 1900-01-01`);
+  }
+  assert.equal(access.readTexasSeatEvidenceCoverageDigest('house-82', 'bad'), null);
+  assert.equal(access.readTexasSeatEvidenceCoverageDigest('house-82', ''), null);
+
+  // C5: Official website fetched 2026-12-25 is not leaked at 2025-06-01; floor votes use end-of-day UTC
+  const craddickMid2025 = unified.readVerifiedTexasMemberEvidence('house-82', { asOf: '2025-06-01T00:00:00Z' })!;
+  assert.equal(craddickMid2025.officialWebsite, null);
+  const floorBad = unified.readVerifiedTexasMemberFloorVotes('house-82', { asOf: 'bad' })!;
+  assert.equal(floorBad.totalAllVotes, 0);
+  const cmteBad = unified.readVerifiedTexasMemberCommitteeVotes('house-82', { asOf: 'bad' })!;
+  assert.equal(cmteBad.totalAllVotes, 0);
+
+  // H7 + H2: Zero null sourceSha256 and zero undefined committee codes across all 181 seats; all 575 89R committee roles restored
+  let totalCommitteeRoles = 0;
+  for (const row of allSeats) {
+    const dossier = unified.readVerifiedTexasMemberEvidence(row.seatId)!;
+    for (const r of dossier.records) {
+      assert.ok(r.sourceSha256 && /^[a-f0-9]{64}$/.test(r.sourceSha256), `${row.seatId} record ${r.key} missing valid sourceSha256`);
+      assert.equal(r.sourceUrl.includes('CmteCode=undefined'), false, `${row.seatId} record ${r.key} had CmteCode=undefined`);
+      if (r.key.startsWith('tx:committee-role-89r:')) totalCommitteeRoles += 1;
+    }
+  }
+  assert.equal(totalCommitteeRoles, 575);
+
+  // H3: compareTexasLegislators is strictly symmetric when arguments are reversed
+  const cmp129 = unified.compareTexasLegislators('senate-1', 'senate-29')!;
+  const cmp291 = unified.compareTexasLegislators('senate-29', 'senate-1')!;
+  assert.equal(cmp129.sharedBinaryRolls, cmp291.sharedBinaryRolls);
+  assert.equal(cmp129.agreements, cmp291.agreements);
+  assert.equal(cmp129.disagreements, cmp291.disagreements);
+  assert.equal(cmp129.agreementRate, cmp291.agreementRate);
+  assert.equal(cmp129.dissentOnlyRollsExcluded, cmp291.dissentOnlyRollsExcluded);
+  assert.equal(cmp129.sharedGamblingBinaryRolls, cmp291.sharedGamblingBinaryRolls);
+
+  // H4: Quarantined committee rolls (e.g., May 10, 2021 conflated HB 2730/HCR 56) are excluded from bill & member readers
+  const hb2730Detail = unified.readVerifiedTexasBillDetail('HB 2730', '87R');
+  assert.equal(
+    hb2730Detail.committeeRollCalls.some((r) => r.sourceUrl.includes('C0502021051021301')),
+    false,
+  );
+
+  // H6 + H8: Hagenbuch forecast digest separates complete floor rolls (~18.4% binary nay) from dissent-only shorthand rolls
+  const hag = access.readTexasSeatEvidenceCoverageDigest('senate-30', '2026-12-31T00:00:00Z', { maxItems: 100 })!;
+  assert.ok(hag.floorVoteSummary.totalRecorded > 1000);
+  assert.ok(hag.dissentOnlyShorthandSummary.totalRecorded >= 20);
+  const binaryNayRate = hag.floorVoteSummary.nay / (hag.floorVoteSummary.yea + hag.floorVoteSummary.nay);
+  assert.ok(binaryNayRate > 0.17 && binaryNayRate < 0.19, `Expected ~18.4% complete binary nay rate, got ${binaryNayRate}`);
+  assert.ok(hag.items.length <= 100);
+
+  // C4 + M7: HD-93 cites Governor Abbott's official Dec 21 proclamation; Senate seats cite the Senate roster source
+  const hd93 = unified.readVerifiedTexasMemberEvidence('house-93')!;
+  assert.equal(hd93.target.vacant, true);
+  const hd93Hold = hd93.records.find((r) => r.key === 'tx:roster-vacant:TX-H-093');
+  assert.ok(hd93Hold);
+  assert.match(hd93Hold.sourceUrl, /proc12212026_HD93\.pdf/);
+  assert.equal(hd93Hold.sourceSha256, '4134a30f3eeda380d6b131dfe1e40d8172a8f967321ae3178cc263319fc1d895');
+
+  const sen1 = unified.readVerifiedTexasMemberEvidence('senate-1')!;
+  const sen1Roster = sen1.records.find((r) => r.key.startsWith('tx:roster-2026:'));
+  assert.ok(sen1Roster);
+  assert.match(sen1Roster.sourceUrl, /2026_Texas_Senate_election/);
+  assert.doesNotMatch(sen1Roster.sourceUrl, /House_of_Representatives/);
+
+  // L1: Compact bill search matches spaced bill IDs
+  const compactHit = unified.searchTexasStage1BillIndex({ q: 'HB1942', session: '88R' });
+  const spacedHit = unified.searchTexasStage1BillIndex({ q: 'HB 1942', session: '88R' });
+  assert.equal(compactHit.total, spacedHit.total);
+  assert.ok(compactHit.total >= 1);
+
+  // C3: Stage 1 admission bundle has 0 multi-filer dollar duplication, 0 unmatched finance sessions, and 31 persisted seat holds
+  const { bundle } = adm.buildStage1TexasProfileFinanceBundle();
+  assert.equal(bundle.seatHolds?.length, 31);
+  const admittedSessions = new Set([
+    ...bundle.profiles.map((p) => `${p.lrlId}:${p.session}`),
+    ...(bundle.historicalTerms ?? []).map((h) => `${h.lrlId}:${h.session}`),
+  ]);
+  const unmatchedFinance = (bundle.tecFinance ?? []).filter((f) => !admittedSessions.has(`${f.lrlId}:${f.session}`));
+  assert.equal(unmatchedFinance.length, 0);
+
+  const tecDoc = JSON.parse(fs.readFileSync('data/texas/tec-campaign-finance-2021-2026-20261225.json', 'utf8')) as {
+    members: Array<{ lrlMemberId: number | null; totals2021To2026: { raised: number } }>;
+  };
+  const fin90RDollars =
+    (bundle.tecFinance ?? [])
+      .filter((f) => f.session === '90R')
+      .reduce((acc, f) => acc + (f.totalContributionsCents ?? 0), 0) / 100;
+  const expected90RDollars = tecDoc.members
+    .filter((m) => m.lrlMemberId && bundle.profiles.some((p) => p.lrlId === m.lrlMemberId && p.session === '90R'))
+    .reduce((acc, m) => acc + m.totals2021To2026.raised, 0);
+  assert.ok(Math.abs(fin90RDollars - expected90RDollars) < 1, `90R finance mismatch: ${fin90RDollars} vs ${expected90RDollars}`);
+});
+
+
 
