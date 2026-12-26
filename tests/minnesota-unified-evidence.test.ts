@@ -642,5 +642,114 @@ test('M2/M3/H8/L2: floor amendments stay floor_vote, canonical coverage classifi
   assert.equal(snap1.candidates[0]?.expenditures?.topPayees[0]?.type, 'Noncampaign Disbursement');
 });
 
+test('Minnesota Stage 1 collection gaps closed: 286 House archive roll calls (39 tally-verified), 608 scorecard/questionnaire receipts (181/201 seats), and 51/51 incoming websites', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { previewRoster } = await import('../src/legislators/preseason-preview.js');
+
+  const rc = JSON.parse(
+    readFileSync('data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.json', 'utf8'),
+  ) as {
+    summary: {
+      totalArchiveRollCallPdfs: number;
+      verifiedNamedRolls: number;
+      verifiedMemberBallots: number;
+      distinctHouseMembersLinked: number;
+      quarantinedDigitalRolls: number;
+      scannedImagePdfsHeld: number;
+    };
+    verifiedRolls: Array<{
+      rollKey: string;
+      tallyVerified: boolean;
+      quarantined: boolean;
+      uniqueMemberChoices: boolean;
+      sourceSha256: string;
+      postedOn: string | null;
+      ballots: Array<{ lrlId: string; choice: string }>;
+    }>;
+    quarantinedRolls: Array<{ rollKey: string; quarantined: boolean }>;
+    scannedImagePdfsHeld: Array<{ sourceSha256: string; status: string }>;
+  };
+
+  assert.equal(rc.summary.totalArchiveRollCallPdfs, 286);
+  assert.ok(rc.summary.verifiedNamedRolls >= 39);
+  assert.ok(rc.summary.verifiedMemberBallots >= 750);
+  assert.ok(rc.summary.distinctHouseMembersLinked >= 100);
+  assert.equal(rc.verifiedRolls.length, rc.summary.verifiedNamedRolls);
+  assert.equal(rc.scannedImagePdfsHeld.length, rc.summary.scannedImagePdfsHeld);
+  for (const roll of rc.verifiedRolls) {
+    assert.equal(roll.tallyVerified, true);
+    assert.equal(roll.quarantined, false);
+    assert.equal(roll.uniqueMemberChoices, true);
+    assert.match(roll.sourceSha256, /^[a-f0-9]{64}$/);
+    assert.ok(roll.postedOn);
+  }
+  for (const s of rc.scannedImagePdfsHeld) {
+    assert.match(s.sourceSha256, /^[a-f0-9]{64}$/);
+    assert.equal(s.status, 'scanned_image_pdf_held_no_text_layer');
+  }
+  const quarantinedKeys = new Set(rc.quarantinedRolls.map((q) => q.rollKey));
+
+  const sq = JSON.parse(
+    readFileSync('data/evidence/mn-scorecards-and-questionnaires-20261225.json', 'utf8'),
+  ) as {
+    summary: {
+      totalScorecardEntries: number;
+      distinctLegislatorsWithScorecards: number;
+      totalQuestionnaireEntries: number;
+      distinctLegislatorsWithQuestionnaires: number;
+      distinctLegislatorsCoveredAny: number;
+    };
+  };
+  assert.ok(sq.summary.totalScorecardEntries >= 500);
+  assert.ok(sq.summary.distinctLegislatorsWithScorecards >= 150);
+  assert.ok(sq.summary.totalQuestionnaireEntries >= 90);
+  assert.ok(sq.summary.distinctLegislatorsCoveredAny >= 180);
+
+  // Verify live bridge invariants across all 201 projected seats + all 51 incoming members
+  const pilot = JSON.parse(
+    readFileSync('docs/evaluation/source-proof/2027-incoming-evidence-pilot-20261126-part1.json', 'utf8'),
+  ) as { results: Array<{ lrlId: string }> };
+  const supp = JSON.parse(
+    readFileSync('data/evidence/mn-2027-incoming-and-recount-supplement-20261225.json', 'utf8'),
+  ) as { incomingMemberSupplements: Array<{ lrlId: string }> };
+  const incomingIds = new Set([
+    ...pilot.results.map((r) => String(r.lrlId)),
+    ...supp.incomingMemberSupplements.map((r) => String(r.lrlId)),
+  ]);
+  assert.equal(incomingIds.size, 51);
+
+  let seatsWithScorecardOrQ = 0;
+  let seatsWithHouseCmte = 0;
+  let incomingWithWebsite = 0;
+  let incomingWithQuest = 0;
+  for (const seat of previewRoster()) {
+    const recs = readVerifiedMinnesotaReceiptBridge(seat.lrlId, { memberName: seat.name });
+    for (const r of recs) {
+      assert.ok(r.sourceSha256 && /^[a-f0-9]{64}$/.test(r.sourceSha256), `${seat.seat} ${r.key} missing SHA-256`);
+      if (r.key.startsWith('receipt:mn-house-cmte-rollcall:')) {
+        assert.ok(r.usableAfter, `House committee roll call ${r.key} must have archive postedOn usableAfter`);
+        for (const qk of quarantinedKeys) {
+          assert.equal(r.key.includes(qk), false, `Quarantined House committee roll ${qk} was served!`);
+        }
+      }
+      if (r.key.startsWith('receipt:mn:scorecard:') || r.key.startsWith('receipt:mn:questionnaire:')) {
+        assert.ok(r.usableAfter, `Scorecard/questionnaire ${r.key} must have publication usableAfter`);
+      }
+    }
+    if (recs.some((r) => r.family === 'questionnaire_scorecard')) seatsWithScorecardOrQ += 1;
+    if (recs.some((r) => r.key.startsWith('receipt:mn-house-cmte-rollcall:'))) seatsWithHouseCmte += 1;
+    if (incomingIds.has(String(seat.lrlId))) {
+      if (recs.some((r) => r.family === 'website')) incomingWithWebsite += 1;
+      if (recs.some((r) => r.family === 'questionnaire_scorecard')) incomingWithQuest += 1;
+    }
+  }
+
+  assert.ok(seatsWithScorecardOrQ >= 180, `Expected >= 180 seats with scorecard/questionnaire, got ${seatsWithScorecardOrQ}`);
+  assert.ok(seatsWithHouseCmte >= 80, `Expected >= 80 seats with verified House committee ballots, got ${seatsWithHouseCmte}`);
+  assert.equal(incomingWithWebsite, 51, 'All 51/51 incoming 2027 MN legislators must have verified website receipts');
+  assert.ok(incomingWithQuest >= 30, `Expected >= 30/51 incoming with questionnaires, got ${incomingWithQuest}`);
+});
+
+
 
 

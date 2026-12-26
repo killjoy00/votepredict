@@ -33,6 +33,8 @@ import cfb20252026Snapshot from '../../data/cfb-2025-2026-snapshot.json';
 import senateMinuteGapRecovery from '../../data/collections/senate-minute-gap-recovery-20261016.json';
 import mn2027IncomingSupplement from '../../data/evidence/mn-2027-incoming-and-recount-supplement-20261225.json';
 import mnCuratedSourceReceipts from '../../data/evidence/mn-curated-source-receipts-20261225.json';
+import mnHouseCommitteeRollcalls from '../../data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.json';
+import mnScorecardsQuestionnaires from '../../data/evidence/mn-scorecards-and-questionnaires-20261225.json';
 import gamblingCuratedV1 from '../../data/evidence/gambling-curated-v1.json';
 import legislatorContextV1 from '../../data/evidence/legislator-context-v1.json';
 import cfbIssueFinanceManifest from '../../data/evidence/cfb-issue-finance-source-observation-manifest-v1.json';
@@ -91,6 +93,8 @@ export const MINNESOTA_STAGE2_WIRED_SOURCES = {
     'cfb-senate-official-filings-2021-25-v41',
     'cfb-2025-2026-snapshot',
     'mn-2027-incoming-and-recount-supplement-20261225',
+    'mn-house-committee-rollcalls-2025-2026-20261225',
+    'mn-scorecards-and-questionnaires-20261225',
     '2027-incoming-evidence-pilot-20261126-part1',
     '2027-preseason-district-context-20261127',
     'gambling-curated-v1',
@@ -471,6 +475,76 @@ const DISTRICT_CONTEXT_BY_LRL = new Map(
 const CERTIFIED_RECOUNT_BY_LRL = new Map(
   mn2027IncomingSupplement.certifiedRecountTallies.map((r) => [r.lrlId, r]),
 );
+
+type VerifiedHouseCommitteeBallotRef = {
+  rollKey: string;
+  session: string;
+  committeeName: string;
+  meetingOn: string | null;
+  postedOn: string | null;
+  billIdentifiers: string[];
+  amendment: string | null;
+  motion: string;
+  outcome: string | null;
+  printedAyes: number | null;
+  printedNays: number | null;
+  choice: 'yea' | 'nay' | 'other';
+  sourceUrl: string;
+  sourceSha256: string;
+};
+
+const HOUSE_COMMITTEE_ROLLCALLS_BY_LRL = (() => {
+  const map = new Map<string, VerifiedHouseCommitteeBallotRef[]>();
+  for (const roll of mnHouseCommitteeRollcalls.verifiedRolls) {
+    if (!roll.tallyVerified || roll.quarantined) continue;
+    for (const b of roll.ballots) {
+      const lid = String(b.lrlId);
+      const choice: 'yea' | 'nay' | 'other' =
+        b.choice === 'yea' ? 'yea' : b.choice === 'nay' ? 'nay' : 'other';
+      const list = map.get(lid) ?? [];
+      list.push({
+        rollKey: roll.rollKey,
+        session: roll.session,
+        committeeName: roll.committeeName,
+        meetingOn: roll.meetingOn ?? null,
+        postedOn: roll.postedOn ?? null,
+        billIdentifiers: roll.billIdentifiers ?? [],
+        amendment: roll.amendment ?? null,
+        motion: roll.motion,
+        outcome: roll.outcome ?? null,
+        printedAyes: roll.printedTally?.ayes ?? null,
+        printedNays: roll.printedTally?.nays ?? null,
+        choice,
+        sourceUrl: roll.sourceUrl,
+        sourceSha256: roll.sourceSha256,
+      });
+      map.set(lid, list);
+    }
+  }
+  return map;
+})();
+
+const SCORECARDS_BY_LRL = (() => {
+  const map = new Map<string, (typeof mnScorecardsQuestionnaires.scorecards)[number][]>();
+  for (const sc of mnScorecardsQuestionnaires.scorecards) {
+    const lid = String(sc.lrlId);
+    const list = map.get(lid) ?? [];
+    list.push(sc);
+    map.set(lid, list);
+  }
+  return map;
+})();
+
+const QUESTIONNAIRES_BY_LRL = (() => {
+  const map = new Map<string, (typeof mnScorecardsQuestionnaires.questionnaires)[number][]>();
+  for (const q of mnScorecardsQuestionnaires.questionnaires) {
+    const lid = String(q.lrlId);
+    const list = map.get(lid) ?? [];
+    list.push(q);
+    map.set(lid, list);
+  }
+  return map;
+})();
 
 const GAMBLING_CURATED_BY_NORM_NAME = (() => {
   const map = new Map<string, (typeof gamblingCuratedV1.records)[number][]>();
@@ -1399,6 +1473,83 @@ export function readVerifiedMinnesotaReceiptBridge(
       sourceSha256: px.sourceSha256,
       usableAfter: toIsoDateFloor(px.day),
       gamblingRelated: GAMBLING_TEXT.test(px.question),
+    });
+  }
+
+  // 29. Official 94th Session Minnesota House committee archive tally-verified named roll calls
+  for (const hr of HOUSE_COMMITTEE_ROLLCALLS_BY_LRL.get(lrlId) ?? []) {
+    const primaryBill = hr.billIdentifiers[0] ?? null;
+    const tallyStr =
+      hr.printedAyes !== null && hr.printedNays !== null ? `${hr.printedAyes}–${hr.printedNays}` : 'verified tally';
+    const dayTag = hr.meetingOn ?? hr.postedOn ?? '2025-2026';
+    pushIfAvailable({
+      key: `receipt:mn-house-cmte-rollcall:${hr.rollKey}:${lrlId}`,
+      family: 'committee_vote',
+      origin: 'verified_receipt',
+      lrlId,
+      billIdentifier: primaryBill,
+      sessionSlug: hr.session,
+      label: `${hr.committeeName} (${dayTag}) · ${primaryBill ?? hr.motion}${hr.amendment ? ` ${hr.amendment}` : ''} committee roll call`,
+      excerpt: `${hr.motion} · tally ${tallyStr}${hr.outcome ? ` (${hr.outcome})` : ''} · posted ${hr.postedOn ?? 'archive'}`,
+      choice: hr.choice,
+      stance: null,
+      sourceUrl: hr.sourceUrl,
+      sourceSha256: hr.sourceSha256,
+      usableAfter: hr.postedOn ? toIsoDateFloor(hr.postedOn) : null,
+      gamblingRelated: GAMBLING_TEXT.test(`${hr.motion} ${hr.committeeName}`),
+    });
+  }
+
+  // 30. Verified Minnesota multi-ideology legislative scorecards (LEA 2024-2026, MN Chamber 2025-26)
+  for (const sc of SCORECARDS_BY_LRL.get(lrlId) ?? []) {
+    const scoreStr = sc.scorePercent !== null ? `${sc.scorePercent}%` : 'n/a';
+    const cumStr = sc.cumulativePercent !== null ? ` · cumulative ${sc.cumulativePercent}%` : '';
+    pushIfAvailable({
+      key: `receipt:${sc.key}`,
+      family: 'questionnaire_scorecard',
+      origin: 'verified_receipt',
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: sc.cycle === '2024' ? '2023-2024' : '2025-2026',
+      label: `${sc.organization} ${sc.cycle} Scorecard (${scoreStr})`,
+      excerpt: `Score: ${scoreStr} (${sc.alignedVotes} aligned, ${sc.opposedVotes} opposed${cumStr})`,
+      choice: null,
+      stance: null,
+      sourceUrl: sc.sourceUrl,
+      sourceSha256: sc.sourceSha256,
+      usableAfter: toIsoDateFloor(sc.publishedOn),
+      gamblingRelated: false,
+    });
+  }
+
+  // 31. Verified 2026 Minnesota candidate questionnaires (MNCPA 67-district guide + MHP housing questionnaire)
+  const pilotMhpUrls = new Set(
+    (pilotRow?.evidence ?? [])
+      .filter((ev) => ev.kind.includes('questionnaire') || ev.kind.includes('housing'))
+      .map((ev) => ev.url.replace(/\/+$/, '').toLowerCase()),
+  );
+  for (const q of QUESTIONNAIRES_BY_LRL.get(lrlId) ?? []) {
+    if (
+      q.sourceId === 'mhp_2026_housing_questionnaire' &&
+      pilotMhpUrls.has(q.sourceUrl.replace(/\/+$/, '').toLowerCase())
+    ) {
+      continue;
+    }
+    pushIfAvailable({
+      key: `receipt:${q.key}`,
+      family: 'questionnaire_scorecard',
+      origin: 'verified_receipt',
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: '2027-2028',
+      label: `${q.organization} ${q.cycle} Candidate Questionnaire (${q.questionCount} questions)`,
+      excerpt: q.excerpt,
+      choice: null,
+      stance: null,
+      sourceUrl: q.sourceUrl,
+      sourceSha256: q.sourceSha256,
+      usableAfter: toIsoDateFloor(q.publishedOn),
+      gamblingRelated: GAMBLING_TEXT.test(q.excerpt),
     });
   }
 
