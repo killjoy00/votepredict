@@ -82,6 +82,9 @@ test('2027 introduction runtime uses exactly the recovered frozen artifact, not 
   }));
   assert.equal(scoreIntroductionPriorRow(historical)?.artifact.predictionSha256,'56ef5169cca75b8586a4e2571bcb7745c33770c8a55d1723db9cdab97e9f3ca4');
   assert.equal(selectFrozenIntroductionArtifact('2027-2028','2027-01-01',{[INTRODUCTION_2027_ROLLBACK_ENV]:'true'}),undefined);
+  assert.equal(selectFrozenIntroductionArtifact('2027-2028','2027-01-01',{VOTEPREDICT_EXECUTION_MODE:'paused'}),undefined);
+  assert.equal(selectFrozenIntroductionArtifact('2027-2028','2027-01-01',{VOTEPREDICT_EXECUTION_MODE:'readiness'}),undefined);
+  assert.equal(selectFrozenIntroductionArtifact('2027-2028','2027-01-01',{VERCEL:'1'}),undefined);
   assert.equal(selectFrozenIntroductionArtifact('2025-2026','2025-01-01',{[INTRODUCTION_2027_ROLLBACK_ENV]:'true'}),FROZEN_INTRODUCTION_PRIOR_ARTIFACT);
   assert.equal(selectFrozenIntroductionArtifact('2029-2030','2029-01-01',{}),undefined);
   assert.equal(scoreIntroductionPriorRow({...future,model_eligible:'true',raw_text:null}),undefined);

@@ -24,7 +24,12 @@ export default async function ForecastWorkflowPage({ params }: PageProps) {
   }
   const latest = detail.revisions[0];
   const billCodeMatch = detail.targetType === 'bill' ? detail.targetLabel.match(/\b([HS]F\s*\d+)\b/i) : null;
-  const billReceipts = billCodeMatch ? readVerifiedMinnesotaBillReceipts(billCodeMatch[1]) : null;
+  const billReceipts = billCodeMatch
+    ? readVerifiedMinnesotaBillReceipts(billCodeMatch[1], {
+        sessionSlug: detail.sessionSlug,
+        asOf: latest?.generatedAt ?? undefined,
+      })
+    : null;
   const hasBillReceipts = Boolean(
     billReceipts &&
       (billReceipts.rolls.length > 0 ||

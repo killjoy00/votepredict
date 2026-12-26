@@ -573,7 +573,7 @@ export async function loadLegislatorProfile(legislatorId: string): Promise<Legis
     loadNotableVotes(legislatorId),
     loadEvidence(legislatorId),
     loadMemberPrimaryEvidence(legislatorId),
-    loadMinnesotaUnifiedMemberEvidence(pool, { legislatorId, lrlId, maxRecent: 12 }).catch(() => undefined),
+    loadMinnesotaUnifiedMemberEvidence(pool, { legislatorId, lrlId, memberName: identity.name, limit: 5000, maxRecent: 12 }).catch(() => undefined),
   ]);
   const alignments = currentMembership ? await loadAlignmentRows(currentMembership) : [];
   const closestAlignments = alignments.slice(0, 8);

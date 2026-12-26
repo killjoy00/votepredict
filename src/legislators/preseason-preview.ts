@@ -3,10 +3,12 @@ import {GAMBLING_POLICY_BATCH,GAMBLING_POLICY_METHOD,GAMBLING_POLICY_REVIEWED_ON
 import roster from '../../docs/evaluation/source-proof/2027-preseason-roster-20261126.json';
 import district from '../../docs/evaluation/source-proof/2027-preseason-district-context-20261127.json';
 import incoming from '../../docs/evaluation/source-proof/2027-incoming-evidence-pilot-20261126-part1.json';
+import recountSupplement from '../../data/evidence/mn-2027-incoming-and-recount-supplement-20261225.json';
 
 export const ROSTER_SHA = '3b062058cbe77d2ff6caad8719a65535ad75849d48e0c627c9b460ef48df17bd';
 export type ProjectedMember = (typeof roster.members)[number];
 export type DistrictRow = (typeof district.rows)[number];
+export type CertifiedRecountRow = (typeof recountSupplement.certifiedRecountTallies)[number];
 export const PREVIEW_DATE = roster.observedOn;
 export const PREVIEW_TARGET = roster.targetOn;
 export const DISTRICT_OBSERVATION_DATE = '2026-11-27';
@@ -30,6 +32,9 @@ export function previewRoster() {
 export function isIncoming(member:ProjectedMember) { return incomingIds.has(member.lrlId); }
 export function districtFor(member:ProjectedMember):DistrictRow|undefined {
   return district.rows.find(r=>r.lrlId===member.lrlId&&r.seat===member.seat);
+}
+export function certifiedRecountFor(member:ProjectedMember):CertifiedRecountRow|undefined {
+  return recountSupplement.certifiedRecountTallies.find(r=>r.lrlId===member.lrlId&&r.seat===member.seat);
 }
 export type Params=Record<string,string|string[]|undefined>;
 function single(v:string|string[]|undefined) {return typeof v==='string'?v:'';}

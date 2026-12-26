@@ -23,7 +23,12 @@ export default async function SharedForecastPage({ params }: PageProps) {
   if (!shared) notFound();
 
   const billCodeMatch = shared.targetLabel.match(/\b((?:HF|SF)\s*\d+)\b/i);
-  const billReceipts = billCodeMatch ? readVerifiedMinnesotaBillReceipts(billCodeMatch[1]) : null;
+  const billReceipts = billCodeMatch
+    ? readVerifiedMinnesotaBillReceipts(billCodeMatch[1], {
+        sessionSlug: shared.sessionSlug,
+        asOf: shared.revision.generatedAt ?? undefined,
+      })
+    : null;
   const hasBillReceipts = Boolean(
     billReceipts &&
       (billReceipts.rolls.length > 0 ||

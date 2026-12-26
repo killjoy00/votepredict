@@ -18,7 +18,7 @@ export async function GET(request: Request) {
   }
 
   const [currentSession] = await db
-    .select({ id: legislativeSessions.id })
+    .select({ id: legislativeSessions.id, slug: legislativeSessions.slug })
     .from(legislativeSessions)
     .innerJoin(jurisdictions, eq(jurisdictions.id, legislativeSessions.jurisdictionId))
     .where(and(eq(legislativeSessions.isCurrent, true), eq(jurisdictions.slug, 'us-mn')))
@@ -46,7 +46,7 @@ export async function GET(request: Request) {
     .limit(8);
 
   const enriched = matches.map((bill) => {
-    const receipts = readVerifiedMinnesotaBillReceipts(bill.identifier);
+    const receipts = readVerifiedMinnesotaBillReceipts(bill.identifier, { sessionSlug: currentSession.slug });
     return {
       ...bill,
       verifiedReceipts: {

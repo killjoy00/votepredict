@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "mn-curated-source-receipts-v1",
+  "jurisdiction": "us-mn",
+  "collectedAtUtc": "2026-12-25T21:48:02Z",
+  "totalUrls": 23,
+  "verifiedCount": 23,
+  "failedCount": 0,
+  "receiptsByUrl": {
+    "https://www.house.mn.gov/comm/docs/5ZZzt3JCfESBIx3_UQvzFw.pdf": {
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/5ZZzt3JCfESBIx3_UQvzFw.pdf",
+      "finalUrl": "https://www.house.mn.gov/comm/docs/5ZZzt3JCfESBIx3_UQvzFw.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 410140,
+      "sha256": "83442ae0b123740c015369faf3aba549b6c51ccc170a2f4e10f4e5cdd81dd3b4",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.house.mn.gov/comm/docs/Gc-B6kBmgkii0LRZ4ymkhg.pdf": {
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/Gc-B6kBmgkii0LRZ4ymkhg.pdf",
+      "finalUrl": "https://www.house.mn.gov/comm/docs/Gc-B6kBmgkii0LRZ4ymkhg.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 5367397,
+      "sha256": "e9da468e836e3089b63b116207a72adfc738f5b28d376e12b1544f98cf36c99c",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.house.mn.gov/comm/docs/X4r5XanzfU6Gs956Dy0uvw.pdf": {
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/X4r5XanzfU6Gs956Dy0uvw.pdf",
+      "finalUrl": "https://www.house.mn.gov/comm/docs/X4r5XanzfU6Gs956Dy0uvw.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 1066893,
+      "sha256": "6aa4d691fc833a126d3346db8ad479e4407665357363e5a15326beed0b5e18ab",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.house.mn.gov/comm/docs/w4Mlbjf4ike5s0gq9Ou00A.pdf": {
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/w4Mlbjf4ike5s0gq9Ou00A.pdf",
+      "finalUrl": "https://www.house.mn.gov/comm/docs/w4Mlbjf4ike5s0gq9Ou00A.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 3866411,
+      "sha256": "e49893922a7742e63d1dd2f96040f473e4ebc773602013ba912d9747cb340358",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.house.mn.gov/members/Profile/News/15548/40260": {
+      "sourceUrl": "https://www.house.mn.gov/members/Profile/News/15548/40260",
+      "finalUrl": "https://www.house.mn.gov/members/Profile/News/15548/40260",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 74071,
+      "sha256": "63dfe2b115768274071fd95448164f04233f84c4d5e7ab0203e8d1d647518b4d",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.house.mn.gov/members/profile/15544": {
+      "sourceUrl": "https://www.house.mn.gov/members/profile/15544",
+      "finalUrl": "https://www.house.mn.gov/members/profile/15544",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 75641,
+      "sha256": "ebc0e927984e3b630e329509d68c5d2ab29619089384f290dc96d0dc1d7b87d1",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.house.mn.gov/members/profile/15576": {
+      "sourceUrl": "https://www.house.mn.gov/members/profile/15576",
+      "finalUrl": "https://www.house.mn.gov/members/profile/15576",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 74752,
+      "sha256": "8ed6f098303d6bb86cf1305936d08e7d4395849a0bac02b481efde111190eb11",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.house.mn.gov/members/profile/15603": {
+      "sourceUrl": "https://www.house.mn.gov/members/profile/15603",
+      "finalUrl": "https://www.house.mn.gov/members/profile/15603",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 75104,
+      "sha256": "cc2c6b5e592460bb95fc59e6dfa18d3a6cb5809a8a419673089dd0c1f186ebea",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.house.mn.gov/members/profile/15647": {
+      "sourceUrl": "https://www.house.mn.gov/members/profile/15647",
+      "finalUrl": "https://www.house.mn.gov/members/profile/15647",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 74462,
+      "sha256": "4921c983350583f51058fb2236e87b0fb5de67e98e6f4612beca470fdc8fe297",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.house.mn.gov/members/profile/news/15595/40261": {
+      "sourceUrl": "https://www.house.mn.gov/members/profile/news/15595/40261",
+      "finalUrl": "https://www.house.mn.gov/members/profile/news/15595/40261",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 73932,
+      "sha256": "3986a185e658ad233bb7a7779be5d051b316eefaac7b7885daee749307a470be",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.house.mn.gov/sessiondaily/Story/17445": {
+      "sourceUrl": "https://www.house.mn.gov/sessiondaily/Story/17445",
+      "finalUrl": "https://www.house.mn.gov/sessiondaily/Story/17445",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 81279,
+      "sha256": "93aae50542847bac59c39534c5372edb6a7b78c63e71c53b8cee293901e150c4",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.revisor.mn.gov/bills/94/2025/0/HF/1842/": {
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1842/",
+      "finalUrl": "https://www.revisor.mn.gov/bills/94/2025/0/HF/1842/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 67556,
+      "sha256": "aaa54f07a6a41b9a83e4750f0d3ac54cf229e57344a5fe79420ad398e274c7dd",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.revisor.mn.gov/bills/94/2025/0/SF/757/": {
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/757/",
+      "finalUrl": "https://www.revisor.mn.gov/bills/94/2025/0/SF/757/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 69521,
+      "sha256": "05934a5936394cb8b019bd98dd70a4b25e395f2d94c1091df55940716fdf8975",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.revisor.mn.gov/bills/94/2026/0/HF/4410/": {
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4410/",
+      "finalUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4410/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 72299,
+      "sha256": "60d49f378e50c78cf946e76c0e7e5ba217710b7c89d08a8e6616bcfb6e6b3aef",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.revisor.mn.gov/bills/94/2026/0/HF/4437/": {
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4437/",
+      "finalUrl": "https://www.revisor.mn.gov/bills/94/2026/0/HF/4437/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 70941,
+      "sha256": "e3294bb028d9cb30dcf6aef093507eb2758438ba29eb1033b88967ac7eccfd5a",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/": {
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/",
+      "finalUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4474/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 84224,
+      "sha256": "fc39ddd59b42848a1bfa9107cab33061be14b1f76711348cd6e3363036789f4f",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/": {
+      "sourceUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/",
+      "finalUrl": "https://www.revisor.mn.gov/bills/94/2026/0/SF/4511/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 88414,
+      "sha256": "fba62e26ed388ab192e9ac6c300fab682917a4214afaa1fe0ef60250d06df12b",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.senate.mn/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_MIGA_Support-Letter.pdf": {
+      "sourceUrl": "https://www.senate.mn/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_MIGA_Support-Letter.pdf",
+      "finalUrl": "https://assets.mnsenate.gov/committees/2025-2026/3134_Committee_on_State_and_Local_Government/20250213_MIGA_Support-Letter.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 124897,
+      "sha256": "040707c3cddf58d028769e6e5296447c956b8f49eb3f4454ab4ba44c0300c1df",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.senate.mn/committees/committee_bio.html?cmte_id=1019": {
+      "sourceUrl": "https://www.senate.mn/committees/committee_bio.html?cmte_id=1019",
+      "finalUrl": "https://www.mnsenate.gov/committees/committee_bio.html?cmte_id=1019",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 98304,
+      "sha256": "2a5393d3e2127c0a50b77e4168297a0723f812a137d27026a0d38824325fdd1b",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.senate.mn/committees/committee_bio.html?cmte_id=3119": {
+      "sourceUrl": "https://www.senate.mn/committees/committee_bio.html?cmte_id=3119",
+      "finalUrl": "https://www.mnsenate.gov/committees/committee_bio.html?cmte_id=3119",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 103078,
+      "sha256": "04f73681a281b7d7d9adc8cc010a5a5023314f8e382c4b70c0e9b7550cb365cf",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.senate.mn/committees/committee_bio.html?cmte_id=3121": {
+      "sourceUrl": "https://www.senate.mn/committees/committee_bio.html?cmte_id=3121",
+      "finalUrl": "https://www.mnsenate.gov/committees/committee_bio.html?cmte_id=3121",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 99138,
+      "sha256": "4397f8cc486956084d6112d61ed2d54c41ffb0ca77b61cc350ebf4bca65be831",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.senate.mn/committees/committee_bio.html?cmte_id=3123": {
+      "sourceUrl": "https://www.senate.mn/committees/committee_bio.html?cmte_id=3123",
+      "finalUrl": "https://www.mnsenate.gov/committees/committee_bio.html?cmte_id=3123",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 99841,
+      "sha256": "2a24804f81c7f004556676ae54f40f2a3db8b636178839c226ce2c25f4347f61",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    },
+    "https://www.senate.mn/committees/committee_bio.html?cmte_id=3134": {
+      "sourceUrl": "https://www.senate.mn/committees/committee_bio.html?cmte_id=3134",
+      "finalUrl": "https://www.mnsenate.gov/committees/committee_bio.html?cmte_id=3134",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 101569,
+      "sha256": "f3e496b34cb7860a0f9236ea8d30cb438824a3e875f791d30eb0bcb476ad0d0f",
+      "capturedAtUtc": "2026-12-25T21:48:02Z"
+    }
+  },
+  "failures": []
+}

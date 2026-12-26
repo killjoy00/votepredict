@@ -25,22 +25,28 @@ interface CandidateIdentity {
   lastNameKey: string;
 }
 
+type RankedAccumulator = RankedAmount & {
+  typeAmounts?: Map<string, number>;
+  employerAmounts?: Map<string, number>;
+  directionAmounts?: Map<string, number>;
+};
+
 interface CandidateAccumulator extends Omit<CandidateSnapshot, 'contributions' | 'expenditures' | 'independentExpenditures'> {
   contributions: {
     transactionCount: number;
     totalAmount: number;
     latestReceiptDate?: string;
-    contributors: Map<string, RankedAmount>;
-    contributorTypes: Map<string, RankedAmount>;
-    employers: Map<string, RankedAmount>;
+    contributors: Map<string, RankedAccumulator>;
+    contributorTypes: Map<string, RankedAccumulator>;
+    employers: Map<string, RankedAccumulator>;
   };
   expenditures: {
     transactionCount: number;
     totalAmount: number;
     latestDate?: string;
-    payees: Map<string, RankedAmount>;
-    purposes: Map<string, RankedAmount>;
-    types: Map<string, RankedAmount>;
+    payees: Map<string, RankedAccumulator>;
+    purposes: Map<string, RankedAccumulator>;
+    types: Map<string, RankedAccumulator>;
   };
   independentExpenditures: {
     transactionCount: number;
@@ -48,7 +54,7 @@ interface CandidateAccumulator extends Omit<CandidateSnapshot, 'contributions' |
     forAmount: number;
     againstAmount: number;
     latestDate?: string;
-    spenders: Map<string, RankedAmount>;
+    spenders: Map<string, RankedAccumulator>;
   };
 }
 
@@ -231,22 +237,57 @@ function numericAmount(valueText: string): number {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-function addAmount(map: Map<string, RankedAmount>, key: string, amountValue: number, extra: Partial<RankedAmount> = {}): void {
+function pickDominantLabel(counts: Map<string, number> | undefined, fallback: string | undefined): string | undefined {
+  if (!counts || counts.size === 0) return fallback;
+  const ranked = [...counts.entries()].sort((a, b) => {
+    const aKnown = a[0] !== 'Unknown' ? 1 : 0;
+    const bKnown = b[0] !== 'Unknown' ? 1 : 0;
+    if (bKnown !== aKnown) return bKnown - aKnown;
+    if (b[1] !== a[1]) return b[1] - a[1];
+    return a[0].localeCompare(b[0]);
+  });
+  return ranked[0]?.[0] ?? fallback;
+}
+
+function addAmount(map: Map<string, RankedAccumulator>, key: string, amountValue: number, extra: Partial<RankedAmount> = {}): void {
   if (!key) return;
-  const existing = map.get(key) ?? { name: key, amount: 0, count: 0, ...extra };
+  const existing: RankedAccumulator = map.get(key) ?? { name: key, amount: 0, count: 0 };
   existing.amount += amountValue;
   existing.count += 1;
-  if (extra.type && !existing.type) existing.type = extra.type;
-  if (extra.employer && !existing.employer) existing.employer = extra.employer;
-  if (extra.direction && !existing.direction) existing.direction = extra.direction;
+  const weight = Math.abs(amountValue);
+  if (extra.type) {
+    existing.typeAmounts ??= new Map();
+    existing.typeAmounts.set(extra.type, (existing.typeAmounts.get(extra.type) ?? 0) + weight);
+  }
+  if (extra.employer) {
+    existing.employerAmounts ??= new Map();
+    existing.employerAmounts.set(extra.employer, (existing.employerAmounts.get(extra.employer) ?? 0) + weight);
+  }
+  if (extra.direction) {
+    existing.directionAmounts ??= new Map();
+    existing.directionAmounts.set(extra.direction, (existing.directionAmounts.get(extra.direction) ?? 0) + weight);
+  }
   map.set(key, existing);
 }
 
-function top(map: Map<string, RankedAmount>, limit = TOP_LIMIT): RankedAmount[] {
+function top(map: Map<string, RankedAccumulator>, limit = TOP_LIMIT): RankedAmount[] {
   return [...map.values()]
     .sort((left, right) => right.amount - left.amount || right.count - left.count || left.name.localeCompare(right.name))
     .slice(0, limit)
-    .map((entry) => ({ ...entry, amount: Number(entry.amount.toFixed(2)) }));
+    .map((entry) => {
+      const out: RankedAmount = {
+        name: entry.name,
+        amount: Number(entry.amount.toFixed(2)),
+        count: entry.count,
+      };
+      const resolvedType = pickDominantLabel(entry.typeAmounts, entry.type);
+      const resolvedEmployer = pickDominantLabel(entry.employerAmounts, entry.employer);
+      const resolvedDirection = pickDominantLabel(entry.directionAmounts, entry.direction);
+      if (resolvedType) out.type = resolvedType;
+      if (resolvedEmployer) out.employer = resolvedEmployer;
+      if (resolvedDirection) out.direction = resolvedDirection;
+      return out;
+    });
 }
 
 function ensureCandidate(map: Map<string, CandidateAccumulator>, committeeName: string, registrationNumber = ''): CandidateAccumulator | undefined {
