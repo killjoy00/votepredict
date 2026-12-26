@@ -395,4 +395,252 @@ test('readVerifiedMinnesotaBillReceipts bridges all 10 minnesota-input-corpus jo
   assert.ok(hf778.journalProofs.length >= 1);
 });
 
+test('C1/C5/H1/H7/M4 adversarial Minnesota audit invariants hold across all 201 projected seats', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { previewRoster, certifiedRecountFor } = await import('../src/legislators/preseason-preview.js');
+  const supp = JSON.parse(
+    readFileSync('data/evidence/mn-2027-incoming-and-recount-supplement-20261225.json', 'utf8'),
+  ) as {
+    incomingMemberSupplements: Array<{
+      seat: string;
+      lrlId: string;
+      name: string;
+      verifiedCaptures: Array<{ url: string; finalUrl?: string; title?: string | null; sha256: string }>;
+    }>;
+  };
+
+  // C1: Every single one of the 16 incoming supplement LRL captures must match its target LRL ID and surname
+  assert.equal(supp.incomingMemberSupplements.length, 16);
+  for (const item of supp.incomingMemberSupplements) {
+    const lrlCaps = item.verifiedCaptures.filter((c) => c.url.includes('lrl.mn.gov/legdb/fulldetail'));
+    assert.equal(lrlCaps.length, 1, `Expected 1 official LRL capture for ${item.name} (${item.seat})`);
+    assert.ok(
+      lrlCaps[0].url.includes(`ID=${item.lrlId}`),
+      `LRL URL ID mismatch for ${item.name}: ${lrlCaps[0].url} vs ${item.lrlId}`,
+    );
+    const surname = item.name.trim().split(/\s+/).pop()!.toLowerCase();
+    assert.ok(
+      (lrlCaps[0].title ?? '').toLowerCase().includes(surname),
+      `LRL title mismatch for ${item.name} (${item.lrlId}): got ${lrlCaps[0].title}`,
+    );
+  }
+
+  // C5 & H7: Across all 201 projected seats, invalid asOf fails closed (0), 1900 fails closed (0), and 0 null SHA-256
+  const roster = previewRoster();
+  assert.equal(roster.length, 201);
+  const badRecords = roster.flatMap((m) =>
+    readVerifiedMinnesotaReceiptBridge(m.lrlId, { asOf: 'bad', memberName: m.name }),
+  );
+  assert.equal(badRecords.length, 0);
+  const oldRecords = roster.flatMap((m) =>
+    readVerifiedMinnesotaReceiptBridge(m.lrlId, { asOf: '1900-01-01', memberName: m.name }),
+  );
+  assert.equal(oldRecords.length, 0);
+  const liveRecords = roster.flatMap((m) =>
+    readVerifiedMinnesotaReceiptBridge(m.lrlId, { memberName: m.name }),
+  );
+  assert.equal(
+    liveRecords.filter((r) => !r.sourceSha256).length,
+    0,
+    'Every Minnesota bridged receipt across all 201 projected seats must carry a verified sourceSha256',
+  );
+
+  // C5: SD-4 recount (Austin Peterson 15703) is unavailable before Dec 14 recanvass and available after
+  const sd4BeforeRecanvass = readVerifiedMinnesotaReceiptBridge('15703', {
+    asOf: '2026-12-10T00:00:00Z',
+    memberName: 'Austin Peterson',
+  });
+  assert.equal(sd4BeforeRecanvass.some((r) => r.key.startsWith('receipt:mn-2026-certified-recount:senate:4:')), false);
+  const sd4AfterRecanvass = readVerifiedMinnesotaReceiptBridge('15703', {
+    asOf: '2026-12-16T00:00:00Z',
+    memberName: 'Austin Peterson',
+  });
+  assert.equal(sd4AfterRecanvass.some((r) => r.key.startsWith('receipt:mn-2026-certified-recount:senate:4:')), true);
+
+  // C5: Historically ineligible House committee pilot items must NOT leak when asOf is supplied
+  const housePilotWithAsOf = roster.flatMap((m) =>
+    readVerifiedMinnesotaReceiptBridge(m.lrlId, { asOf: '2030-01-01T00:00:00Z', memberName: m.name }),
+  );
+  assert.equal(
+    housePilotWithAsOf.some((r) => r.key.startsWith('receipt:house-committee-amendment:')),
+    false,
+  );
+
+  // H1: Cross-session HF2000 must not leak 2023-2024 gambling rolls onto 2025-2026 HF2000
+  const hf2000Current = readVerifiedMinnesotaBillReceipts('HF2000', { sessionSlug: '2025-2026' });
+  assert.equal(hf2000Current.rolls.length, 0);
+  const hf2000Prior = readVerifiedMinnesotaBillReceipts('HF2000', { sessionSlug: '2023-2024' });
+  assert.equal(hf2000Prior.rolls.length, 4);
+  assert.equal(readVerifiedMinnesotaBillReceipts('HF2000', { asOf: 'bad' }).rolls.length, 0);
+
+  // M4: All 3 resolved recounts are exposed to the preseason UI via certifiedRecountFor
+  const recountMembers = roster.filter((m) => certifiedRecountFor(m));
+  assert.equal(recountMembers.length, 3);
+  assert.deepEqual(
+    recountMembers.map((m) => m.seat).sort(),
+    ['house:32A', 'senate:33', 'senate:4'],
+  );
+});
+
+test('M2/M3/H8/L2: floor amendments stay floor_vote, canonical coverage classifies families & includes DB items, and CFB payee classification is order-independent', async () => {
+  // M2: Floor amendments (is_passage=false, vote_kind='amendment', non-committee source_kind) must be floor_vote
+  const mockDb = {
+    async query(sql: string) {
+      if (sql.includes("to_regclass('senate_evidence_v')")) return { rows: [{ has_senate_v: false }] };
+      if (sql.includes('FROM member_votes mv')) {
+        return {
+          rows: [
+            {
+              row_id: 'v-amend',
+              is_passage: false,
+              vote_kind: 'amendment',
+              motion_text: 'Adopt amendment A1',
+              occurred_on: '2025-04-01',
+              choice: 'yea',
+              source_kind: 'mn_house_journal',
+              source_url: 'https://www.house.mn.gov/cco/journals/2025-26/J0401.htm',
+              source_sha256: 'a'.repeat(64),
+              usable_after: '2025-04-02T00:00:00Z',
+              bill_identifier: 'HF100',
+              session_slug: '2025-2026',
+            },
+            {
+              row_id: 'v-cmte',
+              is_passage: false,
+              vote_kind: 'committee',
+              motion_text: 'Recommend to pass',
+              occurred_on: '2025-03-15',
+              choice: 'nay',
+              source_kind: 'mn_senate_committee_minutes',
+              source_url: 'https://www.senate.mn/committees/minutes.pdf',
+              source_sha256: 'b'.repeat(64),
+              usable_after: '2025-03-16T00:00:00Z',
+              bill_identifier: 'SF100',
+              session_slug: '2025-2026',
+            },
+          ],
+        };
+      }
+      return { rows: [] };
+    },
+  };
+  const memberEv = await loadMinnesotaUnifiedMemberEvidence(mockDb as never, {
+    legislatorId: '00000000-0000-0000-0000-000000000001',
+    lrlId: null,
+  });
+  assert.equal(memberEv.countsByFamily.floor_vote, 1);
+  assert.equal(memberEv.countsByFamily.committee_vote, 1);
+
+  // C5: invalid asOf fails closed in loadMinnesotaUnifiedMemberEvidence & loadMinnesotaUnifiedEvidenceCoverageForMemberships
+  const badMemberEv = await loadMinnesotaUnifiedMemberEvidence(mockDb as never, {
+    legislatorId: '00000000-0000-0000-0000-000000000001',
+    lrlId: '15486',
+    asOf: 'not-a-date',
+  });
+  assert.equal(badMemberEv.total, 0);
+  const badCov = await loadMinnesotaUnifiedEvidenceCoverageForMemberships(
+    mockDb as never,
+    ['00000000-0000-0000-0000-000000000001'],
+    'not-a-date',
+  );
+  assert.equal(badCov.size, 0);
+
+  // M3 & H8: Coverage loader classifies committee vs floor votes & surfaces canonical DB items
+  const covMock = {
+    async query(sql: string) {
+      if (sql.includes("to_regclass('legislators')")) return { rows: [{ ready: true, has_senate_v: false }] };
+      if (sql.includes('l.name AS member_name')) {
+        return {
+          rows: [{
+            membership_id: '00000000-0000-0000-0000-000000000001',
+            legislator_id: '00000000-0000-0000-0000-000000000002',
+            member_name: 'Test Member',
+            external_key: 'lrl:999999',
+          }],
+        };
+      }
+      if (sql.includes('floor_vote_count')) {
+        return {
+          rows: [{
+            membership_id: '00000000-0000-0000-0000-000000000001',
+            floor_vote_count: 10,
+            committee_vote_count: 4,
+          }],
+        };
+      }
+      if (sql.includes("ei.metadata->>'subtype' AS subtype") && sql.includes('GROUP BY')) {
+        return {
+          rows: [{
+            membership_id: '00000000-0000-0000-0000-000000000001',
+            source_kind: 'member_primary_article',
+            subtype: null,
+            evidence_kind: 'direct_statement',
+            row_count: 3,
+          }],
+        };
+      }
+      if (sql.includes('ranked_votes')) {
+        return {
+          rows: [{
+            membership_id: '00000000-0000-0000-0000-000000000001',
+            row_key: 'db:vote:1',
+            row_kind: 'vote',
+            source_kind: 'mn_house_journal',
+            subtype: null,
+            evidence_kind: null,
+            bill_identifier: 'HF1',
+            choice: 'yea',
+            stance: null,
+            label_text: 'Final passage',
+            source_sha256: 'c'.repeat(64),
+            usable_after: '2025-05-01T00:00:00Z',
+          }],
+        };
+      }
+      return { rows: [] };
+    },
+  };
+  const cov = await loadMinnesotaUnifiedEvidenceCoverageForMemberships(
+    covMock as never,
+    ['00000000-0000-0000-0000-000000000001'],
+    '2026-12-31T00:00:00Z',
+  );
+  const digest = cov.get('00000000-0000-0000-0000-000000000001');
+  assert.ok(digest);
+  assert.equal(digest.countsByFamily.floor_vote, 10);
+  assert.equal(digest.countsByFamily.committee_vote, 4);
+  assert.equal(digest.countsByFamily.statement, 3);
+  assert.equal(digest.countsByFamily.context, 0);
+  assert.ok(digest.items.some((i) => i.origin === 'canonical_db' && i.key === 'db:vote:1'));
+
+  // L2: CFB payee classification must be deterministic regardless of CSV row order
+  const { buildCampaignFinanceSnapshotFromTexts } = await import('../src/evidence/campaign-finance-live.js');
+  const expHeader = 'Year,Committee name,Committee reg num,Amount,Unpaid amount,Date,Purpose,Type,Vendor name';
+  const rowA = '2025,Jane Doe for House,19999,100,0,2025-06-01,Printing,Campaign Expenditure,Acme Print';
+  const rowB = '2025,Jane Doe for House,19999,500,0,2025-06-02,Mailing,Noncampaign Disbursement,Acme Print';
+  const emptyContrib = 'Year,Recipient,Recipient reg num,Amount,Receipt date,Contributor,Contrib type,Contrib Employer name\n';
+  const emptyIe = 'Year,Affected Comte Name,Affected Cmte Reg Num,Amount,Unpaid amount,For /Against,Date,Spender\n';
+  const snap1 = buildCampaignFinanceSnapshotFromTexts({
+    generatedAt: '2026-12-25T00:00:00Z',
+    contributionsText: emptyContrib,
+    expendituresText: `${expHeader}\n${rowA}\n${rowB}\n`,
+    independentExpendituresText: emptyIe,
+    contributionsUrl: 'https://x/c',
+    expendituresUrl: 'https://x/e',
+    independentExpendituresUrl: 'https://x/i',
+  });
+  const snap2 = buildCampaignFinanceSnapshotFromTexts({
+    generatedAt: '2026-12-25T00:00:00Z',
+    contributionsText: emptyContrib,
+    expendituresText: `${expHeader}\n${rowB}\n${rowA}\n`,
+    independentExpendituresText: emptyIe,
+    contributionsUrl: 'https://x/c',
+    expendituresUrl: 'https://x/e',
+    independentExpendituresUrl: 'https://x/i',
+  });
+  assert.deepEqual(snap1.candidates[0]?.expenditures?.topPayees, snap2.candidates[0]?.expenditures?.topPayees);
+  assert.equal(snap1.candidates[0]?.expenditures?.topPayees[0]?.type, 'Noncampaign Disbursement');
+});
+
+
 

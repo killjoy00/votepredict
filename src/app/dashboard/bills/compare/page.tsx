@@ -21,7 +21,7 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
   const available=versions.filter(v=>v.has_text);
   const distinctHashes=new Set(available.map(v=>v.text_hash).filter(Boolean));
   const knownDuplicates=available.length-distinctHashes.size-available.filter(v=>!v.text_hash).length;
-  const billReceipts=bill?readVerifiedMinnesotaBillReceipts(bill.identifier):null;
+  const billReceipts=bill?readVerifiedMinnesotaBillReceipts(bill.identifier,{sessionSlug:bill.session_slug}):null;
   const hasBillReceipts=Boolean(billReceipts&&(billReceipts.rolls.length>0||billReceipts.authoredSessions.length>0||billReceipts.hearingStatementCount>0||billReceipts.recoveredMinuteDocuments.length>0));
   return <main className={styles.shell}>
     <header className={styles.hero}><span className={styles.kicker}>Bill research</span><h1>Bill version comparison</h1><p>Compare bill versions side by side. Changes in wording are not legal conclusions.</p></header>

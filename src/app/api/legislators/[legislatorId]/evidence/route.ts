@@ -38,8 +38,15 @@ export async function GET(
   const origin = url.searchParams.get('origin') ?? undefined;
   const gamblingOnly = url.searchParams.get('gambling') === '1' || url.searchParams.get('gambling') === 'true';
   const query = url.searchParams.get('q') ?? undefined;
-  const asOfParam = url.searchParams.get('asOf') ?? undefined;
-  const asOf = asOfParam && Number.isFinite(Date.parse(asOfParam)) ? asOfParam : undefined;
+  const asOfRaw = url.searchParams.get('asOf');
+  let asOf: string | undefined;
+  if (asOfRaw !== null && asOfRaw.trim() !== '') {
+    const trimmed = asOfRaw.trim();
+    if (!/^\d{4}-\d{2}-\d{2}(?:[T\s]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/.test(trimmed) || !Number.isFinite(Date.parse(trimmed))) {
+      return NextResponse.json({ error: 'Invalid asOf timestamp. Expected ISO-8601 date or timestamp.' }, { status: 400 });
+    }
+    asOf = trimmed;
+  }
   const page = Number(url.searchParams.get('page') ?? '1');
   const pageSize = Number(url.searchParams.get('pageSize') ?? '25');
 
@@ -49,8 +56,8 @@ export async function GET(
     lrlId,
     memberName: identity.name,
     asOf,
-    limit: 1000,
-    maxRecent: 2000,
+    limit: 5000,
+    maxRecent: 5000,
   });
 
   const filtered = filterUnifiedMinnesotaEvidence(summary.recentRecords, {

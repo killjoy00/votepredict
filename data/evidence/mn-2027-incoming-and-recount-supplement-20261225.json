@@ -2,20 +2,20 @@
   "schemaVersion": "mn-2027-incoming-and-recount-supplement-v1",
   "jurisdiction": "us-mn",
   "session": "2027-2028",
-  "collectedAtUtc": "2026-12-25T15:24:22Z",
+  "collectedAtUtc": "2026-12-25T21:47:58Z",
   "observedOn": "2026-12-25",
   "recountSources": [
     {
       "sourceUrl": "https://electionresultsfiles.sos.mn.gov/20261103/LegislativeByDistrict.txt",
       "sha256": "e0fb3e732e6f223cadac8b6c96a8f37ecf3d716eda65dae8a5b6e817ca2e0a40",
       "bytes": 36156,
-      "fetchedAtUtc": "2026-12-25T15:24:22Z"
+      "fetchedAtUtc": "2026-12-25T21:47:58Z"
     },
     {
       "sourceUrl": "https://electionresultsfiles.sos.mn.gov/20261103/stsenate.txt",
       "sha256": "4ddb5bbae8955ae42fc69a4810b8ee691b6f36d4a6342e2fc14ebbda1ca66138",
       "bytes": 17160,
-      "fetchedAtUtc": "2026-12-25T15:24:23Z"
+      "fetchedAtUtc": "2026-12-25T21:47:58Z"
     }
   ],
   "certifiedRecountTallies": [
@@ -24,6 +24,8 @@
       "lrlId": "15703",
       "office": "State Senator District 4",
       "recountCompletedOn": "2026-11-24",
+      "canvassedOn": "2026-12-14",
+      "canvassedSourceUrl": "https://www.sos.mn.gov/elections-voting/election-results/2026/2026-general-election-results/2026-state-recounts/",
       "winner": "Austin Peterson",
       "winnerParty": "R",
       "winnerVotes": 18143,
@@ -61,7 +63,9 @@
       "seat": "house:32A",
       "lrlId": "15476",
       "office": "State Representative District 32A",
-      "recountCompletedOn": "2026-11-24",
+      "recountCompletedOn": "2026-11-23",
+      "canvassedOn": "2026-12-08",
+      "canvassedSourceUrl": "https://www.sos.mn.gov/elections-voting/election-results/2026/2026-general-election-results/2026-state-recounts/",
       "winner": "Nolan West",
       "winnerParty": "R",
       "winnerVotes": 11840,
@@ -99,7 +103,9 @@
       "seat": "senate:33",
       "lrlId": "15382",
       "office": "State Senator District 33",
-      "recountCompletedOn": "2026-11-19",
+      "recountCompletedOn": "2026-11-18",
+      "canvassedOn": "2026-12-08",
+      "canvassedSourceUrl": "https://www.sos.mn.gov/elections-voting/election-results/2026/2026-general-election-results/2026-state-recounts/",
       "winner": "Karin Housley",
       "winnerParty": "R",
       "winnerVotes": 23978,
@@ -149,19 +155,19 @@
           "url": "https://nelsonformn.com/",
           "finalUrl": "https://www.nelsonformn.com/",
           "status": 200,
-          "bytes": 300000,
-          "sha256": "0e297ee279747f1bbb88e8535b194c3ccf00dff58a31dbb70b79bf85e1174c37",
-          "title": null,
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "bytes": 732819,
+          "sha256": "0b28dc8dec5cbee1d5013c844320f339f6fd43b18c240fcee060d37652d61c71",
+          "title": "Angela Nelson For Minnesota State Senate | District 35 | Minneapolis, MN 55448, USA",
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
           "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15692",
           "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15692",
           "status": 200,
           "bytes": 109956,
-          "sha256": "cc3c999429436be45885b1afee5e11826fd2a1cc650486f1bbc5a050068a5cb7",
+          "sha256": "46ebd2315518d1be4e4527275dde2016396fd7279d487df8afb3dff8acf09f67",
           "title": "Angela Nelson - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -179,19 +185,19 @@
           "url": "https://kristyjanigoformn.com/",
           "finalUrl": "https://kristyjanigoformn.com/",
           "status": 200,
-          "bytes": 300000,
-          "sha256": "d9d87fef5bdd9f36807851f089bc5b7358cd81a1781dc49eade6684fac2d4feb",
+          "bytes": 322724,
+          "sha256": "83461b2515b8c4a022bfb982a491f96730676c1aed90e0d50db22c74728da9f1",
           "title": "Home - Kristy Janigo for Minnesota State Senate 37",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
           "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15693",
           "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15693",
           "status": 200,
           "bytes": 112757,
-          "sha256": "f5dc5e5340f9aae89a88594913ef153859113ae88a996dadfab70f4185d1db8c",
+          "sha256": "7341fb15fbfd3a48df3eebb25530b860f03a40e8d40ebbdb46066034df41ba9c",
           "title": "Kristy A. Janigo - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -212,16 +218,16 @@
           "bytes": 168183,
           "sha256": "acafdd10c3810760f849b7e3854e1df10ec8caea3ddb5283fda24d0df0cc2ee1",
           "title": "Home | Sam Rosemark for Senate District 44",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
           "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15694",
           "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15694",
           "status": 200,
           "bytes": 113746,
-          "sha256": "d2fc22d6526b03eca7db634bce900c84d05ce80953e6348ae700e796b6850de1",
+          "sha256": "2d03f0b2f9fbd982ebabb0e0a4de3891fdc589900459f304c9023d1668b140cf",
           "title": "Samuel J. \"Sam\" Rosemark - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -240,9 +246,9 @@
           "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15695",
           "status": 200,
           "bytes": 111856,
-          "sha256": "45f126c9f65d33152b27134d677b21577546365ef9427651d5131f86157c4aaf",
+          "sha256": "5304df6d9a9b3abe16a53271987cf05a47a6dcece0d09d66fbd7c9287bbdd160",
           "title": "Krishnan \"Krish\" Subrahmanian - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -260,19 +266,19 @@
           "url": "https://karlahultforsenate.com/",
           "finalUrl": "https://www.karlahultforsenate.com/",
           "status": 200,
-          "bytes": 300000,
-          "sha256": "efc90930bd8c42fb61d31a3c05b505382b95c53d6371ddf57b759e43cdc09661",
+          "bytes": 416760,
+          "sha256": "520e38dc45a354abdf1559a85b9e06f9b3e9be7c3fb44b5fb2d2a8213a3f1214",
           "title": "Karla Hult for Minnesota Senate",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
           "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15696",
           "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15696",
           "status": 200,
           "bytes": 109302,
-          "sha256": "eca8504df85f342aeb673c8ba3c283beca5040700230eb9950b9d556b0b16aa0",
+          "sha256": "1bd1f636e27dcbb1ff016fb78caf5688e31cae0989422301ad601823e58250b5",
           "title": "Karla E. Hult - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -290,19 +296,19 @@
           "url": "https://simonfor51.com/",
           "finalUrl": "https://www.simonfor51.com/",
           "status": 200,
-          "bytes": 300000,
-          "sha256": "c98ea8bb50062d94cfe300871259a7a41261307d7225bd161dbf851d31fe20f6",
-          "title": null,
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "bytes": 1000000,
+          "sha256": "58ec40c04e2227d3b76f905221080aa15f8810dc0e14dc8f007469875fdc02f6",
+          "title": "Simon Trautmann For MN Senate 51 | Senate District 51 Minnesota",
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
           "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697",
           "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15697",
           "status": 200,
           "bytes": 110720,
-          "sha256": "9ae058aa5d1dc630b7b3a176c6de140c385c08d88e47f3c197dc145ac7902c78",
+          "sha256": "bb7224595e135c9fb414d5026209b9496eb7d0e742e20795d384ff7465d665d3",
           "title": "Simon Trautmann Cordova - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -320,10 +326,10 @@
           "url": "https://paulcumings.com/",
           "finalUrl": "https://www.paulcumings.com/",
           "status": 200,
-          "bytes": 300000,
-          "sha256": "027eb97be0477565fd83dabdb75e509b6a8a6115d420eecf903bb68e758cd77c",
+          "bytes": 621006,
+          "sha256": "9aab926b2d50528dd0fdad1d3d8b6e3c7938f8165e5ce13c580b8d3a410c5714",
           "title": "Paul Cumings for MN Senate",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
           "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15698",
@@ -332,7 +338,7 @@
           "bytes": 115460,
           "sha256": "5a9858eadf0e88a9e252a077f5df2aca3796fe1349ad4be3504797196e1149e6",
           "title": "Paul Cumings - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -351,9 +357,9 @@
           "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15701",
           "status": 200,
           "bytes": 112632,
-          "sha256": "3106c42f3f20d9fa8e36c4969f2e1a515348d00bd56bffbb960e41ca8210119d",
+          "sha256": "c7581211ae9ba1c7fc5c55e36d322ff9edb5d707c5dcfb6e0fedf5365eed292f",
           "title": "Richard \"Rick\" Olson - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -374,7 +380,7 @@
           "bytes": 280673,
           "sha256": "11e56b350c87fc973d081d82c60f3f8af8aada877f14203a3c99def12d7bd420",
           "title": "Legvold for MN Senate | Support Mark Legvold&mdash;Get Involved",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
           "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15699",
@@ -383,7 +389,7 @@
           "bytes": 112451,
           "sha256": "8faa4151ff9bfe5cea19184667e5ce39226ad6113a9b9c6bb3b95ea5b893228f",
           "title": "Mark O. Legvold - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -402,9 +408,9 @@
           "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15700",
           "status": 200,
           "bytes": 112054,
-          "sha256": "1b4e150801d1d669c0ce90e4272bcb646225ba090f0ea177c9c70af95780bc83",
+          "sha256": "514eb66bbf6168ea267d94112cc24cd481ec1ee254455b03d263191b10b698f5",
           "title": "Robyn Gulley - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -423,9 +429,9 @@
           "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15496",
           "status": 200,
           "bytes": 163350,
-          "sha256": "d5adbac3c6613836d294b5e6625bfe5c8c8527051eb59946a1fb39efc4cca274",
+          "sha256": "9583a2e2cec26849c9c2c90ad443009a1b9c3f6fc18f0f1918120f03e94e8e82",
           "title": "Jeremy Munson - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -446,25 +452,25 @@
           "bytes": 1775,
           "sha256": "a8b9db15ce959194dd75b4423ade423cfbf118fe272b25bae5dbc929076e8575",
           "title": "Aaron",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
           "url": "https://www.dlcc.org/candidates/aaron-schweiger/",
           "finalUrl": "https://www.dlcc.org/candidates/aaron-schweiger/",
           "status": 200,
           "bytes": 88040,
-          "sha256": "dbdad6221f6e3e4f636862273c6bc6f3263e01b04e9fd4d03b291980041177a5",
+          "sha256": "9e6a8cdeb1cfdd18b88b248bdaa7a2245e6358a7b5b74a0bad6169defd67f707",
           "title": "Aaron Schweiger - Democratic Legislative Campaign Committee",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
           "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15656",
           "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15656",
           "status": 200,
           "bytes": 114318,
-          "sha256": "3a2ae4cad2bdd2c825cfa732738247a13bb958b455c2a07ba611c280def46b84",
+          "sha256": "dbf30150533959d5fdb5a6d03cabc92d781aa3eb7271ebbecad3082c146e4ad8",
           "title": "Aaron Schweiger - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -482,19 +488,19 @@
           "url": "https://claussenforhouse.org/",
           "finalUrl": "https://www.claussenforhouse.org/",
           "status": 200,
-          "bytes": 300000,
-          "sha256": "ebe66d60189aed5a83e29713b57f3f55210d74fdce55fadca99f4a31bf195cbc",
-          "title": null,
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "bytes": 1000000,
+          "sha256": "32776602bc8e33115d8523f2e9d196c19471b45bcb72e961ea34c504ecc6cb79",
+          "title": "Home | Claussen For House",
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
-          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15657",
-          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15657",
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15658",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15658",
           "status": 200,
-          "bytes": 113886,
-          "sha256": "a8a1e49fff2be33ff01b44f00459abcdd50f5b1f048f24d2dd8c15149d5a4756",
-          "title": "Erika Yoney - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "bytes": 112917,
+          "sha256": "cba8610f67a5de46c53c6397da4922a45b7087181ae0268c77c59e7d0caafbe4",
+          "title": "Jonathan Claussen - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -509,13 +515,22 @@
       "ballotpediaUrl": "https://ballotpedia.org/Dawn_Loberg",
       "verifiedCaptures": [
         {
-          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15660",
-          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15660",
+          "url": "https://lobergformnhouse.com/",
+          "finalUrl": "https://lobergformnhouse.com/",
           "status": 200,
-          "bytes": 119689,
-          "sha256": "8099768ffd545164b30d3c5f934123c910ba20bfae484fe239dc69a326856cd0",
-          "title": "Chris Swanson - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "bytes": 99362,
+          "sha256": "05cbec4d036b96cf02a82b65de9143dbf6529f4193870b252f1890505a57db92",
+          "title": "Loberg for MN House: Championing Minnesota Families&#x27; Needs",
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662",
+          "status": 200,
+          "bytes": 114104,
+          "sha256": "db2f6b9eedd961977ca13b5b5b0cd47958e0d35e3051087825b8832c9d367e92",
+          "title": "Dawn Loberg - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -536,16 +551,16 @@
           "bytes": 172178,
           "sha256": "e96f9851980f5314490971fb595be07dd2331b645f7a229693e6739609f9e73f",
           "title": "Daisane | Get Involved Today",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
-          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15661",
-          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15661",
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15663",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15663",
           "status": 200,
-          "bytes": 112991,
-          "sha256": "410c6178a295bfd36ff652682abfbf378597b64e99bf0cf13a2b88e1e3ae00fc",
-          "title": "Tanja Goering - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "bytes": 114750,
+          "sha256": "3249681bc7b3e19121632d31e44280cb5a0ffccfcdff59dd4f2a8ecdc472ac2a",
+          "title": "Abdi Daisane - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     },
@@ -563,19 +578,19 @@
           "url": "https://hennen4house.com/",
           "finalUrl": "https://hennen4house.com/",
           "status": 200,
-          "bytes": 300000,
-          "sha256": "54783d3752ae1aad8e9f81e6514c0f330b13f66bb2393dbd65b0eb5a720dc857",
+          "bytes": 303215,
+          "sha256": "e167d150c0934a30c509c829865b61d60554103d3c6f8b9619d6b60157d61213",
           "title": "HENNEN FOR MN HOUSE",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         },
         {
-          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662",
-          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662",
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15664",
+          "finalUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15664",
           "status": 200,
-          "bytes": 114104,
-          "sha256": "afa5e84396334050c8ff5566f7f7f632e6ec9a918d2cfac30ef2d4df13a47be3",
-          "title": "Dawn Loberg - Legislator Record - Minnesota Legislators Past &amp; Present",
-          "capturedAtUtc": "2026-12-25T15:24:22Z"
+          "bytes": 113259,
+          "sha256": "0473e42836986b75a4ac518e4428b42897d9f4bb3c15e64971f75b7c3c57e480",
+          "title": "Bradley \"Brad\" Hennen - Legislator Record - Minnesota Legislators Past &amp; Present",
+          "capturedAtUtc": "2026-12-25T21:47:58Z"
         }
       ]
     }
@@ -584,7 +599,7 @@
     "certifiedRecountSeatsResolved": 3,
     "incomingMembersSupplemented": 16,
     "incomingMembersWithLiveCaptures": 16,
-    "totalLiveCaptures": 28,
+    "totalLiveCaptures": 29,
     "cumulative2027IncomingMembersCovered": 51,
     "cumulative2027DistrictTalliesCovered": 201
   }

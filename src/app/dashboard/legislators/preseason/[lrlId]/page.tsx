@@ -3,7 +3,7 @@ import {ProjectedGamblingResearchMember} from '@/app/dashboard/gambling/research
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import { pool } from '@/lib/db';
-import { archiveParams, districtFor, DISTRICT_OBSERVATION_DATE, DISTRICT_SOURCE_URL, isIncoming,
+import { archiveParams, certifiedRecountFor, districtFor, DISTRICT_OBSERVATION_DATE, DISTRICT_SOURCE_URL, isIncoming,
   PREVIEW_ARCHIVE_SQL, PREVIEW_DATE, previewRoster, reviewPreviewArchive, groupPolicyObservations, countPoliciesWithoutClearPosition, type ArchiveRow } from '@/legislators/preseason-preview';
 import { historicalVotes,HISTORICAL_VOTES_SQL,historicalVoteParams,type HistoricalRow } from '@/legislators/preseason-historical-votes';
 import {GOVERNMENT_ORIGINALS_SQL,governmentOriginalParams,reviewGovernmentOriginals} from '@/legislators/preseason-government-originals';
@@ -34,6 +34,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   const member=previewRoster().find(m=>m.lrlId===lrlId);
   if(!member)notFound();
   const district=districtFor(member);
+  const certifiedRecount=certifiedRecountFor(member);
   const canonical=await lookupPreseasonHistoryLink(async()=>(await pool.query<{id:string}>(`
     SELECT l.id FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id
     WHERE j.slug='us-mn' AND l.external_key=$1 LIMIT 2
@@ -113,7 +114,7 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
         {canonical.state==='linked'?<p><Link prefetch={false} href={'/dashboard/legislators/'+canonical.id}>View prior legislative service →</Link></p>:<p>{canonical.state==='unavailable'?'Legislative history link temporarily unavailable.':canonical.state==='ambiguous'?'Legislative history link withheld: identity match is ambiguous.':'No verified link to an existing legislative profile. This does not rule out earlier service.'}</p>}
       </section>
       <nav className={preview.overview} aria-label="Profile sections">
-        <a href="#district"><span>Election context</span><strong>{district?.status==='reported_tally'?pct(district.leaderShare):'Unavailable'}</strong><small>Reported vote share →</small></a>
+        <a href="#district"><span>Election context</span><strong>{certifiedRecount?`${certifiedRecount.winnerPercent.toFixed(2)}%`:district?.status==='reported_tally'?pct(district.leaderShare):'Unavailable'}</strong><small>{certifiedRecount?'Certified recount result →':'Reported vote share →'}</small></a>
         <a href="#gambling-research"><span>Gambling research</span><strong>13 topics</strong><small>Historical evidence →</small></a>
         <a href="#policy"><span>Policy positions</span><strong>{archive?archive.policies.length:'Unavailable'}</strong><small>Candidate statements →</small></a>
         <a href="#finance"><span>Finance reports</span><strong>{archive?archive.finances.length:'Unavailable'}</strong><small>Official filings →</small></a>
@@ -124,16 +125,34 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
       </nav>
       <section id="district" className={preview.panel}>
         <span className={styles.kicker}>Election and district context</span>
-        <h2>2026 reported district results</h2>
-        {district?.status==='reported_tally'?(
-          <div className={preview.metrics}>
-            <div><span>Reported candidate vote share</span><strong>{pct(district.leaderShare)}</strong><small>{district.leaderVotes?.toLocaleString('en-US')} candidate votes</small></div>
-            <div><span>Reported district votes</span><strong>{district.totalVotes?.toLocaleString('en-US')??'—'}</strong><small>{district.namedCandidateCount} named candidates</small></div>
-            <div><span>Margin over named opponent</span><strong>{typeof district.namedOpponentMarginPercentagePoints==='number'?district.namedOpponentMarginPercentagePoints.toFixed(1)+' pp':'—'}</strong><small>{district.uncontested?'No named opponent':'Reported, not certified'}</small></div>
-          </div>
-        ):<p>Reported result unavailable: {district?.reason?label(district.reason):'no reviewed result available'}.</p>}
-        <p className={preview.note}>District results as reported on {DISTRICT_OBSERVATION_DATE}; final certification is not verified here.</p>
-        <a href={DISTRICT_SOURCE_URL} target="_blank" rel="noreferrer">Open official district-results source ↗</a>
+        <h2>{certifiedRecount?'2026 certified recount district results':'2026 reported district results'}</h2>
+        {certifiedRecount?(
+          <>
+            <div className={preview.metrics}>
+              <div><span>Certified winner vote share</span><strong>{certifiedRecount.winnerPercent.toFixed(2)}%</strong><small>{certifiedRecount.winnerVotes.toLocaleString('en-US')} votes ({certifiedRecount.winner})</small></div>
+              <div><span>Total district votes</span><strong>{certifiedRecount.totalVotes.toLocaleString('en-US')}</strong><small>{certifiedRecount.candidates.length} ballot lines</small></div>
+              <div><span>Certified recount margin</span><strong>+{certifiedRecount.marginVotes.toLocaleString('en-US')} votes</strong><small>{certifiedRecount.marginPercent.toFixed(4)} pp over {certifiedRecount.runnerUp ?? 'runner-up'}</small></div>
+            </div>
+            <p className={preview.note}>State Canvassing Board certified recount result (canvassed {certifiedRecount.canvassedOn}, recount completed {certifiedRecount.recountCompletedOn}). SHA-256: <code>{certifiedRecount.sourceSha256.slice(0,12)}</code></p>
+            <a href={certifiedRecount.sourceUrl} target="_blank" rel="noreferrer">Open official MN SOS certified results file ↗</a>
+          </>
+        ):district?.status==='reported_tally'?(
+          <>
+            <div className={preview.metrics}>
+              <div><span>Reported candidate vote share</span><strong>{pct(district.leaderShare)}</strong><small>{district.leaderVotes?.toLocaleString('en-US')} candidate votes</small></div>
+              <div><span>Reported district votes</span><strong>{district.totalVotes?.toLocaleString('en-US')??'—'}</strong><small>{district.namedCandidateCount} named candidates</small></div>
+              <div><span>Margin over named opponent</span><strong>{typeof district.namedOpponentMarginPercentagePoints==='number'?district.namedOpponentMarginPercentagePoints.toFixed(1)+' pp':'—'}</strong><small>{district.uncontested?'No named opponent':'Reported, not certified'}</small></div>
+            </div>
+            <p className={preview.note}>District results as reported on {DISTRICT_OBSERVATION_DATE}; final certification is not verified here.</p>
+            <a href={DISTRICT_SOURCE_URL} target="_blank" rel="noreferrer">Open official district-results source ↗</a>
+          </>
+        ):(
+          <>
+            <p>Reported result unavailable: {district?.reason?label(district.reason):'no reviewed result available'}.</p>
+            <p className={preview.note}>District results as reported on {DISTRICT_OBSERVATION_DATE}; final certification is not verified here.</p>
+            <a href={DISTRICT_SOURCE_URL} target="_blank" rel="noreferrer">Open official district-results source ↗</a>
+          </>
+        )}
       </section>
       <section id="gambling-research" className={preview.panel}><span className={styles.kicker}>Historical research · reference only</span><h2>Gambling evidence</h2><ProjectedGamblingResearchMember id={member.lrlId} seat={member.seat} party={member.party}/><p><Link prefetch={false} href={'/dashboard/gambling?view=members&session=2027-2028-projected&q='+encodeURIComponent(member.name)}>Open gambling member research →</Link></p></section>
       {!archive?<>

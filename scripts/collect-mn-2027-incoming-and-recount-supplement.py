@@ -163,45 +163,50 @@ TARGET_SUPPLEMENTS: list[dict[str, Any]] = [
     },
     {
         "seat": "house:5B",
-        "lrlId": "15657",
+        "lrlId": "15658",
         "name": "Jonathan Claussen",
         "party": "R",
         "priorPilotStatus": "failed_retry",
         "campaignWebsite": "https://claussenforhouse.org/",
         "ballotpediaUrl": "https://ballotpedia.org/Jonathan_Claussen_(Minnesota)",
-        "captureUrls": ["https://claussenforhouse.org/", "https://www.lrl.mn.gov/legdb/fulldetail?ID=15657"],
+        "captureUrls": ["https://claussenforhouse.org/"],
     },
     {
         "seat": "house:13B",
-        "lrlId": "15660",
+        "lrlId": "15662",
         "name": "Dawn Loberg",
         "party": "R",
         "priorPilotStatus": "failed_retry",
         "campaignWebsite": "https://lobergformnhouse.com/",
         "ballotpediaUrl": "https://ballotpedia.org/Dawn_Loberg",
-        "captureUrls": ["https://lobergformnhouse.com/", "https://www.lrl.mn.gov/legdb/fulldetail?ID=15660"],
+        "captureUrls": ["https://lobergformnhouse.com/"],
     },
     {
         "seat": "house:14A",
-        "lrlId": "15661",
+        "lrlId": "15663",
         "name": "Abdi Daisane",
         "party": "DFL",
         "priorPilotStatus": "failed_retry",
         "campaignWebsite": "https://www.daisaneformn.com/",
         "ballotpediaUrl": "https://ballotpedia.org/Abdi_Daisane",
-        "captureUrls": ["https://www.daisaneformn.com/", "https://www.lrl.mn.gov/legdb/fulldetail?ID=15661"],
+        "captureUrls": ["https://www.daisaneformn.com/"],
     },
     {
         "seat": "house:15A",
-        "lrlId": "15662",
-        "name": "Bradley L. Hennen",
+        "lrlId": "15664",
+        "name": "Bradley Hennen",
         "party": "R",
         "priorPilotStatus": "failed_retry",
         "campaignWebsite": "https://hennen4house.com/",
         "ballotpediaUrl": "https://ballotpedia.org/Bradley_Hennen",
-        "captureUrls": ["https://hennen4house.com/", "https://www.lrl.mn.gov/legdb/fulldetail?ID=15662"],
+        "captureUrls": ["https://hennen4house.com/"],
     },
 ]
+
+SOS_RECOUNTS_PAGE_URL = (
+    "https://www.sos.mn.gov/elections-voting/election-results/2026/"
+    "2026-general-election-results/2026-state-recounts/"
+)
 
 
 def fetch_raw(url: str, timeout: int = 15) -> tuple[bytes, str, str, int] | None:
@@ -209,19 +214,46 @@ def fetch_raw(url: str, timeout: int = 15) -> tuple[bytes, str, str, int] | None
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,text/plain,*/*"})
     try:
         with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-            raw = resp.read(300_000)
+            raw = resp.read(1_000_000)
             return raw, hashlib.sha256(raw).hexdigest(), resp.geturl(), resp.status
     except Exception:
         return None
 
 
+def normalize_name_tokens(value: str) -> set[str]:
+    cleaned = re.sub(r"&[a-z]+;", " ", value.lower())
+    cleaned = re.sub(r"[^a-z0-9\s]", " ", cleaned)
+    return {t for t in cleaned.split() if len(t) >= 2}
+
+
+def verify_lrl_identity(url: str, final_url: str, title: str | None, expected_lrl_id: str, expected_name: str) -> None:
+    for candidate_url in (url, final_url):
+        m = re.search(r"[?&]ID=([0-9]+)\b", candidate_url, re.I)
+        if not m or m.group(1) != expected_lrl_id:
+            raise RuntimeError(
+                f"LRL URL ID mismatch for {expected_name}: expected ID={expected_lrl_id}, got {candidate_url}"
+            )
+    if not title:
+        raise RuntimeError(f"Missing HTML <title> on LRL capture for {expected_name} (ID={expected_lrl_id})")
+    title_head = title.split(" - ")[0]
+    expected_tokens = normalize_name_tokens(expected_name)
+    title_tokens = normalize_name_tokens(title_head)
+    surname = [t for t in re.sub(r"[^a-z0-9\s]", " ", expected_name.lower()).split() if len(t) >= 2][-1]
+    if surname not in title_tokens or len(expected_tokens & title_tokens) < 2:
+        raise RuntimeError(
+            f"LRL profile name mismatch for ID={expected_lrl_id}: expected {expected_name!r}, got title {title!r}"
+        )
+
+
 def parse_sos_recounts() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     sources = []
     recounts = []
+    # Official MN SOS 2026 State Recounts page records recount completion dates
+    # and State Canvassing Board canvass/recanvass dates (Dec 8, 2026; SD-4 recanvassed Dec 14, 2026).
     targets = [
-        ("senate:4", "15703", "State Senator District 4", SOS_SENATE_URL, "2026-11-24"),
-        ("house:32A", "15476", "State Representative District 32A", SOS_HOUSE_URL, "2026-11-24"),
-        ("senate:33", "15382", "State Senator District 33", SOS_SENATE_URL, "2026-11-19"),
+        ("senate:4", "15703", "State Senator District 4", SOS_SENATE_URL, "2026-11-24", "2026-12-14"),
+        ("house:32A", "15476", "State Representative District 32A", SOS_HOUSE_URL, "2026-11-23", "2026-12-08"),
+        ("senate:33", "15382", "State Senator District 33", SOS_SENATE_URL, "2026-11-18", "2026-12-08"),
     ]
     fetched_cache: dict[str, tuple[str, str, int]] = {}
     for url in (SOS_HOUSE_URL, SOS_SENATE_URL):
@@ -239,7 +271,7 @@ def parse_sos_recounts() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
             }
         )
 
-    for seat, lrl_id, office_label, url, certified_on in targets:
+    for seat, lrl_id, office_label, url, completed_on, canvassed_on in targets:
         txt, sha, _ = fetched_cache[url]
         cands = []
         total_votes = 0
@@ -267,7 +299,9 @@ def parse_sos_recounts() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                 "seat": seat,
                 "lrlId": lrl_id,
                 "office": office_label,
-                "recountCompletedOn": certified_on,
+                "recountCompletedOn": completed_on,
+                "canvassedOn": canvassed_on,
+                "canvassedSourceUrl": SOS_RECOUNTS_PAGE_URL,
                 "winner": winner["candidate"],
                 "winnerParty": winner["party"],
                 "winnerVotes": winner["votes"],
@@ -291,6 +325,7 @@ def main() -> int:
     recount_sources, certified_recounts = parse_sos_recounts()
 
     # Cross-check exact LRL IDs from 2027-incoming-evidence-pilot-20261126-part1.json
+    # and regenerate every LRL capture URL AFTER seat identity resolution.
     pilot = json.loads((REPO_ROOT / "docs/evaluation/source-proof/2027-incoming-evidence-pilot-20261126-part1.json").read_text(encoding="utf-8"))
     by_seat_pilot = {t["seat"]: t for t in pilot["targets"]}
     for item in TARGET_SUPPLEMENTS:
@@ -300,6 +335,11 @@ def main() -> int:
             item["name"] = pt["name"]
             item["party"] = pt["party"]
             item["lrlProfileUrl"] = pt["sourceUrl"]
+        else:
+            item["lrlProfileUrl"] = f"https://www.lrl.mn.gov/legdb/fulldetail?ID={item['lrlId']}"
+
+        non_lrl_urls = [u for u in item["captureUrls"] if "lrl.mn.gov/legdb/fulldetail" not in u.lower()]
+        item["captureUrls"] = [*non_lrl_urls, f"https://www.lrl.mn.gov/legdb/fulldetail?ID={item['lrlId']}"]
 
     # Capture live pages concurrently
     capture_jobs = [(i, u) for i, item in enumerate(TARGET_SUPPLEMENTS) for u in item["captureUrls"]]
@@ -309,12 +349,15 @@ def main() -> int:
         futs = {ex.submit(fetch_raw, u): (i, u) for i, u in capture_jobs}
         for fut in concurrent.futures.as_completed(futs):
             idx, u = futs[fut]
+            item = TARGET_SUPPLEMENTS[idx]
             res = fut.result()
             if res:
                 raw, sha, final_url, status = res
                 text = raw.decode("utf-8", errors="replace")
                 tm = re.search(r"<title[^>]*>(.*?)</title>", text, re.I | re.S)
                 title = re.sub(r"\s+", " ", tm.group(1)).strip()[:160] if tm else None
+                if "lrl.mn.gov/legdb/fulldetail" in u.lower():
+                    verify_lrl_identity(u, final_url, title, item["lrlId"], item["name"])
                 captures_by_idx[idx].append(
                     {
                         "url": u,
@@ -326,6 +369,8 @@ def main() -> int:
                         "capturedAtUtc": fetched_at,
                     }
                 )
+            elif "lrl.mn.gov/legdb/fulldetail" in u.lower():
+                raise RuntimeError(f"Failed to fetch official LRL profile {u} for {item['name']} (ID={item['lrlId']})")
 
     incoming_records = []
     for i, item in enumerate(TARGET_SUPPLEMENTS):

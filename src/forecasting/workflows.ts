@@ -166,6 +166,7 @@ export type SubsetEvaluation = {
 export type SharedRevision = {
   targetType: 'bill' | 'proposal';
   targetLabel: string;
+  sessionSlug?: string;
   chamberName: string;
   revision: {
     id: string;
@@ -856,6 +857,7 @@ export async function loadSharedRevision(token: string): Promise<SharedRevision 
     revision_id: string;
     target_type: 'bill' | 'proposal';
     target_label: string;
+    session_slug: string | null;
     chamber_name: string;
     revision_number: number;
     research_mode: RuntimeResearchMode;
@@ -871,6 +873,7 @@ export async function loadSharedRevision(token: string): Promise<SharedRevision 
            CASE WHEN f.target_type = 'bill'
                 THEN concat(b.identifier, ' · ', b.title)
                 ELSE p.title END AS target_label,
+           s.slug AS session_slug,
            c.name AS chamber_name,
            r.revision_number,
            r.research_mode,
@@ -886,6 +889,7 @@ export async function loadSharedRevision(token: string): Promise<SharedRevision 
       JOIN chambers c ON c.id = f.target_chamber_id
       JOIN jurisdictions j ON j.id=c.jurisdiction_id AND j.slug='us-mn'
       LEFT JOIN bills b ON b.id = f.bill_id
+      LEFT JOIN legislative_sessions s ON s.id = COALESCE(b.session_id, f.session_id)
       LEFT JOIN proposals p ON p.id = f.proposal_id
      WHERE sh.token_hash = $1
        AND sh.revoked_at IS NULL
@@ -896,6 +900,7 @@ export async function loadSharedRevision(token: string): Promise<SharedRevision 
   return {
     targetType: share.target_type,
     targetLabel: share.target_label,
+    sessionSlug: share.session_slug ?? undefined,
     chamberName: share.chamber_name,
     revision: {
       id: share.revision_id,
@@ -931,6 +936,7 @@ export async function getForecastDetail(forecastId: string, ownerUserId: string)
     targetLabel: context.target_type === 'bill'
       ? `${context.bill_identifier ?? 'Bill'} · ${context.bill_title ?? ''}`
       : context.proposal_title ?? 'Proposal',
+    sessionSlug: context.session_slug ?? undefined,
     chamberName: context.chamber_name,
     revisions,
     latestMembers: latestMembers.map((member) => ({

@@ -1,4 +1,5 @@
 import { pool } from '@/lib/db';
+import { assertForecastExecutionAllowed } from '@/operations/release-readiness';
 import {
   selectFrozenIntroductionArtifact,
   scoreIntroductionPriorRow,
@@ -46,6 +47,7 @@ type TargetRow = IntroductionPriorBillRow & {
 };
 
 export async function forecastSourceChamberPassageAtIntroduction(billId: string): Promise<IntroductionStageForecast> {
+  assertForecastExecutionAllowed();
   const result = await pool.query<TargetRow>(`
     SELECT b.id::text AS bill_id,
            b.identifier,

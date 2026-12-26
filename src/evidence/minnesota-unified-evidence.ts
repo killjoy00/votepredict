@@ -27,10 +27,12 @@ import hf778Referral from '../../data/evidence/mn-hf778-referral-20261217.json';
 import sf4474Sweepstakes from '../../data/evidence/mn-senate-online-sweepstakes-passage-original.json';
 import houseCommitteeAmendmentContext from '../../data/evidence/mn-house-committee-amendment-context-v1.json';
 import cfbSenateFilingsV41 from '../../data/cfb-senate-official-filings-2021-25-v41.json';
+import cfbV46Availability from '../../data/cfb-2021-25-830-estimated-availability-v46.json';
 import { resolveCampaignFinanceMember } from '@/evidence/campaign-finance-snapshot';
 import cfb20252026Snapshot from '../../data/cfb-2025-2026-snapshot.json';
 import senateMinuteGapRecovery from '../../data/collections/senate-minute-gap-recovery-20261016.json';
 import mn2027IncomingSupplement from '../../data/evidence/mn-2027-incoming-and-recount-supplement-20261225.json';
+import mnCuratedSourceReceipts from '../../data/evidence/mn-curated-source-receipts-20261225.json';
 import gamblingCuratedV1 from '../../data/evidence/gambling-curated-v1.json';
 import legislatorContextV1 from '../../data/evidence/legislator-context-v1.json';
 import cfbIssueFinanceManifest from '../../data/evidence/cfb-issue-finance-source-observation-manifest-v1.json';
@@ -241,10 +243,30 @@ function emptyCounts(): Record<UnifiedMinnesotaEvidenceFamily, number> {
   };
 }
 
+const STRICT_ISO_INSTANT_RE =
+  /^\d{4}-\d{2}-\d{2}(?:[T\s]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+
 function parseInstant(value: string | null | undefined): number | null {
   if (!value) return null;
-  const ms = Date.parse(value);
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const ms = Date.parse(trimmed);
   return Number.isFinite(ms) ? ms : null;
+}
+
+export function parseCutoffInstant(asOf: string | null | undefined): { valid: boolean; ms: number | null } {
+  if (asOf === undefined || asOf === null || asOf.trim() === '') {
+    return { valid: true, ms: null };
+  }
+  const trimmed = asOf.trim();
+  if (!STRICT_ISO_INSTANT_RE.test(trimmed)) {
+    return { valid: false, ms: null };
+  }
+  const ms = Date.parse(trimmed);
+  if (!Number.isFinite(ms)) {
+    return { valid: false, ms: null };
+  }
+  return { valid: true, ms };
 }
 
 function toIsoDateFloor(day: string): string {
@@ -255,6 +277,47 @@ function isAvailableAsOf(usableAfter: string | null, asOfMs: number | null): boo
   if (asOfMs === null) return true;
   const at = parseInstant(usableAfter);
   return at !== null && at < asOfMs;
+}
+
+const CFB_V46_BY_FILING_ID = new Map(
+  cfbV46Availability.records.map((rec) => [rec.id, rec]),
+);
+
+const MN_CURATED_RECEIPT_BY_URL = new Map<string, { sha256: string; capturedAtUtc: string }>(
+  Object.entries(mnCuratedSourceReceipts.receiptsByUrl).map(([url, rec]) => [
+    url,
+    { sha256: rec.sha256, capturedAtUtc: rec.capturedAtUtc },
+  ]),
+);
+
+function isVerifiedLrlCaptureMatch(
+  url: string,
+  finalUrl: string | undefined,
+  title: string | null | undefined,
+  expectedLrlId: string,
+  expectedName: string,
+): boolean {
+  for (const candidate of [url, finalUrl].filter((u): u is string => Boolean(u))) {
+    const m = /[?&]ID=([0-9]+)\b/i.exec(candidate);
+    if (!m || m[1] !== expectedLrlId) return false;
+  }
+  if (!title) return false;
+  const head = title.split(' - ')[0] ?? '';
+  const tokenize = (s: string) =>
+    s
+      .replace(/&[a-z#0-9]+;/gi, ' ')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 2);
+  const expectedTokens = tokenize(expectedName);
+  const titleTokens = new Set(tokenize(head));
+  if (expectedTokens.length === 0) return false;
+  const surname = expectedTokens[expectedTokens.length - 1];
+  const overlap = expectedTokens.filter((t) => titleTokens.has(t)).length;
+  return titleTokens.has(surname) && overlap >= Math.min(2, expectedTokens.length);
 }
 
 function normalizeChoice(value: string | null | undefined): 'yea' | 'nay' | 'other' | null {
@@ -566,7 +629,9 @@ export function readVerifiedMinnesotaReceiptBridge(
   options: { asOf?: string; memberName?: string | null } = {},
 ): UnifiedMinnesotaEvidenceRecord[] {
   if (!/^[1-9][0-9]*$/.test(lrlId)) return [];
-  const asOfMs = parseInstant(options.asOf);
+  const cutoff = parseCutoffInstant(options.asOf);
+  if (!cutoff.valid) return [];
+  const asOfMs = cutoff.ms;
   const out: UnifiedMinnesotaEvidenceRecord[] = [];
 
   const pushIfAvailable = (record: UnifiedMinnesotaEvidenceRecord) => {
@@ -776,7 +841,7 @@ export function readVerifiedMinnesotaReceiptBridge(
       origin: 'verified_receipt',
       lrlId,
       billIdentifier: roll.bill,
-      sessionSlug: null,
+      sessionSlug: roll.day.startsWith('2023') || roll.day.startsWith('2024') ? '2023-2024' : '2025-2026',
       label: `${roll.bill} committee (${roll.day}): ${roll.question}`,
       excerpt: `${roll.outcome} · ${roll.scope}`,
       choice: normalizeChoice(entry.choice),
@@ -857,7 +922,9 @@ export function readVerifiedMinnesotaReceiptBridge(
     });
   }
 
-  // 13. Verified 2026 House committee amendment context rolls (non-held binary choices)
+  // 13. Verified 2026 House committee amendment context rolls (non-held binary choices).
+  // The pilot contract explicitly marks `historicalFeatureEligible: false, availableAt: null`,
+  // so `usableAfter` stays `null` (visible for live UI inspection, strictly excluded under as-of cutoffs).
   for (const q of houseCommitteeAmendmentContext.questions) {
     const found = readMinnesotaHouseCommitteeEvidence({
       lrlId,
@@ -881,7 +948,7 @@ export function readVerifiedMinnesotaReceiptBridge(
       stance: null,
       sourceUrl: `${original.url}#page=${q.sourceLocators.originalRollSheetPdfPage}`,
       sourceSha256: original.sha256,
-      usableAfter: toIsoDateFloor(q.meetingOn),
+      usableAfter: found.historicalFeatureEligible ? found.availableAt : null,
       gamblingRelated: GAMBLING_TEXT.test(`${q.bill} ${q.question}`),
     });
   }
@@ -1033,8 +1100,15 @@ export function readVerifiedMinnesotaReceiptBridge(
         byYear.set(filing.year, list);
       }
       for (const [year, yearFilings] of [...byYear.entries()].sort((a, b) => a[0] - b[0])) {
-        const usableAfter = `${year}-12-31T23:59:59.999Z`;
-        const primaryUrl = yearFilings[0]?.url || senator.viewerUrl;
+        const primaryFiling = yearFilings[0];
+        const primaryV46 = primaryFiling ? CFB_V46_BY_FILING_ID.get(primaryFiling.id) : undefined;
+        const maxObservedOn = yearFilings
+          .map((f) => CFB_V46_BY_FILING_ID.get(f.id)?.websiteObservedByOn)
+          .filter((d): d is string => Boolean(d))
+          .sort()
+          .pop();
+        const usableAfter = maxObservedOn ? toIsoDateFloor(maxObservedOn) : null;
+        const primaryUrl = primaryFiling?.url || senator.viewerUrl;
         const amendedCount = yearFilings.filter((f) => f.kind === 'amended').length;
         pushIfAvailable({
           key: `receipt:cfb-v41:${senator.registrationNumber}:${year}:${lrlId}`,
@@ -1048,7 +1122,7 @@ export function readVerifiedMinnesotaReceiptBridge(
           choice: null,
           stance: null,
           sourceUrl: primaryUrl,
-          sourceSha256: null,
+          sourceSha256: primaryV46?.sourceFullPdfSHA256 ?? null,
           usableAfter,
           gamblingRelated: false,
         });
@@ -1120,11 +1194,6 @@ export function readVerifiedMinnesotaReceiptBridge(
       if (cfbCandidates.length === 1) cand = cfbCandidates[0];
     }
     if (cand) {
-      const latestDay =
-        [cand.contributions.latestReceiptDate, cand.expenditures?.latestDate, cand.independentExpenditures.latestDate]
-          .filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}/.test(d))
-          .sort()
-          .pop() ?? cfb20252026Snapshot.generatedAt.slice(0, 10);
       const topDonor = cand.contributions.topContributors[0];
       const parts = [
         `Raised $${Math.round(cand.contributions.totalAmount).toLocaleString('en-US')} (${cand.contributions.transactionCount} receipts)`,
@@ -1151,7 +1220,7 @@ export function readVerifiedMinnesotaReceiptBridge(
         stance: null,
         sourceUrl: `https://cfb.mn.gov/reports-and-data/viewers/campaign-finance/candidates/${cand.registrationNumber}/`,
         sourceSha256: cfb20252026Snapshot.provenance.contributions.contentSha256,
-        usableAfter: toIsoDateFloor(latestDay),
+        usableAfter: cfb20252026Snapshot.generatedAt,
         gamblingRelated: GAMBLING_TEXT.test(parts.join(' ')),
       });
     }
@@ -1159,7 +1228,11 @@ export function readVerifiedMinnesotaReceiptBridge(
     // 23. Curated Minnesota gambling public statements (gambling-curated-v1.json)
     const curatedMatches = GAMBLING_CURATED_BY_NORM_NAME.get(normName) ?? [];
     for (const rec of curatedMatches) {
-      const occurredDay = rec.publishedAt?.slice(0, 10) ?? rec.target.occurredOn ?? '2025-01-01';
+      const urlReceipt = MN_CURATED_RECEIPT_BY_URL.get(rec.source.sourceUrl);
+      const publishedDay = rec.publishedAt?.slice(0, 10) ?? rec.target.occurredOn ?? null;
+      const usableAfter = publishedDay
+        ? toIsoDateFloor(publishedDay)
+        : (urlReceipt?.capturedAtUtc ?? null);
       pushIfAvailable({
         key: `receipt:gambling-curated:${rec.source.sourceUrl}:${lrlId}`,
         family: 'statement',
@@ -1172,8 +1245,8 @@ export function readVerifiedMinnesotaReceiptBridge(
         choice: null,
         stance: rec.stance,
         sourceUrl: rec.source.sourceUrl,
-        sourceSha256: null,
-        usableAfter: toIsoDateFloor(occurredDay),
+        sourceSha256: urlReceipt?.sha256 ?? null,
+        usableAfter,
         gamblingRelated: true,
       });
     }
@@ -1181,6 +1254,7 @@ export function readVerifiedMinnesotaReceiptBridge(
 
   // 24. Curated legislator context records (legislator-context-v1.json, bound directly by lrlId)
   for (const ctxRec of LEGISLATOR_CONTEXT_BY_LRL.get(lrlId) ?? []) {
+    const urlReceipt = MN_CURATED_RECEIPT_BY_URL.get(ctxRec.source.sourceUrl);
     pushIfAvailable({
       key: `receipt:legislator-context:${ctxRec.source.sessionSlug}:${ctxRec.metadata.subtype}:${lrlId}`,
       family: 'context',
@@ -1193,8 +1267,8 @@ export function readVerifiedMinnesotaReceiptBridge(
       choice: null,
       stance: ctxRec.stance,
       sourceUrl: ctxRec.source.sourceUrl,
-      sourceSha256: null,
-      usableAfter: toIsoDateFloor('2025-01-14'),
+      sourceSha256: urlReceipt?.sha256 ?? null,
+      usableAfter: urlReceipt?.capturedAtUtc ?? null,
       gamblingRelated: GAMBLING_TEXT.test(ctxRec.claim),
     });
   }
@@ -1210,12 +1284,12 @@ export function readVerifiedMinnesotaReceiptBridge(
       billIdentifier: null,
       sessionSlug: '2027-2028',
       label: `MN SOS certified 2026 recount result (${recountRow.office})`,
-      excerpt: `${recountRow.winner} (${recountRow.winnerParty}) ${recountRow.winnerVotes.toLocaleString('en-US')} (${recountRow.winnerPercent}%) vs ${recountRow.runnerUp ?? 'runner-up'} ${recountRow.runnerUpVotes.toLocaleString('en-US')} · margin +${recountRow.marginVotes} votes`,
+      excerpt: `${recountRow.winner} (${recountRow.winnerParty}) ${recountRow.winnerVotes.toLocaleString('en-US')} (${recountRow.winnerPercent}%) vs ${recountRow.runnerUp ?? 'runner-up'} ${recountRow.runnerUpVotes.toLocaleString('en-US')} · margin +${recountRow.marginVotes} votes (canvassed ${recountRow.canvassedOn})`,
       choice: null,
       stance: null,
       sourceUrl: recountRow.sourceUrl,
       sourceSha256: recountRow.sourceSha256,
-      usableAfter: toIsoDateFloor(recountRow.recountCompletedOn),
+      usableAfter: toIsoDateFloor(recountRow.canvassedOn),
       gamblingRelated: false,
     });
   } else {
@@ -1284,6 +1358,9 @@ export function readVerifiedMinnesotaReceiptBridge(
   if (suppRow) {
     for (const cap of suppRow.verifiedCaptures) {
       const isLrl = cap.url.includes('lrl.mn.gov');
+      if (isLrl && !isVerifiedLrlCaptureMatch(cap.url, cap.finalUrl, cap.title, lrlId, suppRow.name)) {
+        continue;
+      }
       pushIfAvailable({
         key: `receipt:incoming-2027-supp:${cap.sha256.slice(0, 12)}:${lrlId}`,
         family: isLrl ? 'context' : 'website',
@@ -1299,7 +1376,7 @@ export function readVerifiedMinnesotaReceiptBridge(
         stance: null,
         sourceUrl: cap.finalUrl || cap.url,
         sourceSha256: cap.sha256,
-        usableAfter: toIsoDateFloor(mn2027IncomingSupplement.observedOn),
+        usableAfter: cap.capturedAtUtc ?? toIsoDateFloor(mn2027IncomingSupplement.observedOn),
         gamblingRelated: false,
       });
     }
@@ -1858,45 +1935,90 @@ function normalizeMinnesotaBillIdentifier(value: string): string {
   return value.toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
 
+function sessionSlugForYear(year: number): string {
+  return year >= 2025 ? '2025-2026' : year >= 2023 ? '2023-2024' : '2021-2022';
+}
+
 /**
  * Bill-level Stage 2 lookup across all verified Minnesota receipt sets
- * (rolls, committee votes, authorships, and hearing statements).
+ * (rolls, committee votes, authorships, and hearing statements), scoped
+ * by session and optional historical cutoff so cross-session bill numbers
+ * (e.g. 2023-2024 HF2000 vs 2025-2026 HF2000) never collide.
  */
-export function readVerifiedMinnesotaBillReceipts(billIdentifier: string) {
+export function readVerifiedMinnesotaBillReceipts(
+  billIdentifier: string,
+  options: { sessionSlug?: string | null; asOf?: string } = {},
+) {
   const target = normalizeMinnesotaBillIdentifier(billIdentifier);
-  if (!target) {
-    return {
-      billIdentifier: '',
-      rolls: [] as ReturnType<typeof readVerifiedMinnesotaGamblingReceipts>['rolls'],
-      journalProofs: [] as VerifiedMinnesotaCorpusJournalProof[],
-      authoredSessions: [] as string[],
-      hearingStatementCount: 0,
-      recoveredMinuteDocuments: [] as Array<{
-        committeeName: string;
-        hearingDate: string;
-        sourceUrl: string;
-        contentSha256: string;
-      }>,
-    };
+  const cutoff = parseCutoffInstant(options.asOf);
+  const sessionFilter = options.sessionSlug?.trim() || null;
+  const empty = {
+    billIdentifier: target,
+    sessionSlug: sessionFilter,
+    rolls: [] as ReturnType<typeof readVerifiedMinnesotaGamblingReceipts>['rolls'],
+    journalProofs: [] as VerifiedMinnesotaCorpusJournalProof[],
+    authoredSessions: [] as string[],
+    hearingStatementCount: 0,
+    recoveredMinuteDocuments: [] as Array<{
+      committeeName: string;
+      hearingDate: string;
+      sessionSlug: string;
+      sourceUrl: string;
+      contentSha256: string;
+    }>,
+  };
+  if (!target || !cutoff.valid) {
+    return empty;
   }
+  const asOfMs = cutoff.ms;
+  const matchesSession = (session: string | null | undefined) =>
+    !sessionFilter || session === sessionFilter;
+
   const gambling = readVerifiedMinnesotaGamblingReceipts({ limit: 500 });
-  const rolls = gambling.rolls.filter((r) => normalizeMinnesotaBillIdentifier(r.bill) === target);
+  const rolls = gambling.rolls.filter(
+    (r) =>
+      normalizeMinnesotaBillIdentifier(r.bill) === target &&
+      matchesSession(r.session) &&
+      isAvailableAsOf(toIsoDateFloor(r.date), asOfMs),
+  );
   const journalProofs = ALL_CORPUS_JOURNAL_PROOFS.filter(
-    (p) => normalizeMinnesotaBillIdentifier(p.billIdentifier) === target,
+    (p) =>
+      normalizeMinnesotaBillIdentifier(p.billIdentifier) === target &&
+      matchesSession(p.session) &&
+      isAvailableAsOf(toIsoDateFloor(p.day), asOfMs),
   );
   const authoredSessions = [...new Set([
     ...AUTHORSHIP_RECEIPT_SETS
-      .filter((b) => normalizeMinnesotaBillIdentifier(b.identifier) === target)
+      .filter(
+        (b) =>
+          normalizeMinnesotaBillIdentifier(b.identifier) === target &&
+          matchesSession(b.session) &&
+          isAvailableAsOf(parseInstant(b.captured) !== null ? new Date(Date.parse(b.captured)).toISOString() : null, asOfMs),
+      )
       .map((b) => b.session),
     ...authorshipOriginals.events
-      .filter((e) => normalizeMinnesotaBillIdentifier(e.bill) === target)
+      .filter(
+        (e) =>
+          normalizeMinnesotaBillIdentifier(e.bill) === target &&
+          matchesSession(authorshipOriginals.session) &&
+          isAvailableAsOf(toIsoDateFloor(e.date), asOfMs),
+      )
       .map(() => authorshipOriginals.session),
     ...senateSportsBettingAuthorships.actions
-      .filter((a) => normalizeMinnesotaBillIdentifier(a.identifier) === target)
+      .filter(
+        (a) =>
+          normalizeMinnesotaBillIdentifier(a.identifier) === target &&
+          matchesSession(a.session) &&
+          isAvailableAsOf(toIsoDateFloor(a.day), asOfMs),
+      )
       .map((a) => a.session),
   ])].sort();
   const hearingStatementCount =
-    normalizeMinnesotaBillIdentifier(sf757HearingStatement.bill) === target ? 1 : 0;
+    normalizeMinnesotaBillIdentifier(sf757HearingStatement.bill) === target &&
+    matchesSession(sf757HearingStatement.session) &&
+    isAvailableAsOf(toIsoDateFloor(sf757HearingStatement.eventDate), asOfMs)
+      ? 1
+      : 0;
 
   const billPrefix = target.slice(0, 2);
   const billDigits = target.slice(2);
@@ -1906,10 +2028,18 @@ export function readVerifiedMinnesotaBillReceipts(billIdentifier: string) {
       : null;
   const recoveredMinuteDocuments = billPattern
     ? senateMinuteGapRecovery.documents
-        .filter((doc) => billPattern.test(doc.rawText))
+        .filter((doc) => {
+          const docSession = sessionSlugForYear(doc.year);
+          return (
+            billPattern.test(doc.rawText) &&
+            matchesSession(docSession) &&
+            isAvailableAsOf(toIsoDateFloor(doc.hearingDate), asOfMs)
+          );
+        })
         .map((doc) => ({
           committeeName: doc.committeeName,
           hearingDate: doc.hearingDate,
+          sessionSlug: sessionSlugForYear(doc.year),
           sourceUrl: doc.sourceUrl,
           contentSha256: doc.contentSha256,
         }))
@@ -1917,6 +2047,7 @@ export function readVerifiedMinnesotaBillReceipts(billIdentifier: string) {
 
   return {
     billIdentifier: target,
+    sessionSlug: sessionFilter,
     rolls,
     journalProofs,
     authoredSessions,
@@ -2003,8 +2134,12 @@ export async function loadMinnesotaUnifiedMemberEvidence(
     maxRecent?: number;
   },
 ): Promise<UnifiedMinnesotaEvidenceSummary> {
-  const limit = Math.min(2000, Math.max(1, input.limit ?? 500));
-  const asOf = input.asOf ?? null;
+  const cutoff = parseCutoffInstant(input.asOf);
+  if (!cutoff.valid) {
+    return summarizeUnifiedMinnesotaEvidence([], 0);
+  }
+  const limit = Math.min(10000, Math.max(1, input.limit ?? 5000));
+  const asOf = cutoff.ms !== null ? input.asOf!.trim() : null;
 
   const viewCheck = await db.query<{ has_senate_v: boolean }>(
     "SELECT (to_regclass('senate_evidence_v') IS NOT NULL) AS has_senate_v",
@@ -2040,10 +2175,10 @@ export async function loadMinnesotaUnifiedMemberEvidence(
   }
 
   for (const row of votesRes.rows) {
-    const isCommittee = row.source_kind.includes('committee');
+    const isCommittee = row.source_kind.toLowerCase().includes('committee');
     records.push({
       key: `db:vote:${row.row_id}`,
-      family: isCommittee ? 'committee_vote' : (row.is_passage && row.vote_kind === 'passage' ? 'floor_vote' : 'committee_vote'),
+      family: isCommittee ? 'committee_vote' : 'floor_vote',
       origin: 'canonical_db',
       lrlId: input.lrlId,
       billIdentifier: row.bill_identifier,
@@ -2089,7 +2224,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
   }
 
   if (input.lrlId) {
-    records.push(...readVerifiedMinnesotaReceiptBridge(input.lrlId, { asOf: input.asOf, memberName: input.memberName }));
+    records.push(...readVerifiedMinnesotaReceiptBridge(input.lrlId, { asOf: asOf ?? undefined, memberName: input.memberName }));
   }
 
   return summarizeUnifiedMinnesotaEvidence(records, input.maxRecent ?? 16);
@@ -2104,9 +2239,13 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
   client: Pick<PoolClient, 'query'>,
   membershipIds: readonly string[],
   asOf: string,
+  options: { maxItems?: number } = {},
 ): Promise<Map<string, UnifiedEvidenceCoverageDigest>> {
   const result = new Map<string, UnifiedEvidenceCoverageDigest>();
   if (membershipIds.length === 0) return result;
+  const cutoff = parseCutoffInstant(asOf);
+  if (!cutoff.valid || cutoff.ms === null) return result;
+  const maxItems = Math.min(200, Math.max(1, options.maxItems ?? 50));
 
   const schemaCheck = await client.query<{ ready: boolean; has_senate_v: boolean }>(
     `SELECT (to_regclass('legislators') IS NOT NULL AND to_regclass('jurisdictions') IS NOT NULL) AS ready,
@@ -2118,10 +2257,12 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
   const identityRes = await client.query<{
     membership_id: string;
     legislator_id: string;
+    member_name: string | null;
     external_key: string;
   }>(`
     SELECT m.id::text AS membership_id,
            l.id::text AS legislator_id,
+           l.name AS member_name,
            l.external_key
       FROM memberships m
       JOIN legislators l ON l.id = m.legislator_id
@@ -2129,10 +2270,10 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
      WHERE m.id = ANY($1::uuid[])
   `, [membershipIds]);
 
-  const countsRes = await client.query<{
+  const voteCountsRes = await client.query<{
     membership_id: string;
-    evidence_count: number;
-    vote_count: number;
+    floor_vote_count: number;
+    committee_vote_count: number;
   }>(`
     WITH targets AS (
       SELECT m.id AS membership_id, m.legislator_id
@@ -2142,29 +2283,163 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
        WHERE m.id = ANY($1::uuid[])
     )
     SELECT t.membership_id::text,
-           (SELECT count(*)::int
-              FROM evidence_items ei
-              JOIN memberships pm ON pm.id = ei.membership_id AND pm.legislator_id = t.legislator_id
-              JOIN source_documents sd ON sd.id = ei.source_document_id
-              JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-mn'
-             WHERE sd.fetched_at < $2::timestamptz
-               AND ei.created_at < $2::timestamptz
-               AND (ei.published_at IS NULL OR ei.published_at < $2::timestamptz)
-               AND NOT EXISTS (
-                 SELECT 1 FROM evidence_relationships er
-                  WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
-               )) AS evidence_count,
-           (SELECT count(*)::int
-              FROM member_votes mv
-              JOIN memberships pm ON pm.id = mv.membership_id AND pm.legislator_id = t.legislator_id
-              JOIN vote_events ve ON ve.id = mv.vote_event_id
-              JOIN source_documents sd ON sd.id = ve.source_document_id
-              JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-mn'
-             WHERE ve.occurred_on < $2::timestamptz::date
-               AND sd.fetched_at < $2::timestamptz
-               AND mv.created_at < $2::timestamptz) AS vote_count
+           count(*) FILTER (WHERE sd.source_kind NOT ILIKE '%committee%')::int AS floor_vote_count,
+           count(*) FILTER (WHERE sd.source_kind ILIKE '%committee%')::int AS committee_vote_count
       FROM targets t
+      JOIN memberships pm ON pm.legislator_id = t.legislator_id
+      JOIN member_votes mv ON mv.membership_id = pm.id
+      JOIN vote_events ve ON ve.id = mv.vote_event_id
+      JOIN source_documents sd ON sd.id = ve.source_document_id
+      JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-mn'
+     WHERE ve.occurred_on < $2::timestamptz::date
+       AND sd.fetched_at < $2::timestamptz
+       AND mv.created_at < $2::timestamptz
+     GROUP BY t.membership_id
   `, [membershipIds, asOf]);
+
+  const evidenceCountsRes = await client.query<{
+    membership_id: string;
+    source_kind: string;
+    subtype: string | null;
+    evidence_kind: string;
+    row_count: number;
+  }>(`
+    WITH targets AS (
+      SELECT m.id AS membership_id, m.legislator_id
+        FROM memberships m
+        JOIN legislators l ON l.id = m.legislator_id
+        JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-mn'
+       WHERE m.id = ANY($1::uuid[])
+    )
+    SELECT t.membership_id::text,
+           sd.source_kind,
+           ei.metadata->>'subtype' AS subtype,
+           ei.evidence_kind,
+           count(*)::int AS row_count
+      FROM targets t
+      JOIN memberships pm ON pm.legislator_id = t.legislator_id
+      JOIN evidence_items ei ON ei.membership_id = pm.id
+      JOIN source_documents sd ON sd.id = ei.source_document_id
+      JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-mn'
+     WHERE sd.fetched_at < $2::timestamptz
+       AND ei.created_at < $2::timestamptz
+       AND (ei.published_at IS NULL OR ei.published_at < $2::timestamptz)
+       AND NOT EXISTS (
+         SELECT 1 FROM evidence_relationships er
+          WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
+       )
+     GROUP BY t.membership_id, sd.source_kind, ei.metadata->>'subtype', ei.evidence_kind
+  `, [membershipIds, asOf]);
+
+  const recentCanonicalItemsByMember = new Map<string, UnifiedForecastEvidenceItem[]>();
+  const recentCanonicalRes = await client.query<{
+    membership_id: string;
+    row_key: string;
+    row_kind: 'vote' | 'evidence';
+    source_kind: string;
+    subtype: string | null;
+    evidence_kind: string | null;
+    bill_identifier: string | null;
+    choice: 'yea' | 'nay' | 'other' | null;
+    stance: string | null;
+    label_text: string | null;
+    source_sha256: string | null;
+    usable_after: string | null;
+  }>(`
+    WITH targets AS (
+      SELECT m.id AS membership_id, m.legislator_id
+        FROM memberships m
+        JOIN legislators l ON l.id = m.legislator_id
+        JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-mn'
+       WHERE m.id = ANY($1::uuid[])
+    ),
+    ranked_votes AS (
+      SELECT t.membership_id::text AS membership_id,
+             'db:vote:' || mv.id::text AS row_key,
+             'vote'::text AS row_kind,
+             sd.source_kind,
+             NULL::text AS subtype,
+             NULL::text AS evidence_kind,
+             b.identifier AS bill_identifier,
+             mv.choice::text AS choice,
+             NULL::text AS stance,
+             ve.motion_text AS label_text,
+             sd.content_sha256 AS source_sha256,
+             GREATEST(sd.fetched_at, mv.created_at, ve.created_at)::text AS usable_after,
+             row_number() OVER (PARTITION BY t.membership_id ORDER BY ve.occurred_on DESC, mv.id DESC) AS rn
+        FROM targets t
+        JOIN memberships pm ON pm.legislator_id = t.legislator_id
+        JOIN member_votes mv ON mv.membership_id = pm.id
+        JOIN vote_events ve ON ve.id = mv.vote_event_id
+        JOIN source_documents sd ON sd.id = ve.source_document_id
+        JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-mn'
+        LEFT JOIN bills b ON b.id = ve.bill_id
+       WHERE ve.occurred_on < $2::timestamptz::date
+         AND sd.fetched_at < $2::timestamptz
+         AND mv.created_at < $2::timestamptz
+    ),
+    ranked_evidence AS (
+      SELECT t.membership_id::text AS membership_id,
+             'db:evidence:' || ei.id::text AS row_key,
+             'evidence'::text AS row_kind,
+             sd.source_kind,
+             ei.metadata->>'subtype' AS subtype,
+             ei.evidence_kind::text AS evidence_kind,
+             b.identifier AS bill_identifier,
+             NULL::text AS choice,
+             ei.stance::text AS stance,
+             ei.claim AS label_text,
+             sd.content_sha256 AS source_sha256,
+             GREATEST(sd.fetched_at, ei.created_at, COALESCE(ei.published_at, sd.fetched_at))::text AS usable_after,
+             row_number() OVER (PARTITION BY t.membership_id ORDER BY COALESCE(ei.published_at, ei.created_at) DESC, ei.id DESC) AS rn
+        FROM targets t
+        JOIN memberships pm ON pm.legislator_id = t.legislator_id
+        JOIN evidence_items ei ON ei.membership_id = pm.id
+        JOIN source_documents sd ON sd.id = ei.source_document_id
+        JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-mn'
+        LEFT JOIN bills b ON b.id = ei.bill_id
+       WHERE sd.fetched_at < $2::timestamptz
+         AND ei.created_at < $2::timestamptz
+         AND (ei.published_at IS NULL OR ei.published_at < $2::timestamptz)
+         AND NOT EXISTS (
+           SELECT 1 FROM evidence_relationships er
+            WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
+         )
+    )
+    SELECT membership_id, row_key, row_kind, source_kind, subtype, evidence_kind,
+           bill_identifier, choice, stance, label_text, source_sha256, usable_after
+      FROM ranked_votes
+     WHERE rn <= $3
+    UNION ALL
+    SELECT membership_id, row_key, row_kind, source_kind, subtype, evidence_kind,
+           bill_identifier, choice, stance, label_text, source_sha256, usable_after
+      FROM ranked_evidence
+     WHERE rn <= $3
+  `, [membershipIds, asOf, Math.min(25, maxItems)]);
+
+  for (const row of recentCanonicalRes.rows) {
+    const family: UnifiedMinnesotaEvidenceFamily =
+      row.row_kind === 'vote'
+        ? (row.source_kind.toLowerCase().includes('committee') ? 'committee_vote' : 'floor_vote')
+        : classifyCanonicalEvidenceFamily({
+            source_kind: row.source_kind,
+            subtype: row.subtype,
+            evidence_kind: row.evidence_kind ?? 'context',
+          });
+    const list = recentCanonicalItemsByMember.get(row.membership_id) ?? [];
+    list.push({
+      key: row.row_key,
+      family,
+      origin: 'canonical_db',
+      billIdentifier: row.bill_identifier,
+      choice: row.choice,
+      stance: row.stance,
+      usableAfter: row.usable_after,
+      gamblingRelated: GAMBLING_TEXT.test(row.label_text ?? ''),
+      sourceSha256: row.source_sha256,
+    });
+    recentCanonicalItemsByMember.set(row.membership_id, list);
+  }
 
   const senateViewCountsByMember = new Map<string, Record<UnifiedMinnesotaEvidenceFamily, number>>();
   if (hasSenateView) {
@@ -2198,43 +2473,71 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
     }
   }
 
-  const dbByMember = new Map(countsRes.rows.map((r) => [r.membership_id, r]));
+  const voteCountsByMember = new Map(voteCountsRes.rows.map((r) => [r.membership_id, r]));
+  const evidenceCountsByMember = new Map<string, Record<UnifiedMinnesotaEvidenceFamily, number>>();
+  for (const row of evidenceCountsRes.rows) {
+    const bucket = evidenceCountsByMember.get(row.membership_id) ?? emptyCounts();
+    bucket[classifyCanonicalEvidenceFamily(row)] += row.row_count;
+    evidenceCountsByMember.set(row.membership_id, bucket);
+  }
 
   for (const row of identityRes.rows) {
     const lrlId = extractLrlId(row.external_key);
-    const receipts = lrlId ? readVerifiedMinnesotaReceiptBridge(lrlId, { asOf }) : [];
-    const receiptSummary = summarizeUnifiedMinnesotaEvidence(receipts, 25);
-    const dbCounts = dbByMember.get(row.membership_id);
-    const dbEvidence = dbCounts?.evidence_count ?? 0;
-    const dbVotes = dbCounts?.vote_count ?? 0;
+    const receipts = lrlId ? readVerifiedMinnesotaReceiptBridge(lrlId, { asOf, memberName: row.member_name }) : [];
+    const receiptSummary = summarizeUnifiedMinnesotaEvidence(receipts, maxItems);
+    const voteCounts = voteCountsByMember.get(row.membership_id);
+    const dbFloorVotes = voteCounts?.floor_vote_count ?? 0;
+    const dbCommitteeVotes = voteCounts?.committee_vote_count ?? 0;
+    const dbEvidenceByFamily = evidenceCountsByMember.get(row.membership_id) ?? emptyCounts();
     const senateExtra = senateViewCountsByMember.get(row.membership_id) ?? emptyCounts();
 
     const countsByFamily = emptyCounts();
+    let dbEvidenceTotal = 0;
     let senateExtraTotal = 0;
     for (const family of UNIFIED_MN_EVIDENCE_FAMILIES) {
-      countsByFamily[family] = receiptSummary.countsByFamily[family] + senateExtra[family];
+      countsByFamily[family] =
+        receiptSummary.countsByFamily[family] + dbEvidenceByFamily[family] + senateExtra[family];
+      dbEvidenceTotal += dbEvidenceByFamily[family];
       senateExtraTotal += senateExtra[family];
     }
-    countsByFamily.floor_vote += dbVotes;
-    countsByFamily.context += dbEvidence;
+    countsByFamily.floor_vote += dbFloorVotes;
+    countsByFamily.committee_vote += dbCommitteeVotes;
 
-    const canonicalDbCount = dbEvidence + dbVotes + senateExtraTotal;
+    const canonicalDbCount = dbEvidenceTotal + dbFloorVotes + dbCommitteeVotes + senateExtraTotal;
     const total = canonicalDbCount + receiptSummary.verifiedReceiptCount;
+
+    const combinedItems = [
+      ...(recentCanonicalItemsByMember.get(row.membership_id) ?? []),
+      ...receiptSummary.recentRecords.map(toForecastEvidenceItem),
+    ].sort((a, b) => {
+      const ta = parseInstant(a.usableAfter) ?? 0;
+      const tb = parseInstant(b.usableAfter) ?? 0;
+      if (tb !== ta) return tb - ta;
+      return a.key.localeCompare(b.key);
+    });
+    const topItems = combinedItems.slice(0, maxItems);
+
+    let latestMs = parseInstant(receiptSummary.latestUsableAfter);
+    for (const item of topItems) {
+      const at = parseInstant(item.usableAfter);
+      if (at !== null && (latestMs === null || at > latestMs)) latestMs = at;
+    }
+    const latestUsableAfter = latestMs !== null ? new Date(latestMs).toISOString() : null;
+
     const digest = createHash('sha256')
       .update(`${row.membership_id}|${canonicalDbCount}|${JSON.stringify(countsByFamily)}|${receiptSummary.coverageDigestSha256}`)
       .digest('hex');
 
-    const topItems = receiptSummary.recentRecords.slice(0, 25);
     result.set(row.membership_id, {
       contractVersion: UNIFIED_MN_EVIDENCE_CONTRACT_VERSION,
       total,
       canonicalDbCount,
       verifiedReceiptCount: receiptSummary.verifiedReceiptCount,
       countsByFamily,
-      latestUsableAfter: receiptSummary.latestUsableAfter,
+      latestUsableAfter,
       coverageDigestSha256: digest,
       topRecordKeys: topItems.slice(0, 20).map((r) => r.key),
-      items: topItems.map(toForecastEvidenceItem),
+      items: topItems,
     });
   }
 

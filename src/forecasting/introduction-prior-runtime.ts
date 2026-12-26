@@ -13,6 +13,7 @@ import {
   type SerializedIntroductionPriorModelV4,
 } from './introduction-prior-model';
 import { pool } from '@/lib/db';
+import { executionPosture } from '../operations/release-readiness';
 
 export const INTRODUCTION_PRIOR_SERVING_PROVENANCE = Object.freeze({
   expectedTargetRows: 10_472,
@@ -87,6 +88,7 @@ export function selectFrozenIntroductionArtifact(sessionSlug: string, sessionSta
   env: Record<string,string|undefined> = process.env): SerializedIntroductionPriorModelV4 | undefined {
   if (sessionSlug === '2025-2026' && sessionStart === '2025-01-01') return FROZEN_INTRODUCTION_PRIOR_ARTIFACT;
   if (sessionSlug === '2027-2028' && sessionStart === '2027-01-01' &&
+      executionPosture(env).forecastsEnabled &&
       !['1','true','yes'].includes(env[INTRODUCTION_2027_ROLLBACK_ENV]?.toLowerCase() ?? '')) {
     return FROZEN_INTRODUCTION_2027_ARTIFACT;
   }
