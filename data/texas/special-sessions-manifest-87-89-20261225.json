@@ -16,9 +16,9 @@
   "stage": "stage_1_evidence_collection",
   "shard": {
     "path": "data/texas/special-sessions-votes-87-89-20261225.json.gz",
-    "sha256": "66eaf95f3d18f8820e9945f38b6b0f2312aeed8ab7600ccba89b9dbae2b137cd",
-    "compressedBytes": 102311,
-    "uncompressedBytes": 1816077
+    "sha256": "d59049c2b5b65209120debe393cdfecefcf47c4a682e16545f75ac0206d052e3",
+    "compressedBytes": 102713,
+    "uncompressedBytes": 1822355
   },
   "summary": {
     "floorJournalsFetched": 232,

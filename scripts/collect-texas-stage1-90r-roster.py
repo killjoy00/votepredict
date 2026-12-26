@@ -371,9 +371,33 @@ def main():
                 total += cnt
         return total
 
+    # Official Texas Governor's Proclamation for HD-93 vacancy (Dec 21, 2026)
+    HD93_PROCLAMATION_URL = "https://lrl.texas.gov/scanned/govDocs/Greg%20Abbott/2026/proc12212026_HD93.pdf"
+    hd93_proc_req = urllib.request.Request(HD93_PROCLAMATION_URL, headers={"User-Agent": "VotePredict-Research/1.0"})
+    with urllib.request.urlopen(hd93_proc_req, timeout=20) as resp:
+        hd93_proc_bytes = resp.read()
+    hd93_proc_sha = hashlib.sha256(hd93_proc_bytes).hexdigest()
+    hd93_proclamation_source = {
+        "title": "Governor Greg Abbott Proclamation Calling Special Election for Texas House District 93 (Dec 21, 2026)",
+        "url": HD93_PROCLAMATION_URL,
+        "sha256": hd93_proc_sha,
+        "bytes": len(hd93_proc_bytes),
+        "issuedOn": "2026-12-21",
+        "vacancyAroseOn": "2026-12-04",
+        "specialElectionOn": "2027-02-02",
+        "fetchedAtUtc": fetched_at,
+    }
+
+    HISTORICAL_SESSIONS = {"86R", "87R", "88R", "89R"}
+
+    def has_verified_prior_service(lrl_rec):
+        if not lrl_rec:
+            return False
+        return any(s in HISTORICAL_SESSIONS for s in (lrl_rec.get("sessionsServed") or []))
+
     seats = []
 
-    # 1. All 150 House seats (all up in Nov 2026)
+    # 1. All 150 House seats (all up in Nov 2026; HD-93 declared vacant Dec 4 / proclamation Dec 21, 2026)
     for d in range(1, 151):
         box = house_boxes[d]
         cands = box["candidates"]
@@ -386,14 +410,69 @@ def main():
         margin_pct = round(win_pct - ru_pct, 2) if (win_pct is not None and ru_pct is not None) else None
 
         prior89 = by_89r_seat.get(("house", d))
+
+        if d == 93:
+            # Governor Abbott's Dec 21, 2026 proclamation states Ericka Lomick was declared ineligible,
+            # a vacancy arose Dec 4, 2026, and the special election is scheduled for Feb 2, 2027.
+            seats.append(
+                {
+                    "seatId": "TX-H-093",
+                    "chamber": "house",
+                    "district": 93,
+                    "electedMemberName": None,
+                    "party": None,
+                    "status": "vacant_pending_special",
+                    "vacant": True,
+                    "vacancyNote": (
+                        "Ericka Lomick was declared ineligible; vacancy arose December 4, 2026; "
+                        "special election called for February 2, 2027 per Governor Abbott's December 21, 2026 proclamation."
+                    ),
+                    "vacancyProclamation": {
+                        "url": HD93_PROCLAMATION_URL,
+                        "sha256": hd93_proc_sha,
+                        "issuedOn": "2026-12-21",
+                        "vacancyAroseOn": "2026-12-04",
+                        "specialElectionOn": "2027-02-02",
+                        "ineligibleGeneralCandidate": winner["name"],
+                        "ineligibleGeneralCandidateParty": winner["party"],
+                    },
+                    "lrlMemberId": None,
+                    "wikiSlug": None,
+                    "prior89RMember": {
+                        "name": prior89["fullName"],
+                        "party": prior89.get("party"),
+                        "lrlMemberId": prior89["lrlMemberId"],
+                    } if prior89 else None,
+                    "flippedParty": False,
+                    "election2026": {
+                        "upIn2026": True,
+                        "uncontested": uncontested,
+                        "winnerVotes": winner["votes"],
+                        "winnerPct": win_pct,
+                        "runnerUpName": runner_up["name"] if runner_up else None,
+                        "runnerUpParty": runner_up["party"] if runner_up else None,
+                        "runnerUpVotes": runner_up["votes"] if runner_up else None,
+                        "runnerUpPct": runner_up["percentage"] if runner_up else None,
+                        "marginPct": margin_pct,
+                        "totalVotes": box["totalVotes"],
+                        "candidateCount": len(cands),
+                        "declaredIneligible": True,
+                    },
+                    "filed90RBillCount": 0,
+                    "districtPartisanship": partisanship_idx.get(("house", d)),
+                }
+            )
+            continue
+
         lrl = match_lrl(winner["name"], "house", d, winner["incumbent"], by_full, by_last_chamber, by_89r_seat)
 
         prior_party = prior89.get("party") if prior89 else None
         flipped = bool(box["outcome"] and box["outcome"]["type"] == "gain") or (
             prior_party is not None and prior_party != winner["party"]
         )
+        prior_service = has_verified_prior_service(lrl)
         inc_status = "returning_incumbent" if (winner["incumbent"] or (prior89 and lrl and prior89["lrlMemberId"] == lrl["lrlMemberId"])) else (
-            "returning_prior_legislator" if lrl else "incoming_freshman"
+            "returning_prior_legislator" if prior_service else "incoming_freshman"
         )
 
         seats.append(
@@ -454,7 +533,7 @@ def main():
             flipped_vs_89r = bool(prior_party is not None and prior_party != winner["party"])
             if winner["incumbent"] or (prior89 and lrl and prior89["lrlMemberId"] == lrl["lrlMemberId"]):
                 inc_status = "returning_incumbent"
-            elif lrl:
+            elif has_verified_prior_service(lrl):
                 inc_status = "former_house_or_prior_legislator"
             else:
                 inc_status = "incoming_freshman"
@@ -582,8 +661,8 @@ def main():
         "session": "90R",
         "convenesDate": "2027-01-12",
         "sources": [
-            {k: v for k, v in wiki_data[p].items() if k != "wikitext"}
-            for p in WIKI_PAGES
+            *[{k: v for k, v in wiki_data[p].items() if k != "wikitext"} for p in WIKI_PAGES],
+            hd93_proclamation_source,
         ],
         "summary": summary,
         "seats": seats,

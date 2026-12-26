@@ -87,6 +87,8 @@ def parse_filed_report(raw_bytes: bytes, session: str) -> list[dict[str, Any]]:
         )
 
     # Format 1: Legacy <table> layout (86R-89R, 871-891)
+    # Note: TLO emits self-closing spacer cells like `<td width="13%" />` before Last Action & Caption!
+    td_cell_re = re.compile(r"<td\b[^>]*/>|<td\b[^>]*>(.*?)</td>", re.I | re.S)
     for tm in TABLE_RE.finditer(text):
         block = tm.group(1)
         bm = BILL_LINK_RE.search(block)
@@ -97,7 +99,7 @@ def parse_filed_report(raw_bytes: bytes, session: str) -> list[dict[str, Any]]:
 
         author_raw = sponsor_raw = last_action_raw = caption_raw = ""
         for row_m in re.finditer(r"<tr[^>]*>(.*?)</tr>", block, re.I | re.S):
-            cells = [clean_text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row_m.group(1), re.I | re.S)]
+            cells = [clean_text(m.group(1) or "") for m in td_cell_re.finditer(row_m.group(1))]
             if len(cells) < 3:
                 continue
             label = cells[1].rstrip(":").strip().lower()
@@ -277,6 +279,89 @@ def main() -> int:
 
     ftp.quit()
 
+    # Overlay any verified captions, last-action dates, and XML SHA-256 hashes from:
+    # (a) data/texas/bill-histories-recovery-20261225.json.gz on main
+    # (b) 35 archived XML ZIPs on research/texas-history-originals-20261215 (f5c1b647) if fetched in git
+    bill_lookup = {(b["session"].upper(), b["billCode"].upper()): b for b in all_bills}
+    rec_path = DATA_TX / "bill-histories-recovery-20261225.json.gz"
+    recovery_enriched = 0
+    if rec_path.exists():
+        rec_doc = json.loads(gzip.decompress(rec_path.read_bytes()).decode("utf-8"))
+        for rb in rec_doc.get("bills", []):
+            key = (str(rb.get("session", "")).upper(), re.sub(r"\s+", "", str(rb.get("billId", ""))).upper())
+            target = bill_lookup.get(key)
+            if not target:
+                continue
+            if not target.get("caption") and rb.get("caption"):
+                target["caption"] = rb["caption"]
+            if not target.get("lastActionDate") and rb.get("lastActionDate"):
+                target["lastActionDate"] = rb["lastActionDate"]
+            if not target.get("lastAction") and rb.get("lastAction"):
+                target["lastAction"] = rb["lastAction"]
+            if rb.get("xmlSha256"):
+                target["xmlSha256"] = rb["xmlSha256"]
+            recovery_enriched += 1
+
+    xml_archive_enriched = 0
+    import subprocess
+    import zipfile
+    try:
+        git_zips = subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only", "f5c1b647", "research/source-archives"],
+            cwd=str(REPO_ROOT),
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).splitlines()
+        bill_attr_re = re.compile(r'<billhistory\b[^>]*\bbill="(\d+)\(([R\d]+)\)\s+([A-Z]+)\s+(\d+)"', re.I)
+        caption_re = re.compile(r"<caption\b[^>]*>(.*?)</caption>", re.I | re.S)
+        lastact_re = re.compile(r"<lastaction\b[^>]*>(.*?)</lastaction>", re.I | re.S)
+        for zpath in sorted(z for z in git_zips if z.endswith(".zip")):
+            zbytes = subprocess.check_output(["git", "show", f"f5c1b647:{zpath}"], cwd=str(REPO_ROOT))
+            with zipfile.ZipFile(io.BytesIO(zbytes)) as zf:
+                for member in zf.namelist():
+                    if not member.endswith(".xml"):
+                        continue
+                    stem = Path(member).stem
+                    xml_raw = zf.read(member)
+                    xml_sha = hashlib.sha256(xml_raw).hexdigest()
+                    if re.fullmatch(r"[a-f0-9]{64}", stem) and stem != xml_sha:
+                        continue
+                    xml_txt = xml_raw.decode("utf-8", errors="replace")
+                    bm = bill_attr_re.search(xml_txt)
+                    if not bm:
+                        continue
+                    sess_code = f"{bm.group(1)}{bm.group(2).upper()}"
+                    bcode = f"{bm.group(3).upper()}{int(bm.group(4))}"
+                    target = bill_lookup.get((sess_code, bcode))
+                    if not target:
+                        continue
+                    if not target.get("xmlSha256"):
+                        target["xmlSha256"] = xml_sha
+                        xml_archive_enriched += 1
+                    if not target.get("caption"):
+                        cm = caption_re.search(xml_txt)
+                        if cm:
+                            target["caption"] = clean_text(cm.group(1))
+                    if not target.get("lastActionDate"):
+                        lm = lastact_re.search(xml_txt)
+                        if lm:
+                            la_txt = clean_text(lm.group(1))
+                            dm = DATE_PREFIX_RE.match(la_txt)
+                            if dm:
+                                target["lastActionDate"] = f"{dm.group(3)}-{dm.group(1)}-{dm.group(2)}"
+                                if not target.get("lastAction"):
+                                    target["lastAction"] = dm.group(4).strip()
+        print(
+            f"  Enriched from recovery shard ({recovery_enriched:,}) & f5c1b647 XML archives ({xml_archive_enriched:,} verified XML SHA-256 hashes)",
+            flush=True,
+        )
+    except Exception as err:
+        print(f"  Note: skipped f5c1b647 XML archive overlay ({err})", flush=True)
+
+    with_caption = sum(1 for b in all_bills if b.get("caption"))
+    with_last_action_date = sum(1 for b in all_bills if b.get("lastActionDate"))
+    with_xml_sha = sum(1 for b in all_bills if b.get("xmlSha256"))
+
     shard_path = DATA_TX / "bill-histories-index-86r-89r-20261225.json.gz"
     shard_payload = {
         "schemaVersion": "texas-stage1-bill-histories-index-86r-89r-v1",
@@ -309,6 +394,9 @@ def main() -> int:
             "regularSessionsTotalFiled": regular_total,
             "specialSessionsTotalFiled": special_total,
             "grandTotalBillsIndexed": len(all_bills),
+            "billsWithCaption": with_caption,
+            "billsWithLastActionDate": with_last_action_date,
+            "billsWithVerifiedXmlSha256": with_xml_sha,
             "totalPassedBothChambers": sum(v["passedBothChambers"] for v in by_session.values()),
             "totalSignedByGov": sum(v["signedByGov"] for v in by_session.values()),
             "totalVetoedByGov": sum(v["vetoedByGov"] for v in by_session.values()),
@@ -321,7 +409,7 @@ def main() -> int:
 
     print(
         f"\nDONE in {time.time()-t0:.1f}s! Indexed {len(all_bills):,} bills "
-        f"(86R-89R regular={regular_total:,}, 87th-89th special={special_total:,}) "
+        f"(captions={with_caption:,}, lastActionDate={with_last_action_date:,}, xmlSha256={with_xml_sha:,}) "
         f"-> {shard_path.name} ({shard_path.stat().st_size:,} B)",
         flush=True,
     )

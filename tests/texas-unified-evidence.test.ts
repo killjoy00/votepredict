@@ -38,7 +38,7 @@ test('Texas identity parsers enforce strict us-tx scoping and reject Minnesota k
   assert.equal(readVerifiedTexasMemberEvidence('lrl:15486'), null);
 });
 
-test('readTexasStage2ReadinessSummary verifies 181/181 seats bridged, 179/179 TEC positive, all 10 families populated, and Stage 3 held', () => {
+test('readTexasStage2ReadinessSummary verifies 181/181 seats bridged, 178/178 TEC positive, 3 vacant holds, all 10 families populated, and Stage 3 held', () => {
   const readiness = readTexasStage2ReadinessSummary();
   assert.equal(readiness.contractVersion, UNIFIED_TX_EVIDENCE_CONTRACT_VERSION);
   assert.equal(readiness.jurisdiction, 'us-tx');
@@ -47,11 +47,11 @@ test('readTexasStage2ReadinessSummary verifies 181/181 seats bridged, 179/179 TE
   assert.ok(TEXAS_STAGE2_WIRED_SOURCES.stage1CorpusFiles.length >= 17);
 
   assert.equal(readiness.totalSeats90R, 181);
-  assert.equal(readiness.filledSeats90R, 179);
-  assert.equal(readiness.vacantSeats90R, 2);
+  assert.equal(readiness.filledSeats90R, 178);
+  assert.equal(readiness.vacantSeats90R, 3);
   assert.equal(readiness.seatsWithBridgedEvidence, 181);
-  assert.equal(readiness.filledSeatsWithBridgedEvidence, 179);
-  assert.equal(readiness.filledSeatsWithPositiveTecFinance, 179);
+  assert.equal(readiness.filledSeatsWithBridgedEvidence, 178);
+  assert.equal(readiness.filledSeatsWithPositiveTecFinance, 178);
   assert.ok(readiness.seatsWithTecLobbying >= 140);
   assert.ok(readiness.totalBridgedRecordsAcross181 >= 8000);
 
@@ -59,8 +59,8 @@ test('readTexasStage2ReadinessSummary verifies 181/181 seats bridged, 179/179 TE
     assert.ok(readiness.countsByFamilyAcross181[family] > 0, `Expected non-zero Texas Stage 2 family: ${family}`);
   }
 
-  assert.ok(readiness.tecTotalRaised2021To2026 >= 500_000_000);
-  assert.ok(readiness.tecGamblingContribs2021To2026 >= 13_000_000);
+  assert.ok(readiness.tecTotalRaised2021To2026 >= 530_000_000);
+  assert.ok(readiness.tecGamblingContribs2021To2026 >= 12_000_000);
   assert.ok(readiness.tecLobbyActivityReports2021To2026 >= 60_000);
   assert.ok(readiness.prefiles90RTotal >= 2200);
   assert.ok(readiness.prefiles90RGambling >= 14);
@@ -118,8 +118,8 @@ test('readTexas90RSeatDirectory, gambling corpus, bill index search, and fail-cl
   assert.ok(freshmen.rows.every((r) => !r.vacant));
 
   const vacant = readTexas90RSeatDirectory({ status: 'vacant' }, 10);
-  assert.equal(vacant.total, 2);
-  assert.deepEqual(vacant.rows.map((r) => r.seatId).sort(), ['TX-S-14', 'TX-S-16']);
+  assert.equal(vacant.total, 3);
+  assert.deepEqual(vacant.rows.map((r) => r.seatId).sort(), ['TX-H-093', 'TX-S-14', 'TX-S-16']);
 
   const hjr102 = readVerifiedTexasBillReceipts('HJR 102', '88R');
   assert.equal(hjr102.billIdentifier, 'HJR102');
@@ -262,7 +262,7 @@ test('buildStage1TexasProfileFinanceBundle produces fully validated profiles, hi
   assert.ok((bundle.historicalTerms?.length ?? 0) >= 500);
   assert.ok((bundle.tecFinance?.length ?? 0) >= 250);
   assert.equal(unresolvedFreshmenPendingLrlId.length, 28);
-  assert.deepEqual([...vacantSeats].sort(), ['TX-S-14', 'TX-S-16']);
+  assert.deepEqual([...vacantSeats].sort(), ['TX-H-093', 'TX-S-14', 'TX-S-16']);
 
   for (const p of bundle.profiles) adm.validateTexasProfileInput(p);
   for (const f of bundle.tecFinance ?? []) adm.validateTexasTecFinanceInput(f);

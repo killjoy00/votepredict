@@ -1,22 +1,25 @@
 {
   "schemaVersion": "texas-stage1-bill-histories-index-manifest-v1",
   "jurisdiction": "us-tx",
-  "collectedAtUtc": "2026-12-25T15:14:30Z",
+  "collectedAtUtc": "2026-12-26T00:52:48Z",
   "stage": "stage_1_evidence_collection",
   "sourceSystem": "Texas Legislature Online official FTP bill reports (ftp://ftp.legis.state.tx.us/bills/{session}/reports/)",
   "shard": {
     "path": "data/texas/bill-histories-index-86r-89r-20261225.json.gz",
-    "sha256": "7ac21aeadb0b4a1b75b0c407e7befedb5a636fe49c6a370691bfbf03ea30685c",
-    "compressedBytes": 665499,
-    "uncompressedBytes": 15165055
+    "sha256": "b7e743d50402deaf6124c85160e10413411feac29777c3641476f635fadfb28a",
+    "compressedBytes": 4102370,
+    "uncompressedBytes": 24942955
   },
   "summary": {
     "totalSessionsCovered": 13,
     "regularSessionsTotalFiled": 44186,
     "specialSessionsTotalFiled": 4421,
     "grandTotalBillsIndexed": 48607,
-    "totalPassedBothChambers": 17577,
-    "totalSignedByGov": 4745,
+    "billsWithCaption": 48607,
+    "billsWithLastActionDate": 48607,
+    "billsWithVerifiedXmlSha256": 27967,
+    "totalPassedBothChambers": 17559,
+    "totalSignedByGov": 4708,
     "totalVetoedByGov": 181,
     "bySession": {
       "86R": {
@@ -69,7 +72,7 @@
         "houseFiled": 480,
         "senateFiled": 173,
         "passedBothChambers": 137,
-        "signedByGov": 18,
+        "signedByGov": 1,
         "vetoedByGov": 0,
         "filedWithoutSignature": 0
       },
@@ -104,8 +107,8 @@
         "totalFiled": 596,
         "houseFiled": 430,
         "senateFiled": 166,
-        "passedBothChambers": 227,
-        "signedByGov": 20,
+        "passedBothChambers": 209,
+        "signedByGov": 0,
         "vetoedByGov": 0,
         "filedWithoutSignature": 0
       },
@@ -1178,86 +1181,6 @@
       "bytes": 596,
       "sha256": "ef898d6e61fb28f5b658a76cc837911b13882abc868d3406544f952f31fa685d",
       "billsListed": 0
-    },
-    {
-      "session": "88R",
-      "report": "live_signedbygov",
-      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=88R&ID=signedbygov",
-      "bytes": 1067418,
-      "sha256": "bbfa96ef6cacf960821cb9975b89165b52803fd9f71afae652fdae394108cef1",
-      "billsListed": 1124
-    },
-    {
-      "session": "88R",
-      "report": "live_vetoedbygov",
-      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=88R&ID=vetoedbygov",
-      "bytes": 73519,
-      "sha256": "6c66e7517c367b19c7fbdebe76da9e34c62255e64c4316e9ea6bcae66d6fbb04",
-      "billsListed": 76
-    },
-    {
-      "session": "88R",
-      "report": "live_filedwogovsign",
-      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=88R&ID=filedwogovsign",
-      "bytes": 131499,
-      "sha256": "d4c766e36d88c8d2cca5c8d80545b025491360046d12f6169a880d81150ce708",
-      "billsListed": 132
-    },
-    {
-      "session": "872",
-      "report": "live_signedbygov",
-      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=872&ID=signedbygov",
-      "bytes": 19537,
-      "sha256": "8bb3689c49cd8c8134fbce887dd50ce0ebba94ec23a782f7403f878fbc6a4946",
-      "billsListed": 18
-    },
-    {
-      "session": "873",
-      "report": "live_signedbygov",
-      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=873&ID=signedbygov",
-      "bytes": 19967,
-      "sha256": "fb3b0ef6463ed888691ec92f6fa17f0e64b99f8110357ae19b102f5874b6a448",
-      "billsListed": 20
-    },
-    {
-      "session": "882",
-      "report": "live_signedbygov",
-      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=882&ID=signedbygov",
-      "bytes": 3305,
-      "sha256": "20f11be604248a0381806e02ea35f1abd1ba5ece5e5f0f4efe763bad71ac9298",
-      "billsListed": 2
-    },
-    {
-      "session": "883",
-      "report": "live_signedbygov",
-      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=883&ID=signedbygov",
-      "bytes": 20302,
-      "sha256": "e6cdcf8a09af78d21517b1a51e0efe4338b8f221c1729bfe9f27c69a13dae131",
-      "billsListed": 20
-    },
-    {
-      "session": "884",
-      "report": "live_signedbygov",
-      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=884&ID=signedbygov",
-      "bytes": 18176,
-      "sha256": "2411e615637c77bfa285503d20209529ebbd57b3a5a4b5f2a67ddbdfee9f0cfb",
-      "billsListed": 18
-    },
-    {
-      "session": "892",
-      "report": "live_signedbygov",
-      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=892&ID=signedbygov",
-      "bytes": 32937,
-      "sha256": "97642f9928609caf8ac23e848d8334d3aa9e6dbf7fd3abc9caebca61371a61ee",
-      "billsListed": 31
-    },
-    {
-      "session": "892",
-      "report": "live_vetoedbygov",
-      "url": "https://capitol.texas.gov/Reports/Report.aspx?LegSess=892&ID=vetoedbygov",
-      "bytes": 2341,
-      "sha256": "7f8b98ac96dcd33a84efb040412d3c6de89c24f1354523a516c9473301882642",
-      "billsListed": 1
     }
   ]
 }

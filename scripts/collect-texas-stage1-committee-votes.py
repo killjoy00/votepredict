@@ -325,6 +325,14 @@ def process_minutes_file(job, idx, idx_any, cmte89_members):
                     lid = resolve_member(idx, idx_any, cmte89_members, session, "house", nm, cmte_code)
                     ballots.append({"n": nm, "v": choice, "id": lid})
 
+            resolved_ids = [b["id"] for b in ballots if b["id"] is not None]
+            unique_member_choices = len(resolved_ids) == len(set(resolved_ids))
+            quarantine_reasons = []
+            if not tally_ok:
+                quarantine_reasons.append("printed_tally_mismatch")
+            if not unique_member_choices:
+                quarantine_reasons.append("duplicate_member_choice")
+
             votes.append(
                 {
                     "session": session,
@@ -340,6 +348,9 @@ def process_minutes_file(job, idx, idx_any, cmte89_members):
                     "motion": motion[:240],
                     "printedTally": {"ayes": ayes_cnt, "nays": nays_cnt, "pnv": pnv_cnt, "absent": abs_cnt},
                     "tallyVerified": tally_ok,
+                    "uniqueMemberChoices": unique_member_choices,
+                    "quarantined": bool(quarantine_reasons),
+                    "quarantineReason": ",".join(quarantine_reasons) if quarantine_reasons else None,
                     "hasNamedBallots": True,
                     "ballots": ballots,
                     "sourcePath": rel_path,

@@ -408,9 +408,10 @@ def parse_senate_journal(
         elif re.search(r"\b(?:failed|lost|not\s+adopted|refused)\b", low_line):
             passed = False
 
+        journal_stem = re.sub(r"[^A-Za-z0-9]+", "", Path(source_url).stem).upper() or "DAY"
         votes.append(
             {
-                "eventKey": f"{session}:S:{date_str}:V{ordinal}",
+                "eventKey": f"{session}:S:{date_str}:{journal_stem}:V{ordinal}",
                 "session": session,
                 "chamber": "senate",
                 "occurredOn": date_str,

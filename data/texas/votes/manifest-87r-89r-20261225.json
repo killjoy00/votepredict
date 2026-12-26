@@ -814,8 +814,8 @@
       "session": "87R",
       "chamber": "senate",
       "shardFile": "data/texas/votes/87r-senate-votes.json.gz",
-      "shardBytes": 74369,
-      "shardSha256": "fdaa8d2e0b3657e190688b119537d9c9752fafc2cf887e2f5d30662b11803958",
+      "shardBytes": 76430,
+      "shardSha256": "ac24a497a959142c76668062865c60930a1df85863ceed42176d39e878229dbc",
       "journalFilesListed": 70,
       "journalFilesFetched": 70,
       "fetchErrors": 0,
@@ -1458,7 +1458,7 @@
           "rollCallCount": 8
         }
       ],
-      "compressedBytes": 75809,
+      "compressedBytes": 76430,
       "dissentOnlyPrintedRolls": 117,
       "effectiveTallyVerifiedRollCalls": 745,
       "effectiveTallyVerificationRate": 1.0
@@ -2282,8 +2282,8 @@
       "session": "88R",
       "chamber": "senate",
       "shardFile": "data/texas/votes/88r-senate-votes.json.gz",
-      "shardBytes": 105249,
-      "shardSha256": "b223d6fea8d1da879ea8aba73e6c99028c38387bdb2ad2690f892a3294076e26",
+      "shardBytes": 107716,
+      "shardSha256": "80ca0560642389b15697381d7a1426d0584b80204825055e4146f862e77837cc",
       "journalFilesListed": 87,
       "journalFilesFetched": 87,
       "fetchErrors": 0,
@@ -3079,7 +3079,7 @@
           "rollCallCount": 4
         }
       ],
-      "compressedBytes": 106934,
+      "compressedBytes": 107716,
       "dissentOnlyPrintedRolls": 150,
       "effectiveTallyVerifiedRollCalls": 1118,
       "effectiveTallyVerificationRate": 1.0
@@ -3993,8 +3993,8 @@
       "session": "89R",
       "chamber": "senate",
       "shardFile": "data/texas/votes/89r-senate-votes.json.gz",
-      "shardBytes": 136401,
-      "shardSha256": "34d5fef595229fdb7dcea23300892e0a2c547a0b512b42c38ebbd5bc8d1a6e22",
+      "shardBytes": 139796,
+      "shardSha256": "5837e2666c7768e84d9791c28fb84a446e14ddbab74dc6986493d4355cbd43ba",
       "journalFilesListed": 93,
       "journalFilesFetched": 93,
       "fetchErrors": 0,
@@ -4844,7 +4844,7 @@
           "rollCallCount": 3
         }
       ],
-      "compressedBytes": 138772,
+      "compressedBytes": 139796,
       "dissentOnlyPrintedRolls": 202,
       "effectiveTallyVerifiedRollCalls": 1486,
       "effectiveTallyVerificationRate": 1.0

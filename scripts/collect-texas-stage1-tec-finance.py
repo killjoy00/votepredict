@@ -450,16 +450,26 @@ def main() -> int:
             flush=True,
         )
 
-        # 3) Parse cover.csv for 2021-2026 official filing totals (deduplicating corrections/amendments by latest reportInfoIdent)
-        print("3) Parsing cover.csv (2021-2026 official COH filing totals)...", flush=True)
-        # Key: (filerIdent, periodStartDt, periodEndDt, reportTypeCd1) -> latest row
+        # 3) Parse cover.csv for 2021-2026 official filing totals.
+        # Per TEC data dictionary, infoOnlyFlag=='Y' marks officially superseded/informational reports
+        # that MUST be excluded before deduplicating remaining active report versions.
+        print("3) Parsing cover.csv (excluding infoOnlyFlag=Y superseded reports)...", flush=True)
         dedup_reports: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+        superseded_report_ids: set[str] = set()
         raw_cover_rows = 0
+        info_only_cover_skipped = 0
         with zf.open("cover.csv") as f:
             reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", errors="replace"))
             for row in reader:
                 fid = (row.get("filerIdent") or "").strip()
                 if fid not in matched_filers:
+                    continue
+                rid_str = (row.get("reportInfoIdent") or "").strip()
+                info_only = (row.get("infoOnlyFlag") or "").strip().upper() == "Y"
+                if info_only:
+                    if rid_str:
+                        superseded_report_ids.add(rid_str)
+                    info_only_cover_skipped += 1
                     continue
                 p_end = (row.get("periodEndDt") or row.get("filedDt") or row.get("receivedDt") or "").strip()
                 cyc = cycle_for_date(p_end)
@@ -468,11 +478,13 @@ def main() -> int:
                 raw_cover_rows += 1
                 p_start = (row.get("periodStartDt") or "").strip()
                 rtype = (row.get("reportTypeCd1") or "").strip()
-                rid = int(row.get("reportInfoIdent") or "0") if (row.get("reportInfoIdent") or "").isdigit() else 0
+                rid = int(rid_str) if rid_str.isdigit() else 0
                 rcv = (row.get("receivedDt") or row.get("filedDt") or "").strip()
                 rkey = (fid, p_start, p_end, rtype)
                 prev = dedup_reports.get(rkey)
                 if prev is None or (rcv, rid) >= (prev["receivedDt"], prev["reportInfoIdent"]):
+                    if prev is not None and prev["reportInfoIdent"]:
+                        superseded_report_ids.add(str(prev["reportInfoIdent"]))
                     dedup_reports[rkey] = {
                         "filerIdent": fid,
                         "cycle": cyc,
@@ -486,20 +498,40 @@ def main() -> int:
                         "loanBalance": parse_money(row.get("loanBalanceAmount")),
                         "hasLoanBalance": bool((row.get("loanBalanceAmount") or "").strip()),
                     }
-        print(f"   Parsed {raw_cover_rows:,} cover rows -> {len(dedup_reports):,} deduplicated 2021-2026 filings", flush=True)
+                elif rid_str:
+                    superseded_report_ids.add(rid_str)
+        print(
+            f"   Parsed {raw_cover_rows:,} active cover rows (skipped {info_only_cover_skipped:,} infoOnlyFlag=Y rows) "
+            f"-> {len(dedup_reports):,} admitted 2021-2026 filings ({len(superseded_report_ids):,} superseded report IDs excluded)",
+            flush=True,
+        )
 
-        # Aggregate cover totals per target
+        # Aggregate cover totals per target AND per individual filerIdent (prevents C3 multi-filer duplication)
         cycle_totals: dict[str, dict[str, dict[str, Any]]] = defaultdict(
             lambda: {
-                "2021-2022": {"raised": 0.0, "spent": 0.0, "reports": 0, "latestCashOnHand": None, "latestLoanBalance": None, "latestPeriodEnd": None},
-                "2023-2024": {"raised": 0.0, "spent": 0.0, "reports": 0, "latestCashOnHand": None, "latestLoanBalance": None, "latestPeriodEnd": None},
-                "2025-2026": {"raised": 0.0, "spent": 0.0, "reports": 0, "latestCashOnHand": None, "latestLoanBalance": None, "latestPeriodEnd": None},
+                "2021-2022": {"raised": 0.0, "spent": 0.0, "reports": 0, "latestCashOnHand": None, "latestLoanBalance": None, "latestPeriodEnd": None, "latestReceivedDt": None},
+                "2023-2024": {"raised": 0.0, "spent": 0.0, "reports": 0, "latestCashOnHand": None, "latestLoanBalance": None, "latestPeriodEnd": None, "latestReceivedDt": None},
+                "2025-2026": {"raised": 0.0, "spent": 0.0, "reports": 0, "latestCashOnHand": None, "latestLoanBalance": None, "latestPeriodEnd": None, "latestReceivedDt": None},
             }
         )
-        latest_overall: dict[str, tuple[str, float | None, float | None]] = {}
+        filer_totals: dict[str, dict[str, Any]] = defaultdict(
+            lambda: {
+                "raised": 0.0,
+                "spent": 0.0,
+                "reports": 0,
+                "itemizedContribCount": 0,
+                "itemizedContribAmount": 0.0,
+                "latestPeriodEnd": None,
+                "latestReceivedDt": None,
+                "latestCashOnHand": None,
+                "latestLoanBalance": None,
+            }
+        )
+        latest_overall: dict[str, tuple[str, float | None, float | None, str | None]] = {}
 
         for rep in sorted(dedup_reports.values(), key=lambda x: (x["periodEndDt"], x["receivedDt"], x["reportInfoIdent"])):
-            tkey = filer_to_target[rep["filerIdent"]]
+            fid = rep["filerIdent"]
+            tkey = filer_to_target[fid]
             cb = cycle_totals[tkey][rep["cycle"]]
             cb["raised"] += rep["totalContrib"]
             cb["spent"] += rep["totalExpend"]
@@ -510,25 +542,47 @@ def main() -> int:
                     cb["latestCashOnHand"] = round(rep["cashOnHand"], 2)
                 if rep["hasLoanBalance"]:
                     cb["latestLoanBalance"] = round(rep["loanBalance"], 2)
+            if rep["receivedDt"] and (cb["latestReceivedDt"] is None or rep["receivedDt"] > cb["latestReceivedDt"]):
+                cb["latestReceivedDt"] = rep["receivedDt"]
+
+            fb = filer_totals[fid]
+            fb["raised"] += rep["totalContrib"]
+            fb["spent"] += rep["totalExpend"]
+            fb["reports"] += 1
+            if fb["latestPeriodEnd"] is None or rep["periodEndDt"] >= fb["latestPeriodEnd"]:
+                fb["latestPeriodEnd"] = rep["periodEndDt"]
+                if rep["hasCashOnHand"]:
+                    fb["latestCashOnHand"] = round(rep["cashOnHand"], 2)
+                if rep["hasLoanBalance"]:
+                    fb["latestLoanBalance"] = round(rep["loanBalance"], 2)
+            if rep["receivedDt"] and (fb["latestReceivedDt"] is None or rep["receivedDt"] > fb["latestReceivedDt"]):
+                fb["latestReceivedDt"] = rep["receivedDt"]
+
             prev_ov = latest_overall.get(tkey)
+            max_rcv = prev_ov[3] if prev_ov else None
+            if rep["receivedDt"] and (max_rcv is None or rep["receivedDt"] > max_rcv):
+                max_rcv = rep["receivedDt"]
             if prev_ov is None or rep["periodEndDt"] >= prev_ov[0]:
                 latest_overall[tkey] = (
                     rep["periodEndDt"],
                     round(rep["cashOnHand"], 2) if rep["hasCashOnHand"] else (prev_ov[1] if prev_ov else None),
                     round(rep["loanBalance"], 2) if rep["hasLoanBalance"] else (prev_ov[2] if prev_ov else None),
+                    max_rcv,
                 )
+            elif prev_ov[3] != max_rcv:
+                latest_overall[tkey] = (prev_ov[0], prev_ov[1], prev_ov[2], max_rcv)
 
-        # 4) Stream all contribs_*.csv for matched filers (2021-2026) to compute top donors & gambling-industry donations!
+        # 4) Stream all contribs_*.csv for matched filers (2021-2026), strictly excluding infoOnlyFlag=Y & superseded reports!
         contrib_files = sorted(n for n in zf.namelist() if n.startswith("contribs_") and n.endswith(".csv"))
-        print(f"4) Streaming {len(contrib_files)} contribs_*.csv shards for matched legislative filers (2021-2026)...", flush=True)
+        print(f"4) Streaming {len(contrib_files)} contribs_*.csv shards (excluding superseded/infoOnlyFlag=Y rows)...", flush=True)
 
-        # Dedup by (filerIdent, contributionInfoId) so amended filings don't double-count itemized rows
         seen_contrib_ids: set[tuple[str, str]] = set()
         donor_agg: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
         gambling_agg: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
         itemized_counts: dict[str, int] = defaultdict(int)
         itemized_sum: dict[str, float] = defaultdict(float)
         total_itemized_kept = 0
+        superseded_contribs_skipped = 0
 
         for idx, cfile in enumerate(contrib_files, 1):
             with zf.open(cfile) as f:
@@ -536,6 +590,13 @@ def main() -> int:
                 for row in reader:
                     fid = (row.get("filerIdent") or "").strip()
                     if fid not in matched_filers:
+                        continue
+                    if (row.get("infoOnlyFlag") or "").strip().upper() == "Y":
+                        superseded_contribs_skipped += 1
+                        continue
+                    rid_str = (row.get("reportInfoIdent") or "").strip()
+                    if rid_str and rid_str in superseded_report_ids:
+                        superseded_contribs_skipped += 1
                         continue
                     cdt = (row.get("contributionDt") or "").strip()
                     if len(cdt) < 4 or cdt < "20210101":
@@ -565,6 +626,8 @@ def main() -> int:
                     d_rec[1] += 1
                     itemized_counts[tkey] += 1
                     itemized_sum[tkey] += amt
+                    filer_totals[fid]["itemizedContribCount"] += 1
+                    filer_totals[fid]["itemizedContribAmount"] += amt
                     total_itemized_kept += 1
 
                     haystack = f"{donor_label} {emp}"
@@ -575,13 +638,35 @@ def main() -> int:
                         g_rec[1] += 1
 
             if idx % 25 == 0 or idx == len(contrib_files):
-                print(f"   Streamed {idx}/{len(contrib_files)} contrib files | {total_itemized_kept:,} matched 2021-2026 itemized rows ({time.time()-t0:.1f}s)", flush=True)
+                print(
+                    f"   Streamed {idx}/{len(contrib_files)} contrib files | {total_itemized_kept:,} active rows "
+                    f"(skipped {superseded_contribs_skipped:,} superseded) ({time.time()-t0:.1f}s)",
+                    flush=True,
+                )
 
     # Assemble final sorted records
     members_out = []
     for tkey in sorted(targets.keys()):
         t = targets[tkey]
-        filers = target_to_filers.get(tkey) or []
+        raw_filers = target_to_filers.get(tkey) or []
+        filers = []
+        for fobj in raw_filers:
+            fid = fobj["filerIdent"]
+            fb = filer_totals.get(fid)
+            filers.append(
+                {
+                    **fobj,
+                    "raised": round(fb["raised"], 2) if fb else 0.0,
+                    "spent": round(fb["spent"], 2) if fb else 0.0,
+                    "reports": fb["reports"] if fb else 0,
+                    "itemizedContribCount": fb["itemizedContribCount"] if fb else 0,
+                    "itemizedContribAmount": round(fb["itemizedContribAmount"], 2) if fb else 0.0,
+                    "latestPeriodEnd": fb["latestPeriodEnd"] if fb else None,
+                    "latestReceivedDt": fb["latestReceivedDt"] if fb else None,
+                    "latestCashOnHand": fb["latestCashOnHand"] if fb else None,
+                    "latestLoanBalance": fb["latestLoanBalance"] if fb else None,
+                }
+            )
         cycs = cycle_totals.get(tkey)
         cycles_clean = {}
         total_raised = 0.0
@@ -602,6 +687,7 @@ def main() -> int:
                     "latestCashOnHand": c["latestCashOnHand"],
                     "latestLoanBalance": c["latestLoanBalance"],
                     "latestPeriodEnd": c["latestPeriodEnd"],
+                    "latestReceivedDt": c["latestReceivedDt"],
                 }
 
         top_donors = [
@@ -632,6 +718,7 @@ def main() -> int:
                     "itemizedContribCount": itemized_counts.get(tkey, 0),
                     "itemizedContribAmount": round(itemized_sum.get(tkey, 0.0), 2),
                     "latestPeriodEnd": ov[0] if ov else None,
+                    "latestReceivedDt": ov[3] if ov else None,
                     "latestCashOnHand": ov[1] if ov else None,
                     "latestLoanBalance": ov[2] if ov else None,
                     "gamblingIndustryContribAmount": gambling_total,
@@ -670,6 +757,9 @@ def main() -> int:
             "incomingFreshmenMatchedToTecFiler": freshmen_matched,
             "uniqueTecFilersLinked": len(matched_filers),
             "deduplicated2021To2026Reports": len(dedup_reports),
+            "supersededInfoOnlyCoverRowsExcluded": info_only_cover_skipped,
+            "supersededReportIdsExcluded": len(superseded_report_ids),
+            "supersededItemizedContribsExcluded": superseded_contribs_skipped,
             "itemized2021To2026ContributionsProcessed": total_itemized_kept,
             "totalRaised2021To2026": round(sum(m["totals2021To2026"]["raised"] for m in members_out), 2),
             "totalSpent2021To2026": round(sum(m["totals2021To2026"]["spent"] for m in members_out), 2),
