@@ -671,9 +671,9 @@ test('Minnesota Stage 1 collection gaps closed: 286 House archive roll calls (39
   };
 
   assert.equal(rc.summary.totalArchiveRollCallPdfs, 286);
-  assert.ok(rc.summary.verifiedNamedRolls >= 39);
-  assert.ok(rc.summary.verifiedMemberBallots >= 750);
-  assert.ok(rc.summary.distinctHouseMembersLinked >= 100);
+  assert.ok(rc.summary.verifiedNamedRolls >= 170, `Expected >= 170 verified MN House rolls, got ${rc.summary.verifiedNamedRolls}`);
+  assert.ok(rc.summary.verifiedMemberBallots >= 2800, `Expected >= 2800 verified ballots, got ${rc.summary.verifiedMemberBallots}`);
+  assert.ok(rc.summary.distinctHouseMembersLinked >= 130, `Expected >= 130 House members linked, got ${rc.summary.distinctHouseMembersLinked}`);
   assert.equal(rc.verifiedRolls.length, rc.summary.verifiedNamedRolls);
   assert.equal(rc.scannedImagePdfsHeld.length, rc.summary.scannedImagePdfsHeld);
   for (const roll of rc.verifiedRolls) {
@@ -685,7 +685,10 @@ test('Minnesota Stage 1 collection gaps closed: 286 House archive roll calls (39
   }
   for (const s of rc.scannedImagePdfsHeld) {
     assert.match(s.sourceSha256, /^[a-f0-9]{64}$/);
-    assert.equal(s.status, 'scanned_image_pdf_held_no_text_layer');
+    assert.ok(
+      s.status === 'scanned_image_pdf_held_strict_gate' || s.status === 'scanned_image_pdf_held_no_text_layer',
+      `Unexpected scanned PDF hold status: ${s.status}`,
+    );
   }
   const quarantinedKeys = new Set(rc.quarantinedRolls.map((q) => q.rollKey));
 
