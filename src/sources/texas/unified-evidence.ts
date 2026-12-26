@@ -571,7 +571,7 @@ function emptyCounts(): Record<UnifiedTexasEvidenceFamily, number> {
 }
 
 const STRICT_ISO_INSTANT_RE =
-  /^\d{4}-\d{2}-\d{2}(?:[T\s]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+  /^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(?:Z|([+-])(\d{2}):?(\d{2}))?)?$/;
 
 function parseInstant(value: string | null | undefined): number | null {
   if (!value) return null;
@@ -584,8 +584,38 @@ export function parseTexasCutoffInstant(asOf: string | null | undefined): { vali
     return { valid: true, ms: null };
   }
   const trimmed = asOf.trim();
-  if (!STRICT_ISO_INSTANT_RE.test(trimmed)) {
+  const match = STRICT_ISO_INSTANT_RE.exec(trimmed);
+  if (!match) {
     return { valid: false, ms: null };
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) {
+    return { valid: false, ms: null };
+  }
+  const calendarCheck = new Date(Date.UTC(year, month - 1, day));
+  if (
+    calendarCheck.getUTCFullYear() !== year ||
+    calendarCheck.getUTCMonth() !== month - 1 ||
+    calendarCheck.getUTCDate() !== day
+  ) {
+    return { valid: false, ms: null };
+  }
+  if (match[4] !== undefined) {
+    const hour = Number(match[4]);
+    const minute = Number(match[5]);
+    const second = match[6] !== undefined ? Number(match[6]) : 0;
+    if (hour > 23 || minute > 59 || second > 59) {
+      return { valid: false, ms: null };
+    }
+  }
+  if (match[8] !== undefined) {
+    const tzH = Number(match[8]);
+    const tzM = Number(match[9]);
+    if (tzH > 14 || tzM > 59 || (tzH === 14 && tzM > 0)) {
+      return { valid: false, ms: null };
+    }
   }
   const ms = Date.parse(trimmed);
   if (!Number.isFinite(ms)) {

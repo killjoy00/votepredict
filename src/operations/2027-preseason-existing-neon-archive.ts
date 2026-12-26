@@ -1,5 +1,6 @@
 import type {Pool,PoolClient} from 'pg';
 import {createHash} from 'node:crypto';
+import schema from './release-schema.json';
 import {databaseTargetFingerprint} from './release-readiness';
 import type {ExistingMediaNeonConnection} from './senate-media-neon-api-readonly';
 import type {PreseasonTarget} from './2027-preseason-evidence-archive';
@@ -54,7 +55,10 @@ async function assertEffectiveRole(client:Pick<PoolClient,'query'>,role:string){
   const check=(await client.query<{role:string;safe:boolean;archiveAllowed:boolean;otherWrites:boolean}>("SELECT current_user::text AS role, NOT (r.rolcanlogin OR r.rolsuper OR r.rolcreaterole OR r.rolcreatedb OR r.rolreplication OR r.rolbypassrls OR EXISTS (SELECT 1 FROM pg_roles o WHERE o.oid<>r.oid AND pg_has_role(current_user,o.oid,'MEMBER')) OR EXISTS (SELECT 1 FROM pg_namespace n WHERE n.nspname NOT LIKE 'pg_%' AND n.nspname<>'information_schema' AND has_schema_privilege(current_user,n.oid,'CREATE'))) AS safe, (has_table_privilege(current_user,'public.evidence_content_blobs','SELECT') AND has_table_privilege(current_user,'public.evidence_content_blobs','INSERT') AND has_table_privilege(current_user,'public.votepredict_schema_migrations','SELECT') AND NOT has_table_privilege(current_user,'public.evidence_content_blobs','UPDATE,DELETE,TRUNCATE,TRIGGER,REFERENCES')) AS \"archiveAllowed\", EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname NOT LIKE 'pg_%' AND n.nspname<>'information_schema' AND c.relkind IN ('r','p','v','m','f') AND c.oid<>'public.evidence_content_blobs'::regclass AND (has_table_privilege(current_user,c.oid,'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER,REFERENCES') OR has_any_column_privilege(current_user,c.oid,'INSERT,UPDATE,REFERENCES'))) AS \"otherWrites\" FROM pg_roles r WHERE r.rolname=current_user")).rows[0];
   if(!check||check.role!==role||!check.safe||!check.archiveAllowed||check.otherWrites)throw Error('Archive effective role is not restricted');
   const ledger=(await client.query<{filename:string;checksum:string}>('SELECT filename,checksum FROM public.votepredict_schema_migrations ORDER BY filename')).rows;
-  if(ledger.length!==37||createHash('sha256').update(JSON.stringify(ledger.map(r=>({filename:r.filename,checksum:r.checksum})))).digest('hex')!==RELEASE_DIGEST)throw Error('Archive migration ledger mismatch');
+  const ledgerDigest=createHash('sha256').update(JSON.stringify(ledger.map(r=>({filename:r.filename,checksum:r.checksum})))).digest('hex');
+  const matchesBaseline=ledger.length===37&&ledgerDigest===RELEASE_DIGEST;
+  const matchesCurrent=ledger.length===schema.count&&ledgerDigest===schema.sha256;
+  if(!matchesBaseline&&!matchesCurrent)throw Error('Archive migration ledger mismatch');
 }
 export async function withRestrictedArchiveTransaction<T>(db:Pick<Pool,'connect'>,owner:string,role:string,work:(client:PoolClient)=>Promise<T>){
   // Identifier grammar and explicit equality checks: no untrusted SQL identifiers.
