@@ -656,8 +656,14 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
       '2027-02-02T10:00:00Z','2027-02-02T12:00:00Z');
     assert.notEqual(hash2,hash1);
     assert.equal((await retainedTargetTextAsOf(db,target.id,request.asOf))?.textSha256,hash1);
-    assert.deepEqual(await forecastSourceChamberPassageAtIntroduction(target.id),introductionForecast,
-      'later engrossments must not change the introduction prediction or original model identity');
+    try {
+      process.env.VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027 = 'true';
+      assert.deepEqual(await forecastSourceChamberPassageAtIntroduction(target.id),introductionForecast,
+        'later engrossments must not change the introduction prediction or original model identity');
+    } finally {
+      if (prevStage3Auth === undefined) delete process.env.VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027;
+      else process.env.VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027 = prevStage3Auth;
+    }
     assert.equal((await db.query<{text_hash:string}>('SELECT text_hash FROM bill_versions WHERE id=$1',[initialVersion.id])).rows[0].text_hash,initialHash);
     assert.equal((await ensureProspectiveEvidenceForecasts()).seededForecasts,0);
 
