@@ -248,7 +248,7 @@ function emptyCounts(): Record<UnifiedMinnesotaEvidenceFamily, number> {
 }
 
 const STRICT_ISO_INSTANT_RE =
-  /^\d{4}-\d{2}-\d{2}(?:[T\s]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+  /^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(?:Z|([+-])(\d{2}):?(\d{2}))?)?$/;
 
 function parseInstant(value: string | null | undefined): number | null {
   if (!value) return null;
@@ -263,8 +263,38 @@ export function parseCutoffInstant(asOf: string | null | undefined): { valid: bo
     return { valid: true, ms: null };
   }
   const trimmed = asOf.trim();
-  if (!STRICT_ISO_INSTANT_RE.test(trimmed)) {
+  const match = STRICT_ISO_INSTANT_RE.exec(trimmed);
+  if (!match) {
     return { valid: false, ms: null };
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) {
+    return { valid: false, ms: null };
+  }
+  const calendarCheck = new Date(Date.UTC(year, month - 1, day));
+  if (
+    calendarCheck.getUTCFullYear() !== year ||
+    calendarCheck.getUTCMonth() !== month - 1 ||
+    calendarCheck.getUTCDate() !== day
+  ) {
+    return { valid: false, ms: null };
+  }
+  if (match[4] !== undefined) {
+    const hour = Number(match[4]);
+    const minute = Number(match[5]);
+    const second = match[6] !== undefined ? Number(match[6]) : 0;
+    if (hour > 23 || minute > 59 || second > 59) {
+      return { valid: false, ms: null };
+    }
+  }
+  if (match[8] !== undefined) {
+    const tzH = Number(match[8]);
+    const tzM = Number(match[9]);
+    if (tzH > 14 || tzM > 59 || (tzH === 14 && tzM > 0)) {
+      return { valid: false, ms: null };
+    }
   }
   const ms = Date.parse(trimmed);
   if (!Number.isFinite(ms)) {
@@ -1810,7 +1840,7 @@ export const CANONICAL_MN_VOTES_SQL = `
     LEFT JOIN bills b ON b.id = ve.bill_id
    WHERE m.legislator_id = $1::uuid
      AND ($2::timestamptz IS NULL OR (
-       ve.occurred_on < $2::timestamptz::date
+       ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
        AND sd.fetched_at < $2::timestamptz
        AND mv.created_at < $2::timestamptz
      ))
@@ -1845,7 +1875,7 @@ export const CANONICAL_MN_SENATE_EVIDENCE_V_SQL = `
     LEFT JOIN bills b ON b.id = se.bill_id
    WHERE m.legislator_id = $1::uuid
      AND se.source_table NOT IN ('member_votes', 'evidence_items')
-     AND ($2::timestamptz IS NULL OR se.observed_on < $2::timestamptz::date)
+     AND ($2::timestamptz IS NULL OR se.observed_on < ($2::timestamptz AT TIME ZONE 'UTC')::date)
    ORDER BY se.observed_on DESC NULLS LAST, se.source_table ASC, se.source_row ASC
    LIMIT $3
 `;
@@ -2442,7 +2472,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
       JOIN vote_events ve ON ve.id = mv.vote_event_id
       JOIN source_documents sd ON sd.id = ve.source_document_id
       JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-mn'
-     WHERE ve.occurred_on < $2::timestamptz::date
+     WHERE ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
        AND sd.fetched_at < $2::timestamptz
        AND mv.created_at < $2::timestamptz
      GROUP BY t.membership_id
@@ -2525,7 +2555,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
         JOIN source_documents sd ON sd.id = ve.source_document_id
         JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-mn'
         LEFT JOIN bills b ON b.id = ve.bill_id
-       WHERE ve.occurred_on < $2::timestamptz::date
+       WHERE ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
          AND sd.fetched_at < $2::timestamptz
          AND mv.created_at < $2::timestamptz
     ),
@@ -2613,7 +2643,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
         JOIN memberships pm ON pm.legislator_id = t.legislator_id
         JOIN senate_evidence_v se ON se.membership_id = pm.id
        WHERE se.source_table NOT IN ('member_votes', 'evidence_items')
-         AND se.observed_on < $2::timestamptz::date
+         AND se.observed_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
        GROUP BY t.membership_id, se.evidence_type
     `, [membershipIds, asOf]);
 

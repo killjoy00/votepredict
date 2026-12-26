@@ -283,10 +283,10 @@ test('canonical Minnesota SQL queries enforce us-mn jurisdiction scoping, dedupl
   assert.match(CANONICAL_MN_EVIDENCE_SQL, /j\.slug = 'us-mn'/);
   assert.match(CANONICAL_MN_EVIDENCE_SQL, /relation_kind = 'supersedes'/);
   assert.match(CANONICAL_MN_VOTES_SQL, /j\.slug = 'us-mn'/);
-  assert.match(CANONICAL_MN_VOTES_SQL, /ve\.occurred_on < \$2::timestamptz::date/);
+  assert.match(CANONICAL_MN_VOTES_SQL, /ve\.occurred_on < \(\$2::timestamptz AT TIME ZONE 'UTC'\)::date/);
   assert.match(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, /j\.slug = 'us-mn'/);
   assert.match(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, /source_table NOT IN \('member_votes', 'evidence_items'\)/);
-  assert.match(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, /se\.observed_on < \$2::timestamptz::date/);
+  assert.match(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, /se\.observed_on < \(\$2::timestamptz AT TIME ZONE 'UTC'\)::date/);
 });
 
 test('CFB Senate v41 filings and recovered Senate committee minutes are wired with strict as-of cutoffs and exposed via forecast-evidence-access', async () => {

@@ -489,73 +489,73 @@ async function loadStructuredPublic(
              count(*) FILTER (WHERE metadata->>'subtype'='legislative_speech')::int AS legislative_speech_items,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'committee_recommends_passage'
              )::int AS committee_recommends_passage_aye,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'committee_recommends_passage'
              )::int AS committee_recommends_passage_nay,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'advances_toward_floor_eligibility'
              )::int AS advances_toward_floor_eligibility_aye,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'advances_toward_floor_eligibility'
              )::int AS advances_toward_floor_eligibility_nay,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'continues_committee_review'
              )::int AS continues_committee_review_aye,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'continues_committee_review'
              )::int AS continues_committee_review_nay,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'impedes_current_bill_progress'
              )::int AS impedes_current_bill_progress_aye,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'impedes_current_bill_progress'
              )::int AS impedes_current_bill_progress_nay,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'defers_current_bill_action'
              )::int AS defers_current_bill_action_aye,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'defers_current_bill_action'
              )::int AS defers_current_bill_action_nay,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND jsonb_array_length(COALESCE(metadata->'mechanics','[]'::jsonb))=0
              )::int AS unclassified_committee_motion_aye,
              count(*) FILTER (
                WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND jsonb_array_length(COALESCE(metadata->'mechanics','[]'::jsonb))=0
              )::int AS unclassified_committee_motion_nay,
@@ -566,62 +566,62 @@ async function loadStructuredPublic(
              ),'[]'::jsonb),
                'legislativeSpeechItems',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='legislative_speech'),'[]'::jsonb),
                'committeeRecommendsPassageAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'committee_recommends_passage'
              ),'[]'::jsonb),
                'committeeRecommendsPassageNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'committee_recommends_passage'
              ),'[]'::jsonb),
                'advancesTowardFloorEligibilityAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'advances_toward_floor_eligibility'
              ),'[]'::jsonb),
                'advancesTowardFloorEligibilityNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'advances_toward_floor_eligibility'
              ),'[]'::jsonb),
                'continuesCommitteeReviewAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'continues_committee_review'
              ),'[]'::jsonb),
                'continuesCommitteeReviewNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'continues_committee_review'
              ),'[]'::jsonb),
                'impedesCurrentBillProgressAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'impedes_current_bill_progress'
              ),'[]'::jsonb),
                'impedesCurrentBillProgressNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'impedes_current_bill_progress'
              ),'[]'::jsonb),
                'defersCurrentBillActionAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'defers_current_bill_action'
              ),'[]'::jsonb),
                'defersCurrentBillActionNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND COALESCE(metadata->'mechanics','[]'::jsonb) ? 'defers_current_bill_action'
              ),'[]'::jsonb),
                'unclassifiedCommitteeMotionAye',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='aye'
                  AND jsonb_array_length(COALESCE(metadata->'mechanics','[]'::jsonb))=0
              ),'[]'::jsonb),
                'unclassifiedCommitteeMotionNay',COALESCE(jsonb_agg(source_receipt ORDER BY source_receipt->>'rowId') FILTER (WHERE metadata->>'subtype'='committee_rollcall'
-                 AND published_at::date < $3::timestamptz::date
+                 AND (published_at AT TIME ZONE 'UTC')::date < ($3::timestamptz AT TIME ZONE 'UTC')::date
                  AND metadata->>'voteSide'='nay'
                  AND jsonb_array_length(COALESCE(metadata->'mechanics','[]'::jsonb))=0
              ),'[]'::jsonb),
@@ -807,7 +807,7 @@ async function loadPriorVotes(
       LEFT JOIN member_votes mv ON mv.membership_id=prior_m.id AND mv.choice IN ('yea','nay')
       LEFT JOIN vote_events ve
         ON ve.id=mv.vote_event_id
-       AND ve.occurred_on < $3::timestamptz::date
+       AND ve.occurred_on < ($3::timestamptz AT TIME ZONE 'UTC')::date
        AND ve.created_at <= $3::timestamptz
        AND mv.created_at <= $3::timestamptz
        AND EXISTS (SELECT 1 FROM source_documents sd WHERE sd.id=ve.source_document_id AND sd.fetched_at <= $3::timestamptz)
