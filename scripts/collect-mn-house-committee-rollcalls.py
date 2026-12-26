@@ -177,6 +177,7 @@ FIRST_ALIASES: dict[str, set[str]] = {
 }
 
 SURNAME_ALIASES: dict[str, str] = {
+    "coutler": "coulter",
     "schomaker": "schomacker",
     "swedzinksi": "swedzinski",
     "carrol": "carroll",
@@ -570,10 +571,33 @@ def parse_rollcall_page(
     }
 
 
+def _scan_worker(args_tuple: tuple[str, dict[str, Any], str, dict[str, dict[str, Any]]]):
+    pdf_path_str, item, sha, roster_by_lrl = args_tuple
+    from mn_house_rollcall_engines import parse_scanned_pdf_grid_ink
+
+    match_name = build_member_matcher(roster_by_lrl)
+    rolls, held = parse_scanned_pdf_grid_ink(
+        Path(pdf_path_str),
+        item,
+        sha,
+        match_name,
+        parse_date_from_text,
+        extract_bills,
+    )
+    return item, sha, Path(pdf_path_str).stat().st_size, rolls, held
+
+
 def main() -> int:
+    import concurrent.futures
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from mn_house_rollcall_engines import is_adobe_ocr_scan_pdf, parse_digital_pdf_bbox
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--index-json", help="Optional pre-crawled index JSON")
     ap.add_argument("--cache-dir", help="Optional directory containing cached PDFs keyed by sha256(url)[:16].pdf")
+    ap.add_argument("--scan-workers", type=int, default=4, help="Parallel workers for scanned PDF grid/ink extraction")
     args = ap.parse_args()
 
     print("1) Loading official 94th Session MN House LRL roster...", flush=True)
@@ -593,58 +617,80 @@ def main() -> int:
     quarantined_rolls: list[dict[str, Any]] = []
     scanned_pdfs_held: list[dict[str, Any]] = []
     unparsed_digital: list[dict[str, Any]] = []
+    scan_queue: list[tuple[str, dict[str, Any], str, dict[str, dict[str, Any]]]] = []
+    temp_files: list[Path] = []
 
-    print(f"3) Parsing all {len(items)} official House committee roll-call PDFs...", flush=True)
+    print(f"3) Classifying and parsing all {len(items)} official House committee roll-call PDFs...", flush=True)
     for item in items:
         url = item["url"]
         key = hashlib.sha256(url.encode()).hexdigest()[:16]
         pdf_path = (cache_dir / f"{key}.pdf") if cache_dir else None
         if pdf_path and pdf_path.exists():
             raw = pdf_path.read_bytes()
+            work_path = pdf_path
         else:
             raw = fetch_url(url)
             if pdf_path:
                 pdf_path.parent.mkdir(parents=True, exist_ok=True)
                 pdf_path.write_bytes(raw)
+                work_path = pdf_path
+            else:
+                tf = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False)
+                tf.write(raw)
+                tf.close()
+                work_path = Path(tf.name)
+                temp_files.append(work_path)
 
         sha = hashlib.sha256(raw).hexdigest()
-        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
-            tf.write(raw)
-            tmp = tf.name
         try:
-            txt = subprocess.check_output(["pdftotext", "-layout", tmp, "-"], text=True, stderr=subprocess.DEVNULL)
+            txt = subprocess.check_output(["pdftotext", "-layout", str(work_path), "-"], text=True, stderr=subprocess.DEVNULL)
         except Exception:
             txt = ""
-        finally:
-            os.unlink(tmp)
 
         cleaned = txt.replace("PDF-XChange", "").replace("Tracker Software", "").replace("Click to BUY NOW", "").strip()
-        if len(cleaned) < 40 or not re.search(r"\b(?:AYES?|YES)\b.*\b(?:NAYS?|NO)\b", cleaned, re.I | re.S):
-            scanned_pdfs_held.append(
-                {
-                    "session": item["session"],
-                    "fileName": item["fileName"],
-                    "postedOn": item.get("postedOn"),
-                    "billIdentifiers": item.get("billIdentifiers", []),
-                    "sourceUrl": url,
-                    "sourceSha256": sha,
-                    "bytes": len(raw),
-                    "status": "scanned_image_pdf_held_no_text_layer",
-                }
-            )
+        is_ocr_scan = is_adobe_ocr_scan_pdf(work_path)
+        has_digital_table = (
+            not is_ocr_scan
+            and len(cleaned) >= 40
+            and bool(re.search(r"\b(?:AYES?|YES)\b.*\b(?:NAYS?|NO)\b", cleaned, re.I | re.S))
+        )
+
+        if not has_digital_table:
+            scan_queue.append((str(work_path), item, sha, roster_by_lrl))
             continue
 
-        pages = [p for p in txt.split("\f") if p.strip()]
-        found_any = False
-        for pno, pg in enumerate(pages, start=1):
+        # Engine A: Precision pdftotext -bbox parser (with layout parser fallback per page)
+        bbox_rolls = parse_digital_pdf_bbox(work_path, item, sha, match_name, parse_date_from_text, extract_bills)
+        layout_pages = [p for p in txt.split("\f") if p.strip()]
+        layout_by_page: dict[int, dict[str, Any]] = {}
+        for pno, pg in enumerate(layout_pages, start=1):
             parsed = parse_rollcall_page(pg, pno, item, sha, match_name)
-            if not parsed:
+            if parsed:
+                parsed.setdefault("verificationMode", "digital_printed_tally_verified" if parsed["tallyVerified"] else "quarantined_digital")
+                layout_by_page[pno] = parsed
+
+        bbox_by_page = {r["pdfPage"]: r for r in bbox_rolls}
+        all_pnos = sorted(set(bbox_by_page.keys()) | set(layout_by_page.keys()))
+        found_any = False
+        for pno in all_pnos:
+            br = bbox_by_page.get(pno)
+            lr = layout_by_page.get(pno)
+            # Prefer whichever passes strict verification (bbox preferred over layout; printed-tally verified preferred)
+            chosen = None
+            if br and br["tallyVerified"] and not br["quarantined"]:
+                chosen = br
+            elif lr and lr["tallyVerified"] and not lr["quarantined"]:
+                chosen = lr
+            else:
+                chosen = br or lr
+            if not chosen:
                 continue
             found_any = True
-            if parsed["tallyVerified"] and not parsed["quarantined"]:
-                verified_rolls.append(parsed)
+            if chosen["tallyVerified"] and not chosen["quarantined"]:
+                verified_rolls.append(chosen)
             else:
-                quarantined_rolls.append(parsed)
+                quarantined_rolls.append(chosen)
+
         if not found_any:
             unparsed_digital.append(
                 {
@@ -655,6 +701,57 @@ def main() -> int:
                     "status": "digital_pdf_unparsed_layout_held",
                 }
             )
+
+    digital_verified_count = len(verified_rolls)
+    print(
+        f"   Engine A (digital bbox) finished: {digital_verified_count} verified digital rolls, "
+        f"{len(quarantined_rolls)} quarantined digital rolls, {len(scan_queue)} scanned/OCR PDFs queued for Engine B",
+        flush=True,
+    )
+
+    # Engine B: Parallel computer-vision grid-line + single-pass TSV + strict 4.5x ink-box extraction on scanned PDFs
+    scanned_verified_count = 0
+    scanned_quarantined_count = 0
+    with concurrent.futures.ProcessPoolExecutor(max_workers=args.scan_workers) as ex:
+        futs = [ex.submit(_scan_worker, job) for job in scan_queue]
+        for idx, fut in enumerate(concurrent.futures.as_completed(futs), 1):
+            item, sha, byte_len, rolls, held = fut.result()
+            admitted_here = False
+            for r in rolls:
+                if r["tallyVerified"] and not r["quarantined"]:
+                    verified_rolls.append(r)
+                    scanned_verified_count += 1
+                    admitted_here = True
+                else:
+                    quarantined_rolls.append(r)
+                    scanned_quarantined_count += 1
+            if not admitted_here:
+                reasons = [h["reason"] for h in held] + [r["quarantineReason"] for r in rolls if r.get("quarantineReason")]
+                scanned_pdfs_held.append(
+                    {
+                        "session": item["session"],
+                        "fileName": item["fileName"],
+                        "postedOn": item.get("postedOn"),
+                        "billIdentifiers": item.get("billIdentifiers", []),
+                        "sourceUrl": item["url"],
+                        "sourceSha256": sha,
+                        "bytes": byte_len,
+                        "status": "scanned_image_pdf_held_strict_gate",
+                        "auditReasons": reasons[:6],
+                    }
+                )
+            if idx % 40 == 0 or idx == len(scan_queue):
+                print(
+                    f"   Engine B (scanned grid/ink) {idx}/{len(scan_queue)} PDFs | "
+                    f"verified={scanned_verified_count}, quarantined={scanned_quarantined_count}, held={len(scanned_pdfs_held)}",
+                    flush=True,
+                )
+
+    for tf_p in temp_files:
+        try:
+            tf_p.unlink()
+        except OSError:
+            pass
 
     for r in verified_rolls:
         for b in r["ballots"]:
@@ -669,6 +766,10 @@ def main() -> int:
     distinct_members = len({b["lrlId"] for r in verified_rolls for b in r["ballots"]})
     distinct_bills = sorted({b for r in verified_rolls for b in r["billIdentifiers"]})
     verified_with_bills = sum(1 for r in verified_rolls if r["billIdentifiers"])
+    verified_by_mode: dict[str, int] = {}
+    for r in verified_rolls:
+        mode = r.get("verificationMode", "digital_printed_tally_verified")
+        verified_by_mode[mode] = verified_by_mode.get(mode, 0) + 1
 
     payload = {
         "schemaVersion": "mn-stage1-house-committee-rollcalls-v2",
@@ -679,17 +780,22 @@ def main() -> int:
         "summary": {
             "totalArchiveRollCallPdfs": len(items),
             "verifiedNamedRolls": len(verified_rolls),
+            "verifiedRollsByMode": verified_by_mode,
             "verifiedRollsWithBillIds": verified_with_bills,
             "verifiedMemberBallots": total_verified_ballots,
             "distinctHouseMembersLinked": distinct_members,
             "distinctBillsLinked": len(distinct_bills),
-            "quarantinedDigitalRolls": len(quarantined_rolls),
+            "quarantinedRolls": len(quarantined_rolls),
+            "quarantinedDigitalRolls": sum(1 for q in quarantined_rolls if not str(q.get("verificationMode", "")).startswith("quarantined_scanned")),
             "unparsedDigitalPdfsHeld": len(unparsed_digital),
             "scannedImagePdfsHeld": len(scanned_pdfs_held),
             "ocrAuditSummary": {
-                "scannedPdfsAudited": len(scanned_pdfs_held),
-                "engine": "tesseract-5.3.4",
-                "verdict": "held_handwritten_ink_marks_cannot_pass_strict_printed_tally_verification",
+                "scannedPdfsAudited": len(scan_queue),
+                "scannedRollsStrictlyVerified": scanned_verified_count,
+                "scannedRollsQuarantined": scanned_quarantined_count,
+                "scannedPdfsRemainingHeld": len(scanned_pdfs_held),
+                "engine": "pil-grid-ink-4.5x + tesseract-5.3.4",
+                "verdict": "strict_grid_ink_extraction_applied_remaining_sheets_explicitly_held",
             },
         },
         "verifiedRolls": verified_rolls,
@@ -699,10 +805,6 @@ def main() -> int:
     }
     OUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print("DONE:", json.dumps(payload["summary"], indent=2))
-    if quarantined_rolls:
-        print("Sample quarantined:")
-        for q in quarantined_rolls[:10]:
-            print(" ", q["fileName"], "p.", q["pdfPage"], "|", q["quarantineReason"], "| unresolved:", q["unresolvedNames"][:5])
     return 0
 
 
