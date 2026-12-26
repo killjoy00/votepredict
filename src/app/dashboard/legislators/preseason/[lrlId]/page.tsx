@@ -97,7 +97,8 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   }
   const educationSource=archive?.policies.find(p=>p.sourceKind==='published_candidate_questionnaire'&&educationOriginalHref(member.lrlId,p.source))?.source;
   const educationHref=educationSource?educationOriginalHref(member.lrlId,educationSource):undefined;
-  const unifiedReceipts=summarizeUnifiedMinnesotaEvidence(readVerifiedMinnesotaReceiptBridge(member.lrlId),20);
+  const allUnifiedReceipts=readVerifiedMinnesotaReceiptBridge(member.lrlId,{memberName:member.name});
+  const unifiedReceipts=summarizeUnifiedMinnesotaEvidence(allUnifiedReceipts,Math.max(allUnifiedReceipts.length,20));
   return (
     <main className={styles.shell}>
       <nav className={preview.nav} aria-label="Workspace navigation">

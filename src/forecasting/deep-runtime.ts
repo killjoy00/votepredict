@@ -457,3 +457,20 @@ export async function executeDeepRuntimeForecast(
     throw error;
   }
 }
+
+/**
+ * Read-only Stage 2 unified evidence accessor for Deep research consumers.
+ * Returns paginated, strictly as-of-filtered Minnesota canonical + receipt
+ * evidence without modifying any serving probabilities or model weights.
+ */
+export async function loadDeepRuntimeUnifiedEvidencePage(input: {
+  membershipId: string;
+  asOf: string;
+  family?: Parameters<typeof import('@/evidence/forecast-evidence-access').queryMinnesotaUnifiedForecastEvidence>[1]['family'];
+  billIdentifier?: string | null;
+  limit?: number;
+  offset?: number;
+}, db: Pick<PoolClient, 'query'> = pool) {
+  const { queryMinnesotaUnifiedForecastEvidence } = await import('@/evidence/forecast-evidence-access');
+  return queryMinnesotaUnifiedForecastEvidence(db, input);
+}

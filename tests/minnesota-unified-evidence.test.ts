@@ -750,6 +750,120 @@ test('Minnesota Stage 1 collection gaps closed: 286 House archive roll calls (39
   assert.ok(incomingWithQuest >= 30, `Expected >= 30/51 incoming with questionnaires, got ${incomingWithQuest}`);
 });
 
+test('Re-audit MN regressions: C3 Angela/Carla Nelson, C4 House LRL IDs, HF1615/HF2436 bill lookups, MHP/MNCPA timestamps & full answers, Senate SHA-256 SQL, and paginated forecast query', async () => {
+  const { readFileSync } = await import('node:fs');
+  // 1. C3: Zero incoming-only 2027 legislators (including Angela Nelson 15692) receive historical scorecards
+  const sq = JSON.parse(
+    readFileSync('data/evidence/mn-scorecards-and-questionnaires-20261225.json', 'utf8'),
+  ) as {
+    summary: { distinctLegislatorsWithScorecards: number; mhpRespondents: number; mncpaRespondents: number };
+    scorecards: Array<{ lrlId: string; sourceId: string; name: string }>;
+    questionnaires: Array<{
+      lrlId: string;
+      name: string;
+      sourceId: string;
+      publishedAt?: string | null;
+      publishedOn?: string | null;
+      observedOn?: string | null;
+      responses?: Array<{ question: string; answer: string }>;
+    }>;
+  };
+  assert.ok(sq.summary.distinctLegislatorsWithScorecards <= 150);
+  assert.equal(sq.scorecards.some((s) => s.lrlId === '15692'), false, 'Angela Nelson (15692) must not receive Carla Nelson scorecards');
+  assert.equal(
+    readVerifiedMinnesotaReceiptBridge('15692').some((r) => r.key.startsWith('receipt:mn:scorecard:')),
+    false,
+  );
+
+  // 2. MHP complete 6-question structured responses + exact publisher datePublished (Jamie Long Oct 20 excluded on Oct 17!)
+  const mhp = sq.questionnaires.filter((q) => q.sourceId === 'mhp_2026_housing_questionnaire');
+  assert.equal(mhp.length, 35);
+  for (const q of mhp) {
+    assert.ok(Array.isArray(q.responses) && q.responses.length >= 6, `MHP ${q.name} must have all 6 structured Q&A answers`);
+    assert.ok(q.publishedAt && /^\d{4}-\d{2}-\d{2}T/.test(q.publishedAt), `MHP ${q.name} missing exact publishedAt`);
+  }
+  const jamieLong = mhp.find((q) => q.name.toLowerCase().includes('jamie long'));
+  assert.ok(jamieLong);
+  assert.equal(jamieLong.publishedOn, '2026-10-20');
+  const longOct17 = readVerifiedMinnesotaReceiptBridge(jamieLong.lrlId, { asOf: '2026-10-17T23:59:59Z' });
+  assert.equal(longOct17.some((r) => r.key.includes('mhp-2026')), false, 'Jamie Long MHP (Oct 20) leaked into Oct 17 cutoff');
+  const longOct21 = readVerifiedMinnesotaReceiptBridge(jamieLong.lrlId, { asOf: '2026-10-21T00:00:00Z' });
+  const longMhpRec = longOct21.find((r) => r.key.includes('mhp-2026'));
+  assert.ok(longMhpRec && (longMhpRec.excerpt?.length ?? 0) > 1000, 'Jamie Long MHP full structured answers must be exposed');
+
+  // MNCPA undated pages must NOT leak into fabricated Oct 15/17 cutoffs
+  const mncpa = sq.questionnaires.filter((q) => q.sourceId === 'mncpa_2026_election_guide');
+  assert.equal(mncpa.length, 58);
+  for (const q of mncpa) {
+    assert.equal(q.publishedOn, null, 'Undated MNCPA pages must not carry fabricated Oct 15 date');
+    assert.equal(q.observedOn, '2026-12-25');
+  }
+  assert.equal(
+    readVerifiedMinnesotaReceiptBridge(mncpa[0].lrlId, { asOf: '2026-10-17T23:59:59Z' }).some((r) => r.key.includes('mncpa-2026')),
+    false,
+  );
+
+  // 3. C4: Official 94th House LRL IDs (15620 Amanda Hemmingsen-Jaeger, zero wrong 15616/15524/15368 fallbacks) + bill IDs
+  const rc = JSON.parse(
+    readFileSync('data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.json', 'utf8'),
+  ) as {
+    summary: { verifiedNamedRolls: number; verifiedRollsWithBillIds: number };
+    verifiedRolls: Array<{
+      fileName: string;
+      billIdentifiers: string[];
+      ballots: Array<{ lrlId: string; name: string; choice: string }>;
+    }>;
+  };
+  assert.ok(rc.summary.verifiedNamedRolls >= 40);
+  assert.ok(rc.summary.verifiedRollsWithBillIds >= 39);
+  for (const roll of rc.verifiedRolls) {
+    for (const b of roll.ballots) {
+      if (b.name.toLowerCase().includes('hemmingsen')) assert.equal(b.lrlId, '15620');
+      if (b.name.toLowerCase().includes('kaohly')) assert.equal(b.lrlId, '15532');
+      if (b.name.toLowerCase().includes('schomacker')) assert.equal(b.lrlId, '15367');
+    }
+  }
+  const hf2436 = readVerifiedMinnesotaBillReceipts('HF2436', { sessionSlug: '2025-2026' });
+  assert.ok(hf2436.houseCommitteeRolls.length >= 1, 'HF2436 must return its verified House committee roll call');
+  const hf1615 = readVerifiedMinnesotaBillReceipts('HF1615', { sessionSlug: '2025-2026' });
+  assert.ok(hf1615.houseCommitteeRolls.length >= 1, 'HF1615 must return its verified House committee roll call');
+  const hf1615Old = readVerifiedMinnesotaBillReceipts('HF1615', { sessionSlug: '2025-2026', asOf: '2020-01-01' });
+  assert.equal(hf1615Old.houseCommitteeRolls.length, 0);
+
+  // 4. Canonical Senate evidence view resolves source_sha256 instead of hardcoding null
+  assert.match(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, /COALESCE\(sd_by_id\.content_sha256, sd_by_url\.content_sha256\) AS source_sha256/);
+
+  // 5. Shared paginated forecasting reader works across forecast-evidence-access & deep-runtime
+  const access = await import('../src/evidence/forecast-evidence-access.js');
+  const deep = await import('../src/forecasting/deep-runtime.js');
+  assert.equal(typeof access.queryMinnesotaUnifiedForecastEvidence, 'function');
+  assert.equal(typeof deep.loadDeepRuntimeUnifiedEvidencePage, 'function');
+  const mockDb = {
+    query: async (sql: string) => {
+      if (sql.includes('FROM memberships m') && sql.includes('LIMIT 1')) {
+        return { rows: [{ legislator_id: '00000000-0000-4000-8000-000000000001', member_name: 'Jamie Long', external_key: 'lrl:15517' }] };
+      }
+      if (sql.includes("to_regclass('senate_evidence_v')")) {
+        return { rows: [{ has_senate_v: false }] };
+      }
+      return { rows: [] };
+    },
+  };
+  const page1 = await deep.loadDeepRuntimeUnifiedEvidencePage(
+    { membershipId: '00000000-0000-4000-8000-000000000002', asOf: '2026-12-31T00:00:00Z', limit: 5, offset: 0 },
+    mockDb as never,
+  );
+  assert.equal(page1.jurisdiction, 'us-mn');
+  assert.ok(page1.total >= 5);
+  assert.equal(page1.items.length, 5);
+  const page2 = await deep.loadDeepRuntimeUnifiedEvidencePage(
+    { membershipId: '00000000-0000-4000-8000-000000000002', asOf: '2026-12-31T00:00:00Z', limit: 5, offset: 5 },
+    mockDb as never,
+  );
+  assert.notEqual(page2.items[0]?.key, page1.items[0]?.key);
+});
+
+
 
 
 

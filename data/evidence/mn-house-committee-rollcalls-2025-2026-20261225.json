@@ -1,24 +1,28 @@
 {
-  "schemaVersion": "mn-stage1-house-committee-rollcalls-v1",
+  "schemaVersion": "mn-stage1-house-committee-rollcalls-v2",
   "jurisdiction": "us-mn",
   "session": "2025-2026",
-  "collectedAtUtc": "2026-12-26T02:18:21Z",
+  "collectedAtUtc": "2026-12-26T15:03:11Z",
   "rosterSources": {
-    "lrl94thHouseUrl": "https://www.lrl.mn.gov/legdb/results?sess=94&body=H",
-    "lrl94thHouseSha256": "01afafddf9d2c516c776a28dc3ab9a918bf622a625b6d1fa7c054ef86a06a34c",
-    "houseMembersUrl": "https://www.house.mn.gov/members/",
-    "houseMembersSha256": "f65bf4d631bd2351120765a8ca5587f3e05e94af78f4fa2e467527b52c3a7450",
-    "memberCount": 169
+    "lrl94thHouseUrl": "https://www.lrl.mn.gov/legdb/results?body=House&gender=&q=&search=session&sess=94",
+    "lrl94thHouseSha256": "25fce37520aae0d52b92f25d51e2d39935ff9b9edfa35eeb0e120ace923fc399",
+    "memberCount": 137
   },
   "summary": {
     "totalArchiveRollCallPdfs": 286,
-    "verifiedNamedRolls": 39,
-    "verifiedMemberBallots": 762,
-    "distinctHouseMembersLinked": 109,
-    "distinctBillsLinked": 18,
-    "quarantinedDigitalRolls": 34,
-    "unparsedDigitalPdfsHeld": 2,
-    "scannedImagePdfsHeld": 218
+    "verifiedNamedRolls": 40,
+    "verifiedRollsWithBillIds": 39,
+    "verifiedMemberBallots": 784,
+    "distinctHouseMembersLinked": 116,
+    "distinctBillsLinked": 31,
+    "quarantinedDigitalRolls": 39,
+    "unparsedDigitalPdfsHeld": 0,
+    "scannedImagePdfsHeld": 218,
+    "ocrAuditSummary": {
+      "scannedPdfsAudited": 218,
+      "engine": "tesseract-5.3.4",
+      "verdict": "held_handwritten_ink_marks_cannot_pass_strict_printed_tally_verification"
+    }
   },
   "verifiedRolls": [
     {
@@ -102,7 +106,7 @@
         },
         {
           "lrlId": "15435",
-          "name": "Josh Heintzeman",
+          "name": "Joshua Heintzeman",
           "printedName": "HEINTZEMAN, Josh",
           "choice": "nay"
         },
@@ -144,7 +148,7 @@
         },
         {
           "lrlId": "12269",
-          "name": "Leon Lillie",
+          "name": "Leon M. Lillie",
           "printedName": "LILLIE, Leon",
           "choice": "yea"
         },
@@ -307,7 +311,7 @@
         },
         {
           "lrlId": "15435",
-          "name": "Josh Heintzeman",
+          "name": "Joshua Heintzeman",
           "printedName": "HEINTZEMAN, Josh",
           "choice": "nay"
         },
@@ -349,7 +353,7 @@
         },
         {
           "lrlId": "12269",
-          "name": "Leon Lillie",
+          "name": "Leon M. Lillie",
           "printedName": "LILLIE, Leon",
           "choice": "yea"
         },
@@ -470,7 +474,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - Vice",
           "choice": "yea"
         },
@@ -494,19 +498,19 @@
         },
         {
           "lrlId": "15630",
-          "name": "Alex Falconer",
+          "name": "Alexander Falconer",
           "printedName": "FALCONER, Alex",
           "choice": "nay"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "yea"
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy",
           "choice": "yea"
         },
@@ -645,7 +649,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "yea"
         },
@@ -669,7 +673,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "nay"
         },
@@ -681,13 +685,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "nay"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "yea"
         },
@@ -711,7 +715,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "yea"
         }
@@ -820,7 +824,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "yea"
         },
@@ -844,7 +848,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "nay"
         },
@@ -856,13 +860,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "nay"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "yea"
         },
@@ -886,7 +890,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "yea"
         }
@@ -995,7 +999,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "yea"
         },
@@ -1019,7 +1023,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "nay"
         },
@@ -1031,13 +1035,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "nay"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "yea"
         },
@@ -1061,7 +1065,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "yea"
         }
@@ -1170,7 +1174,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "nay"
         },
@@ -1194,7 +1198,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "yea"
         },
@@ -1206,13 +1210,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "yea"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "nay"
         },
@@ -1236,7 +1240,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "nay"
         }
@@ -1345,7 +1349,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "yea"
         },
@@ -1369,7 +1373,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "nay"
         },
@@ -1381,13 +1385,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "nay"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "yea"
         },
@@ -1411,7 +1415,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "yea"
         }
@@ -1526,7 +1530,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "yea"
         },
@@ -1550,7 +1554,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "nay"
         },
@@ -1562,13 +1566,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "nay"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "yea"
         },
@@ -1592,7 +1596,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "yea"
         }
@@ -1609,7 +1613,9 @@
       "committeeName": "COMMITTEE ON Children and Families Finance and Policy",
       "meetingOn": "2025-04-10",
       "postedOn": "2025-12-03",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF2436"
+      ],
       "amendment": "A9",
       "motion": "4.10.25 HF2436DE1 Roll Call.pdf",
       "outcome": null,
@@ -1668,14 +1674,14 @@
           "choice": "nay"
         },
         {
-          "lrlId": "15616",
+          "lrlId": "15620",
           "name": "Amanda Hemmingsen-Jaeger",
           "printedName": "Hemmingsen-Jaeger,",
           "choice": "nay"
         },
         {
           "lrlId": "15605",
-          "name": "Kim Hicks",
+          "name": "Kimberly C Hicks",
           "printedName": "Amanda Hicks, Kim",
           "choice": "nay"
         },
@@ -1728,7 +1734,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-02-24",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3433"
+      ],
       "amendment": null,
       "motion": "2.24.26 Roll Calls.pdf",
       "outcome": null,
@@ -1794,7 +1802,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "nay"
         },
@@ -1812,7 +1820,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "nay"
         },
@@ -1830,7 +1838,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "yea"
         },
@@ -1842,7 +1850,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "yea"
         },
@@ -1860,7 +1868,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "nay"
         },
@@ -1883,7 +1891,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-02-24",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3402"
+      ],
       "amendment": null,
       "motion": "2.24.26 Roll Calls.pdf",
       "outcome": null,
@@ -1949,7 +1959,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "nay"
         },
@@ -1967,7 +1977,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "nay"
         },
@@ -1985,7 +1995,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "yea"
         },
@@ -1997,7 +2007,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "yea"
         },
@@ -2015,7 +2025,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "nay"
         },
@@ -2038,7 +2048,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-02-24",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3412"
+      ],
       "amendment": null,
       "motion": "2.24.26 Roll Calls.pdf",
       "outcome": null,
@@ -2104,7 +2116,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "nay"
         },
@@ -2122,7 +2134,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "nay"
         },
@@ -2140,7 +2152,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "yea"
         },
@@ -2152,7 +2164,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "yea"
         },
@@ -2170,7 +2182,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "nay"
         },
@@ -2193,7 +2205,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-03-03",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3405"
+      ],
       "amendment": null,
       "motion": "3.3.26 Roll Calls.pdf",
       "outcome": null,
@@ -2259,7 +2273,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "nay"
         },
@@ -2277,7 +2291,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "nay"
         },
@@ -2295,7 +2309,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "yea"
         },
@@ -2307,7 +2321,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "yea"
         },
@@ -2325,7 +2339,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "nay"
         },
@@ -2348,7 +2362,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-03-03",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3413"
+      ],
       "amendment": null,
       "motion": "3.3.26 Roll Calls.pdf",
       "outcome": null,
@@ -2414,7 +2430,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "nay"
         },
@@ -2432,7 +2448,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "nay"
         },
@@ -2450,7 +2466,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "yea"
         },
@@ -2462,7 +2478,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "yea"
         },
@@ -2480,7 +2496,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "nay"
         },
@@ -2503,7 +2519,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-03-11",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3822"
+      ],
       "amendment": null,
       "motion": "3.11.26 Roll Call.pdf",
       "outcome": null,
@@ -2569,7 +2587,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "yea"
         },
@@ -2587,7 +2605,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "yea"
         },
@@ -2605,7 +2623,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "nay"
         },
@@ -2617,7 +2635,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "nay"
         },
@@ -2635,7 +2653,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "yea"
         },
@@ -2658,7 +2676,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-03-18",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3547"
+      ],
       "amendment": null,
       "motion": "3.18.26 Roll Calls.pdf",
       "outcome": null,
@@ -2724,7 +2744,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "yea"
         },
@@ -2742,7 +2762,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "yea"
         },
@@ -2760,7 +2780,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "nay"
         },
@@ -2772,7 +2792,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "nay"
         },
@@ -2790,7 +2810,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "absent"
         },
@@ -2813,7 +2833,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-03-18",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF4095"
+      ],
       "amendment": null,
       "motion": "3.18.26 Roll Calls.pdf",
       "outcome": null,
@@ -2879,7 +2901,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "yea"
         },
@@ -2897,7 +2919,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "yea"
         },
@@ -2915,7 +2937,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "nay"
         },
@@ -2927,7 +2949,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "nay"
         },
@@ -2945,7 +2967,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "yea"
         },
@@ -2968,7 +2990,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-03-24",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3407"
+      ],
       "amendment": null,
       "motion": "3.24.26 Roll Calls.pdf",
       "outcome": null,
@@ -3034,7 +3058,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "yea"
         },
@@ -3052,7 +3076,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "yea"
         },
@@ -3070,7 +3094,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "nay"
         },
@@ -3082,7 +3106,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "nay"
         },
@@ -3100,7 +3124,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "yea"
         },
@@ -3123,7 +3147,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-03-24",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3407"
+      ],
       "amendment": null,
       "motion": "3.24.26 Roll Calls.pdf",
       "outcome": null,
@@ -3189,7 +3215,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "nay"
         },
@@ -3207,7 +3233,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "nay"
         },
@@ -3225,7 +3251,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "yea"
         },
@@ -3237,7 +3263,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "yea"
         },
@@ -3255,7 +3281,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "nay"
         },
@@ -3278,7 +3304,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-03-24",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF4359"
+      ],
       "amendment": null,
       "motion": "3.24.26 Roll Calls.pdf",
       "outcome": null,
@@ -3344,7 +3372,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "yea"
         },
@@ -3362,7 +3390,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "yea"
         },
@@ -3380,7 +3408,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "nay"
         },
@@ -3392,7 +3420,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "nay"
         },
@@ -3410,7 +3438,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "yea"
         },
@@ -3433,7 +3461,9 @@
       "committeeName": "COMMITTEE ON Public Safety Finance and Policy",
       "meetingOn": "2026-03-24",
       "postedOn": "2026-05-27",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF4359"
+      ],
       "amendment": null,
       "motion": "3.24.26 Roll Calls.pdf",
       "outcome": null,
@@ -3499,7 +3529,7 @@
         },
         {
           "lrlId": "15629",
-          "name": "Bidal Duran",
+          "name": "Jr., Bidal Duran",
           "printedName": "DURAN JR, Bidal",
           "choice": "nay"
         },
@@ -3517,7 +3547,7 @@
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "nay"
         },
@@ -3535,7 +3565,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "yea"
         },
@@ -3547,7 +3577,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy",
           "choice": "yea"
         },
@@ -3565,7 +3595,7 @@
         },
         {
           "lrlId": "15646",
-          "name": "Terry Stier",
+          "name": "Terry M. Stier",
           "printedName": "STIER, Terry",
           "choice": "nay"
         },
@@ -3632,7 +3662,7 @@
         },
         {
           "lrlId": "15623",
-          "name": "Roger Skraba",
+          "name": "Roger J Skraba",
           "printedName": "Co-Vice Chair Skraba",
           "choice": "nay"
         },
@@ -3656,13 +3686,13 @@
         },
         {
           "lrlId": "15435",
-          "name": "Josh Heintzeman",
+          "name": "Joshua Heintzeman",
           "printedName": "Representative Heintzeman",
           "choice": "nay"
         },
         {
           "lrlId": "12269",
-          "name": "Leon Lillie",
+          "name": "Leon M. Lillie",
           "printedName": "Representative Lillie",
           "choice": "yea"
         },
@@ -3741,7 +3771,7 @@
         },
         {
           "lrlId": "15623",
-          "name": "Roger Skraba",
+          "name": "Roger J Skraba",
           "printedName": "Co-Vice Chair Skraba",
           "choice": "yea"
         },
@@ -3765,13 +3795,13 @@
         },
         {
           "lrlId": "15435",
-          "name": "Josh Heintzeman",
+          "name": "Joshua Heintzeman",
           "printedName": "Representative Heintzeman",
           "choice": "yea"
         },
         {
           "lrlId": "12269",
-          "name": "Leon Lillie",
+          "name": "Leon M. Lillie",
           "printedName": "Representative Lillie",
           "choice": "nay"
         },
@@ -3850,7 +3880,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia, Republican Vice Chair",
           "choice": "nay"
         },
@@ -3868,19 +3898,19 @@
         },
         {
           "lrlId": "15630",
-          "name": "Alex Falconer",
+          "name": "Alexander Falconer",
           "printedName": "FALCONER, Alex",
           "choice": "yea"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "nay"
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy",
           "choice": "nay"
         },
@@ -3971,7 +4001,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia, Republican Vice Chair",
           "choice": "yea"
         },
@@ -3989,19 +4019,19 @@
         },
         {
           "lrlId": "15630",
-          "name": "Alex Falconer",
+          "name": "Alexander Falconer",
           "printedName": "FALCONER, Alex",
           "choice": "nay"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "yea"
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy",
           "choice": "yea"
         },
@@ -4092,7 +4122,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia, Republican Vice Chair",
           "choice": "nay"
         },
@@ -4110,19 +4140,19 @@
         },
         {
           "lrlId": "15630",
-          "name": "Alex Falconer",
+          "name": "Alexander Falconer",
           "printedName": "FALCONER, Alex",
           "choice": "yea"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "nay"
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy",
           "choice": "nay"
         },
@@ -4213,7 +4243,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia, Republican Vice Chair",
           "choice": "nay"
         },
@@ -4231,19 +4261,19 @@
         },
         {
           "lrlId": "15630",
-          "name": "Alex Falconer",
+          "name": "Alexander Falconer",
           "printedName": "FALCONER, Alex",
           "choice": "yea"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "nay"
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy",
           "choice": "nay"
         },
@@ -4388,7 +4418,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "yea"
         },
@@ -4412,7 +4442,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "yea"
         },
@@ -4424,13 +4454,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "yea"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "yea"
         },
@@ -4454,7 +4484,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "yea"
         }
@@ -4569,7 +4599,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "nay"
         },
@@ -4593,7 +4623,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "yea"
         },
@@ -4605,13 +4635,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "yea"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "nay"
         },
@@ -4635,7 +4665,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "nay"
         }
@@ -4750,7 +4780,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "nay"
         },
@@ -4774,7 +4804,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "yea"
         },
@@ -4786,13 +4816,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "yea"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "nay"
         },
@@ -4816,7 +4846,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "nay"
         }
@@ -4913,7 +4943,7 @@
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy - R",
           "choice": "yea"
         },
@@ -4931,7 +4961,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "yea"
         },
@@ -4955,7 +4985,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "yea"
         },
@@ -4967,13 +4997,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "yea"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "yea"
         },
@@ -4997,7 +5027,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "yea"
         }
@@ -5094,7 +5124,7 @@
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy - R",
           "choice": "yea"
         },
@@ -5112,7 +5142,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete - DFL",
           "choice": "nay"
         },
@@ -5136,7 +5166,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia - R",
           "choice": "yea"
         },
@@ -5148,13 +5178,13 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane - R",
           "choice": "yea"
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy - DFL",
           "choice": "nay"
         },
@@ -5178,7 +5208,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca - DFL",
           "choice": "nay"
         }
@@ -5187,6 +5217,175 @@
       "sourceSha256": "efd6508cefde58bd72359597f300010891f3fb7e0e9aef90defb7950887ec810",
       "fileName": "HF3493 as amended -Roll Call - 4.14.26.pdf",
       "pdfPage": 1
+    },
+    {
+      "rollKey": "mn-house-cmte:2025-2026:312d67f96406:p5",
+      "session": "2025-2026",
+      "chamber": "house",
+      "committeeName": "HEALTH FINANCE AND POLICY COMMITTEE MEETING MINUTES",
+      "meetingOn": "2026-04-15",
+      "postedOn": "2026-08-18",
+      "billIdentifiers": [
+        "HF4466"
+      ],
+      "amendment": null,
+      "motion": "HF4466, as amended, to be re-referred to the Committee on Ways and Means.",
+      "outcome": null,
+      "printedTally": {
+        "ayes": 14,
+        "nays": 8,
+        "abstain": null,
+        "absent": null
+      },
+      "countedTally": {
+        "ayes": 14,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "uniqueMemberChoices": true,
+      "quarantined": false,
+      "quarantineReason": null,
+      "unresolvedNames": [],
+      "ballots": [
+        {
+          "lrlId": "15526",
+          "name": "Robert Bierman",
+          "printedName": "BIERMAN, Robert (DFL Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15428",
+          "name": "Jeff Backer",
+          "printedName": "BACKER, Jeff (GOP Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15549",
+          "name": "Liz Reyer",
+          "printedName": "REYER, Liz (DFL Vice Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15612",
+          "name": "Danny Nadeau",
+          "printedName": "NADEAU, Danny (GOP Vice Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15505",
+          "name": "Kristin Bahner",
+          "printedName": "BAHNER (Baa-ner), Kristin",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15617",
+          "name": "Ned Carroll",
+          "printedName": "CARROLL (Carol), Ned",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15628",
+          "name": "Tom Dippel",
+          "printedName": "DIPPEL (Dip-eel), Tom",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15517",
+          "name": "Steve Elkins",
+          "printedName": "ELKINS, Steve",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "printedName": "FRANSON, Mary",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15600",
+          "name": "Dawn Gillman",
+          "printedName": "GILLMAN, Dawn",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15652",
+          "name": "Xp Lee",
+          "printedName": "LEE, Xp",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15527",
+          "name": "John Huot",
+          "printedName": "HUOT, John",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15539",
+          "name": "Heather Keeler",
+          "printedName": "KEELER, Heather",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15592",
+          "name": "Krista Knudsen",
+          "printedName": "KNUDSEN (KANUUDSON), Krista",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "12268",
+          "name": "Tina Liebling",
+          "printedName": "LIEBLING, Tina",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15639",
+          "name": "Anquam Mahamoud",
+          "printedName": "MAHAMOUD, Anquam",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15599",
+          "name": "Bernie Perryman",
+          "printedName": "PERRYMAN (Perry-men), Bernie",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15571",
+          "name": "Kristi Pursell",
+          "printedName": "PURSELL, Kristi",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15641",
+          "name": "Aaron Repinski",
+          "printedName": "REPINSKI, Aaron",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15367",
+          "name": "Joe Schomacker",
+          "printedName": "SCHOMACKER (Shoe-mah-ker), Joe",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15647",
+          "name": "Scott Van Binsbergen",
+          "printedName": "VAN BINSBERGEN (VAN",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15624",
+          "name": "Natalie Zeleznikar",
+          "printedName": "ZELEZNIKAR, Natalie",
+          "choice": "yea"
+        }
+      ],
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/_-zzDwiujUGKUMhmH_nF3g.pdf",
+      "sourceSha256": "312d67f964065cfdb7b0ca01a574a922bc83bd7d2db10eab4fe8fcd322a63dcc",
+      "fileName": "RollCallSheet.pdf",
+      "pdfPage": 5
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:856280446ea1:p1",
@@ -5263,7 +5462,7 @@
         },
         {
           "lrlId": "10123",
-          "name": "Greg Davids",
+          "name": "Gregory M. Davids",
           "printedName": "DAVIDS, Greg",
           "choice": "nay"
         },
@@ -5275,13 +5474,13 @@
         },
         {
           "lrlId": "15630",
-          "name": "Alex Falconer",
+          "name": "Alexander Falconer",
           "printedName": "FALCONER, Alex",
           "choice": "yea"
         },
         {
           "lrlId": "15575",
-          "name": "Leigh Finke",
+          "name": "Leigh Dawn Finke",
           "printedName": "FINKE, Leigh",
           "choice": "yea"
         },
@@ -5293,7 +5492,7 @@
         },
         {
           "lrlId": "15435",
-          "name": "Josh Heintzeman",
+          "name": "Joshua Heintzeman",
           "printedName": "HEINTZEMAN, Josh",
           "choice": "nay"
         },
@@ -5323,7 +5522,7 @@
         },
         {
           "lrlId": "15606",
-          "name": "Andy Smith",
+          "name": "Andrew Smith",
           "printedName": "SMITH, Andy",
           "choice": "yea"
         },
@@ -5420,7 +5619,7 @@
         },
         {
           "lrlId": "10123",
-          "name": "Greg Davids",
+          "name": "Gregory M. Davids",
           "printedName": "DAVIDS, Greg",
           "choice": "nay"
         },
@@ -5432,13 +5631,13 @@
         },
         {
           "lrlId": "15630",
-          "name": "Alex Falconer",
+          "name": "Alexander Falconer",
           "printedName": "FALCONER, Alex",
           "choice": "yea"
         },
         {
           "lrlId": "15575",
-          "name": "Leigh Finke",
+          "name": "Leigh Dawn Finke",
           "printedName": "FINKE, Leigh",
           "choice": "yea"
         },
@@ -5450,7 +5649,7 @@
         },
         {
           "lrlId": "15435",
-          "name": "Josh Heintzeman",
+          "name": "Joshua Heintzeman",
           "printedName": "HEINTZEMAN, Josh",
           "choice": "nay"
         },
@@ -5480,7 +5679,7 @@
         },
         {
           "lrlId": "15606",
-          "name": "Andy Smith",
+          "name": "Andrew Smith",
           "printedName": "SMITH, Andy",
           "choice": "yea"
         },
@@ -5577,7 +5776,7 @@
         },
         {
           "lrlId": "10123",
-          "name": "Greg Davids",
+          "name": "Gregory M. Davids",
           "printedName": "DAVIDS, Greg",
           "choice": "nay"
         },
@@ -5589,13 +5788,13 @@
         },
         {
           "lrlId": "15630",
-          "name": "Alex Falconer",
+          "name": "Alexander Falconer",
           "printedName": "FALCONER, Alex",
           "choice": "yea"
         },
         {
           "lrlId": "15575",
-          "name": "Leigh Finke",
+          "name": "Leigh Dawn Finke",
           "printedName": "FINKE, Leigh",
           "choice": "yea"
         },
@@ -5607,7 +5806,7 @@
         },
         {
           "lrlId": "15435",
-          "name": "Josh Heintzeman",
+          "name": "Joshua Heintzeman",
           "printedName": "HEINTZEMAN, Josh",
           "choice": "nay"
         },
@@ -5637,7 +5836,7 @@
         },
         {
           "lrlId": "15606",
-          "name": "Andy Smith",
+          "name": "Andrew Smith",
           "printedName": "SMITH, Andy",
           "choice": "yea"
         },
@@ -5696,7 +5895,7 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti Vice Chair",
           "choice": "yea"
         },
@@ -5749,7 +5948,9 @@
       "committeeName": "COMMITTEE ON Energy Finance and Policy",
       "meetingOn": "2026-03-10",
       "postedOn": "2026-09-08",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3458"
+      ],
       "amendment": null,
       "motion": "3.10.26 Roll Call.pdf",
       "outcome": null,
@@ -5797,7 +5998,7 @@
         },
         {
           "lrlId": "15301",
-          "name": "Paul Anderson",
+          "name": "Paul H. Anderson",
           "printedName": "ANDERSON, Paul",
           "choice": "nay"
         },
@@ -5857,7 +6058,7 @@
         },
         {
           "lrlId": "15645",
-          "name": "Tom Sexton",
+          "name": "Thomas J. Sexton",
           "printedName": "SEXTON, Thomas",
           "choice": "nay"
         },
@@ -5930,7 +6131,7 @@
         },
         {
           "lrlId": "15301",
-          "name": "Paul Anderson",
+          "name": "Paul H. Anderson",
           "printedName": "ANDERSON, Paul",
           "choice": "nay"
         },
@@ -5990,7 +6191,7 @@
         },
         {
           "lrlId": "15645",
-          "name": "Tom Sexton",
+          "name": "Thomas J. Sexton",
           "printedName": "SEXTON, Thomas",
           "choice": "nay"
         },
@@ -6069,6 +6270,779 @@
       "pdfPage": 1
     },
     {
+      "rollKey": "mn-house-cmte:2025-2026:d41299df087a:p1",
+      "session": "2025-2026",
+      "chamber": "house",
+      "committeeName": "HEALTH FINANCE AND POLICY COMMITTEE MEETING MINUTES",
+      "meetingOn": "2026-03-09",
+      "postedOn": "2026-08-12",
+      "billIdentifiers": [
+        "HF3454"
+      ],
+      "amendment": null,
+      "motion": "HF3454 be placed on the General Register.",
+      "outcome": null,
+      "printedTally": {
+        "ayes": 15,
+        "nays": null,
+        "abstain": 7,
+        "absent": null
+      },
+      "countedTally": {
+        "ayes": 15,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": false,
+      "uniqueMemberChoices": true,
+      "quarantined": true,
+      "quarantineReason": "missing_printed_totals",
+      "unresolvedNames": [],
+      "ballots": [
+        {
+          "lrlId": "15526",
+          "name": "Robert Bierman",
+          "printedName": "BIERMAN, Robert (DFL Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15428",
+          "name": "Jeff Backer",
+          "printedName": "BACKER, Jeff (GOP Chair)",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15549",
+          "name": "Liz Reyer",
+          "printedName": "REYER, Liz (DFL Vice Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15612",
+          "name": "Danny Nadeau",
+          "printedName": "NADEAU, Danny (GOP Vice Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15505",
+          "name": "Kristin Bahner",
+          "printedName": "BAHNER (Baa-ner), Kristin",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15617",
+          "name": "Ned Carroll",
+          "printedName": "CARROLL (Carol), Ned",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15628",
+          "name": "Tom Dippel",
+          "printedName": "DIPPEL (Dip-eel), Tom",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15517",
+          "name": "Steve Elkins",
+          "printedName": "ELKINS, Steve",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "printedName": "FRANSON, Mary",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15600",
+          "name": "Dawn Gillman",
+          "printedName": "GILLMAN, Dawn",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15652",
+          "name": "Xp Lee",
+          "printedName": "LEE, Xp",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15527",
+          "name": "John Huot",
+          "printedName": "HUOT, John",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15539",
+          "name": "Heather Keeler",
+          "printedName": "KEELER, Heather",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15592",
+          "name": "Krista Knudsen",
+          "printedName": "KNUDSEN (KANUUDSON), Krista",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "12268",
+          "name": "Tina Liebling",
+          "printedName": "LIEBLING, Tina",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15639",
+          "name": "Anquam Mahamoud",
+          "printedName": "MAHAMOUD, Anquam",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15599",
+          "name": "Bernie Perryman",
+          "printedName": "PERRYMAN (Perry-men), Bernie",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15571",
+          "name": "Kristi Pursell",
+          "printedName": "PURSELL, Kristi",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15641",
+          "name": "Aaron Repinski",
+          "printedName": "REPINSKI, Aaron",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15367",
+          "name": "Joe Schomacker",
+          "printedName": "SCHOMACKER (Shoe-mah-ker), Joe",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15647",
+          "name": "Scott Van Binsbergen",
+          "printedName": "VAN BINSBERGEN (VAN BINSBURGAN),",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15624",
+          "name": "Natalie Zeleznikar",
+          "printedName": "ZELEZNIKAR, Natalie",
+          "choice": "yea"
+        }
+      ],
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/YwtmF8NqGkexAJoHenJxhQ.pdf",
+      "sourceSha256": "d41299df087a9242bf7b7b18328e5b26b6bc9485dd070e3f030dd1b5060d0c60",
+      "fileName": "RollCallSheet.pdf",
+      "pdfPage": 1
+    },
+    {
+      "rollKey": "mn-house-cmte:2025-2026:312d67f96406:p1",
+      "session": "2025-2026",
+      "chamber": "house",
+      "committeeName": "HEALTH FINANCE AND POLICY COMMITTEE MEETING MINUTES",
+      "meetingOn": "2026-04-15",
+      "postedOn": "2026-08-18",
+      "billIdentifiers": [
+        "HF4466"
+      ],
+      "amendment": "to",
+      "motion": "A2 amendment to H4466DE1",
+      "outcome": null,
+      "printedTally": {
+        "ayes": 11,
+        "nays": 10,
+        "abstain": null,
+        "absent": 1
+      },
+      "countedTally": {
+        "ayes": 12,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": false,
+      "uniqueMemberChoices": true,
+      "quarantined": true,
+      "quarantineReason": "tally_mismatch:counted=12-6:printed=11-10",
+      "unresolvedNames": [],
+      "ballots": [
+        {
+          "lrlId": "15526",
+          "name": "Robert Bierman",
+          "printedName": "BIERMAN, Robert (DFL Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15428",
+          "name": "Jeff Backer",
+          "printedName": "BACKER, Jeff (GOP Chair)",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15549",
+          "name": "Liz Reyer",
+          "printedName": "REYER, Liz (DFL Vice Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15612",
+          "name": "Danny Nadeau",
+          "printedName": "NADEAU, Danny (GOP Vice Chair)",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15505",
+          "name": "Kristin Bahner",
+          "printedName": "BAHNER (Baa-ner), Kristin",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15617",
+          "name": "Ned Carroll",
+          "printedName": "CARROLL (Carol), Ned",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15628",
+          "name": "Tom Dippel",
+          "printedName": "DIPPEL (Dip-eel), Tom",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15517",
+          "name": "Steve Elkins",
+          "printedName": "ELKINS, Steve",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "printedName": "FRANSON, Mary",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15600",
+          "name": "Dawn Gillman",
+          "printedName": "GILLMAN, Dawn",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15652",
+          "name": "Xp Lee",
+          "printedName": "LEE, Xp",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15527",
+          "name": "John Huot",
+          "printedName": "HUOT, John",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15539",
+          "name": "Heather Keeler",
+          "printedName": "KEELER, Heather",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15592",
+          "name": "Krista Knudsen",
+          "printedName": "KNUDSEN (KANUUDSON), Krista",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15599",
+          "name": "Bernie Perryman",
+          "printedName": "PERRYMAN (Perry-men), Bernie",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15641",
+          "name": "Aaron Repinski",
+          "printedName": "REPINSKI, Aaron",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15367",
+          "name": "Joe Schomacker",
+          "printedName": "SCHOMACKER (Shoe-mah-ker), Joe",
+          "choice": "absent"
+        },
+        {
+          "lrlId": "15647",
+          "name": "Scott Van Binsbergen",
+          "printedName": "VAN BINSBERGEN (VAN",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15624",
+          "name": "Natalie Zeleznikar",
+          "printedName": "ZELEZNIKAR, Natalie",
+          "choice": "yea"
+        }
+      ],
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/_-zzDwiujUGKUMhmH_nF3g.pdf",
+      "sourceSha256": "312d67f964065cfdb7b0ca01a574a922bc83bd7d2db10eab4fe8fcd322a63dcc",
+      "fileName": "RollCallSheet.pdf",
+      "pdfPage": 1
+    },
+    {
+      "rollKey": "mn-house-cmte:2025-2026:312d67f96406:p2",
+      "session": "2025-2026",
+      "chamber": "house",
+      "committeeName": "HEALTH FINANCE AND POLICY COMMITTEE MEETING MINUTES",
+      "meetingOn": "2026-04-15",
+      "postedOn": "2026-08-18",
+      "billIdentifiers": [
+        "HF4466"
+      ],
+      "amendment": "to",
+      "motion": "A4 amendment to H4466DE1",
+      "outcome": null,
+      "printedTally": {
+        "ayes": 11,
+        "nays": 10,
+        "abstain": null,
+        "absent": 1
+      },
+      "countedTally": {
+        "ayes": 12,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": false,
+      "uniqueMemberChoices": true,
+      "quarantined": true,
+      "quarantineReason": "tally_mismatch:counted=12-6:printed=11-10",
+      "unresolvedNames": [],
+      "ballots": [
+        {
+          "lrlId": "15526",
+          "name": "Robert Bierman",
+          "printedName": "BIERMAN, Robert (DFL Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15428",
+          "name": "Jeff Backer",
+          "printedName": "BACKER, Jeff (GOP Chair)",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15549",
+          "name": "Liz Reyer",
+          "printedName": "REYER, Liz (DFL Vice Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15612",
+          "name": "Danny Nadeau",
+          "printedName": "NADEAU, Danny (GOP Vice Chair)",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15505",
+          "name": "Kristin Bahner",
+          "printedName": "BAHNER (Baa-ner), Kristin",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15617",
+          "name": "Ned Carroll",
+          "printedName": "CARROLL (Carol), Ned",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15628",
+          "name": "Tom Dippel",
+          "printedName": "DIPPEL (Dip-eel), Tom",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15517",
+          "name": "Steve Elkins",
+          "printedName": "ELKINS, Steve",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "printedName": "FRANSON, Mary",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15600",
+          "name": "Dawn Gillman",
+          "printedName": "GILLMAN, Dawn",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15652",
+          "name": "Xp Lee",
+          "printedName": "LEE, Xp",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15527",
+          "name": "John Huot",
+          "printedName": "HUOT, John",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15539",
+          "name": "Heather Keeler",
+          "printedName": "KEELER, Heather",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15592",
+          "name": "Krista Knudsen",
+          "printedName": "KNUDSEN (KANUUDSON), Krista",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15599",
+          "name": "Bernie Perryman",
+          "printedName": "PERRYMAN (Perry-men), Bernie",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15641",
+          "name": "Aaron Repinski",
+          "printedName": "REPINSKI, Aaron",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15367",
+          "name": "Joe Schomacker",
+          "printedName": "SCHOMACKER (Shoe-mah-ker), Joe",
+          "choice": "absent"
+        },
+        {
+          "lrlId": "15647",
+          "name": "Scott Van Binsbergen",
+          "printedName": "VAN BINSBERGEN (VAN",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15624",
+          "name": "Natalie Zeleznikar",
+          "printedName": "ZELEZNIKAR, Natalie",
+          "choice": "yea"
+        }
+      ],
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/_-zzDwiujUGKUMhmH_nF3g.pdf",
+      "sourceSha256": "312d67f964065cfdb7b0ca01a574a922bc83bd7d2db10eab4fe8fcd322a63dcc",
+      "fileName": "RollCallSheet.pdf",
+      "pdfPage": 2
+    },
+    {
+      "rollKey": "mn-house-cmte:2025-2026:312d67f96406:p3",
+      "session": "2025-2026",
+      "chamber": "house",
+      "committeeName": "HEALTH FINANCE AND POLICY COMMITTEE MEETING MINUTES",
+      "meetingOn": "2026-04-15",
+      "postedOn": "2026-08-18",
+      "billIdentifiers": [
+        "HF4466"
+      ],
+      "amendment": "to",
+      "motion": "A5 amendment to H4466DE1",
+      "outcome": null,
+      "printedTally": {
+        "ayes": 11,
+        "nays": 10,
+        "abstain": null,
+        "absent": 1
+      },
+      "countedTally": {
+        "ayes": 12,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": false,
+      "uniqueMemberChoices": true,
+      "quarantined": true,
+      "quarantineReason": "tally_mismatch:counted=12-6:printed=11-10",
+      "unresolvedNames": [],
+      "ballots": [
+        {
+          "lrlId": "15526",
+          "name": "Robert Bierman",
+          "printedName": "BIERMAN, Robert (DFL Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15428",
+          "name": "Jeff Backer",
+          "printedName": "BACKER, Jeff (GOP Chair)",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15549",
+          "name": "Liz Reyer",
+          "printedName": "REYER, Liz (DFL Vice Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15612",
+          "name": "Danny Nadeau",
+          "printedName": "NADEAU, Danny (GOP Vice Chair)",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15505",
+          "name": "Kristin Bahner",
+          "printedName": "BAHNER (Baa-ner), Kristin",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15617",
+          "name": "Ned Carroll",
+          "printedName": "CARROLL (Carol), Ned",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15628",
+          "name": "Tom Dippel",
+          "printedName": "DIPPEL (Dip-eel), Tom",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15517",
+          "name": "Steve Elkins",
+          "printedName": "ELKINS, Steve",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "printedName": "FRANSON, Mary",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15600",
+          "name": "Dawn Gillman",
+          "printedName": "GILLMAN, Dawn",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15652",
+          "name": "Xp Lee",
+          "printedName": "LEE, Xp",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15527",
+          "name": "John Huot",
+          "printedName": "HUOT, John",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15539",
+          "name": "Heather Keeler",
+          "printedName": "KEELER, Heather",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15592",
+          "name": "Krista Knudsen",
+          "printedName": "KNUDSEN (KANUUDSON), Krista",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15599",
+          "name": "Bernie Perryman",
+          "printedName": "PERRYMAN (Perry-men), Bernie",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15641",
+          "name": "Aaron Repinski",
+          "printedName": "REPINSKI, Aaron",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15367",
+          "name": "Joe Schomacker",
+          "printedName": "SCHOMACKER (Shoe-mah-ker), Joe",
+          "choice": "absent"
+        },
+        {
+          "lrlId": "15647",
+          "name": "Scott Van Binsbergen",
+          "printedName": "VAN BINSBERGEN (VAN",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15624",
+          "name": "Natalie Zeleznikar",
+          "printedName": "ZELEZNIKAR, Natalie",
+          "choice": "yea"
+        }
+      ],
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/_-zzDwiujUGKUMhmH_nF3g.pdf",
+      "sourceSha256": "312d67f964065cfdb7b0ca01a574a922bc83bd7d2db10eab4fe8fcd322a63dcc",
+      "fileName": "RollCallSheet.pdf",
+      "pdfPage": 3
+    },
+    {
+      "rollKey": "mn-house-cmte:2025-2026:312d67f96406:p4",
+      "session": "2025-2026",
+      "chamber": "house",
+      "committeeName": "HEALTH FINANCE AND POLICY COMMITTEE MEETING MINUTES",
+      "meetingOn": "2026-04-15",
+      "postedOn": "2026-08-18",
+      "billIdentifiers": [
+        "HF4466"
+      ],
+      "amendment": "to",
+      "motion": "A6 amendment to H4466DE1",
+      "outcome": null,
+      "printedTally": {
+        "ayes": 11,
+        "nays": 11,
+        "abstain": null,
+        "absent": null
+      },
+      "countedTally": {
+        "ayes": 13,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": false,
+      "uniqueMemberChoices": true,
+      "quarantined": true,
+      "quarantineReason": "tally_mismatch:counted=13-6:printed=11-11",
+      "unresolvedNames": [],
+      "ballots": [
+        {
+          "lrlId": "15526",
+          "name": "Robert Bierman",
+          "printedName": "BIERMAN, Robert (DFL Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15428",
+          "name": "Jeff Backer",
+          "printedName": "BACKER, Jeff (GOP Chair)",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15549",
+          "name": "Liz Reyer",
+          "printedName": "REYER, Liz (DFL Vice Chair)",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15612",
+          "name": "Danny Nadeau",
+          "printedName": "NADEAU, Danny (GOP Vice Chair)",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15505",
+          "name": "Kristin Bahner",
+          "printedName": "BAHNER (Baa-ner), Kristin",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15617",
+          "name": "Ned Carroll",
+          "printedName": "CARROLL (Carol), Ned",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15628",
+          "name": "Tom Dippel",
+          "printedName": "DIPPEL (Dip-eel), Tom",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15517",
+          "name": "Steve Elkins",
+          "printedName": "ELKINS, Steve",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15347",
+          "name": "Mary Franson",
+          "printedName": "FRANSON, Mary",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15600",
+          "name": "Dawn Gillman",
+          "printedName": "GILLMAN, Dawn",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15652",
+          "name": "Xp Lee",
+          "printedName": "LEE, Xp",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15527",
+          "name": "John Huot",
+          "printedName": "HUOT, John",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15539",
+          "name": "Heather Keeler",
+          "printedName": "KEELER, Heather",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15592",
+          "name": "Krista Knudsen",
+          "printedName": "KNUDSEN (KANUUDSON), Krista",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15599",
+          "name": "Bernie Perryman",
+          "printedName": "PERRYMAN (Perry-men), Bernie",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15641",
+          "name": "Aaron Repinski",
+          "printedName": "REPINSKI, Aaron",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15367",
+          "name": "Joe Schomacker",
+          "printedName": "SCHOMACKER (Shoe-mah-ker), Joe",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15647",
+          "name": "Scott Van Binsbergen",
+          "printedName": "VAN BINSBERGEN (VAN",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15624",
+          "name": "Natalie Zeleznikar",
+          "printedName": "ZELEZNIKAR, Natalie",
+          "choice": "yea"
+        }
+      ],
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/_-zzDwiujUGKUMhmH_nF3g.pdf",
+      "sourceSha256": "312d67f964065cfdb7b0ca01a574a922bc83bd7d2db10eab4fe8fcd322a63dcc",
+      "fileName": "RollCallSheet.pdf",
+      "pdfPage": 4
+    },
+    {
       "rollKey": "mn-house-cmte:2025-2026:4a66bf30308f:p1",
       "session": "2025-2026",
       "chamber": "house",
@@ -6143,7 +7117,7 @@
         },
         {
           "lrlId": "10123",
-          "name": "Greg Davids",
+          "name": "Gregory M. Davids",
           "printedName": "DAVIDS, Greg",
           "choice": "nay"
         },
@@ -6155,13 +7129,13 @@
         },
         {
           "lrlId": "15630",
-          "name": "Alex Falconer",
+          "name": "Alexander Falconer",
           "printedName": "FALCONER, Alex",
           "choice": "yea"
         },
         {
           "lrlId": "15575",
-          "name": "Leigh Finke",
+          "name": "Leigh Dawn Finke",
           "printedName": "FINKE, Leigh",
           "choice": "yea"
         },
@@ -6173,7 +7147,7 @@
         },
         {
           "lrlId": "15435",
-          "name": "Josh Heintzeman",
+          "name": "Joshua Heintzeman",
           "printedName": "HEINTZEMAN, Josh",
           "choice": "nay"
         },
@@ -6203,7 +7177,7 @@
         },
         {
           "lrlId": "15606",
-          "name": "Andy Smith",
+          "name": "Andrew Smith",
           "printedName": "SMITH, Andy",
           "choice": "yea"
         },
@@ -6232,7 +7206,9 @@
       "committeeName": "Workforce, Labor, and Economic Development Finance and Policy",
       "meetingOn": null,
       "postedOn": "2026-08-26",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF4569"
+      ],
       "amendment": "-",
       "motion": "HF4569_Roll Call.pdf",
       "outcome": null,
@@ -6268,7 +7244,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "Representative Mueller, Patricia (R)",
           "choice": "yea"
         },
@@ -6297,7 +7273,10 @@
       "committeeName": "JYorkforce, Labor, and Economic Development Finance and Policy",
       "meetingOn": null,
       "postedOn": "2026-08-26",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3545",
+        "HF7"
+      ],
       "amendment": "No",
       "motion": "HF3545_Roll Call.pdf",
       "outcome": null,
@@ -6347,7 +7326,7 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "_Representative Johnson, Pete (D) Representative Johnson, Wayne (R)",
           "choice": "yea"
         },
@@ -6382,7 +7361,10 @@
       "committeeName": "Workforce, Labor, and Economic Development Finance and Policy",
       "meetingOn": null,
       "postedOn": "2026-08-26",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF3843",
+        "HF5"
+      ],
       "amendment": "-",
       "motion": "HF3843_Roll Call.pdf",
       "outcome": null,
@@ -6435,7 +7417,10 @@
       "committeeName": "Workforce, Labor, and Economic Development Finance and Policy",
       "meetingOn": null,
       "postedOn": "2026-08-26",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF1",
+        "HF3597"
+      ],
       "amendment": null,
       "motion": "HF3597_Roll Call.pdf",
       "outcome": null,
@@ -6483,7 +7468,7 @@
         },
         {
           "lrlId": "15548",
-          "name": "Cedrick Frazier",
+          "name": "Cedrick Rommel Frazier",
           "printedName": "Representative Frazier, Cedrick (D)",
           "choice": "nay"
         },
@@ -6512,7 +7497,10 @@
       "committeeName": "Workforce, Labor, and Economic Development Finance and Policy",
       "meetingOn": null,
       "postedOn": "2026-08-26",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF2",
+        "HF2113"
+      ],
       "amendment": "H1",
       "motion": "HF2113_Roll Call.pdf",
       "outcome": null,
@@ -6559,7 +7547,9 @@
       "committeeName": "Workforce, Labor, and Economic Development Finance and Policy",
       "meetingOn": null,
       "postedOn": "2026-08-26",
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF4110"
+      ],
       "amendment": "-",
       "motion": "HF4110_Roll Call.pdf",
       "outcome": null,
@@ -6650,7 +7640,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy, Co-Vice Chair",
           "choice": "nay"
         },
@@ -6662,13 +7652,13 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti",
           "choice": "yea"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "yea"
         },
@@ -6728,7 +7718,7 @@
         },
         {
           "lrlId": "15623",
-          "name": "Roger Skraba",
+          "name": "Roger J Skraba",
           "printedName": "SKRABA, Roger",
           "choice": "yea"
         }
@@ -6807,7 +7797,7 @@
         },
         {
           "lrlId": "15605",
-          "name": "Kim Hicks",
+          "name": "Kimberly C Hicks",
           "printedName": "HICKS, Kim",
           "choice": "yea"
         },
@@ -6928,7 +7918,7 @@
         },
         {
           "lrlId": "15548",
-          "name": "Cedrick Frazier",
+          "name": "Cedrick Rommel Frazier",
           "printedName": "FRAZIER, Cedrick",
           "choice": "yea"
         },
@@ -6940,13 +7930,13 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "yea"
         },
         {
           "lrlId": "15637",
-          "name": "Wayne Johnson",
+          "name": "Wayne A. Johnson",
           "printedName": "JOHNSON, Wayne",
           "choice": "nay"
         },
@@ -6958,7 +7948,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia",
           "choice": "nay"
         },
@@ -7049,7 +8039,7 @@
         },
         {
           "lrlId": "15605",
-          "name": "Kim Hicks",
+          "name": "Kimberly C Hicks",
           "printedName": "HICKS, Kim",
           "choice": "yea"
         },
@@ -7170,7 +8160,7 @@
         },
         {
           "lrlId": "15605",
-          "name": "Kim Hicks",
+          "name": "Kimberly C Hicks",
           "printedName": "HICKS, Kim",
           "choice": "yea"
         },
@@ -7230,7 +8220,8 @@
       "meetingOn": "2026-04-13",
       "postedOn": "2026-09-02",
       "billIdentifiers": [
-        "HF4449"
+        "HF4449",
+        "HF4492"
       ],
       "amendment": "H4449A2",
       "motion": "HF 4492A2 Roll Call Vote.pdf",
@@ -7267,7 +8258,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy, Co-Vice Chair",
           "choice": "nay"
         },
@@ -7279,13 +8270,13 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti",
           "choice": "yea"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "yea"
         },
@@ -7345,7 +8336,7 @@
         },
         {
           "lrlId": "15623",
-          "name": "Roger Skraba",
+          "name": "Roger J Skraba",
           "printedName": "SKRABA, Roger",
           "choice": "yea"
         }
@@ -7392,7 +8383,7 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane, GOP Co-Chair",
           "choice": "nay"
         },
@@ -7428,7 +8419,7 @@
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy",
           "choice": "nay"
         },
@@ -7452,7 +8443,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca",
           "choice": "yea"
         }
@@ -7507,7 +8498,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy, Co-Vice Chair",
           "choice": "yea"
         },
@@ -7519,13 +8510,13 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti",
           "choice": "nay"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "nay"
         },
@@ -7585,7 +8576,7 @@
         },
         {
           "lrlId": "15623",
-          "name": "Roger Skraba",
+          "name": "Roger J Skraba",
           "printedName": "SKRABA, Roger",
           "choice": "nay"
         }
@@ -7646,13 +8637,13 @@
         },
         {
           "lrlId": "15637",
-          "name": "Wayne Johnson",
+          "name": "Wayne A. Johnson",
           "printedName": "JOHNSON, Wayne",
           "choice": "nay"
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia",
           "choice": "nay"
         },
@@ -7711,7 +8702,7 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane, GOP Co-Chair",
           "choice": "nay"
         },
@@ -7747,7 +8738,7 @@
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy",
           "choice": "nay"
         },
@@ -7771,7 +8762,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca",
           "choice": "yea"
         }
@@ -7818,7 +8809,7 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane, GOP Co-Chair",
           "choice": "yea"
         },
@@ -7854,7 +8845,7 @@
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy",
           "choice": "yea"
         },
@@ -7878,7 +8869,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca",
           "choice": "yea"
         }
@@ -7957,7 +8948,7 @@
         },
         {
           "lrlId": "15605",
-          "name": "Kim Hicks",
+          "name": "Kimberly C Hicks",
           "printedName": "HICKS, Kim",
           "choice": "yea"
         },
@@ -8048,7 +9039,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy, Co-Vice Chair",
           "choice": "nay"
         },
@@ -8060,13 +9051,13 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti",
           "choice": "yea"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "yea"
         },
@@ -8126,7 +9117,7 @@
         },
         {
           "lrlId": "15623",
-          "name": "Roger Skraba",
+          "name": "Roger J Skraba",
           "printedName": "SKRABA, Roger",
           "choice": "yea"
         }
@@ -8169,7 +9160,7 @@
       "ballots": [
         {
           "lrlId": "10123",
-          "name": "Greg Davids",
+          "name": "Gregory M. Davids",
           "printedName": "DAVIDS, Greg, GOP Chair",
           "choice": "nay"
         },
@@ -8181,19 +9172,19 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti",
           "choice": "absent"
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "nay"
         },
         {
           "lrlId": "15637",
-          "name": "Wayne Johnson",
+          "name": "Wayne A. Johnson",
           "printedName": "JOHNSON, Wayne",
           "choice": "absent"
         },
@@ -8290,7 +9281,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy, Co-Vice Chair",
           "choice": "yea"
         },
@@ -8302,13 +9293,13 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti",
           "choice": "yea"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "nay"
         },
@@ -8368,7 +9359,7 @@
         },
         {
           "lrlId": "15623",
-          "name": "Roger Skraba",
+          "name": "Roger J Skraba",
           "printedName": "SKRABA, Roger",
           "choice": "yea"
         }
@@ -8447,7 +9438,7 @@
         },
         {
           "lrlId": "15605",
-          "name": "Kim Hicks",
+          "name": "Kimberly C Hicks",
           "printedName": "HICKS, Kim",
           "choice": "nay"
         },
@@ -8532,7 +9523,7 @@
       "ballots": [
         {
           "lrlId": "10123",
-          "name": "Greg Davids",
+          "name": "Gregory M. Davids",
           "printedName": "DAVIDS, Greg, GOP Chair",
           "choice": "nay"
         },
@@ -8544,19 +9535,19 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti",
           "choice": "nay"
         },
         {
           "lrlId": "15601",
-          "name": "Bobbie Harder",
+          "name": "Bobbie V. Harder",
           "printedName": "HARDER, Bobbie",
           "choice": "nay"
         },
         {
           "lrlId": "15637",
-          "name": "Wayne Johnson",
+          "name": "Wayne A. Johnson",
           "printedName": "JOHNSON, Wayne",
           "choice": "nay"
         },
@@ -8653,7 +9644,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy, Co-Vice Chair",
           "choice": "yea"
         },
@@ -8665,13 +9656,13 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti",
           "choice": "absent"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "nay"
         },
@@ -8731,7 +9722,7 @@
         },
         {
           "lrlId": "15623",
-          "name": "Roger Skraba",
+          "name": "Roger J Skraba",
           "printedName": "SKRABA, Roger",
           "choice": "nay"
         }
@@ -8810,7 +9801,7 @@
         },
         {
           "lrlId": "15605",
-          "name": "Kim Hicks",
+          "name": "Kimberly C Hicks",
           "printedName": "HICKS, Kim",
           "choice": "yea"
         },
@@ -8907,7 +9898,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy, Co-Vice Chair",
           "choice": "nay"
         },
@@ -8919,13 +9910,13 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti",
           "choice": "yea"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "yea"
         },
@@ -8985,7 +9976,7 @@
         },
         {
           "lrlId": "15623",
-          "name": "Roger Skraba",
+          "name": "Roger J Skraba",
           "printedName": "SKRABA, Roger",
           "choice": "yea"
         }
@@ -9046,13 +10037,13 @@
         },
         {
           "lrlId": "15637",
-          "name": "Wayne Johnson",
+          "name": "Wayne A. Johnson",
           "printedName": "JOHNSON, Wayne",
           "choice": "nay"
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia",
           "choice": "nay"
         },
@@ -9143,7 +10134,7 @@
         },
         {
           "lrlId": "15605",
-          "name": "Kim Hicks",
+          "name": "Kimberly C Hicks",
           "printedName": "HICKS, Kim",
           "choice": "yea"
         },
@@ -9232,7 +10223,7 @@
         },
         {
           "lrlId": "15366",
-          "name": "Duane Quam",
+          "name": "II, Duane Quam",
           "printedName": "QUAM, Duane, GOP Co-Chair",
           "choice": "nay"
         },
@@ -9268,7 +10259,7 @@
         },
         {
           "lrlId": "15632",
-          "name": "Jimmy Gordon",
+          "name": "James Gordon",
           "printedName": "GORDON, Jimmy",
           "choice": "nay"
         },
@@ -9292,7 +10283,7 @@
         },
         {
           "lrlId": "15625",
-          "name": "Bianca Virnig",
+          "name": "Bianca Ward Virnig",
           "printedName": "VIRNIG, Bianca",
           "choice": "yea"
         }
@@ -9347,7 +10338,7 @@
         },
         {
           "lrlId": "15622",
-          "name": "Lucy Rehm",
+          "name": "Lucille Rehm",
           "printedName": "REHM, Lucy, Co-Vice Chair",
           "choice": "yea"
         },
@@ -9359,13 +10350,13 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti",
           "choice": "absent"
         },
         {
           "lrlId": "15604",
-          "name": "Marj Fogelman",
+          "name": "Marj J. Fogelman",
           "printedName": "FOGELMAN, Marj",
           "choice": "nay"
         },
@@ -9425,7 +10416,7 @@
         },
         {
           "lrlId": "15623",
-          "name": "Roger Skraba",
+          "name": "Roger J Skraba",
           "printedName": "SKRABA, Roger",
           "choice": "nay"
         }
@@ -9504,7 +10495,7 @@
         },
         {
           "lrlId": "15548",
-          "name": "Cedrick Frazier",
+          "name": "Cedrick Rommel Frazier",
           "printedName": "FRAZIER, Cedrick",
           "choice": "yea"
         },
@@ -9516,13 +10507,13 @@
         },
         {
           "lrlId": "15636",
-          "name": "Pete Johnson",
+          "name": "Peter Johnson",
           "printedName": "JOHNSON, Pete",
           "choice": "yea"
         },
         {
           "lrlId": "15637",
-          "name": "Wayne Johnson",
+          "name": "Wayne A. Johnson",
           "printedName": "JOHNSON, Wayne",
           "choice": "nay"
         },
@@ -9534,7 +10525,7 @@
         },
         {
           "lrlId": "15561",
-          "name": "Patricia Mueller",
+          "name": "Patricia K. Mueller",
           "printedName": "MUELLER, Patricia",
           "choice": "nay"
         },
@@ -9593,7 +10584,7 @@
         },
         {
           "lrlId": "15610",
-          "name": "Patti Anderson",
+          "name": "Patricia Anderson",
           "printedName": "ANDERSON, Patti Vice Chair",
           "choice": "yea"
         },
@@ -9640,22 +10631,7 @@
       "pdfPage": 1
     }
   ],
-  "unparsedDigitalPdfsHeld": [
-    {
-      "fileName": "RollCallSheet.pdf",
-      "sourceUrl": "https://www.house.mn.gov/comm/docs/YwtmF8NqGkexAJoHenJxhQ.pdf",
-      "sourceSha256": "d41299df087a9242bf7b7b18328e5b26b6bc9485dd070e3f030dd1b5060d0c60",
-      "postedOn": "2026-08-12",
-      "status": "digital_pdf_unparsed_layout_held"
-    },
-    {
-      "fileName": "RollCallSheet.pdf",
-      "sourceUrl": "https://www.house.mn.gov/comm/docs/_-zzDwiujUGKUMhmH_nF3g.pdf",
-      "sourceSha256": "312d67f964065cfdb7b0ca01a574a922bc83bd7d2db10eab4fe8fcd322a63dcc",
-      "postedOn": "2026-08-18",
-      "status": "digital_pdf_unparsed_layout_held"
-    }
-  ],
+  "unparsedDigitalPdfsHeld": [],
   "scannedImagePdfsHeld": [
     {
       "session": "2025-2026",
