@@ -14,6 +14,8 @@ export interface TexasLegislatorProfileInput {
   session: TexasRegularSessionCode;
   status: string;
   qualificationHold?: string | null;
+  startsOn?: string;
+  endsOn?: string;
   officialUrl: string;
   sourceSha256: string;
   sourceFetchedAt: string;
@@ -25,6 +27,8 @@ export interface TexasHistoricalTermInput {
   chamber: 'house' | 'senate';
   district: number;
   party: string;
+  startsOn?: string;
+  endsOn?: string;
   officialUrl: string;
 }
 
@@ -83,8 +87,10 @@ export interface TexasAdmissionSummary {
   membershipsUpserted: number;
   financeEvidencePrepared: number;
   financeEvidenceInserted: number;
+  financeSessionMismatches: number;
   priorOfficeEvidenceInserted: number;
   heldSeatsRecorded: number;
+  heldSeatsPersisted: number;
 }
 
 const SHA256_RE = /^[a-f0-9]{64}$/;
@@ -282,7 +288,8 @@ export async function admitTexasProfilesAndFinance(
       `INSERT INTO memberships(session_id, chamber_id, legislator_id, district, party, title, starts_on, ends_on, source_url)
        VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9)
        ON CONFLICT (session_id, chamber_id, legislator_id)
-       DO UPDATE SET district = EXCLUDED.district, party = EXCLUDED.party, title = EXCLUDED.title, source_url = EXCLUDED.source_url
+       DO UPDATE SET district = EXCLUDED.district, party = EXCLUDED.party, title = EXCLUDED.title,
+                     starts_on = EXCLUDED.starts_on, ends_on = EXCLUDED.ends_on, source_url = EXCLUDED.source_url
        RETURNING id::text`,
       [
         sessionId,
@@ -291,8 +298,8 @@ export async function admitTexasProfilesAndFinance(
         String(profile.district),
         profile.party,
         title,
-        meta.convenesOn,
-        meta.adjournsOn,
+        profile.startsOn ?? meta.convenesOn,
+        profile.endsOn ?? meta.adjournsOn,
         profile.officialUrl,
       ],
     );
@@ -312,9 +319,19 @@ export async function admitTexasProfilesAndFinance(
       `INSERT INTO memberships(session_id, chamber_id, legislator_id, district, party, title, starts_on, ends_on, source_url)
        VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9)
        ON CONFLICT (session_id, chamber_id, legislator_id)
-       DO UPDATE SET district = EXCLUDED.district, source_url = EXCLUDED.source_url
+       DO UPDATE SET district = EXCLUDED.district, starts_on = EXCLUDED.starts_on, ends_on = EXCLUDED.ends_on, source_url = EXCLUDED.source_url
        RETURNING id::text`,
-      [sessionId, chamberId, legislatorId, String(term.district), term.party, title, meta.convenesOn, meta.adjournsOn, term.officialUrl],
+      [
+        sessionId,
+        chamberId,
+        legislatorId,
+        String(term.district),
+        term.party,
+        title,
+        term.startsOn ?? meta.convenesOn,
+        term.endsOn ?? meta.adjournsOn,
+        term.officialUrl,
+      ],
     );
     membershipIdByKey.set(`${term.lrlId}:${term.session}`, memRes.rows[0].id);
     membershipsUpserted += 1;
@@ -330,18 +347,22 @@ export async function admitTexasProfilesAndFinance(
       );
     }
     const sessionId = await getSessionId(fin.session);
+    // Scope source_document per session (preserving exact archive SHA-256) so historical
+    // 87R/88R/89R finance items never inherit a 90R source_document session_id.
+    const baseArchiveUrl = fin.sourceUrl.split('#')[0];
+    const sessionScopedSourceUrl = `${baseArchiveUrl}#session=${fin.session}`;
     const sourceDocId = await ensureSourceDocument(client, {
       jurisdictionId,
       sessionId,
       chamberId: null,
       sourceKind: 'texas_tec_campaign_finance',
-      sourceUrl: fin.sourceUrl,
+      sourceUrl: sessionScopedSourceUrl,
       fetchedAt: fin.fetchedAt,
       contentSha256: fin.sourceSha256,
       metadata: {
         snapshotId: bundle.snapshotId,
-        filerId: fin.filerId,
-        relationship: fin.relationship,
+        archiveSourceUrl: baseArchiveUrl,
+        session: fin.session,
         periodLabel: fin.periodLabel,
         contextOnly: true,
         mechanicallyActionable: false,
@@ -387,28 +408,97 @@ export async function admitTexasProfilesAndFinance(
     }
   }
 
+  const expectedSeatHoldKeys = new Set<string>();
   for (const hold of bundle.seatHolds ?? []) {
     validateTexasDistrict(hold.chamber, hold.district);
     const sessionId = await getSessionId(hold.session);
     const chamberId = chambers[hold.chamber];
-    await ensureSourceDocument(client, {
+    const sourceDocId = await ensureSourceDocument(client, {
       jurisdictionId,
       sessionId,
       chamberId,
-      sourceKind: 'texas_seat_qualification_hold',
+      sourceKind: 'texas_seat_qualification_hold_source',
       sourceUrl: hold.sourceUrl,
       fetchedAt: hold.fetchedAt,
       contentSha256: hold.sourceSha256,
       metadata: {
         snapshotId: bundle.snapshotId,
-        seatId: hold.seatId,
-        district: hold.district,
         holdKind: hold.holdKind,
-        reason: hold.reason,
         servingEligible: false,
       },
     });
+    await client.query(
+      `INSERT INTO public.texas_seat_holds(
+         jurisdiction_id, session_id, chamber_id, seat_id, district, hold_kind, reason,
+         source_document_id, snapshot_id, serving_eligible, metadata, updated_at
+       ) VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, false, $10::jsonb, now())
+       ON CONFLICT (jurisdiction_id, session_id, seat_id)
+       DO UPDATE SET
+         chamber_id = EXCLUDED.chamber_id,
+         district = EXCLUDED.district,
+         hold_kind = EXCLUDED.hold_kind,
+         reason = EXCLUDED.reason,
+         source_document_id = EXCLUDED.source_document_id,
+         snapshot_id = EXCLUDED.snapshot_id,
+         serving_eligible = false,
+         metadata = EXCLUDED.metadata,
+         updated_at = now()`,
+      [
+        jurisdictionId,
+        sessionId,
+        chamberId,
+        hold.seatId,
+        String(hold.district),
+        hold.holdKind,
+        hold.reason,
+        sourceDocId,
+        bundle.snapshotId,
+        JSON.stringify({
+          sourceUrl: hold.sourceUrl,
+          sourceSha256: hold.sourceSha256,
+          fetchedAt: hold.fetchedAt,
+        }),
+      ],
+    );
+    expectedSeatHoldKeys.add(`${hold.session}:${hold.seatId}`);
     heldSeatsRecorded += 1;
+  }
+
+  let heldSeatsPersisted = 0;
+  if (expectedSeatHoldKeys.size > 0) {
+    const holdCheck = await client.query<{ persisted: number }>(
+      `SELECT count(DISTINCT (session_id::text || ':' || seat_id))::int AS persisted
+         FROM public.texas_seat_holds
+        WHERE jurisdiction_id = $1
+          AND snapshot_id = $2`,
+      [jurisdictionId, bundle.snapshotId],
+    );
+    heldSeatsPersisted = holdCheck.rows[0]?.persisted ?? 0;
+    if (heldSeatsPersisted !== expectedSeatHoldKeys.size) {
+      throw new Error(
+        `Texas DB admission seat-hold reconciliation failed: expected ${expectedSeatHoldKeys.size} distinct seat holds persisted, found ${heldSeatsPersisted}.`,
+      );
+    }
+  }
+
+  let financeSessionMismatches = 0;
+  if (financeEvidencePrepared > 0) {
+    const mismatchRes = await client.query<{ mismatches: number }>(
+      `SELECT count(*)::int AS mismatches
+         FROM evidence_items ei
+         JOIN memberships m ON m.id = ei.membership_id
+         JOIN source_documents sd ON sd.id = ei.source_document_id
+        WHERE sd.jurisdiction_id = $1
+          AND sd.source_kind = 'texas_tec_campaign_finance'
+          AND sd.session_id IS DISTINCT FROM m.session_id`,
+      [jurisdictionId],
+    );
+    financeSessionMismatches = mismatchRes.rows[0]?.mismatches ?? 0;
+    if (financeSessionMismatches > 0) {
+      throw new Error(
+        `Texas DB admission finance provenance reconciliation failed: ${financeSessionMismatches} finance items have mismatched source_document session_id.`,
+      );
+    }
   }
 
   let priorOfficeEvidenceInserted = 0;
@@ -461,8 +551,10 @@ export async function admitTexasProfilesAndFinance(
     membershipsUpserted,
     financeEvidencePrepared,
     financeEvidenceInserted,
+    financeSessionMismatches,
     priorOfficeEvidenceInserted,
     heldSeatsRecorded,
+    heldSeatsPersisted,
   };
 }
 
@@ -555,12 +647,69 @@ export function buildPublicTexasProfileBundle(): TexasProfileFinanceBundle {
   };
 }
 
+const TEXAS_BIENNIUM_BOUNDS: Record<
+  TexasRegularSessionCode,
+  { startYear: number; endYear: number; bienniumEndsOn: string }
+> = {
+  '87R': { startYear: 2021, endYear: 2023, bienniumEndsOn: '2023-01-09' },
+  '88R': { startYear: 2023, endYear: 2025, bienniumEndsOn: '2025-01-13' },
+  '89R': { startYear: 2025, endYear: 2027, bienniumEndsOn: '2027-01-11' },
+  '90R': { startYear: 2027, endYear: 2029, bienniumEndsOn: '2029-01-08' },
+};
+
+/**
+ * Resolves individual historical legislative service dates from LRL `yearsRaw`
+ * (e.g. `"1991 - 2022"`, `"2026 - 2027"`, `"Elected but never sworn"`).
+ * Returns `null` when LRL records no sworn service overlapping the session's
+ * biennium (for example, Ericka Lomick lrlId 5985: "Elected but never sworn").
+ */
+export function resolveTexasHistoricalServiceWindow(
+  session: TexasRegularSessionCode,
+  yearsRaw: string | null | undefined,
+): { startsOn: string; endsOn: string } | null {
+  const raw = (yearsRaw ?? '').trim();
+  const ranges: Array<{ start: number; end: number }> = [];
+  for (const m of raw.matchAll(/(\d{4})\s*-\s*(\d{4})/g)) {
+    const start = Number(m[1]);
+    const end = Number(m[2]);
+    if (Number.isInteger(start) && Number.isInteger(end) && start <= end) {
+      ranges.push({ start, end });
+    }
+  }
+  if (ranges.length === 0) {
+    return null;
+  }
+  const meta = getTexasRegularSession(session);
+  const bounds = TEXAS_BIENNIUM_BOUNDS[session];
+  const overlapping = ranges.filter((r) => r.end >= bounds.startYear && r.start <= bounds.endYear);
+  if (overlapping.length === 0) {
+    return null;
+  }
+  const minStart = Math.min(...overlapping.map((r) => r.start));
+  const maxEnd = Math.max(...overlapping.map((r) => r.end));
+
+  const startsOn = minStart > bounds.startYear ? `${minStart}-01-01` : meta.convenesOn;
+  let endsOn: string;
+  if (maxEnd < bounds.endYear) {
+    endsOn = `${maxEnd}-12-31`;
+  } else if (startsOn > meta.adjournsOn) {
+    // Special-election winner sworn after regular-session adjournment served through biennium end.
+    endsOn = bounds.bienniumEndsOn;
+  } else {
+    endsOn = meta.adjournsOn;
+  }
+  if (endsOn < startsOn) {
+    endsOn = `${maxEnd}-12-31`;
+  }
+  return { startsOn, endsOn };
+}
+
 /**
  * Builds a validated Stage 2 DB admission bundle from the full verified
  * `data/texas/*` Stage 1 corpus (`90r-elected-roster-20261225.json`,
  * `identity-crosswalk-20261225.json`, and `tec-campaign-finance-2021-2026-20261225.json`),
  * preserving explicit unresolved holds for incoming 90R freshmen awaiting
- * opening-day LRL member IDs and the two vacant Senate seats (`TX-S-14`, `TX-S-16`).
+ * opening-day LRL member IDs and the three vacant seats (`TX-S-14`, `TX-S-16`, `TX-H-093`).
  */
 export function buildStage1TexasProfileFinanceBundle(): {
   bundle: TexasProfileFinanceBundle;
@@ -594,6 +743,7 @@ export function buildStage1TexasProfileFinanceBundle(): {
       latestDistrict: number | null;
       sessionsServed: string[];
       sessionSeats?: Record<string, { chamber?: string; district?: number }>;
+      yearsRaw?: string | null;
       lrlProfileUrl: string | null;
     }>;
   };
@@ -705,31 +855,47 @@ export function buildStage1TexasProfileFinanceBundle(): {
       m.lrlProfileUrl && /^https?:\/\//.test(m.lrlProfileUrl)
         ? m.lrlProfileUrl
         : `https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=${m.lrlMemberId}`;
-    const validSessions = (m.sessionsServed ?? []).filter((s): s is TexasRegularSessionCode =>
-      ['87R', '88R', '89R'].includes(s),
-    );
-    if (!admittedLatestSessionByLrl.has(m.lrlMemberId)) {
-      const latestSession = validSessions[validSessions.length - 1];
-      const chamber = m.latestChamber === 'senate' ? 'senate' : m.latestChamber === 'house' ? 'house' : null;
-      const district = m.latestDistrict;
-      if (latestSession && chamber && typeof district === 'number' && district >= 1 && district <= TEXAS_CHAMBER_SEATS[chamber]) {
+    // Require verified sworn service overlapping each historical session's biennium
+    // (excludes elected-but-never-sworn records such as Ericka Lomick lrlId 5985).
+    const verifiedSessionWindows = (m.sessionsServed ?? [])
+      .filter((s): s is TexasRegularSessionCode => ['87R', '88R', '89R'].includes(s))
+      .map((sCode) => ({ sCode, window: resolveTexasHistoricalServiceWindow(sCode, m.yearsRaw) }))
+      .filter((item): item is { sCode: TexasRegularSessionCode; window: { startsOn: string; endsOn: string } } => item.window !== null);
+
+    if (!admittedLatestSessionByLrl.has(m.lrlMemberId) && verifiedSessionWindows.length > 0) {
+      const latest = verifiedSessionWindows[verifiedSessionWindows.length - 1];
+      const latestSeat = m.sessionSeats?.[latest.sCode];
+      const chamber =
+        latestSeat?.chamber === 'senate'
+          ? 'senate'
+          : latestSeat?.chamber === 'house'
+            ? 'house'
+            : m.latestChamber === 'senate'
+              ? 'senate'
+              : m.latestChamber === 'house'
+                ? 'house'
+                : null;
+      const district = latestSeat?.district ?? m.latestDistrict;
+      if (chamber && typeof district === 'number' && district >= 1 && district <= TEXAS_CHAMBER_SEATS[chamber]) {
         profiles.push({
           lrlId: m.lrlMemberId,
           name: m.fullName,
           party: partyNorm,
           chamber,
           district,
-          session: latestSession,
+          session: latest.sCode,
           status: 'historical_verified',
           qualificationHold: null,
+          startsOn: latest.window.startsOn,
+          endsOn: latest.window.endsOn,
           officialUrl,
           sourceSha256: rosterSha,
           sourceFetchedAt: fetchedAt,
         });
-        admittedLatestSessionByLrl.set(m.lrlMemberId, latestSession);
+        admittedLatestSessionByLrl.set(m.lrlMemberId, latest.sCode);
       }
     }
-    for (const sCode of validSessions) {
+    for (const { sCode, window } of verifiedSessionWindows) {
       const seatInfo = m.sessionSeats?.[sCode];
       const chamber =
         seatInfo?.chamber === 'senate'
@@ -749,6 +915,8 @@ export function buildStage1TexasProfileFinanceBundle(): {
           chamber,
           district,
           party: partyNorm,
+          startsOn: window.startsOn,
+          endsOn: window.endsOn,
           officialUrl,
         });
       }

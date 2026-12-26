@@ -431,5 +431,191 @@ test('Independent technical audit regressions: fail-closed asOf, zero null SHA-2
   assert.ok(Math.abs(fin90RDollars - expected90RDollars) < 1, `90R finance mismatch: ${fin90RDollars} vs ${expected90RDollars}`);
 });
 
+test('Re-audit TX regressions: C2 no Ericka Lomick 89R service, April 2025 media & 1900 target safety, full prefile texts, and refreshed inventory manifest', async () => {
+  const unified = await import('../src/sources/texas/unified-evidence.js');
+  const adm = await import('../src/sources/texas/profile-finance-admission.js');
+  const sharedAccess = await import('../src/evidence/forecast-evidence-access.js');
+  const fs = await import('node:fs');
+
+  // 1. C2: Ericka Lomick (5985, "Elected but never sworn") must have ZERO admitted profiles or historical terms
+  assert.equal(adm.resolveTexasHistoricalServiceWindow('89R', 'Elected but never sworn'), null);
+  assert.deepEqual(adm.resolveTexasHistoricalServiceWindow('89R', '2026 - 2027'), {
+    startsOn: '2026-01-01',
+    endsOn: '2027-01-11',
+  });
+  assert.deepEqual(adm.resolveTexasHistoricalServiceWindow('87R', '1991 - 2022'), {
+    startsOn: '2021-01-12',
+    endsOn: '2022-12-31',
+  });
+
+  const { bundle } = adm.buildStage1TexasProfileFinanceBundle();
+  assert.equal(bundle.profiles.some((p) => p.lrlId === 5985), false, 'Ericka Lomick (5985) must not be admitted as a serving profile');
+  assert.equal((bundle.historicalTerms ?? []).some((h) => h.lrlId === 5985), false, 'Ericka Lomick (5985) must not receive fabricated 89R service');
+  const rehmet89R = (bundle.historicalTerms ?? []).find((h) => h.lrlId === 5941 && h.session === '89R');
+  assert.ok(rehmet89R);
+  assert.equal(rehmet89R.startsOn, '2026-01-01');
+
+  // 2. Temporal safety: April 2025 cutoff leaks ZERO 2026 mediaProfile bio/sites; 1900 cutoff leaks ZERO 2026 election target data; scorecards/committees do not use hardcoded Sept 1 / Feb 15
+  const allSeats = unified.readTexas90RSeatDirectory({}, 200).rows;
+  for (const row of allSeats) {
+    const apr2025 = unified.readVerifiedTexasMemberEvidence(row.seatId, { asOf: '2025-04-01T00:00:00Z' })!;
+    if (apr2025.mediaProfile) {
+      assert.equal(apr2025.mediaProfile.bioSummary, null, `${row.seatId} leaked 2026 bioSummary at April 2025`);
+      assert.equal(apr2025.mediaProfile.campaignOrPersonalSites.length, 0, `${row.seatId} leaked 2026 campaign sites at April 2025`);
+    }
+    assert.equal(apr2025.scorecards.length, 0, `${row.seatId} leaked undated scorecard at April 2025`);
+    assert.equal(apr2025.committees89R.length, 0, `${row.seatId} leaked 89R committee assignment at April 2025`);
+
+    const old1900 = unified.readVerifiedTexasMemberEvidence(row.seatId, { asOf: '1900-01-01T00:00:00Z' })!;
+    assert.equal(old1900.records.length, 0);
+    assert.equal(old1900.target.seat?.election2026 ?? null, null, `${row.seatId} leaked 2026 election target data at 1900`);
+    assert.equal(old1900.target.seat?.districtPartisanship ?? null, null, `${row.seatId} leaked partisanship target data at 1900`);
+    assert.equal(old1900.target.status90R, 'withheld_before_asof');
+  }
+
+  // 3. Full 90R prefile bill text exposed (not truncated to 1,200 chars)
+  const prefiles = unified.readVerifiedTexasMemberEvidence('house-139')!.prefiles90R;
+  const longPrefileDetail = prefiles
+    .map((p) => unified.readVerifiedTexasBillDetail(p.billIdentifier, '90R'))
+    .find((d) => (d.prefile90RText?.fullText.length ?? 0) > 1200);
+  assert.ok(longPrefileDetail?.prefile90RText, 'Full prefile bill text must not be truncated at 1,200 chars');
+  assert.ok(longPrefileDetail.prefile90RText.fullText.startsWith(longPrefileDetail.prefile90RText.excerpt));
+
+  // 4. Shared forecast-evidence-access exports Texas read-only accessors (Stage 3 held)
+  assert.equal(sharedAccess.TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION, 'tx-forecast-evidence-access-v1');
+  assert.equal(typeof sharedAccess.loadTexasUnifiedEvidenceCoverageForMemberships, 'function');
+  assert.equal(typeof sharedAccess.queryTexasUnifiedForecastEvidence, 'function');
+
+  // 5. Refreshed stage1-inventory-20261225.json matches reconciled corpus
+  const inv = JSON.parse(fs.readFileSync('data/texas/stage1-inventory-20261225.json', 'utf8')) as {
+    artifacts: {
+      electedRoster90R: { filledSeats: number; vacantSeats: number; vacantSeatIds: string[] };
+      tecCampaignFinance2021to2026: {
+        deduplicated2021To2026Reports: number;
+        totalRaised2021To2026: number;
+        itemized2021To2026ContributionsProcessed: number;
+        seats90RWithPositiveFundraising: number;
+      };
+    };
+  };
+  assert.equal(inv.artifacts.electedRoster90R.filledSeats, 178);
+  assert.equal(inv.artifacts.electedRoster90R.vacantSeats, 3);
+  assert.deepEqual(inv.artifacts.electedRoster90R.vacantSeatIds, ['TX-H-093', 'TX-S-14', 'TX-S-16']);
+  assert.equal(inv.artifacts.tecCampaignFinance2021to2026.deduplicated2021To2026Reports, 4330);
+  assert.equal(inv.artifacts.tecCampaignFinance2021to2026.totalRaised2021To2026, 537196743.86);
+  assert.equal(inv.artifacts.tecCampaignFinance2021to2026.itemized2021To2026ContributionsProcessed, 1184792);
+  assert.equal(inv.artifacts.tecCampaignFinance2021to2026.seats90RWithPositiveFundraising, 178);
+});
+
+test('Postgres integration: TX Stage 2 admission persists all 31/31 seat holds, excludes Ericka Lomick 89R, has 0 finance session mismatches, deduplicates UI finance, and returns canonical DB forecast items', async (t) => {
+  const uri = process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL;
+  if (!uri) {
+    t.skip('VOTEPREDICT_INTEGRATION_DATABASE_URL not configured');
+    return;
+  }
+  const { Pool } = await import('pg');
+  const adm = await import('../src/sources/texas/profile-finance-admission.js');
+  const unified = await import('../src/sources/texas/unified-evidence.js');
+  const access = await import('../src/sources/texas/forecast-evidence-access.js');
+
+  const pool = new Pool({ connectionString: uri, max: 1 });
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { bundle } = adm.buildStage1TexasProfileFinanceBundle();
+    const summary = await adm.admitTexasProfilesAndFinance(client, bundle);
+
+    // C1: All 31 distinct seat holds actually persisted in public.texas_seat_holds (not collapsed to 3!)
+    assert.equal(summary.heldSeatsRecorded, 31);
+    assert.equal(summary.heldSeatsPersisted, 31);
+    const holdRows = await client.query<{ seat_id: string; hold_kind: string }>(
+      `SELECT h.seat_id, h.hold_kind
+         FROM public.texas_seat_holds h
+         JOIN jurisdictions j ON j.id = h.jurisdiction_id AND j.slug = 'us-tx'
+        ORDER BY h.seat_id`,
+    );
+    assert.equal(holdRows.rows.length, 31);
+    const holdSeatIds = new Set(holdRows.rows.map((r) => r.seat_id));
+    assert.ok(holdSeatIds.has('TX-H-093'));
+    assert.ok(holdSeatIds.has('TX-S-14'));
+    assert.ok(holdSeatIds.has('TX-S-16'));
+
+    // C2: Ericka Lomick (tx-lrl:5985) has 0 memberships in PostgreSQL
+    const lomickRows = await client.query<{ c: number }>(
+      `SELECT count(*)::int AS c
+         FROM memberships m
+         JOIN legislators l ON l.id = m.legislator_id
+         JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-tx'
+        WHERE l.external_key = 'tx-lrl:5985'`,
+    );
+    assert.equal(lomickRows.rows[0].c, 0);
+
+    // Finance provenance: 0 session mismatches across all admitted TEC finance rows
+    assert.equal(summary.financeSessionMismatches, 0);
+    assert.equal(summary.financeEvidenceInserted, summary.financeEvidencePrepared);
+
+    // Pick an admitted 90R legislator with TEC finance (Tom Craddick tx-lrl:109)
+    const craddickMem = await client.query<{ id: string }>(
+      `SELECT m.id::text
+         FROM memberships m
+         JOIN legislators l ON l.id = m.legislator_id
+         JOIN legislative_sessions s ON s.id = m.session_id AND s.slug = '90r'
+         JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-tx'
+        WHERE l.external_key = 'tx-lrl:109'
+        LIMIT 1`,
+    );
+    assert.equal(craddickMem.rows.length, 1);
+    const membershipId = craddickMem.rows[0].id;
+
+    // UI reader deduplicates canonical DB TEC finance vs offline tx:tec-finance:* aggregate
+    const mergedDossier = await unified.loadTexasUnifiedMemberEvidence(client, {
+      identifier: 'house-82',
+      asOf: '2026-12-31T00:00:00Z',
+    });
+    assert.ok(mergedDossier);
+    assert.ok(mergedDossier.records.some((r) => r.origin === 'canonical_db' && r.family === 'campaign_finance'));
+    assert.equal(
+      mergedDossier.records.some((r) => r.key.startsWith('tx:tec-finance:')),
+      false,
+      'Offline aggregate tx:tec-finance:* must be deduplicated when canonical DB TEC rows are present',
+    );
+
+    // Forecast coverage reader returns ACTUAL canonical DB items with sourceSha256 (not 0 items!)
+    const covMap = await access.loadTexasUnifiedEvidenceCoverageForMemberships(
+      client,
+      [membershipId],
+      '2026-12-31T00:00:00Z',
+      { maxItems: 50 },
+    );
+    const cov = covMap.get(membershipId);
+    assert.ok(cov);
+    assert.equal(cov.stage3ForecastingStatus, 'held');
+    assert.ok(cov.canonicalDbCount > 0);
+    assert.ok(
+      cov.items.some((i) => i.origin === 'canonical_db' && i.family === 'campaign_finance' && Boolean(i.sourceSha256)),
+      'Forecast coverage reader must return actual canonical DB items with SHA-256 provenance',
+    );
+
+    // Paginated forecast query returns canonical DB + Stage 1 corpus cleanly
+    const page1 = await access.queryTexasUnifiedForecastEvidence(client, {
+      membershipId,
+      asOf: '2026-12-31T00:00:00Z',
+      family: 'campaign_finance',
+      limit: 10,
+      offset: 0,
+    });
+    assert.equal(page1.stage3ForecastingStatus, 'held');
+    assert.ok(page1.total >= 1);
+    assert.ok(page1.items.every((i) => i.family === 'campaign_finance'));
+
+    await client.query('ROLLBACK');
+  } finally {
+    await client.query('ROLLBACK').catch(() => {});
+    client.release();
+    await pool.end();
+  }
+});
+
+
 
 
