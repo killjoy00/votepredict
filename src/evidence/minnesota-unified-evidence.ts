@@ -1565,6 +1565,22 @@ export function readVerifiedMinnesotaReceiptBridge(
     ) {
       continue;
     }
+    const qAny = q as {
+      publishedAt?: string | null;
+      publishedOn?: string | null;
+      observedOn?: string | null;
+      responses?: Array<{ question: string; answer: string }>;
+    };
+    const usableAfter = qAny.publishedAt && parseInstant(qAny.publishedAt) !== null
+      ? new Date(Date.parse(qAny.publishedAt)).toISOString()
+      : qAny.publishedOn
+        ? toIsoDateFloor(qAny.publishedOn)
+        : qAny.observedOn
+          ? toIsoDateFloor(qAny.observedOn)
+          : null;
+    const fullQaText = Array.isArray(qAny.responses) && qAny.responses.length > 0
+      ? qAny.responses.map((qa) => `${qa.question}\n${qa.answer}`).join('\n\n')
+      : q.excerpt;
     pushIfAvailable({
       key: `receipt:${q.key}`,
       family: 'questionnaire_scorecard',
@@ -1573,13 +1589,13 @@ export function readVerifiedMinnesotaReceiptBridge(
       billIdentifier: null,
       sessionSlug: '2027-2028',
       label: `${q.organization} ${q.cycle} Candidate Questionnaire (${q.questionCount} questions)`,
-      excerpt: q.excerpt,
+      excerpt: fullQaText,
       choice: null,
       stance: null,
       sourceUrl: q.sourceUrl,
       sourceSha256: q.sourceSha256,
-      usableAfter: toIsoDateFloor(q.publishedOn),
-      gamblingRelated: GAMBLING_TEXT.test(q.excerpt),
+      usableAfter,
+      gamblingRelated: GAMBLING_TEXT.test(fullQaText),
     });
   }
 
@@ -1866,6 +1882,7 @@ export const CANONICAL_MN_SENATE_EVIDENCE_V_SQL = `
          se.source_table,
          se.source_row,
          se.source_url,
+         COALESCE(sd_by_id.content_sha256, sd_by_url.content_sha256) AS source_sha256,
          b.identifier AS bill_identifier,
          s.slug AS session_slug
     FROM senate_evidence_v se
@@ -1873,6 +1890,20 @@ export const CANONICAL_MN_SENATE_EVIDENCE_V_SQL = `
     JOIN legislative_sessions s ON s.id = m.session_id
     JOIN jurisdictions j ON j.id = s.jurisdiction_id AND j.slug = 'us-mn'
     LEFT JOIN bills b ON b.id = se.bill_id
+    LEFT JOIN source_documents sd_by_id
+      ON sd_by_id.jurisdiction_id = j.id
+     AND se.source_table IN ('senate_raw_member_votes_v', 'senate_raw_vote_records_v', 'senate_author_journal_events')
+     AND split_part(se.source_row, ':', 1) ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+     AND sd_by_id.id = split_part(se.source_row, ':', 1)::uuid
+    LEFT JOIN LATERAL (
+      SELECT sd.content_sha256
+        FROM source_documents sd
+       WHERE sd.jurisdiction_id = j.id
+         AND se.source_url IS NOT NULL
+         AND sd.source_url = se.source_url
+       ORDER BY sd.fetched_at ASC, sd.id ASC
+       LIMIT 1
+    ) sd_by_url ON sd_by_id.id IS NULL
    WHERE m.legislator_id = $1::uuid
      AND se.source_table NOT IN ('member_votes', 'evidence_items')
      AND ($2::timestamptz IS NULL OR se.observed_on < ($2::timestamptz AT TIME ZONE 'UTC')::date)
@@ -1920,6 +1951,7 @@ type SenateEvidenceViewRow = {
   source_table: string;
   source_row: string;
   source_url: string | null;
+  source_sha256: string | null;
   bill_identifier: string | null;
   session_slug: string | null;
 };
@@ -2147,6 +2179,22 @@ export function readVerifiedMinnesotaBillReceipts(
       sourceUrl: string;
       contentSha256: string;
     }>,
+    houseCommitteeRolls: [] as Array<{
+      rollKey: string;
+      session: string;
+      committeeName: string;
+      meetingOn: string | null;
+      postedOn: string | null;
+      billIdentifiers: string[];
+      amendment: string | null;
+      motion: string;
+      outcome: string | null;
+      printedAyes: number | null;
+      printedNays: number | null;
+      ballotCount: number;
+      sourceUrl: string;
+      sourceSha256: string;
+    }>,
   };
   if (!target || !cutoff.valid) {
     return empty;
@@ -2226,6 +2274,34 @@ export function readVerifiedMinnesotaBillReceipts(
         }))
     : [];
 
+  const houseCommitteeRolls = mnHouseCommitteeRollcalls.verifiedRolls
+    .filter((roll) => {
+      if (!roll.tallyVerified || roll.quarantined) return false;
+      if (!matchesSession(roll.session)) return false;
+      const matchesBill = (roll.billIdentifiers ?? []).some(
+        (b) => normalizeMinnesotaBillIdentifier(b) === target,
+      );
+      if (!matchesBill) return false;
+      const avail = roll.postedOn ? toIsoDateFloor(roll.postedOn) : null;
+      return isAvailableAsOf(avail, asOfMs);
+    })
+    .map((roll) => ({
+      rollKey: roll.rollKey,
+      session: roll.session,
+      committeeName: roll.committeeName,
+      meetingOn: roll.meetingOn ?? null,
+      postedOn: roll.postedOn ?? null,
+      billIdentifiers: [...(roll.billIdentifiers ?? [])],
+      amendment: roll.amendment ?? null,
+      motion: roll.motion,
+      outcome: roll.outcome ?? null,
+      printedAyes: roll.printedTally?.ayes ?? null,
+      printedNays: roll.printedTally?.nays ?? null,
+      ballotCount: roll.ballots.length,
+      sourceUrl: roll.sourceUrl,
+      sourceSha256: roll.sourceSha256,
+    }));
+
   return {
     billIdentifier: target,
     sessionSlug: sessionFilter,
@@ -2234,6 +2310,7 @@ export function readVerifiedMinnesotaBillReceipts(
     authoredSessions,
     hearingStatementCount,
     recoveredMinuteDocuments,
+    houseCommitteeRolls,
   };
 }
 
@@ -2319,7 +2396,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
   if (!cutoff.valid) {
     return summarizeUnifiedMinnesotaEvidence([], 0);
   }
-  const limit = Math.min(10000, Math.max(1, input.limit ?? 5000));
+  const limit = Math.min(25000, Math.max(1, input.limit ?? 10000));
   const asOf = cutoff.ms !== null ? input.asOf!.trim() : null;
 
   const viewCheck = await db.query<{ has_senate_v: boolean }>(
@@ -2398,7 +2475,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
       choice: isVote ? normalizeChoice(row.value_text) : null,
       stance: null,
       sourceUrl: row.source_url ?? '',
-      sourceSha256: null,
+      sourceSha256: row.source_sha256 ?? null,
       usableAfter: row.observed_on ? toIsoDateFloor(row.observed_on) : null,
       gamblingRelated: GAMBLING_TEXT.test(`${label} ${row.value_text ?? ''}`),
     });
@@ -2426,7 +2503,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
   if (membershipIds.length === 0) return result;
   const cutoff = parseCutoffInstant(asOf);
   if (!cutoff.valid || cutoff.ms === null) return result;
-  const maxItems = Math.min(200, Math.max(1, options.maxItems ?? 50));
+  const maxItems = Math.min(500, Math.max(1, options.maxItems ?? 50));
 
   const schemaCheck = await client.query<{ ready: boolean; has_senate_v: boolean }>(
     `SELECT (to_regclass('legislators') IS NOT NULL AND to_regclass('jurisdictions') IS NOT NULL) AS ready,
@@ -2596,7 +2673,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
            bill_identifier, choice, stance, label_text, source_sha256, usable_after
       FROM ranked_evidence
      WHERE rn <= $3
-  `, [membershipIds, asOf, Math.min(25, maxItems)]);
+  `, [membershipIds, asOf, maxItems]);
 
   for (const row of recentCanonicalRes.rows) {
     const family: UnifiedMinnesotaEvidenceFamily =
@@ -2723,4 +2800,113 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
   }
 
   return result;
+}
+
+export interface PaginatedMinnesotaForecastEvidencePage {
+  contractVersion: typeof UNIFIED_MN_EVIDENCE_CONTRACT_VERSION;
+  jurisdiction: 'us-mn';
+  membershipId: string;
+  legislatorId: string | null;
+  lrlId: string | null;
+  asOf: string;
+  family: UnifiedMinnesotaEvidenceFamily | 'all';
+  total: number;
+  limit: number;
+  offset: number;
+  hasMore: boolean;
+  countsByFamily: Record<UnifiedMinnesotaEvidenceFamily, number>;
+  items: UnifiedMinnesotaEvidenceRecord[];
+}
+
+/**
+ * Paginated, queryable Stage 2 Minnesota evidence interface shared by Quick,
+ * shadow, and Deep runtimes (read-only; zero serving-weight mutations).
+ * Retrieves every eligible canonical DB row (member_votes, evidence_items,
+ * senate_evidence_v with resolved source_sha256) and verified receipt bridge
+ * record as-of `asOf`, eliminating silent truncation between presentation and
+ * forecasting consumers.
+ */
+export async function queryMinnesotaUnifiedForecastEvidence(
+  db: Queryable,
+  input: {
+    membershipId: string;
+    asOf: string;
+    family?: UnifiedMinnesotaEvidenceFamily | 'all';
+    billIdentifier?: string | null;
+    limit?: number;
+    offset?: number;
+  },
+): Promise<PaginatedMinnesotaForecastEvidencePage> {
+  const family = input.family ?? 'all';
+  const limit = Math.min(500, Math.max(1, Math.trunc(input.limit ?? 100)));
+  const offset = Math.max(0, Math.trunc(input.offset ?? 0));
+  const empty: PaginatedMinnesotaForecastEvidencePage = {
+    contractVersion: UNIFIED_MN_EVIDENCE_CONTRACT_VERSION,
+    jurisdiction: 'us-mn',
+    membershipId: input.membershipId,
+    legislatorId: null,
+    lrlId: null,
+    asOf: input.asOf,
+    family,
+    total: 0,
+    limit,
+    offset,
+    hasMore: false,
+    countsByFamily: emptyCounts(),
+    items: [],
+  };
+  const cutoff = parseCutoffInstant(input.asOf);
+  if (!cutoff.valid || cutoff.ms === null) return empty;
+
+  const idRes = await db.query<{
+    legislator_id: string;
+    member_name: string | null;
+    external_key: string;
+  }>(`
+    SELECT l.id::text AS legislator_id,
+           l.name AS member_name,
+           l.external_key
+      FROM memberships m
+      JOIN legislators l ON l.id = m.legislator_id
+      JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-mn'
+     WHERE m.id = $1::uuid
+     LIMIT 1
+  `, [input.membershipId]);
+  const identity = idRes.rows[0];
+  if (!identity) return empty;
+
+  const lrlId = extractLrlId(identity.external_key);
+  const full = await loadMinnesotaUnifiedMemberEvidence(db, {
+    legislatorId: identity.legislator_id,
+    lrlId,
+    memberName: identity.member_name,
+    asOf: input.asOf,
+    limit: 25000,
+    maxRecent: 25000,
+  });
+
+  const billNorm = input.billIdentifier ? normalizeMinnesotaBillIdentifier(input.billIdentifier) : null;
+  const filtered = full.recentRecords.filter((rec) => {
+    if (family !== 'all' && rec.family !== family) return false;
+    if (billNorm && (!rec.billIdentifier || normalizeMinnesotaBillIdentifier(rec.billIdentifier) !== billNorm)) {
+      return false;
+    }
+    return true;
+  });
+
+  return {
+    contractVersion: UNIFIED_MN_EVIDENCE_CONTRACT_VERSION,
+    jurisdiction: 'us-mn',
+    membershipId: input.membershipId,
+    legislatorId: identity.legislator_id,
+    lrlId,
+    asOf: input.asOf,
+    family,
+    total: filtered.length,
+    limit,
+    offset,
+    hasMore: offset + limit < filtered.length,
+    countsByFamily: full.countsByFamily,
+    items: filtered.slice(offset, offset + limit),
+  };
 }

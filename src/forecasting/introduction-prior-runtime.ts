@@ -57,6 +57,7 @@ function verifyFrozenArtifact(): void {
 verifyFrozenArtifact();
 
 export const INTRODUCTION_2027_ROLLBACK_ENV = 'VOTEPREDICT_DISABLE_2027_INTRODUCTION_PRIOR' as const;
+export const INTRODUCTION_2027_STAGE3_AUTH_ENV = 'VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027' as const;
 export const INTRODUCTION_2027_SERVING_PROVENANCE = Object.freeze({
   runtimeAssembledArtifactSha256: '522e4f838b982145215e7cd759962bb57d26165857435c2c4690ced7b52dbe2d',
   frozenModelContentSha256: LIFECYCLE_P8_INTRO_MODEL_CONTENT_SHA256,
@@ -87,8 +88,12 @@ verifyFrozen2027Artifact();
 export function selectFrozenIntroductionArtifact(sessionSlug: string, sessionStart: string,
   env: Record<string,string|undefined> = process.env): SerializedIntroductionPriorModelV4 | undefined {
   if (sessionSlug === '2025-2026' && sessionStart === '2025-01-01') return FROZEN_INTRODUCTION_PRIOR_ARTIFACT;
+  const mnStage3Authorized = ['1', 'true', 'yes'].includes(
+    env[INTRODUCTION_2027_STAGE3_AUTH_ENV]?.trim().toLowerCase() ?? '',
+  );
   if (sessionSlug === '2027-2028' && sessionStart === '2027-01-01' &&
       executionPosture(env).forecastsEnabled &&
+      mnStage3Authorized &&
       !['1','true','yes'].includes(env[INTRODUCTION_2027_ROLLBACK_ENV]?.toLowerCase() ?? '')) {
     return FROZEN_INTRODUCTION_2027_ARTIFACT;
   }
@@ -132,8 +137,11 @@ export interface IntroductionPriorBillRow {
   in_authoritative_universe: boolean;
 }
 
-export function scoreIntroductionPriorRow(row: IntroductionPriorBillRow): ForecastIntroductionPrior | undefined {
-  const artifact = selectFrozenIntroductionArtifact(row.session_slug,row.session_start);
+export function scoreIntroductionPriorRow(
+  row: IntroductionPriorBillRow,
+  env: Record<string, string | undefined> = process.env,
+): ForecastIntroductionPrior | undefined {
+  const artifact = selectFrozenIntroductionArtifact(row.session_slug,row.session_start,env);
   if (!artifact) return undefined;
   if (!row.in_authoritative_universe || !row.introduced_on) return undefined;
   if (row.model_eligible !== 'true' && row.model_eligible !== 'false') return undefined;

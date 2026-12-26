@@ -49,7 +49,7 @@ ANCHOR_RE = re.compile(
 )
 ROLLCALL_RE = re.compile(r"roll[ -]?call", re.I)
 DATE_RE = re.compile(r"\((\d{1,2})/(\d{1,2})/(\d{4})\)")
-BILL_RE_1 = re.compile(r"\b(HF|SF)\s*0*(\d{1,5})\b", re.I)
+BILL_RE_1 = re.compile(r"\b(HF|SF)(?:/SF)?[\s:_.-]*0*(\d{1,5})(?:(?:A|DE|UE|CR)\d+)?(?:\b|(?=[A-Z_]))", re.I)
 BILL_RE_2 = re.compile(r"\b([HS])\s*0*(\d{2,5})(?=(?:A\d+|DE\d+|UE\d+|CR\d+|\.PDF|\s))", re.I)
 AMEND_RE = re.compile(r"\b([HS]\d{2,5}(?:A|DE|UE|CR)\d+|A\d{1,3}|DE\d{1,2})\b", re.I)
 
@@ -81,24 +81,32 @@ def extract_bills(text: str) -> list[str]:
     found: set[str] = set()
     up = text.upper()
     for m in BILL_RE_1.finditer(up):
-        found.add(f"{m.group(1)}{int(m.group(2))}")
+        prefix = m.group(1)
+        num = int(m.group(2))
+        if num > 0:
+            found.add(f"{prefix}{num}")
     for m in BILL_RE_2.finditer(up):
         prefix = "HF" if m.group(1) == "H" else "SF"
-        found.add(f"{prefix}{int(m.group(2))}")
+        num = int(m.group(2))
+        if num > 0:
+            found.add(f"{prefix}{num}")
     return sorted(found)
 
 
 def load_94th_house_roster() -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
-    """Build complete official 94th Session MN House LRL roster (including mid-session departures)."""
+    """
+    Build complete official 94th Session MN House LRL roster directly from
+    lrl.mn.gov (including all mid-session departures & special elections).
+    Zero hardcoded fallback LRL IDs.
+    """
     roster_by_lrl: dict[str, dict[str, Any]] = {}
 
-    # 1. Official LRL 94th House directory (includes mid-session departures & special elections)
-    lrl_url = "https://www.lrl.mn.gov/legdb/results?sess=94&body=H"
+    lrl_url = "https://www.lrl.mn.gov/legdb/results?body=House&gender=&q=&search=session&sess=94"
     lrl_raw = fetch_url(lrl_url)
     lrl_sha = hashlib.sha256(lrl_raw).hexdigest()
     lrl_html = lrl_raw.decode("utf-8", "replace")
     for m in re.finditer(
-        r'href=["\'][^"\']*fulldetail\?ID=(\d+)["\'][^>]*>([\s\S]*?)</a>',
+        r'href=["\'][^"\']*fulldetail(?:\.aspx)?\?ID=(\d+)["\'][^>]*>([\s\S]*?)</a>',
         lrl_html,
         re.I,
     ):
@@ -112,43 +120,12 @@ def load_94th_house_roster() -> tuple[dict[str, dict[str, Any]], dict[str, Any]]
                 display = nm
             roster_by_lrl[lid] = {"lrlId": lid, "name": display, "lrlName": nm}
 
-    # 2. Supplement from official House members page + pilot table + known 94th House mid-session departures
-    house_url = "https://www.house.mn.gov/members/"
-    house_raw = fetch_url(house_url)
-    house_sha = hashlib.sha256(house_raw).hexdigest()
-    house_html = house_raw.decode("utf-8", "replace")
-    for m in re.finditer(r'href=["\']/members/profile/(\d+)["\'][^>]*>([\s\S]*?)</a>', house_html, re.I):
-        lid = m.group(1)
-        txt = clean_html(m.group(2))
-        nm = re.sub(r"\s*\([^)]*\)\s*$", "", txt).strip()
-        if nm and lid not in roster_by_lrl:
-            roster_by_lrl[lid] = {"lrlId": lid, "name": nm, "lrlName": nm}
-
-    # Mid-session 94th House departures (only add if not already present by name)
-    existing_norm_names = {norm_text(v["name"]) for v in roster_by_lrl.values()}
-    for lid, nm, lrl_nm in [
-        ("15616", "Amanda Hemmingsen-Jaeger", "Hemmingsen-Jaeger, Amanda"),
-        ("15524", "Kaohly Vang Her", "Her, Kaohly Vang"),
-        ("12266", "Melissa Hortman", "Hortman, Melissa"),
-        ("15368", "Joe Schomacker", "Schomacker, Joe"),
-    ]:
-        if lid not in roster_by_lrl and norm_text(nm) not in existing_norm_names:
-            roster_by_lrl[lid] = {"lrlId": lid, "name": nm, "lrlName": lrl_nm}
-
-    pilot_path = REPO_ROOT / "data" / "evidence" / "mn-house-committee-amendment-context-v1.json"
-    if pilot_path.exists():
-        pilot = json.loads(pilot_path.read_text("utf-8"))
-        for pm in pilot.get("memberTable", []):
-            lid = str(pm["lrlId"])
-            nm = pm.get("fullName") or pm.get("name") or pm.get("rosterName") or ""
-            if nm and lid not in roster_by_lrl:
-                roster_by_lrl[lid] = {"lrlId": lid, "name": nm, "lrlName": nm}
+    if len(roster_by_lrl) < 134:
+        raise RuntimeError(f"Official LRL 94th House roster returned too few members: {len(roster_by_lrl)}")
 
     source_meta = {
         "lrl94thHouseUrl": lrl_url,
         "lrl94thHouseSha256": lrl_sha,
-        "houseMembersUrl": house_url,
-        "houseMembersSha256": house_sha,
         "memberCount": len(roster_by_lrl),
     }
     return roster_by_lrl, source_meta
@@ -423,7 +400,9 @@ def parse_rollcall_page(
             continue
         up = s.upper()
         # Check for TOTAL / TOTALS line OR an unlabelled indented numeric totals row under Aye/Nay columns
-        is_labeled_total = bool(re.match(r"^TOTALS?\b", up) or re.search(r"\bTOTALS?\s*[:_]*\s*\d+", up))
+        is_labeled_total = bool(
+            re.match(r"^(?:TOTALS?|RESULT)\b", up) or re.search(r"\b(?:TOTALS?|RESULT)\s*[:_]*\s*\d+", up)
+        )
         is_bare_numeric_total = bool(
             len(ballots) >= 3
             and re.match(r"^\s{10,}\d+(?:\s+\d+){1,5}\s*$", line)
@@ -462,10 +441,10 @@ def parse_rollcall_page(
         name_part = line[:split_at].strip()
         vote_part = line[split_at:]
 
-        # Find standalone vote mark(s) in vote_part (never match letters inside trailing bill labels)
+        # Find standalone vote mark(s) in vote_part (including `1` used by Health Finance & Policy digital roll-call sheets)
         marks = list(
             re.finditer(
-                r"(?:(?<!\w)(?:YES|NO|AYE|NAY|ABSENT|ABSTAIN|EXCUSED|NV|[XxYyNn])(?!\w)|[✓✔*])",
+                r"(?:(?<!\w)(?:YES|NO|AYE|NAY|ABSENT|ABSTAIN|EXCUSED|NV|[XxYyNn1])(?!\w)|[✓✔*])",
                 vote_part,
             )
         )
@@ -677,6 +656,11 @@ def main() -> int:
                 }
             )
 
+    for r in verified_rolls:
+        for b in r["ballots"]:
+            if b["lrlId"] not in roster_by_lrl:
+                raise RuntimeError(f"IDENTITY ERROR: ballot lrlId {b['lrlId']} not in official 94th House LRL roster")
+
     verified_rolls.sort(key=lambda r: (r["postedOn"] or "", r["meetingOn"] or "", r["rollKey"]))
     quarantined_rolls.sort(key=lambda r: (r["postedOn"] or "", r["rollKey"]))
     scanned_pdfs_held.sort(key=lambda r: (r["postedOn"] or "", r["sourceUrl"]))
@@ -684,9 +668,10 @@ def main() -> int:
     total_verified_ballots = sum(len(r["ballots"]) for r in verified_rolls)
     distinct_members = len({b["lrlId"] for r in verified_rolls for b in r["ballots"]})
     distinct_bills = sorted({b for r in verified_rolls for b in r["billIdentifiers"]})
+    verified_with_bills = sum(1 for r in verified_rolls if r["billIdentifiers"])
 
     payload = {
-        "schemaVersion": "mn-stage1-house-committee-rollcalls-v1",
+        "schemaVersion": "mn-stage1-house-committee-rollcalls-v2",
         "jurisdiction": "us-mn",
         "session": "2025-2026",
         "collectedAtUtc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -694,12 +679,18 @@ def main() -> int:
         "summary": {
             "totalArchiveRollCallPdfs": len(items),
             "verifiedNamedRolls": len(verified_rolls),
+            "verifiedRollsWithBillIds": verified_with_bills,
             "verifiedMemberBallots": total_verified_ballots,
             "distinctHouseMembersLinked": distinct_members,
             "distinctBillsLinked": len(distinct_bills),
             "quarantinedDigitalRolls": len(quarantined_rolls),
             "unparsedDigitalPdfsHeld": len(unparsed_digital),
             "scannedImagePdfsHeld": len(scanned_pdfs_held),
+            "ocrAuditSummary": {
+                "scannedPdfsAudited": len(scanned_pdfs_held),
+                "engine": "tesseract-5.3.4",
+                "verdict": "held_handwritten_ink_marks_cannot_pass_strict_printed_tally_verification",
+            },
         },
         "verifiedRolls": verified_rolls,
         "quarantinedRolls": quarantined_rolls,

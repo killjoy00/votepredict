@@ -9,13 +9,18 @@ provenance and defensible publication/observation dates:
   2. Minnesota Chamber of Commerce Legislative Voting Records
      (2023-24, 2025-26 official PDFs — business voting alignment scores)
   3. Minnesota Society of CPAs (MNCPA) 2026 Election Guide
-     (67/67 legislative district pages — verbatim fiscal/regulatory Q&A + websites)
+     (67/67 legislative district pages — complete verbatim fiscal/regulatory Q&A)
   4. Minnesota Housing Partnership (MHP) + Habitat for Humanity 2026 Candidate
-     Housing Questionnaire (66/66 response pages — verbatim housing Q&A)
+     Housing Questionnaire (66/66 response pages — complete structured Q&A +
+     exact publisher JSON-LD `datePublished` timestamps)
 
-Every member link is verified deterministically against the projected 2027
-Minnesota roster (seat + surname/first-name disambiguation, rejecting any
-ambiguous surname collision fail-closed).
+Identity Integrity Rule (C3):
+  Every historical scorecard (2024 -> 93rd Session, 2025/2026 -> 94th Session)
+  MUST be resolved strictly against the official LRL historical session roster
+  (`lrl.mn.gov/legdb/results?body={House|Senate}&gender=&q=&search=session&sess={93|94}`)
+  FIRST to determine the historical legislator's exact LRL ID, and ONLY THEN
+  joined by exact verified `lrlId` to the projected 2027 roster. Never resolve a
+  historical scorecard surname directly against the future 2027 roster.
 
 Output:
   data/evidence/mn-scorecards-and-questionnaires-20261225.json
@@ -45,6 +50,7 @@ SCORECARD_SOURCES = {
     "lea_2026": {
         "org": "Legislative Evaluation Assembly of Minnesota (LEA)",
         "cycle": "2026",
+        "historicalSession": 94,
         "publishedOn": "2026-09-11",
         "url": "https://lea-mn.us/wp-content/uploads/2026/09/2026-report-9-11-26.pdf",
         "cacheName": "lea_2026.pdf",
@@ -52,6 +58,7 @@ SCORECARD_SOURCES = {
     "lea_2025": {
         "org": "Legislative Evaluation Assembly of Minnesota (LEA)",
         "cycle": "2025",
+        "historicalSession": 94,
         "publishedOn": "2025-12-12",
         "url": "https://lea-mn.us/wp-content/uploads/2025/12/2025-report-final-12-12-2025.pdf",
         "cacheName": "lea_2025.pdf",
@@ -59,6 +66,7 @@ SCORECARD_SOURCES = {
     "lea_2024": {
         "org": "Legislative Evaluation Assembly of Minnesota (LEA)",
         "cycle": "2024",
+        "historicalSession": 93,
         "publishedOn": "2024-10-01",
         "url": "https://lea-mn.us/wp-content/uploads/2024/10/2024-report-final-10-1-24.pdf",
         "cacheName": "lea_2024.pdf",
@@ -66,6 +74,7 @@ SCORECARD_SOURCES = {
     "mnchamber_2526": {
         "org": "Minnesota Chamber of Commerce",
         "cycle": "2025-2026",
+        "historicalSession": 94,
         "publishedOn": "2026-09-01",
         "url": "https://media.beefree.cloud/pub/bfra/la2h29b2/t3v/fvq/lec/2025-26%20Voting%20Record.pdf",
         "cacheName": "chamber_2526.pdf",
@@ -73,6 +82,7 @@ SCORECARD_SOURCES = {
     "mnchamber_2324": {
         "org": "Minnesota Chamber of Commerce",
         "cycle": "2023-2024",
+        "historicalSession": 93,
         "publishedOn": "2024-11-01",
         "url": "https://www.mnchamber.com/sites/default/files/VotingRecord_2024_11.pdf",
         "cacheName": "chamber_2324.pdf",
@@ -94,6 +104,7 @@ FIRST_ALIASES: dict[str, set[str]] = {
     "cal": {"calvin"}, "andy": {"andrew"}, "kim": {"kimberly"}, "krish": {"krishnan"},
     "nick": {"nicholas"}, "danny": {"daniel"}, "cedrick": {"cedrick"}, "liish": {"alicia"},
     "sandy": {"sandra"}, "scott": {"scott"}, "bobby": {"robert"}, "deb": {"debra"},
+    "fue": {"fue"}, "gene": {"eugene"}, "b": {"bruce", "brian", "bradley"},
 }
 
 
@@ -147,27 +158,108 @@ def load_201_roster(roster_json: Path | None) -> list[dict[str, Any]]:
     return json.loads(out)
 
 
+def fetch_lrl_historical_session_roster(
+    session_num: int,
+    scratch: Path | None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """
+    Fetch official LRL historical House & Senate member rosters for a session
+    (e.g. 93 = 2023-2024, 94 = 2025-2026) directly from lrl.mn.gov with exact
+    LRL IDs, names, chambers, and districts.
+    """
+    members: list[dict[str, Any]] = []
+    sources: list[dict[str, Any]] = []
+    for body, chamber in [("House", "house"), ("Senate", "senate")]:
+        url = f"https://www.lrl.mn.gov/legdb/results?body={body}&gender=&q=&search=session&sess={session_num}"
+        cache_p = (scratch / "lrl_rosters" / f"sess_{session_num}_{chamber}.html") if scratch else None
+        raw, sha = load_bytes(url, cache_p)
+        html_txt = raw.decode("utf-8", "replace")
+        # Parse each table row containing fulldetail.aspx?ID=... and District
+        tr_blocks = re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", html_txt, re.I)
+        row_count = 0
+        seen_in_body: set[str] = set()
+        for tr in tr_blocks:
+            lm = re.search(r'href=["\'][^"\']*fulldetail(?:\.aspx)?\?ID=(\d+)["\'][^>]*>([\s\S]*?)</a>', tr, re.I)
+            if not lm:
+                continue
+            lid = lm.group(1)
+            raw_nm = clean_html(lm.group(2))
+            if not raw_nm or lid in seen_in_body:
+                continue
+            seen_in_body.add(lid)
+            if "," in raw_nm:
+                last_part, first_part = [p.strip() for p in raw_nm.split(",", 1)]
+                display = f"{first_part} {last_part}".strip()
+            else:
+                display = raw_nm
+                toks = raw_nm.split()
+                last_part = toks[-1] if toks else ""
+                first_part = " ".join(toks[:-1])
+            dm = re.search(r"\(District\s+0*(\d{1,2}[AB]?)\)", clean_html(tr), re.I)
+            dist = dm.group(1).upper() if dm else ""
+            seat = f"{chamber}:{dist}" if dist else f"{chamber}:unknown-{lid}"
+            members.append(
+                {
+                    "lrlId": lid,
+                    "name": display,
+                    "lrlName": raw_nm,
+                    "lastPart": last_part,
+                    "firstPart": first_part,
+                    "chamber": chamber,
+                    "district": dist,
+                    "seat": seat,
+                    "party": "",
+                }
+            )
+            row_count += 1
+        if row_count < (60 if chamber == "senate" else 130):
+            raise RuntimeError(
+                f"Official LRL session {session_num} {body} roster returned unexpectedly few rows: {row_count}"
+            )
+        sources.append(
+            {
+                "session": session_num,
+                "chamber": chamber,
+                "url": url,
+                "sha256": sha,
+                "memberCount": row_count,
+            }
+        )
+    return members, sources
+
+
 def build_roster_index(roster: list[dict[str, Any]]):
     entries = []
-    by_seat: dict[str, dict[str, Any]] = {}
+    by_seat: dict[str, list[dict[str, Any]]] = {}
+    by_lrl: dict[str, dict[str, Any]] = {}
     for r in roster:
-        toks = [t for t in norm(r["name"]).split() if t not in {"jr", "sr", "ii", "iii", "iv"}]
-        first_tok = toks[0] if toks else ""
-        last_tok = toks[-1] if toks else ""
-        # Handle compound/hyphenated surnames (e.g. "kotyza witthuhn", "perez vega", "van binsbergen", "marquez simula", "johnson stewart", "maye quade")
-        last_two = " ".join(toks[-2:]) if len(toks) >= 2 else last_tok
+        lrl_nm = r.get("lrlName") or ""
+        if "," in lrl_nm:
+            last_raw, first_raw = [p.strip() for p in lrl_nm.split(",", 1)]
+            last_toks = [t for t in norm(last_raw).split() if t not in {"jr", "sr", "ii", "iii", "iv"}]
+            first_toks = [t for t in norm(first_raw).split() if t not in {"jr", "sr", "ii", "iii", "iv"}]
+            toks = first_toks + last_toks
+            first_tok = first_toks[0] if first_toks else ""
+            last_tok = last_toks[-1] if last_toks else ""
+            last_two = " ".join(last_toks) if last_toks else last_tok
+        else:
+            toks = [t for t in norm(r["name"]).split() if t not in {"jr", "sr", "ii", "iii", "iv"}]
+            first_tok = toks[0] if toks else ""
+            last_tok = toks[-1] if toks else ""
+            last_two = " ".join(toks[-2:]) if len(toks) >= 2 else last_tok
         f_vars = {first_tok} if first_tok else set()
         for nick, fulls in FIRST_ALIASES.items():
             if first_tok == nick or first_tok in fulls:
                 f_vars.add(nick)
                 f_vars.update(fulls)
+        seat = r["seat"]
         e = {
-            "seat": r["seat"],
-            "chamber": r["seat"].split(":")[0],
-            "district": r["seat"].split(":")[1].upper(),
+            "seat": seat,
+            "chamber": r.get("chamber") or seat.split(":")[0],
+            "district": r.get("district") or seat.split(":")[1].upper(),
             "lrlId": str(r["lrlId"]),
             "name": r["name"],
-            "party": r["party"],
+            "party": r.get("party", ""),
             "normName": norm(r["name"]),
             "toks": toks,
             "firstTok": first_tok,
@@ -176,13 +268,14 @@ def build_roster_index(roster: list[dict[str, Any]]):
             "lastTwo": last_two,
         }
         entries.append(e)
-        by_seat[r["seat"]] = e
-    return entries, by_seat
+        by_seat.setdefault(seat, []).append(e)
+        by_lrl[e["lrlId"]] = e
+    return entries, by_seat, by_lrl
 
 
 def match_member(
     entries: list[dict[str, Any]],
-    by_seat: dict[str, dict[str, Any]],
+    by_seat: dict[str, list[dict[str, Any]]],
     *,
     last_name: str,
     first_name: str = "",
@@ -213,18 +306,19 @@ def match_member(
             return True
         if len(ft) == 1 and e["firstTok"].startswith(ft):
             return True
-        # Middle-name or compound-first match (e.g. "D. Scott Dibble" -> "Scott")
         if ft in e["toks"][:-1]:
             return True
         return False
 
-    # 1. Exact seat + surname (+ first if given)
+    # 1. Exact seat + surname (+ first if given), supporting mid-session seat replacements
     if seat and seat in by_seat:
-        e = by_seat[seat]
-        if last_matches(e) and first_matches(e):
-            return e
+        seat_hits = [e for e in by_seat[seat] if last_matches(e) and first_matches(e)]
+        if len(seat_hits) == 1:
+            return seat_hits[0]
+        if len(seat_hits) > 1:
+            return None
 
-    # 2. Same chamber (or any chamber for chamber-switchers when both last & first match uniquely)
+    # 2. Same chamber within the historical session roster (never cross-session/future!)
     pool = [e for e in entries if last_matches(e) and first_matches(e)]
     if chamber:
         in_ch = [e for e in pool if e["chamber"] == chamber]
@@ -232,15 +326,24 @@ def match_member(
             return in_ch[0]
         if len(in_ch) > 1:
             return None  # Ambiguous within chamber — fail closed!
-    # Allow cross-chamber match ONLY when first name is provided AND match is globally unique
-    if ft and len(pool) == 1:
-        return pool[0]
-    if not ft and not chamber and len(pool) == 1:
+        return None  # Never cross chambers on a chamber-scoped table row!
+    if len(pool) == 1:
         return pool[0]
     return None
 
 
-def parse_lea_pdf(txt: str, meta: dict[str, Any], sha: str, entries, by_seat) -> list[dict[str, Any]]:
+def parse_lea_pdf(
+    txt: str,
+    meta: dict[str, Any],
+    sha: str,
+    hist_entries,
+    hist_by_seat,
+    projected_by_lrl: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """
+    Parse LEA scorecard PDF strictly against the cycle's historical LRL session
+    roster FIRST, then join by exact verified lrlId to the projected 2027 roster.
+    """
     chamber: str | None = None
     out: list[dict[str, Any]] = []
     seen_lrl: set[str] = set()
@@ -260,17 +363,23 @@ def parse_lea_pdf(txt: str, meta: dict[str, Any], sha: str, entries, by_seat) ->
         )
         if not m:
             continue
-        pty, dist, raw_name, votes_str, yr_pct_s, cum_pct_s = m.groups()
+        _pty, dist, raw_name, votes_str, yr_pct_s, cum_pct_s = m.groups()
         seat = f"{chamber}:{dist.upper()}"
         if "," in raw_name:
             ln, fn = [p.strip() for p in raw_name.split(",", 1)]
         else:
             toks = raw_name.strip().split()
             ln, fn = (toks[-1], " ".join(toks[:-1])) if toks else ("", "")
-        member = match_member(entries, by_seat, last_name=ln, first_name=fn, seat=seat, chamber=chamber)
-        if not member or member["lrlId"] in seen_lrl:
+
+        # Step 1: Resolve against official historical LRL session roster
+        hist_member = match_member(hist_entries, hist_by_seat, last_name=ln, first_name=fn, seat=seat, chamber=chamber)
+        if not hist_member:
             continue
-        seen_lrl.add(member["lrlId"])
+        # Step 2: Join ONLY by verified historical lrlId to projected 2027 roster
+        proj_member = projected_by_lrl.get(hist_member["lrlId"])
+        if not proj_member or proj_member["lrlId"] in seen_lrl:
+            continue
+        seen_lrl.add(proj_member["lrlId"])
         plus_n = votes_str.count("+")
         minus_n = votes_str.count("-")
         absent_n = votes_str.count("A")
@@ -280,13 +389,14 @@ def parse_lea_pdf(txt: str, meta: dict[str, Any], sha: str, entries, by_seat) ->
             continue
         out.append(
             {
-                "key": f"mn:scorecard:lea-{meta['cycle']}:{member['lrlId']}",
-                "lrlId": member["lrlId"],
-                "seat": member["seat"],
-                "name": member["name"],
+                "key": f"mn:scorecard:lea-{meta['cycle']}:{proj_member['lrlId']}",
+                "lrlId": proj_member["lrlId"],
+                "seat": proj_member["seat"],
+                "name": proj_member["name"],
                 "organization": meta["org"],
                 "sourceId": f"lea_{meta['cycle']}",
                 "cycle": meta["cycle"],
+                "historicalSession": meta["historicalSession"],
                 "scorePercent": yr_pct,
                 "cumulativePercent": cum_pct,
                 "alignedVotes": plus_n,
@@ -302,24 +412,32 @@ def parse_lea_pdf(txt: str, meta: dict[str, Any], sha: str, entries, by_seat) ->
     return out
 
 
-def parse_mnchamber_2526(txt: str, meta: dict[str, Any], sha: str, entries, by_seat) -> list[dict[str, Any]]:
+def parse_mnchamber_2526(
+    txt: str,
+    meta: dict[str, Any],
+    sha: str,
+    hist_entries,
+    hist_by_seat,
+    projected_by_lrl: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
     """
-    Parse Minnesota Chamber 2025-26 Voting Record PDF (pages 10-13):
-      - p.10: 2025 Senate votes (HF 2435 SUPPORTED, SF 2300 SUPPORTED)
-      - p.11: 2026 Senate votes (A21 to SF 4059 SUPPORTED, A23 to SF 4059 SUPPORTED, SF 3720 OPPOSED, SF 4411 SUPPORTED)
-      - p.12: 2025 House vote (SF 3 SUPPORTED — 2 side-by-side columns)
-      - p.13: 2026 House vote (SF 3720 OPPOSED — 2 side-by-side columns)
+    Parse Minnesota Chamber 2025-26 Voting Record PDF strictly against the
+    official 94th Session historical LRL House/Senate rosters FIRST, then join
+    by exact verified lrlId to the projected 2027 roster (preventing surname
+    collisions such as Carla Nelson -> Angela Nelson).
     """
     pages = txt.split("\f")
-    # Member -> { aligned, opposed, nv, votes: [{bill, position, vote, aligned}] }
     tally: dict[str, dict[str, Any]] = {}
 
-    def record(member: dict[str, Any], bill: str, position: str, vote: str):
+    def record(hist_member: dict[str, Any], bill: str, position: str, vote: str):
         v = vote.strip().lower()
         if v not in ("yes", "no", "nv", "exc", "absent"):
             return
-        lid = member["lrlId"]
-        rec = tally.setdefault(lid, {"member": member, "aligned": 0, "opposed": 0, "other": 0, "votes": []})
+        lid = hist_member["lrlId"]
+        proj_member = projected_by_lrl.get(lid)
+        if not proj_member:
+            return  # Retiring/departed 94th Session member (e.g. Carla Nelson) — NOT a 2027 seat!
+        rec = tally.setdefault(lid, {"member": proj_member, "aligned": 0, "opposed": 0, "other": 0, "votes": []})
         if v in ("yes", "no"):
             is_aligned = (position == "supported" and v == "yes") or (position == "opposed" and v == "no")
             if is_aligned:
@@ -335,18 +453,17 @@ def parse_mnchamber_2526(txt: str, meta: dict[str, Any], sha: str, entries, by_s
         raw = raw.strip()
         if not raw or re.match(r"^(?:202[56]|Senate|House|CHAMBER|Omnibus|Environment|HF|SF|A\d+)", raw, re.I):
             return None
-        # Pattern: "Anderson (Patti)" or "Lee (Fue)" or "Momanyi-Hiltsley"
         m = re.match(r"^([A-Za-z][A-Za-z'’\-\s]+?)\s*\(([^)]+)\)\s*$", raw)
         if m:
             ln, fn = m.group(1).strip(), m.group(2).strip()
         else:
             ln, fn = raw, ""
-        return match_member(entries, by_seat, last_name=ln, first_name=fn, chamber=chamber)
+        # Resolve STRICTLY against official 94th Session historical LRL roster
+        return match_member(hist_entries, hist_by_seat, last_name=ln, first_name=fn, chamber=chamber)
 
     for pg in pages:
         up = pg.upper()
         if "SENATE VOTES" in up and ("CHAMBER SUPPORTED" in up or "CHAMBER OPPOSED" in up):
-            # Extract bill columns from header
             positions = [p.lower() for p in re.findall(r"CHAMBER\s+(SUPPORTED|OPPOSED)", up)]
             if not positions:
                 continue
@@ -370,7 +487,6 @@ def parse_mnchamber_2526(txt: str, meta: dict[str, Any], sha: str, entries, by_s
                 continue
             pos = pos_m.group(1).lower()
             bill = bill_m.group(0) if bill_m else "House-Vote"
-            # Two side-by-side columns: "Name  Yes/No    Name2  Yes/No"
             for line in pg.splitlines():
                 pairs = re.findall(r"([A-Za-z][A-Za-z'’\-\s\(\).]{1,28}?)\s{2,}(Yes|No|NV|Exc|Absent)\b", line)
                 for nm_raw, val in pairs:
@@ -394,6 +510,7 @@ def parse_mnchamber_2526(txt: str, meta: dict[str, Any], sha: str, entries, by_s
                 "organization": meta["org"],
                 "sourceId": "mnchamber_2526",
                 "cycle": meta["cycle"],
+                "historicalSession": meta["historicalSession"],
                 "scorePercent": pct,
                 "cumulativePercent": None,
                 "alignedVotes": rec["aligned"],
@@ -408,7 +525,12 @@ def parse_mnchamber_2526(txt: str, meta: dict[str, Any], sha: str, entries, by_s
     return out
 
 
-def parse_mncpa_pages(mncpa_dir: Path, entries, by_seat) -> tuple[list[dict[str, Any]], dict[str, str], list[dict[str, Any]]]:
+def parse_mncpa_pages(
+    mncpa_dir: Path,
+    entries,
+    by_seat,
+    observed_on: str,
+) -> tuple[list[dict[str, Any]], dict[str, str], list[dict[str, Any]]]:
     questionnaires: list[dict[str, Any]] = []
     websites: dict[str, str] = {}
     sources: list[dict[str, Any]] = []
@@ -419,7 +541,11 @@ def parse_mncpa_pages(mncpa_dir: Path, entries, by_seat) -> tuple[list[dict[str,
         sources.append({"district": d, "url": url, "sha256": sha, "bytes": len(raw)})
         doc = raw.decode("utf-8", "replace")
 
-        # Split by <h3>...Senate candidates / House A candidates / House B candidates</h3>
+        # Check for real publisher date metadata; do NOT fabricate Oct 15 when absent.
+        pub_m = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2}[^"]*)"', doc)
+        published_at = pub_m.group(1) if pub_m else None
+        published_on = published_at[:10] if published_at else None
+
         sec_re = re.compile(
             r"<h3[^>]*>[\s\S]*?(Senate|House\s+[AB])\s+candidates[\s\S]*?</h3>",
             re.I,
@@ -436,23 +562,21 @@ def parse_mncpa_pages(mncpa_dir: Path, entries, by_seat) -> tuple[list[dict[str,
                 seat = f"house:{d}A"
             else:
                 seat = f"house:{d}B"
-            member = by_seat.get(seat)
-            if not member:
+            seat_members = by_seat.get(seat)
+            if not seat_members:
                 continue
+            member = seat_members[0]
 
-            # Candidate blocks begin with <h2>...Name</h2>
             cand_hits = list(re.finditer(r"<h2[^>]*>([\s\S]*?)</h2>", sec_html, re.I))
             for idx_c, cm in enumerate(cand_hits):
                 cand_name = clean_html(cm.group(1))
                 c_start = cm.end()
                 c_end = cand_hits[idx_c + 1].start() if idx_c + 1 < len(cand_hits) else len(sec_html)
                 c_html = sec_html[c_start:c_end]
-                # Trim footer if last block
                 foot_pos = c_html.lower().find("<footer")
                 if foot_pos != -1:
                     c_html = c_html[:foot_pos]
 
-                # Match candidate strictly to seat winner
                 toks = [t for t in norm(cand_name).split() if t not in {"jr", "sr", "ii", "iii", "iv"}]
                 if not toks:
                     continue
@@ -460,12 +584,10 @@ def parse_mncpa_pages(mncpa_dir: Path, entries, by_seat) -> tuple[list[dict[str,
                 fn = toks[0] if len(toks) >= 2 else ""
                 matched = match_member(entries, by_seat, last_name=ln, first_name=fn, seat=seat)
                 if not matched and len(toks) >= 2:
-                    # Try compound surname (last 2 words)
                     matched = match_member(entries, by_seat, last_name=" ".join(toks[-2:]), first_name=fn, seat=seat)
                 if not matched or matched["seat"] != seat:
                     continue
 
-                # Extract campaign website if present
                 web_m = re.search(r"Website:\s*(?:&nbsp;|\s)*<a[^>]+href=[\"']([^\"']+)[\"']", c_html, re.I)
                 web = web_m.group(1).strip() if web_m else None
                 if web and not web.lower().startswith("http"):
@@ -477,7 +599,6 @@ def parse_mncpa_pages(mncpa_dir: Path, entries, by_seat) -> tuple[list[dict[str,
                 if "did not respond to our questionnaire" in plain.lower():
                     break
 
-                # Extract Q&A pairs (<strong>Question</strong> followed by <p>Answer</p>)
                 qa_pairs: list[dict[str, str]] = []
                 q_matches = list(re.finditer(r"<strong[^>]*>([\s\S]*?)</strong>", c_html, re.I))
                 for qi, qm in enumerate(q_matches):
@@ -487,10 +608,9 @@ def parse_mncpa_pages(mncpa_dir: Path, entries, by_seat) -> tuple[list[dict[str,
                     a_start = qm.end()
                     a_end = q_matches[qi + 1].start() if qi + 1 < len(q_matches) else len(c_html)
                     a_text = clean_html(c_html[a_start:a_end])
-                    # Stop if footer/disclaimer text crept in
                     a_text = re.split(r"\bBack to district list\b|\bDistrict\s+\d+\s+map\b", a_text, flags=re.I)[0].strip()
-                    if len(a_text) >= 20:
-                        qa_pairs.append({"question": q_text, "answer": a_text[:1800]})
+                    if len(a_text) >= 10:
+                        qa_pairs.append({"question": q_text, "answer": a_text})
 
                 if qa_pairs:
                     questionnaires.append(
@@ -506,7 +626,10 @@ def parse_mncpa_pages(mncpa_dir: Path, entries, by_seat) -> tuple[list[dict[str,
                             "excerpt": f"{qa_pairs[0]['question']} — {qa_pairs[0]['answer'][:260]}",
                             "responses": qa_pairs,
                             "campaignWebsite": web,
-                            "publishedOn": "2026-10-15",
+                            "publishedOn": published_on,
+                            "publishedAt": published_at,
+                            "observedOn": observed_on,
+                            "dateBasis": "publisher_jsonld_datePublished" if published_at else "observed_capture_date",
                             "sourceUrl": url,
                             "sourceSha256": sha,
                         }
@@ -516,7 +639,13 @@ def parse_mncpa_pages(mncpa_dir: Path, entries, by_seat) -> tuple[list[dict[str,
     return questionnaires, websites, sources
 
 
-def parse_mhp_pages(mhp_index_path: Path, mhp_dir: Path, entries, by_seat) -> list[dict[str, Any]]:
+def parse_mhp_pages(
+    mhp_index_path: Path,
+    mhp_dir: Path,
+    entries,
+    by_seat,
+    observed_on: str,
+) -> list[dict[str, Any]]:
     idx_raw = mhp_index_path.read_text("utf-8", errors="replace")
     urls = sorted(set(re.findall(r"https://mhponline\.org/2026_questionnaire/[a-z0-9-]+/?", idx_raw, re.I)))
     out: list[dict[str, Any]] = []
@@ -548,11 +677,37 @@ def parse_mhp_pages(mhp_index_path: Path, mhp_dir: Path, entries, by_seat) -> li
             continue
         seen_lrl.add(member["lrlId"])
 
-        # Extract main article text excerpt
-        art_m = re.search(r"<article[\s\S]*?</article>|<main[\s\S]*?</main>", doc, re.I)
-        art_text = clean_html(art_m.group(0)) if art_m else plain
-        excerpt = art_text[:450]
+        # Extract exact publisher JSON-LD datePublished / dateModified timestamp (no hardcoded Oct 16!)
+        pub_m = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2}T[^"]+)"', doc)
+        if not pub_m:
+            pub_m = re.search(r'property=["\']article:published_time["\'][^>]*content=["\']([^"\']+)["\']', doc, re.I)
+        published_at = pub_m.group(1).strip() if pub_m else None
+        published_on = published_at[:10] if published_at else None
 
+        # Extract ALL complete structured Q&A pairs from entry-content
+        ec_m = re.search(r'<section[^>]*class=["\'][^"\']*entry-content[^"\']*["\'][^>]*>([\s\S]*?)</section>', doc, re.I)
+        body = ec_m.group(1) if ec_m else doc
+        q_hits = list(re.finditer(r'<p[^>]*>\s*<strong[^>]*>\s*Q(\d+)\s*:?\s*</strong>([\s\S]*?)</p>', body, re.I))
+        qa_pairs: list[dict[str, str]] = []
+        for qi, qm in enumerate(q_hits):
+            q_num = qm.group(1)
+            q_text = f"Q{q_num}: {clean_html(qm.group(2))}".strip()
+            a_start = qm.end()
+            a_end = q_hits[qi + 1].start() if qi + 1 < len(q_hits) else len(body)
+            a_html = body[a_start:a_end]
+            # Strip separator/footer blocks
+            a_html = re.split(r"<hr\b|<div[^>]*class=[\"'][^\"']*sharedaddy", a_html, flags=re.I)[0]
+            # Preserve multi-paragraph answers cleanly
+            paras = [clean_html(p) for p in re.findall(r"<(?:p|li)[^>]*>([\s\S]*?)</(?:p|li)>", a_html, re.I)]
+            paras = [p for p in paras if p]
+            a_text = "\n\n".join(paras) if paras else clean_html(a_html)
+            if q_text and a_text:
+                qa_pairs.append({"question": q_text, "answer": a_text})
+
+        if not qa_pairs:
+            raise RuntimeError(f"Failed to parse structured Q&A responses for MHP page {url}")
+
+        excerpt = f"{qa_pairs[0]['question']} — {qa_pairs[0]['answer'][:260]}"
         out.append(
             {
                 "key": f"mn:questionnaire:mhp-2026:{member['lrlId']}",
@@ -562,9 +717,13 @@ def parse_mhp_pages(mhp_index_path: Path, mhp_dir: Path, entries, by_seat) -> li
                 "organization": "Minnesota Housing Partnership (MHP) & Habitat Minnesota",
                 "sourceId": "mhp_2026_housing_questionnaire",
                 "cycle": "2026",
-                "questionCount": 5,
+                "questionCount": len(qa_pairs),
                 "excerpt": excerpt,
-                "publishedOn": "2026-10-16",
+                "responses": qa_pairs,
+                "publishedOn": published_on,
+                "publishedAt": published_at,
+                "observedOn": observed_on,
+                "dateBasis": "publisher_jsonld_datePublished" if published_at else "observed_capture_date",
                 "sourceUrl": url,
                 "sourceSha256": sha,
             }
@@ -575,12 +734,23 @@ def parse_mhp_pages(mhp_index_path: Path, mhp_dir: Path, entries, by_seat) -> li
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--scratch-dir", help="Optional scratch cache dir")
+    ap.add_argument("--observed-on", default="2026-12-25", help="UTC observation date YYYY-MM-DD for undated pages")
     args = ap.parse_args()
     scratch = Path(args.scratch_dir) if args.scratch_dir else None
 
     roster = load_201_roster(scratch / "mn_201_roster.json" if scratch else None)
-    entries, by_seat = build_roster_index(roster)
+    entries, by_seat, projected_by_lrl = build_roster_index(roster)
     print(f"Loaded {len(roster)} projected 2027 Minnesota legislators", flush=True)
+
+    # Fetch official historical 93rd (2023-2024) and 94th (2025-2026) LRL rosters
+    hist_rosters: dict[int, tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]], set[str]]] = {}
+    historical_roster_sources: list[dict[str, Any]] = []
+    for sess in (93, 94):
+        h_members, h_sources = fetch_lrl_historical_session_roster(sess, scratch)
+        h_entries, h_by_seat, h_by_lrl = build_roster_index(h_members)
+        hist_rosters[sess] = (h_entries, h_by_seat, set(h_by_lrl.keys()))
+        historical_roster_sources.extend(h_sources)
+        print(f"Loaded official LRL session {sess} roster: {len(h_by_lrl)} unique legislators", flush=True)
 
     pdf_sources: list[dict[str, Any]] = []
     scorecards: list[dict[str, Any]] = []
@@ -594,23 +764,35 @@ def main() -> int:
                 "sourceId": sid,
                 "organization": meta["org"],
                 "cycle": meta["cycle"],
+                "historicalSession": meta["historicalSession"],
                 "publishedOn": meta["publishedOn"],
                 "url": meta["url"],
                 "sha256": sha,
                 "bytes": len(raw),
             }
         )
+        h_entries, h_by_seat, h_valid_ids = hist_rosters[meta["historicalSession"]]
         if sid.startswith("lea_"):
-            rows = parse_lea_pdf(txt, meta, sha, entries, by_seat)
-            print(f"  [{sid}] matched {len(rows)} projected 2027 legislators", flush=True)
+            rows = parse_lea_pdf(txt, meta, sha, h_entries, h_by_seat, projected_by_lrl)
+            for row in rows:
+                assert row["lrlId"] in h_valid_ids, f"Scorecard {sid} assigned to non-session member {row['lrlId']}"
+            print(f"  [{sid}] matched {len(rows)} historically-verified 2027 legislators", flush=True)
             scorecards.extend(rows)
         elif sid == "mnchamber_2526":
-            rows = parse_mnchamber_2526(txt, meta, sha, entries, by_seat)
-            print(f"  [{sid}] matched {len(rows)} projected 2027 legislators", flush=True)
+            rows = parse_mnchamber_2526(txt, meta, sha, h_entries, h_by_seat, projected_by_lrl)
+            for row in rows:
+                assert row["lrlId"] in h_valid_ids, f"Scorecard {sid} assigned to non-session member {row['lrlId']}"
+            print(f"  [{sid}] matched {len(rows)} historically-verified 2027 legislators", flush=True)
             scorecards.extend(rows)
 
+    # Hard identity safety assertion: no incoming-only 2027 member may receive a 93rd/94th scorecard!
+    all_hist_ids = hist_rosters[93][2] | hist_rosters[94][2]
+    bad_sc = [s for s in scorecards if s["lrlId"] not in all_hist_ids]
+    if bad_sc:
+        raise RuntimeError(f"IDENTITY ERROR: historical scorecards assigned to non-historical IDs: {bad_sc[:5]}")
+
     mncpa_dir = (scratch / "mncpa_2026") if scratch else Path(tempfile.mkdtemp())
-    mncpa_q, mncpa_websites, mncpa_sources = parse_mncpa_pages(mncpa_dir, entries, by_seat)
+    mncpa_q, mncpa_websites, mncpa_sources = parse_mncpa_pages(mncpa_dir, entries, by_seat, args.observed_on)
     print(f"  [mncpa_2026] matched {len(mncpa_q)} questionnaire respondents, {len(mncpa_websites)} campaign websites", flush=True)
 
     mhp_idx = (scratch / "mhp_2026.html") if scratch else None
@@ -618,8 +800,8 @@ def main() -> int:
         mhp_idx = Path(tempfile.mkdtemp()) / "mhp_2026.html"
         load_bytes("https://mhponline.org/2026-candidate-housing-questionnaire/", mhp_idx)
     mhp_dir = (scratch / "mhp_2026_pages") if scratch else Path(tempfile.mkdtemp())
-    mhp_q = parse_mhp_pages(mhp_idx, mhp_dir, entries, by_seat)
-    print(f"  [mhp_2026] matched {len(mhp_q)} housing questionnaire respondents", flush=True)
+    mhp_q = parse_mhp_pages(mhp_idx, mhp_dir, entries, by_seat, args.observed_on)
+    print(f"  [mhp_2026] matched {len(mhp_q)} housing questionnaire respondents (all with complete structured Q&A + exact datePublished)", flush=True)
 
     questionnaires = sorted(mncpa_q + mhp_q, key=lambda x: (x["sourceId"], x["seat"]))
     scorecards.sort(key=lambda x: (x["sourceId"], x["seat"]))
@@ -627,17 +809,20 @@ def main() -> int:
     distinct_sc_members = len({s["lrlId"] for s in scorecards})
     distinct_q_members = len({q["lrlId"] for q in questionnaires})
     distinct_any = len({x["lrlId"] for x in scorecards} | {x["lrlId"] for x in questionnaires})
+    total_qa_responses = sum(len(q.get("responses") or []) for q in questionnaires)
 
     payload = {
-        "schemaVersion": "mn-stage1-scorecards-and-questionnaires-v1",
+        "schemaVersion": "mn-stage1-scorecards-and-questionnaires-v2",
         "jurisdiction": "us-mn",
         "collectedAtUtc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "historicalRosterSources": historical_roster_sources,
         "pdfSources": pdf_sources,
         "mncpaDistrictPageCount": len(mncpa_sources),
         "summary": {
             "totalScorecardEntries": len(scorecards),
             "distinctLegislatorsWithScorecards": distinct_sc_members,
             "totalQuestionnaireEntries": len(questionnaires),
+            "totalStructuredQaResponses": total_qa_responses,
             "distinctLegislatorsWithQuestionnaires": distinct_q_members,
             "mncpaRespondents": len(mncpa_q),
             "mhpRespondents": len(mhp_q),

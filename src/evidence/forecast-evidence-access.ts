@@ -104,6 +104,8 @@ export {
   readMinnesotaStage2ReadinessSummary,
   loadMinnesotaUnifiedMemberEvidence,
   loadMinnesotaUnifiedEvidenceCoverageForMemberships,
+  queryMinnesotaUnifiedForecastEvidence,
+  type PaginatedMinnesotaForecastEvidencePage,
 } from './minnesota-unified-evidence';
 
 export { MN_SENATE_MEDIA_ARCHIVE_SOURCE_VERSION } from './minnesota-senate-media-archive';
