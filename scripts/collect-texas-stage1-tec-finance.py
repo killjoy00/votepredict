@@ -422,6 +422,70 @@ def match_filers_to_targets(zf: zipfile.ZipFile, targets: dict[str, dict[str, An
     return filer_to_target, target_to_filers
 
 
+def _process_contrib_shard_chunk(
+    zip_path_str: str,
+    shard_names: list[str],
+    matched_filers: set[str],
+    superseded_report_ids: set[str],
+) -> tuple[list[tuple[str, str, float, str, str]], int]:
+    rows_out: list[tuple[str, str, float, str, str]] = []
+    skipped = 0
+    local_seen: set[tuple[str, str]] = set()
+    with zipfile.ZipFile(zip_path_str) as zf:
+        for cfile in shard_names:
+            with zf.open(cfile) as f:
+                reader = csv.reader(io.TextIOWrapper(f, encoding="utf-8", errors="replace"))
+                header = next(reader, None)
+                if not header:
+                    continue
+                col = {name: i for i, name in enumerate(header)}
+                i_fid = col["filerIdent"]
+                i_info = col.get("infoOnlyFlag", -1)
+                i_rid = col.get("reportInfoIdent", -1)
+                i_cdt = col.get("contributionDt", -1)
+                i_cid = col.get("contributionInfoId", -1)
+                i_amt = col.get("contributionAmount", -1)
+                i_org = col.get("contributorNameOrganization", -1)
+                i_emp = col.get("contributorEmployer", -1)
+                i_fn = col.get("contributorNameFirst", -1)
+                i_ln = col.get("contributorNameLast", -1)
+                for row in reader:
+                    if len(row) <= i_fid:
+                        continue
+                    fid = row[i_fid].strip()
+                    if fid not in matched_filers:
+                        continue
+                    if i_info >= 0 and len(row) > i_info and row[i_info].strip().upper() == "Y":
+                        skipped += 1
+                        continue
+                    rid_str = row[i_rid].strip() if (i_rid >= 0 and len(row) > i_rid) else ""
+                    if rid_str and rid_str in superseded_report_ids:
+                        skipped += 1
+                        continue
+                    cdt = row[i_cdt].strip() if (i_cdt >= 0 and len(row) > i_cdt) else ""
+                    if len(cdt) < 4 or cdt < "20210101":
+                        continue
+                    cid = row[i_cid].strip() if (i_cid >= 0 and len(row) > i_cid) else ""
+                    if cid:
+                        dk = (fid, cid)
+                        if dk in local_seen:
+                            continue
+                        local_seen.add(dk)
+                    amt = parse_money(row[i_amt] if (i_amt >= 0 and len(row) > i_amt) else None)
+                    if amt <= 0:
+                        continue
+                    org = row[i_org].strip() if (i_org >= 0 and len(row) > i_org) else ""
+                    emp = row[i_emp].strip() if (i_emp >= 0 and len(row) > i_emp) else ""
+                    if org:
+                        donor_label = re.sub(r"\s+", " ", org).upper()
+                    else:
+                        fn = row[i_fn].strip() if (i_fn >= 0 and len(row) > i_fn) else ""
+                        ln = row[i_ln].strip() if (i_ln >= 0 and len(row) > i_ln) else ""
+                        donor_label = re.sub(r"\s+", " ", f"{fn} {ln}").strip().upper() or "UNITEMIZED / UNKNOWN"
+                    rows_out.append((fid, cid, amt, donor_label, emp))
+    return rows_out, skipped
+
+
 def main() -> int:
     t0 = time.time()
     fetched_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -528,10 +592,24 @@ def main() -> int:
             }
         )
         latest_overall: dict[str, tuple[str, float | None, float | None, str | None]] = {}
+        member_reports: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
         for rep in sorted(dedup_reports.values(), key=lambda x: (x["periodEndDt"], x["receivedDt"], x["reportInfoIdent"])):
             fid = rep["filerIdent"]
             tkey = filer_to_target[fid]
+            member_reports[tkey].append(
+                {
+                    "filerIdent": fid,
+                    "reportInfoIdent": rep["reportInfoIdent"],
+                    "cycle": rep["cycle"],
+                    "receivedDt": rep["receivedDt"] or None,
+                    "periodEndDt": rep["periodEndDt"] or None,
+                    "raised": round(rep["totalContrib"], 2),
+                    "spent": round(rep["totalExpend"], 2),
+                    "cashOnHand": round(rep["cashOnHand"], 2) if rep["hasCashOnHand"] else None,
+                    "loanBalance": round(rep["loanBalance"], 2) if rep["hasLoanBalance"] else None,
+                }
+            )
             cb = cycle_totals[tkey][rep["cycle"]]
             cb["raised"] += rep["totalContrib"]
             cb["spent"] += rep["totalExpend"]
@@ -572,77 +650,60 @@ def main() -> int:
             elif prev_ov[3] != max_rcv:
                 latest_overall[tkey] = (prev_ov[0], prev_ov[1], prev_ov[2], max_rcv)
 
-        # 4) Stream all contribs_*.csv for matched filers (2021-2026), strictly excluding infoOnlyFlag=Y & superseded reports!
+    # 4) Stream all contribs_*.csv in parallel across workers (excluding infoOnlyFlag=Y & superseded reports!)
+    with zipfile.ZipFile(ZIP_PATH) as zf:
         contrib_files = sorted(n for n in zf.namelist() if n.startswith("contribs_") and n.endswith(".csv"))
-        print(f"4) Streaming {len(contrib_files)} contribs_*.csv shards (excluding superseded/infoOnlyFlag=Y rows)...", flush=True)
 
-        seen_contrib_ids: set[tuple[str, str]] = set()
-        donor_agg: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
-        gambling_agg: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
-        itemized_counts: dict[str, int] = defaultdict(int)
-        itemized_sum: dict[str, float] = defaultdict(float)
-        total_itemized_kept = 0
-        superseded_contribs_skipped = 0
+    import concurrent.futures
+    import os as _os
 
-        for idx, cfile in enumerate(contrib_files, 1):
-            with zf.open(cfile) as f:
-                reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", errors="replace"))
-                for row in reader:
-                    fid = (row.get("filerIdent") or "").strip()
-                    if fid not in matched_filers:
+    workers = min(8, max(1, (_os.cpu_count() or 4)))
+    print(f"4) Streaming {len(contrib_files)} contribs_*.csv shards across {workers} workers (excluding superseded/infoOnlyFlag=Y rows)...", flush=True)
+
+    chunks = [contrib_files[i::workers] for i in range(workers) if contrib_files[i::workers]]
+
+    seen_contrib_ids: set[tuple[str, str]] = set()
+    donor_agg: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
+    gambling_agg: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
+    itemized_counts: dict[str, int] = defaultdict(int)
+    itemized_sum: dict[str, float] = defaultdict(float)
+    total_itemized_kept = 0
+    superseded_contribs_skipped = 0
+
+    with concurrent.futures.ProcessPoolExecutor(max_workers=len(chunks)) as ex:
+        futs = [
+            ex.submit(_process_contrib_shard_chunk, str(ZIP_PATH), chunk, matched_filers, superseded_report_ids)
+            for chunk in chunks
+        ]
+        for wi, fut in enumerate(concurrent.futures.as_completed(futs), 1):
+            w_rows, w_skipped = fut.result()
+            superseded_contribs_skipped += w_skipped
+            for fid, cid, amt, donor_label, emp in w_rows:
+                if cid:
+                    dk = (fid, cid)
+                    if dk in seen_contrib_ids:
                         continue
-                    if (row.get("infoOnlyFlag") or "").strip().upper() == "Y":
-                        superseded_contribs_skipped += 1
-                        continue
-                    rid_str = (row.get("reportInfoIdent") or "").strip()
-                    if rid_str and rid_str in superseded_report_ids:
-                        superseded_contribs_skipped += 1
-                        continue
-                    cdt = (row.get("contributionDt") or "").strip()
-                    if len(cdt) < 4 or cdt < "20210101":
-                        continue
-                    cid = (row.get("contributionInfoId") or "").strip()
-                    if cid:
-                        dk = (fid, cid)
-                        if dk in seen_contrib_ids:
-                            continue
-                        seen_contrib_ids.add(dk)
-                    amt = parse_money(row.get("contributionAmount"))
-                    if amt <= 0:
-                        continue
-
-                    tkey = filer_to_target[fid]
-                    org = (row.get("contributorNameOrganization") or "").strip()
-                    emp = (row.get("contributorEmployer") or "").strip()
-                    if org:
-                        donor_label = re.sub(r"\s+", " ", org).upper()
-                    else:
-                        fn = (row.get("contributorNameFirst") or "").strip()
-                        ln = (row.get("contributorNameLast") or "").strip()
-                        donor_label = re.sub(r"\s+", " ", f"{fn} {ln}").strip().upper() or "UNITEMIZED / UNKNOWN"
-
-                    d_rec = donor_agg[tkey][donor_label]
-                    d_rec[0] += amt
-                    d_rec[1] += 1
-                    itemized_counts[tkey] += 1
-                    itemized_sum[tkey] += amt
-                    filer_totals[fid]["itemizedContribCount"] += 1
-                    filer_totals[fid]["itemizedContribAmount"] += amt
-                    total_itemized_kept += 1
-
-                    haystack = f"{donor_label} {emp}"
-                    if GAMBLING_DONOR_RE.search(haystack):
-                        g_label = donor_label if GAMBLING_DONOR_RE.search(donor_label) else f"{donor_label} ({emp.upper()})"
-                        g_rec = gambling_agg[tkey][g_label]
-                        g_rec[0] += amt
-                        g_rec[1] += 1
-
-            if idx % 25 == 0 or idx == len(contrib_files):
-                print(
-                    f"   Streamed {idx}/{len(contrib_files)} contrib files | {total_itemized_kept:,} active rows "
-                    f"(skipped {superseded_contribs_skipped:,} superseded) ({time.time()-t0:.1f}s)",
-                    flush=True,
-                )
+                    seen_contrib_ids.add(dk)
+                tkey = filer_to_target[fid]
+                d_rec = donor_agg[tkey][donor_label]
+                d_rec[0] += amt
+                d_rec[1] += 1
+                itemized_counts[tkey] += 1
+                itemized_sum[tkey] += amt
+                filer_totals[fid]["itemizedContribCount"] += 1
+                filer_totals[fid]["itemizedContribAmount"] += amt
+                total_itemized_kept += 1
+                haystack = f"{donor_label} {emp}"
+                if GAMBLING_DONOR_RE.search(haystack):
+                    g_label = donor_label if GAMBLING_DONOR_RE.search(donor_label) else f"{donor_label} ({emp.upper()})"
+                    g_rec = gambling_agg[tkey][g_label]
+                    g_rec[0] += amt
+                    g_rec[1] += 1
+            print(
+                f"   Merged worker {wi}/{len(chunks)} | {total_itemized_kept:,} active rows "
+                f"(skipped {superseded_contribs_skipped:,} superseded) ({time.time()-t0:.1f}s)",
+                flush=True,
+            )
 
     # Assemble final sorted records
     members_out = []
@@ -725,6 +786,7 @@ def main() -> int:
                     "gamblingIndustryContribCount": sum(x["count"] for x in gambling_donors),
                 },
                 "byCycle": cycles_clean,
+                "reports": member_reports.get(tkey, []),
                 "topDonors": top_donors,
                 "gamblingIndustryDonors": gambling_donors,
             }

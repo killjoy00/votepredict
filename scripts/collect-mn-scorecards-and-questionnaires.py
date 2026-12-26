@@ -131,6 +131,29 @@ def load_bytes(url: str, cache_path: Path | None) -> tuple[bytes, str]:
     return raw, hashlib.sha256(raw).hexdigest()
 
 
+def pdfinfo_published_metadata(pdf_bytes: bytes) -> dict[str, str | None]:
+    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
+        tf.write(pdf_bytes)
+        tmp = tf.name
+    try:
+        out = subprocess.check_output(["pdfinfo", tmp], text=True, errors="replace", stderr=subprocess.DEVNULL)
+    finally:
+        os.unlink(tmp)
+    parsed: dict[str, str | None] = {"pdfCreationDateUtc": None, "pdfModDateUtc": None}
+    for key, label in (("pdfCreationDateUtc", "CreationDate"), ("pdfModDateUtc", "ModDate")):
+        m = re.search(rf"^{label}:\s+(.+)$", out, re.M)
+        if not m:
+            continue
+        raw_dt = m.group(1).strip()
+        for fmt in ("%a %b %d %H:%M:%S %Y UTC", "%a %b  %d %H:%M:%S %Y UTC"):
+            try:
+                parsed[key] = dt.datetime.strptime(raw_dt, fmt).strftime("%Y-%m-%dT%H:%M:%SZ")
+                break
+            except ValueError:
+                continue
+    return parsed
+
+
 def pdftotext_layout(pdf_bytes: bytes) -> str:
     with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
         tf.write(pdf_bytes)
@@ -759,13 +782,24 @@ def main() -> int:
         cache_p = (scratch / "mn_scorecards" / meta["cacheName"]) if scratch else None
         raw, sha = load_bytes(meta["url"], cache_p)
         txt = pdftotext_layout(raw)
+        pdf_meta = pdfinfo_published_metadata(raw)
+        verified_pub = pdf_meta["pdfModDateUtc"] or pdf_meta["pdfCreationDateUtc"] or meta["publishedOn"]
+        pub_basis = (
+            "pdf_mod_date_utc"
+            if pdf_meta["pdfModDateUtc"]
+            else ("pdf_creation_date_utc" if pdf_meta["pdfCreationDateUtc"] else "configured_fallback")
+        )
+        effective_meta = {**meta, "publishedOn": verified_pub, "publishedDateBasis": pub_basis}
         pdf_sources.append(
             {
                 "sourceId": sid,
                 "organization": meta["org"],
                 "cycle": meta["cycle"],
                 "historicalSession": meta["historicalSession"],
-                "publishedOn": meta["publishedOn"],
+                "publishedOn": verified_pub,
+                "publishedDateBasis": pub_basis,
+                "pdfCreationDateUtc": pdf_meta["pdfCreationDateUtc"],
+                "pdfModDateUtc": pdf_meta["pdfModDateUtc"],
                 "url": meta["url"],
                 "sha256": sha,
                 "bytes": len(raw),
@@ -773,16 +807,16 @@ def main() -> int:
         )
         h_entries, h_by_seat, h_valid_ids = hist_rosters[meta["historicalSession"]]
         if sid.startswith("lea_"):
-            rows = parse_lea_pdf(txt, meta, sha, h_entries, h_by_seat, projected_by_lrl)
+            rows = parse_lea_pdf(txt, effective_meta, sha, h_entries, h_by_seat, projected_by_lrl)
             for row in rows:
                 assert row["lrlId"] in h_valid_ids, f"Scorecard {sid} assigned to non-session member {row['lrlId']}"
-            print(f"  [{sid}] matched {len(rows)} historically-verified 2027 legislators", flush=True)
+            print(f"  [{sid}] matched {len(rows)} historically-verified 2027 legislators ({verified_pub})", flush=True)
             scorecards.extend(rows)
         elif sid == "mnchamber_2526":
-            rows = parse_mnchamber_2526(txt, meta, sha, h_entries, h_by_seat, projected_by_lrl)
+            rows = parse_mnchamber_2526(txt, effective_meta, sha, h_entries, h_by_seat, projected_by_lrl)
             for row in rows:
                 assert row["lrlId"] in h_valid_ids, f"Scorecard {sid} assigned to non-session member {row['lrlId']}"
-            print(f"  [{sid}] matched {len(rows)} historically-verified 2027 legislators", flush=True)
+            print(f"  [{sid}] matched {len(rows)} historically-verified 2027 legislators ({verified_pub})", flush=True)
             scorecards.extend(rows)
 
     # Hard identity safety assertion: no incoming-only 2027 member may receive a 93rd/94th scorecard!
