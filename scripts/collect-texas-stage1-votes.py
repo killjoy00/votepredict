@@ -437,6 +437,84 @@ def parse_senate_journal(
         )
         i = j if j > i + 1 else i + 1
 
+    return resolve_senate_journal_references(votes)
+
+
+SAME_AS_PREV_ROLL_RE = re.compile(r"\(Same as previous roll(?:\s+call)?\)", re.I)
+
+
+def resolve_senate_journal_references(votes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """
+    Recover Texas Senate contested abbreviated rolls ONLY when the official
+    journal text explicitly prints `(Same as previous roll call)` (or
+    `(Same as previous roll)`) AND the immediately preceding roll in the exact
+    same journal file is a verified complete named roll for the identical bill
+    with matching printed Yeas and Nays. Never fabricates affirmative names on
+    unanimous or dissent-only shorthand rolls, and never skips intervening rolls.
+    """
+    by_url: dict[str, list[dict[str, Any]]] = {}
+    for v in votes:
+        if v.get("chamber") != "senate":
+            continue
+        by_url.setdefault(str(v.get("sourceUrl") or ""), []).append(v)
+
+    for rolls in by_url.values():
+        rolls.sort(
+            key=lambda r: (
+                int(m.group(1))
+                if (m := re.search(r":V(\d+)$", str(r.get("eventKey") or "")))
+                else int(r.get("recordNumber") or 0)
+            )
+        )
+        resolved_prev: dict[str, Any] | None = None
+        for v in rolls:
+            named = bool(v.get("namedVotesPrinted"))
+            dissent = bool(v.get("dissentOnlyPrinted"))
+            yeas_n = int(v.get("printedYeas") or 0)
+            nays_n = int(v.get("printedNays") or 0)
+            pnv_n = int(v.get("printedPresentNotVoting") or 0)
+            yeas_list = v.get("yeas") or []
+            nays_list = v.get("nays") or []
+            pnv_list = v.get("presentNotVoting") or []
+
+            if (
+                named
+                and not dissent
+                and len(yeas_list) == yeas_n
+                and len(nays_list) == nays_n
+                and (pnv_n == 0 or len(pnv_list) == pnv_n)
+            ):
+                resolved_prev = v
+                continue
+
+            mt = str(v.get("motionText") or "")
+            if (
+                not named
+                and yeas_n > 0
+                and nays_n > 0
+                and SAME_AS_PREV_ROLL_RE.search(mt)
+                and resolved_prev is not None
+                and resolved_prev.get("billIdentifier") == v.get("billIdentifier")
+                and int(resolved_prev.get("printedYeas") or 0) == yeas_n
+                and int(resolved_prev.get("printedNays") or 0) == nays_n
+                and (pnv_n == 0 or int(resolved_prev.get("printedPresentNotVoting") or 0) == pnv_n)
+            ):
+                v["yeas"] = list(resolved_prev.get("yeas") or [])
+                v["nays"] = list(resolved_prev.get("nays") or [])
+                v["presentNotVoting"] = list(resolved_prev.get("presentNotVoting") or [])
+                v["absentExcused"] = list(resolved_prev.get("absentExcused") or [])
+                v["absent"] = list(resolved_prev.get("absent") or [])
+                v["namedVotesPrinted"] = True
+                v["dissentOnlyPrinted"] = False
+                v["tallyVerified"] = True
+                v["resolvedViaJournalReference"] = "same_as_previous_roll_call"
+                v["referencedRollEventKey"] = resolved_prev.get("eventKey")
+                # Keep resolved_prev active for contiguous same-bill chains
+                continue
+
+            # Any other roll breaks the immediate-preceding chain
+            resolved_prev = None
+
     return votes
 
 
