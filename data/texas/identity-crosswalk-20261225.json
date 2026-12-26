@@ -41,7 +41,12 @@
     "unresolvedPrintedNameCount": 0,
     "specialSessionFloorBallotChoicesChecked": 87861,
     "specialSessionResolvedBallotChoices": 87861,
-    "specialSessionBallotResolutionRate": 1.0
+    "specialSessionBallotResolutionRate": 1.0,
+    "lrlMemberPagesFetched": 95,
+    "swornSessionServiceWindowsVerified": 219,
+    "sessionSeatMismatchesFixed": 1,
+    "partialTermWindowsDetected": 35,
+    "neverSwornSessionRowsDetected": 2
   },
   "ballotResolutionByShard": [
     {
@@ -139,7 +144,31 @@
           "Nelson"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "ae39dece9cbeb624f677735bbe8f8e83b26643819863fa498be651181b4ca4db",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 12,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 12,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 38,
@@ -176,7 +205,52 @@
           "Whitmire"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "79c91be27ace2a059d21b2a1c032fd75b9e926a4cc7769521a806d60c195b539",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 15,
+          "startsOn": "2019-01-08",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 15,
+              "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+              "startsOn": "2019-01-08",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 15,
+          "startsOn": "2023-01-10",
+          "endsOn": "2023-12-31",
+          "datesRaw": "Jan 10, 2023 - Dec 31, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 15,
+              "datesRaw": "Jan 10, 2023 - Dec 31, 2023",
+              "startsOn": "2023-01-10",
+              "endsOn": "2023-12-31",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 43,
@@ -259,6 +333,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=S&Code=A1700",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "cffb5b5045fa44db8dfb307b9a4632cf836a256f666c68c211efddf2ddd24811",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 21,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 21,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 21,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 21,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 21,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 21,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -340,7 +480,73 @@
           "West"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "955016ae8f74cee526fb321dc520397b3e931613a4d0bbdeeac06de9b4c57c33",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 23,
+          "startsOn": "2019-01-08",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 23,
+              "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+              "startsOn": "2019-01-08",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 23,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 23,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 23,
+          "startsOn": "2025-01-14",
+          "endsOn": "2029-01-09",
+          "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 23,
+              "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+              "startsOn": "2025-01-14",
+              "endsOn": "2029-01-09",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 49,
@@ -369,7 +575,31 @@
           "Lucio"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "e4e051bd91fabb36bc18f21fd504ad44223073fa24c4ff479723bfd0002b5cfa",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 27,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 27,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 92,
@@ -398,7 +628,31 @@
           "Coleman"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "98528bdfba876ea5bc4c63ac8b386bbf0ace0a20525822784674c7825871dd51",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 147,
+          "startsOn": "2021-01-12",
+          "endsOn": "2022-02-28",
+          "datesRaw": "Jan 12, 2021 - Feb 28, 2022",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 147,
+              "datesRaw": "Jan 12, 2021 - Feb 28, 2022",
+              "startsOn": "2021-01-12",
+              "endsOn": "2022-02-28",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 109,
@@ -466,6 +720,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A2610",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "52f7cbe65f7101bfd11877dcfc2a702fc585a465278a3ba6ea494461a115e2ba",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 82,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 82,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 82,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 82,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 82,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 82,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -534,6 +854,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A2625",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "fa9b164e16be207b74986991a2d07a580e5ea24b83690ca190a407ed81f73f0d",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 111,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 111,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 111,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 111,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 111,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 111,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -612,6 +998,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A2650",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "aaedcf9f0f64b4bc7913f46e2a81be321e500f1749551ddabd848c94c21ed5c1",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 142,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 142,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 142,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 142,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 142,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 142,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -695,6 +1147,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3365",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "a785357157a8ff6417cdff8df01c455f4b29c00eeac2a881119609def9090ce9",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 32,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 32,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 32,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 32,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 32,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 32,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -724,7 +1242,31 @@
           "Deshotel"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "ab995a87c9e045801851cecd1955f431a3cc127746318b71f64b5add1739984e",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 22,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 22,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 176,
@@ -807,6 +1349,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A2945",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "fb2d130965b4fd26546a92991b96ef91e42fc98dc74f992270cfa039116ddea3",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 99,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 99,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 99,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 99,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 99,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 99,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -893,7 +1501,73 @@
           "J. Hinojosa"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "74fc10c76116b1113554a37d1dc0b3588ea02658e506661aac10dd82c23a5600",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 20,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 20,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 20,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 20,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 20,
+          "startsOn": "2025-01-14",
+          "endsOn": "2029-01-09",
+          "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 20,
+              "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+              "startsOn": "2025-01-14",
+              "endsOn": "2029-01-09",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 192,
@@ -994,7 +1668,73 @@
           "King"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "ca53508a275711124afe64b67a37ac6c1ea751f89c65a2a454aeca7ed0c37144",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 61,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 61,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 10,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 10,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 10,
+          "startsOn": "2025-01-14",
+          "endsOn": "2029-01-09",
+          "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 10,
+              "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+              "startsOn": "2025-01-14",
+              "endsOn": "2029-01-09",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 193,
@@ -1031,7 +1771,52 @@
           "King, T"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "0aa09273c3b0de73541f6ccf66d2e63dfde67377e53f98443c17d3bcc3aab092",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 80,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 80,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 80,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 80,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 195,
@@ -1122,7 +1907,73 @@
           "Kolkhorst"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "a3f890bd2d72ef611b30772b7dbd8663c26f38e57369a1c833e00da7376a454e",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 18,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 18,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 18,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 18,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 18,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 18,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 205,
@@ -1190,6 +2041,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A2835",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "545dd55a2954a805d5f10d31eb657e4880b154c8871677057d08a2eda3414a31",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 116,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 116,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 116,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 116,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 116,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 116,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -1276,7 +2193,73 @@
           "Men\u00e9ndez"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "caf2e925c6693b34c5e563e4f5ffebf75d4873f9e074f49ebba77a38c1b2b09f",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 26,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 26,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 26,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 26,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 26,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 26,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 215,
@@ -1313,7 +2296,52 @@
           "Morrison"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "c8842f3f442a1bcb858eb3ad538426f3f98c71c71f5b866b7e7e858368d9a665",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 30,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 30,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 30,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 30,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 228,
@@ -1391,6 +2419,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A4215",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "db86f1175ef438631fd80a6a64ac41065718cf3d191e79d222046b810b4cdbd9",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 42,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 42,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 42,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 42,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 42,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 42,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -1447,7 +2541,73 @@
           "Smithee"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "1087cd51c8d51d032eed22ceb71180ea3bdd3402370eeea1cf104e7e94b4e153",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 86,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 86,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 86,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 86,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 86,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 86,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 243,
@@ -1525,6 +2685,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A4630",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "072788784d2bbabfb0d5a7b4ae1db810da6d0a7d234a75281718bb4e344e7103",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 141,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 141,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 141,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 141,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 141,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 141,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -1582,6 +2808,30 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A4745",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "e30bd952364eefaa4118a0326d2fc5cc2b532f7b7a2dd9366624d655c95c69cd",
+      "sessionServiceWindows": {
+        "89R": {
+          "chamber": "house",
+          "district": 44,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 44,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -1619,7 +2869,52 @@
           "Shine"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "c216b57e40a0b6fd5130eca6d0f3ace4c8ab1624defba13aea0ebffb0da68842",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 55,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 55,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 55,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 55,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 499,
@@ -1679,6 +2974,51 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A4120",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "8bff344232a4cd366115e7f21df1352fe6b7a2708926f3c6868edbab10327328",
+      "sessionServiceWindows": {
+        "88R": {
+          "chamber": "house",
+          "district": 114,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 114,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 114,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 114,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -1780,7 +3120,73 @@
           "Hughes"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "cb2b30d1522d8cc6c885a882ca3d92a5a487c1c5166d17b65aa1bf7ded108639",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 1,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 1,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 1,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 1,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 1,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 1,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5549,
@@ -1809,7 +3215,31 @@
           "Taylor"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "af34c4488fa41f810ca38904d8fdf0d1bfc36beb108a6d46c376172256ee5b19",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 11,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 11,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5552,
@@ -1887,6 +3317,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3045",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "672b19b347c6d644986411cc25ab2521498739148769b36c0e6f40a263df53c3",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 31,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 31,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 31,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 31,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 31,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 31,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -1916,7 +3412,31 @@
           "Rodriguez"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "5232f6d2eafad551a6cebb4d04e0ff310def0b56f108ed42b8bcac2e7b18b240",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 51,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 51,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5589,
@@ -1945,7 +3465,31 @@
           "Seliger"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "399d7b2950a3982c890f6de69af88a17a5ef4df64946ae0fb1cd9b0bdf1c648e",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 31,
+          "startsOn": "2019-01-08",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 31,
+              "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+              "startsOn": "2019-01-08",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5596,
@@ -2001,7 +3545,73 @@
           "Vo"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "69f8a42b723600e724c00f4cfe7f99b7e104c4e53864112bf07badfd3f43e185",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 149,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 149,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 149,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 149,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 149,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 149,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5601,
@@ -2089,6 +3699,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3780",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "24a12cba0b49601b34b3454e53a3eb2393743892d8fe86f374a581e6c3beabc2",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 39,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 39,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 39,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 39,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 39,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 39,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -2126,7 +3802,52 @@
           "Anderson"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "90ade1206462c5fb22a918dee8d3dc0e23b0d820fcda4f7cd63aba63cc91e3fa",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 56,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 56,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 56,
+          "startsOn": "2023-01-10",
+          "endsOn": "2024-08-15",
+          "datesRaw": "Jan 10, 2023 - Aug 15, 2024",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 56,
+              "datesRaw": "Jan 10, 2023 - Aug 15, 2024",
+              "startsOn": "2023-01-10",
+              "endsOn": "2024-08-15",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5608,
@@ -2199,6 +3920,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A2150",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "5854726f3b9f51b6e23ab172aa4b31865ab2aa1b86da23402cdf5acb42b2e04d",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 103,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 103,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 103,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 103,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 103,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 103,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -2255,7 +4042,73 @@
           "Allen"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "611e12e7e9cb1c5870fb84f8d491b215e405c62e181e48bb89682c8f864c18fe",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 131,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 131,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 131,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 131,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 131,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 131,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5612,
@@ -2292,7 +4145,52 @@
           "Herrero"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "6dd3472bda29b07f8859b64d5a57bc2d85fb93d295146d710b5d2b7fc953d95c",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 34,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 34,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 34,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 34,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5616,
@@ -2528,7 +4426,31 @@
           "Lucio"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "f2884c7e0426fafcc5049014e65ab35f0fb0b33404c145f5371a9850ac16d6eb",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 38,
+          "startsOn": "2021-01-12",
+          "endsOn": "2022-01-31",
+          "datesRaw": "Jan 12, 2021 - Jan 31, 2022",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 38,
+              "datesRaw": "Jan 12, 2021 - Jan 31, 2022",
+              "startsOn": "2021-01-12",
+              "endsOn": "2022-01-31",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5630,
@@ -2624,7 +4546,73 @@
           "Parker"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "d9e7696b0f4ecc035b2f357f48a00c741264bd8ff69ea74768091c291e5b4229",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 63,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 63,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 12,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 12,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 12,
+          "startsOn": "2025-01-14",
+          "endsOn": "2029-01-09",
+          "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 12,
+              "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+              "startsOn": "2025-01-14",
+              "endsOn": "2029-01-09",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5631,
@@ -2981,6 +4969,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=S&Code=A1335",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "294269ab7a839531d56e30219f3d435e53e65d8abd37a8e8ec4efc88ff4bb6e9",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 19,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 19,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 19,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 19,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 19,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 19,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -3483,7 +5537,73 @@
           "Birdwell"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "9b7cb3546d11f4e2d38f245d95e2f651ad6a0fdc1f21797949e3140b4c9d91e3",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 22,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 22,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 22,
+          "startsOn": "2023-01-10",
+          "endsOn": "2026-05-26",
+          "datesRaw": "Jan 10, 2023 - May 26, 2026",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 22,
+              "datesRaw": "Jan 10, 2023 - May 26, 2026",
+              "startsOn": "2023-01-10",
+              "endsOn": "2026-05-26",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 22,
+          "startsOn": "2023-01-10",
+          "endsOn": "2026-05-26",
+          "datesRaw": "Jan 10, 2023 - May 26, 2026",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 22,
+              "datesRaw": "Jan 10, 2023 - May 26, 2026",
+              "startsOn": "2023-01-10",
+              "endsOn": "2026-05-26",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5681,
@@ -3541,7 +5661,31 @@
           "White"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "0ac799ba122826012b19a03652e9d0812bcbfc74ccbe30564d1ea47ffce70ae5",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 19,
+          "startsOn": "2021-01-12",
+          "endsOn": "2022-08-11",
+          "datesRaw": "Jan 12, 2021 - Aug 11, 2022",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 19,
+              "datesRaw": "Jan 12, 2021 - Aug 11, 2022",
+              "startsOn": "2021-01-12",
+              "endsOn": "2022-08-11",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5685,
@@ -4322,7 +6466,7 @@
       "sessionSeats": {
         "87R": {
           "chamber": "senate",
-          "district": 68
+          "district": 30
         },
         "88R": {
           "chamber": "senate",
@@ -4343,7 +6487,52 @@
           "Springer"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "55fbc7c2a1a4b129b4e28eccdacef2e3b0b13c9b37a39946de591d301f9ccc94",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 30,
+          "startsOn": "2021-01-06",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 6, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 30,
+              "datesRaw": "Jan 6, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-06",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 30,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 30,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5724,
@@ -4465,7 +6654,31 @@
           "Paddie"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "dfe891159861e2f90285b1e427e70d938ee93cd959e36bf03af4b67ad65b7f5b",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 9,
+          "startsOn": "2021-01-12",
+          "endsOn": "2022-03-01",
+          "datesRaw": "Jan 12, 2021 - Mar 1, 2022",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 9,
+              "datesRaw": "Jan 12, 2021 - Mar 1, 2022",
+              "startsOn": "2021-01-12",
+              "endsOn": "2022-03-01",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5727,
@@ -4939,6 +7152,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=S&Code=A1405",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "a7673d0d8fd83319eea088ab467abfe0ed313ec445913c061275b74c295cd4e9",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 57,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 57,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 9,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 9,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 9,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 9,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -5468,7 +7747,73 @@
           "Capriglione"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "4be23804deb277fde91e08c705c849197639924415c9fd4c6a660d09b0f6d368",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 98,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 98,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 98,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 98,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 98,
+          "startsOn": "2025-01-14",
+          "endsOn": "2026-11-19",
+          "datesRaw": "Jan 14, 2025 - Nov 19, 2026",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 98,
+              "datesRaw": "Jan 14, 2025 - Nov 19, 2026",
+              "startsOn": "2025-01-14",
+              "endsOn": "2026-11-19",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5752,
@@ -6069,7 +8414,73 @@
           "VanDeaver"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "00fa94f9ed13e8ba8cfb2daf236169afbe74ada462fe62a3ddfe46b599258b78",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 1,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 1,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 1,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 1,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 1,
+          "startsOn": "2025-01-14",
+          "endsOn": "2026-09-21",
+          "datesRaw": "Jan 14, 2025 - Sep 21, 2026",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 1,
+              "datesRaw": "Jan 14, 2025 - Sep 21, 2026",
+              "startsOn": "2025-01-14",
+              "endsOn": "2026-09-21",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5770,
@@ -6353,7 +8764,73 @@
           "Blanco"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "6b5e7edb5017bdb71cd107c0f38bfd67e8e2ebfb4384304595851b5ee8872f64",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 29,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 29,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 29,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 29,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 29,
+          "startsOn": "2025-01-14",
+          "endsOn": "2029-01-09",
+          "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 29,
+              "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+              "startsOn": "2025-01-14",
+              "endsOn": "2029-01-09",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5777,
@@ -6764,6 +9241,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=S&Code=A1425",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "b2abe35846cfbbad3e70a20babe5483d2b8a731b82c6c72a556579bc6a9ea4e4",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 129,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 129,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 129,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 129,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 129,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 129,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -7890,6 +10433,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3505",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "b210d84a18c37dcb79e0b4d29edcbf7cfc0e94820cffcf89f86c20e56db8af6b",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 5,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 5,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 5,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 5,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 5,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 5,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -7927,7 +10536,52 @@
           "Ortega"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "74039af45586c35101d0ef43ec8d11b3320a37ea99e46c4787c8f7c05d7307d3",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 77,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 77,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 77,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 77,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5817,
@@ -7956,7 +10610,31 @@
           "Biedermann"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "5765405c200e7b3ec4b2751367e29d17cf551f32316cc5ceeb906eb94918713b",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 73,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 73,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5818,
@@ -8029,6 +10707,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3515",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "35d1f68278a0acd39d95e339afe2b31afe00867b68e96cc0d60ce29d8ca5314a",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 7,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 7,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 7,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 7,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 7,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 7,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -8058,7 +10802,31 @@
           "Buckingham"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "0fe69b01d81fb0e3082d604c52a39b0a14038461c4c49dfc59d881b5676406e4",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 24,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 24,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5821,
@@ -8087,7 +10855,31 @@
           "Leman"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "faef0016a6d033d0bb5fca7fd6bac5967df96c1818c5759f21a1a79af9dd8c67",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 13,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 13,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5822,
@@ -8160,7 +10952,52 @@
           "Flores"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "c9c9de21cb80a8a614ff13fa0267a7659f45c2f2e86bebb5133ffb43e900968b",
+      "sessionServiceWindows": {
+        "88R": {
+          "chamber": "senate",
+          "district": 24,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 24,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 24,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 24,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5823,
@@ -8243,6 +11080,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3695",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "85401f0ff18b4af2418e87d710a7290c736f3c7de6853698aa5a1d98e1f63578",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 4,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 4,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 4,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 4,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 4,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 4,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -8272,7 +11175,31 @@
           "Powell"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "75b75d1d6742d75ac5aca45b1d83ea7bb7f6529d1207183f616c6b0c716228e5",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 10,
+          "startsOn": "2019-01-08",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 10,
+              "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+              "startsOn": "2019-01-08",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5825,
@@ -8346,6 +11273,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3580",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "ee46e937d8ce3c6d5b1ab732f73d7942af2a37b6c4d00bfa53887431049999de",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 8,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 8,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 8,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 8,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 8,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 8,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -8402,7 +11395,73 @@
           "Middleton"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "fd8e0a4c186a13636d03dae08a6039d84b12dce5e30ab070ed48406ec8e5f847",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 23,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 23,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 11,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 11,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 11,
+          "startsOn": "2023-01-10",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 11,
+              "datesRaw": "Jan 10, 2023 - Jan 12, 2027",
+              "startsOn": "2023-01-10",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5827,
@@ -8431,7 +11490,31 @@
           "Dominguez"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "bcef36a5c9e269d8dbbdcfbbe69cf7536800dc44c2f567bc61f95c423b610567",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 37,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 37,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5828,
@@ -8514,6 +11597,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3710",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "b8a0b33aafacd6bd74abf0133d1199b287a60c769d2096477a466d91b216af97",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 45,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 45,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 45,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 45,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 45,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 45,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -8592,6 +11741,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3625",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "49398748d772723e4e523382dd770a90f7f10c65fd56745fe07b1e7f94f11773",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 46,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 46,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 46,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 46,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 46,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 46,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -8653,7 +11868,73 @@
           "Goodwin"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "ca34be4347e9e224a358966e916bd94e49c65e22002360eab63847b1c8d18d47",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 47,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 47,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 47,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 47,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 47,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 47,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5831,
@@ -8719,7 +12000,73 @@
           "Talarico"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "e4bf73fab44e284afc9049222ff8a88a44ec34855659bb713e11cf6e4e541f94",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 52,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 52,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 50,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 50,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 50,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 50,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5832,
@@ -8792,6 +12139,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3585",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "82201105e4d000ec22a2e80a5dcc9c95184e86cc4f2e4ee4f3926ae3296b2529",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 54,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 54,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 54,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 54,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 54,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 54,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -8829,7 +12242,52 @@
           "Smith"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "203d016103953ba4f41dc1364d69b7672719f33819dfb94ec687c69524c65a58",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 62,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 62,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 62,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 62,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5834,
@@ -8858,7 +12316,31 @@
           "Beckley"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "4dd86e19254ae07e1bd4f7ec4812973a9858155180a6cbdc5aaed25b1403872e",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 65,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 65,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5835,
@@ -8919,7 +12401,73 @@
           "Noble"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "37bef6a6b68e89c6221c0d8c9b4464676d99e032b8695b89ae8a1e564d0bd64b",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 89,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 89,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 89,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 89,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 89,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 89,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5836,
@@ -8987,6 +12535,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3735",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "9732c2e1afd5d9608ae1351be3433ae9993858d1759eb1d6b14dac47f7ed49bf",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 102,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 102,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 102,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 102,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 102,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 102,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -9065,6 +12679,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3335",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "ad3719cb293cfb389ea511bbbfca0a73cd8676939439110e870c530ab472c4ba",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 104,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 104,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 104,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 104,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 104,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 104,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -9122,6 +12802,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3455",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "e715eef241ddfabbc843ffba40198651d8b4c99d59891e768bcf9ae15a904313",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 105,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 105,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 105,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 105,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 105,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 105,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -9200,6 +12946,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3655",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "d849c4c2d6d2f4cef8daa9738a41e8d41cf0ba020dc864f2089f5037e75d5a94",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 106,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 106,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 106,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 106,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 106,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 106,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -9237,7 +13049,52 @@
           "Sherman"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "b4599a002a03340e7ff5359bcfab1b3ee0a128d97e90113baca29b8c98954223",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 109,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 109,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 109,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 109,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5841,
@@ -9310,6 +13167,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3565",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "250b9407e82e8ca29ecc6f28200c6562077c33e6f70ab8b318b50c1ffd217d54",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 113,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 113,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 113,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 113,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 113,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 113,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -9376,7 +13299,73 @@
           "Johnson"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "5a0f4ea3c29548c8dd0cbfd70c50e3c1d2d20092271d234180b36f1921d7ee0b",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 16,
+          "startsOn": "2019-01-08",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 16,
+              "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+              "startsOn": "2019-01-08",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 16,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 16,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 16,
+          "startsOn": "2025-01-14",
+          "endsOn": "2029-01-09",
+          "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 16,
+              "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+              "startsOn": "2025-01-14",
+              "endsOn": "2029-01-09",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5843,
@@ -9405,7 +13394,31 @@
           "Turner, J"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "84accc3dda8726f0357439bb663e1ad7c4bb4a375b7dc8fb8ee665a70ffa70e0",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 114,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 114,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5844,
@@ -9442,7 +13455,52 @@
           "Johnson, J.E"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "89ef8a70b4a315ea9e4d1e88745221afca5d5078ab8ec58936807cefc0346fe1",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 115,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 115,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 115,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 115,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5845,
@@ -9471,7 +13529,31 @@
           "Pacheco"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "ab3210270bf3f059c038c7372aafbe642e5ea9246e155e6be5cad5b125857119",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 118,
+          "startsOn": "2021-01-12",
+          "endsOn": "2021-08-19",
+          "datesRaw": "Jan 12, 2021 - Aug 19, 2021",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 118,
+              "datesRaw": "Jan 12, 2021 - Aug 19, 2021",
+              "startsOn": "2021-01-12",
+              "endsOn": "2021-08-19",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5846,
@@ -9508,7 +13590,52 @@
           "Allison"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "7ffabe49fda707a1c17a5111ed2508f2d5fc9c9f04ee35a07cd1ce79ae46f829",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 121,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 121,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 121,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 121,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5847,
@@ -9604,7 +13731,73 @@
           "Paxton"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "f4dfa6665fb8c777d654d6bd3723edb6a6c88d8a65558369271d30e70b180ff7",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "senate",
+          "district": 8,
+          "startsOn": "2019-01-08",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "senate",
+              "district": 8,
+              "datesRaw": "Jan 8, 2019 - Jan 10, 2023",
+              "startsOn": "2019-01-08",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "senate",
+          "district": 8,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 8,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 8,
+          "startsOn": "2025-01-14",
+          "endsOn": "2029-01-09",
+          "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 8,
+              "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+              "startsOn": "2025-01-14",
+              "endsOn": "2029-01-09",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5848,
@@ -9665,7 +13858,73 @@
           "Harless"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "2ca225b815b549144da57237d682e3f9be9f0526a86e1958f9374dfbc9410d97",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 126,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 126,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 126,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 126,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 126,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 126,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5850,
@@ -9731,7 +13990,73 @@
           "Rosenthal"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "d092f8c078f7dd9f68b4b4500eb119b64449ee53c21983e98e83ff461e02040d",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 135,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 135,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 135,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 135,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 135,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 135,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5851,
@@ -9809,6 +14134,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3595",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "616e58ac872fd9b0a04601a2ab5b0614b66e63736424d3841466f5862cf84b04",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 136,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 136,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 136,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 136,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 136,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 136,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -9838,7 +14229,31 @@
           "Fierro"
         ]
       },
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "90169fc1e99b52734d951db34d4c9bd45830aafbe7444922930148a834e3b6ce",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 79,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-02",
+          "datesRaw": "Jan 12, 2021 - Jan 2, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 79,
+              "datesRaw": "Jan 12, 2021 - Jan 2, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-02",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5853,
@@ -9906,6 +14321,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A3910",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "23627139a3b7fc19a1f5dd20ecf595a44262d4c84268c7b481adbd44178bf9e6",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 145,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 145,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 145,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 145,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 145,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 145,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -10481,6 +14962,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=S&Code=A1445",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "48e97bf75b16700bd7296f6a250ea0e06eecd4ce854ec6d95d94790113dd12cf",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 96,
+          "startsOn": "2021-01-12",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 96,
+              "datesRaw": "Jan 12, 2021 - Jan 10, 2023",
+              "startsOn": "2021-01-12",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 96,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 96,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 96,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 96,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -11183,6 +15730,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A4095",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "56b19b040abb23f5a0218532d0499e1f52fb472be921a5329bfc3e743abad386",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 38,
+          "startsOn": "2022-03-15",
+          "endsOn": "2023-01-10",
+          "datesRaw": "Mar 15, 2022 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 38,
+              "datesRaw": "Mar 15, 2022 - Jan 10, 2023",
+              "startsOn": "2022-03-15",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 38,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 38,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 38,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 38,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -11258,6 +15871,72 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A4105",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "295c9c30de58db0468838aa7a7f600845f728976dd3c06b1d3596ffa82745ab8",
+      "sessionServiceWindows": {
+        "87R": {
+          "chamber": "house",
+          "district": 147,
+          "startsOn": "2022-05-18",
+          "endsOn": "2023-01-10",
+          "datesRaw": "May 18, 2022 - Jan 10, 2023",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "87R",
+              "chamber": "house",
+              "district": 147,
+              "datesRaw": "May 18, 2022 - Jan 10, 2023",
+              "startsOn": "2022-05-18",
+              "endsOn": "2023-01-10",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "88R": {
+          "chamber": "house",
+          "district": 147,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 147,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 147,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 147,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -12271,7 +16950,52 @@
           "Schatzline"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "04eff325cfb992542534d2c99482a6d5fcff2e6b97cb78410df30b19b4493b49",
+      "sessionServiceWindows": {
+        "88R": {
+          "chamber": "house",
+          "district": 93,
+          "startsOn": "2023-01-10",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 93,
+              "datesRaw": "Jan 10, 2023 - Jan 14, 2025",
+              "startsOn": "2023-01-10",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 93,
+          "startsOn": "2025-01-14",
+          "endsOn": "2026-07-03",
+          "datesRaw": "Jan 14, 2025 - Jul 3, 2026",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 93,
+              "datesRaw": "Jan 14, 2025 - Jul 3, 2026",
+              "startsOn": "2025-01-14",
+              "endsOn": "2026-07-03",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5896,
@@ -12890,7 +17614,31 @@
       "officialPageUrl": null,
       "committees89R": [],
       "journalPrintedNames": {},
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "7395dd2be4116233f5338b53b79d34d8c7bb255f8c40a61be27fdc49fd983a2c",
+      "sessionServiceWindows": {
+        "88R": {
+          "chamber": "house",
+          "district": 2,
+          "startsOn": "2024-02-14",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Feb 14, 2024 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 2,
+              "datesRaw": "Feb 14, 2024 - Jan 14, 2025",
+              "startsOn": "2024-02-14",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5907,
@@ -12945,7 +17693,52 @@
           "Cook"
         ]
       },
-      "is90RVerifiedReference": true
+      "is90RVerifiedReference": true,
+      "lrlProfileSha256": "b03e766453b3e33ed7cf66ec3f7eb79a871d5fdc20d0e2858155ae1bafdd31a7",
+      "sessionServiceWindows": {
+        "88R": {
+          "chamber": "senate",
+          "district": 15,
+          "startsOn": "2024-05-16",
+          "endsOn": "2025-01-14",
+          "datesRaw": "May 16, 2024 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "senate",
+              "district": 15,
+              "datesRaw": "May 16, 2024 - Jan 14, 2025",
+              "startsOn": "2024-05-16",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "senate",
+          "district": 15,
+          "startsOn": "2025-01-14",
+          "endsOn": "2029-01-09",
+          "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 15,
+              "datesRaw": "Jan 14, 2025 - Jan 9, 2029",
+              "startsOn": "2025-01-14",
+              "endsOn": "2029-01-09",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5908,
@@ -14783,6 +19576,51 @@
         "officialMemberPage": "https://capitol.texas.gov/Members/MemberInfo.aspx?Leg=90&Chamber=H&Code=A4415",
         "qualificationClaim": null,
         "swornClaim": null
+      },
+      "lrlProfileSha256": "8173e693a014b68085798ea5090591cc142377fd6a472e8f7620ae90dad9e13f",
+      "sessionServiceWindows": {
+        "88R": {
+          "chamber": "house",
+          "district": 56,
+          "startsOn": "2024-11-18",
+          "endsOn": "2025-01-14",
+          "datesRaw": "Nov 18, 2024 - Jan 14, 2025",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "88R",
+              "chamber": "house",
+              "district": 56,
+              "datesRaw": "Nov 18, 2024 - Jan 14, 2025",
+              "startsOn": "2024-11-18",
+              "endsOn": "2025-01-14",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        },
+        "89R": {
+          "chamber": "house",
+          "district": 56,
+          "startsOn": "2025-01-14",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 56,
+              "datesRaw": "Jan 14, 2025 - Jan 12, 2027",
+              "startsOn": "2025-01-14",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
       }
     },
     {
@@ -14860,7 +19698,31 @@
       "officialPageUrl": "https://senate.texas.gov/member.php?d=9",
       "committees89R": [],
       "journalPrintedNames": {},
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "78f7130bc32ebeec2d4790c9184801bf465173732eda8dc037fe0f3b756bf75e",
+      "sessionServiceWindows": {
+        "89R": {
+          "chamber": "senate",
+          "district": 9,
+          "startsOn": "2026-02-13",
+          "endsOn": "2027-01-12",
+          "datesRaw": "Feb 13, 2026 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 9,
+              "datesRaw": "Feb 13, 2026 - Jan 12, 2027",
+              "startsOn": "2026-02-13",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5942,
@@ -14885,7 +19747,31 @@
       "officialPageUrl": "https://senate.texas.gov/member.php?d=4",
       "committees89R": [],
       "journalPrintedNames": {},
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "5063ad0075db32ae6adadca49bc60d59ae2edfe7ead7c3fb00672556b2e8755b",
+      "sessionServiceWindows": {
+        "89R": {
+          "chamber": "senate",
+          "district": 4,
+          "startsOn": "2026-05-19",
+          "endsOn": "2027-01-12",
+          "datesRaw": "May 19, 2026 - Jan 12, 2027",
+          "sworn": true,
+          "neverSworn": false,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "senate",
+              "district": 4,
+              "datesRaw": "May 19, 2026 - Jan 12, 2027",
+              "startsOn": "2026-05-19",
+              "endsOn": "2027-01-12",
+              "sworn": true,
+              "neverSworn": false
+            }
+          ]
+        }
+      }
     },
     {
       "lrlMemberId": 5947,
@@ -15278,9 +20164,7 @@
       "party": "D",
       "latestChamber": "house",
       "latestDistrict": 93,
-      "sessionsServed": [
-        "89R"
-      ],
+      "sessionsServed": [],
       "sessionSeats": {
         "89R": {
           "chamber": "house",
@@ -15294,7 +20178,32 @@
       "officialPageUrl": null,
       "committees89R": [],
       "journalPrintedNames": {},
-      "is90RVerifiedReference": false
+      "is90RVerifiedReference": false,
+      "lrlProfileSha256": "85e9d67b6a7efec46635056f07ae21203706ba96407006b3f728e4582f6f59f2",
+      "sessionServiceWindows": {
+        "89R": {
+          "chamber": "house",
+          "district": 93,
+          "startsOn": null,
+          "endsOn": null,
+          "datesRaw": "Elected but never sworn",
+          "sworn": false,
+          "neverSworn": true,
+          "segments": [
+            {
+              "session": "89R",
+              "chamber": "house",
+              "district": 93,
+              "datesRaw": "Elected but never sworn",
+              "startsOn": null,
+              "endsOn": null,
+              "sworn": false,
+              "neverSworn": true
+            }
+          ]
+        }
+      }
     }
-  ]
+  ],
+  "lrlServiceDatesEnrichedAtUtc": "2026-12-26T19:45:23Z"
 }

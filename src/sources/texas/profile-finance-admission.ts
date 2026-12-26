@@ -657,16 +657,50 @@ const TEXAS_BIENNIUM_BOUNDS: Record<
   '90R': { startYear: 2027, endYear: 2029, bienniumEndsOn: '2029-01-08' },
 };
 
+export interface TexasLrlSessionServiceWindow {
+  chamber?: string | null;
+  district?: number | null;
+  startsOn?: string | null;
+  endsOn?: string | null;
+  sworn?: boolean;
+  neverSworn?: boolean;
+}
+
 /**
- * Resolves individual historical legislative service dates from LRL `yearsRaw`
- * (e.g. `"1991 - 2022"`, `"2026 - 2027"`, `"Elected but never sworn"`).
+ * Resolves individual historical legislative service dates, preferring exact
+ * day-level official LRL `sessionServiceWindows` (from `memberDisplay.cfm`)
+ * when available and falling back to LRL `yearsRaw` (e.g. `"1991 - 2022"`).
  * Returns `null` when LRL records no sworn service overlapping the session's
  * biennium (for example, Ericka Lomick lrlId 5985: "Elected but never sworn").
  */
 export function resolveTexasHistoricalServiceWindow(
   session: TexasRegularSessionCode,
   yearsRaw: string | null | undefined,
+  exactWindow?: TexasLrlSessionServiceWindow | null,
 ): { startsOn: string; endsOn: string } | null {
+  const meta = getTexasRegularSession(session);
+  const bounds = TEXAS_BIENNIUM_BOUNDS[session];
+
+  if (exactWindow) {
+    if (exactWindow.neverSworn || exactWindow.sworn === false) {
+      return null;
+    }
+    if (exactWindow.startsOn && /^\d{4}-\d{2}-\d{2}$/.test(exactWindow.startsOn)) {
+      const startYear = Number(exactWindow.startsOn.slice(0, 4));
+      // Keep exact oath date within this biennium (including early special-election oaths like 2021-01-06);
+      // clamp 4-year Senate term starts from a prior biennium to this session's convening date.
+      const startsOn = startYear < bounds.startYear ? meta.convenesOn : exactWindow.startsOn;
+      let endsOn = bounds.bienniumEndsOn;
+      if (exactWindow.endsOn && /^\d{4}-\d{2}-\d{2}$/.test(exactWindow.endsOn)) {
+        endsOn = exactWindow.endsOn < bounds.bienniumEndsOn ? exactWindow.endsOn : bounds.bienniumEndsOn;
+      }
+      if (endsOn < startsOn) {
+        endsOn = bounds.bienniumEndsOn;
+      }
+      return { startsOn, endsOn };
+    }
+  }
+
   const raw = (yearsRaw ?? '').trim();
   const ranges: Array<{ start: number; end: number }> = [];
   for (const m of raw.matchAll(/(\d{4})\s*-\s*(\d{4})/g)) {
@@ -679,8 +713,6 @@ export function resolveTexasHistoricalServiceWindow(
   if (ranges.length === 0) {
     return null;
   }
-  const meta = getTexasRegularSession(session);
-  const bounds = TEXAS_BIENNIUM_BOUNDS[session];
   const overlapping = ranges.filter((r) => r.end >= bounds.startYear && r.start <= bounds.endYear);
   if (overlapping.length === 0) {
     return null;
@@ -743,6 +775,7 @@ export function buildStage1TexasProfileFinanceBundle(): {
       latestDistrict: number | null;
       sessionsServed: string[];
       sessionSeats?: Record<string, { chamber?: string; district?: number }>;
+      sessionServiceWindows?: Record<string, TexasLrlSessionServiceWindow>;
       yearsRaw?: string | null;
       lrlProfileUrl: string | null;
     }>;
@@ -859,7 +892,10 @@ export function buildStage1TexasProfileFinanceBundle(): {
     // (excludes elected-but-never-sworn records such as Ericka Lomick lrlId 5985).
     const verifiedSessionWindows = (m.sessionsServed ?? [])
       .filter((s): s is TexasRegularSessionCode => ['87R', '88R', '89R'].includes(s))
-      .map((sCode) => ({ sCode, window: resolveTexasHistoricalServiceWindow(sCode, m.yearsRaw) }))
+      .map((sCode) => ({
+        sCode,
+        window: resolveTexasHistoricalServiceWindow(sCode, m.yearsRaw, m.sessionServiceWindows?.[sCode]),
+      }))
       .filter((item): item is { sCode: TexasRegularSessionCode; window: { startsOn: string; endsOn: string } } => item.window !== null);
 
     if (!admittedLatestSessionByLrl.has(m.lrlMemberId) && verifiedSessionWindows.length > 0) {
