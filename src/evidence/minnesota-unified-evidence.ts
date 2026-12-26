@@ -2583,6 +2583,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
       JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-mn'
      WHERE m.id = ANY($1::uuid[])
   `, [membershipIds]);
+  if (identityRes.rows.length === 0) return result;
 
   const voteCountsRes = await client.query<{
     membership_id: string;

@@ -2610,21 +2610,37 @@ export async function loadTexasUnifiedMemberEvidence(
     );
 
     if (evRes.rows.length > 0) {
-      const hasCanonicalTecFinance = evRes.rows.some(
-        (r) => r.source_kind === 'texas_tec_campaign_finance' || r.source_kind.includes('tec'),
+      const classifyDbSourceKind = (sourceKind: string): UnifiedTexasEvidenceFamily => {
+        const k = sourceKind.toLowerCase();
+        if (k.includes('finance') || k.includes('tec_campaign')) return 'campaign_finance';
+        if (k.includes('lobby')) return 'lobbying';
+        if (k.includes('scorecard') || k.includes('questionnaire')) return 'scorecard_questionnaire';
+        if (k.includes('committee_assignment') || k.includes('witness') || k.includes('prior_office')) return 'testimony_role';
+        if (k.includes('website')) return 'website';
+        if (k.includes('media') || k.includes('press') || k.includes('statement') || k.includes('gambling')) return 'statement';
+        if (k.includes('tec')) return 'campaign_finance';
+        return 'context';
+      };
+
+      const canonicalFamiliesPresent = new Set<UnifiedTexasEvidenceFamily>(
+        evRes.rows.map((r) => classifyDbSourceKind(r.source_kind)),
       );
-      const merged: UnifiedTexasEvidenceRecord[] = hasCanonicalTecFinance
-        ? dossier.records.filter((r) => !r.key.startsWith('tx:tec-finance:'))
-        : [...dossier.records];
+      const merged: UnifiedTexasEvidenceRecord[] = dossier.records.filter((r) => {
+        if (canonicalFamiliesPresent.has('campaign_finance') && r.key.startsWith('tx:tec-finance:')) return false;
+        if (canonicalFamiliesPresent.has('lobbying') && r.key.startsWith('tx:tec-lobby:')) return false;
+        if (canonicalFamiliesPresent.has('scorecard_questionnaire') && r.key.startsWith('tx:scorecard:')) return false;
+        if (canonicalFamiliesPresent.has('testimony_role') && r.key.startsWith('tx:committee-role-89r:')) return false;
+        if (canonicalFamiliesPresent.has('website') && r.key.startsWith('tx:official-site:')) return false;
+        if (
+          canonicalFamiliesPresent.has('statement') &&
+          (r.key.startsWith('tx:capture:') || r.key.startsWith('tx:senate-press:') || r.key.startsWith('tx:house-media:'))
+        ) {
+          return false;
+        }
+        return true;
+      });
       for (const row of evRes.rows) {
-        const family: UnifiedTexasEvidenceFamily =
-          row.source_kind.includes('finance') || row.source_kind.includes('tec')
-            ? 'campaign_finance'
-            : row.source_kind.includes('website')
-              ? 'website'
-              : row.source_kind.includes('media') || row.source_kind.includes('press') || row.source_kind.includes('gambling')
-                ? 'statement'
-                : 'context';
+        const family = classifyDbSourceKind(row.source_kind);
         merged.push({
           key: `tx:db:evidence:${row.id}`,
           family,

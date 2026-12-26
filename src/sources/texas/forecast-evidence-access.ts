@@ -202,11 +202,13 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
 
   const classifyDbEvidenceFamily = (sourceKind: string): UnifiedTexasEvidenceFamily => {
     const k = sourceKind.toLowerCase();
-    if (k.includes('finance') || k.includes('tec')) return 'campaign_finance';
+    if (k.includes('finance') || k.includes('tec_campaign')) return 'campaign_finance';
     if (k.includes('lobby')) return 'lobbying';
-    if (k.includes('website')) return 'website';
-    if (k.includes('media') || k.includes('press') || k.includes('statement')) return 'statement';
     if (k.includes('scorecard') || k.includes('questionnaire')) return 'scorecard_questionnaire';
+    if (k.includes('committee_assignment') || k.includes('witness') || k.includes('prior_office')) return 'testimony_role';
+    if (k.includes('website')) return 'website';
+    if (k.includes('media') || k.includes('press') || k.includes('statement') || k.includes('gambling')) return 'statement';
+    if (k.includes('tec')) return 'campaign_finance';
     return 'context';
   };
 
@@ -243,7 +245,8 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
 
   const voteCountsRes = await client.query<{
     membership_id: string;
-    vote_count: number;
+    floor_vote_count: number;
+    committee_vote_count: number;
   }>(
     `WITH targets AS (
        SELECT m.id AS membership_id, m.legislator_id
@@ -253,7 +256,8 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
         WHERE m.id = ANY($1::uuid[])
      )
      SELECT t.membership_id::text,
-            count(*)::int AS vote_count
+            count(*) FILTER (WHERE sd.source_kind NOT ILIKE '%committee%')::int AS floor_vote_count,
+            count(*) FILTER (WHERE sd.source_kind ILIKE '%committee%')::int AS committee_vote_count
        FROM targets t
        JOIN memberships pm ON pm.legislator_id = t.legislator_id
        JOIN member_votes mv ON mv.membership_id = pm.id
@@ -347,21 +351,29 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
 
   const GAMBLING_RE = /\b(gambl|casino|sports\s*bet|wager|pari-?mutuel|lottery|horse\s*rac)/i;
   const dbEvidenceCountsByMember = new Map<string, Record<UnifiedTexasEvidenceFamily, number>>();
-  const hasCanonicalTecByMember = new Set<string>();
+  const canonicalFamiliesByMember = new Map<string, Set<UnifiedTexasEvidenceFamily>>();
   for (const row of evidenceCountsRes.rows) {
     const bucket = dbEvidenceCountsByMember.get(row.membership_id) ?? emptyCounts();
     const fam = classifyDbEvidenceFamily(row.source_kind);
     bucket[fam] += row.row_count;
     dbEvidenceCountsByMember.set(row.membership_id, bucket);
-    if (fam === 'campaign_finance' && row.row_count > 0) {
-      hasCanonicalTecByMember.add(row.membership_id);
+    if (row.row_count > 0) {
+      const fams = canonicalFamiliesByMember.get(row.membership_id) ?? new Set<UnifiedTexasEvidenceFamily>();
+      fams.add(fam);
+      canonicalFamiliesByMember.set(row.membership_id, fams);
     }
   }
-  const dbVotesByMember = new Map(voteCountsRes.rows.map((r) => [r.membership_id, r.vote_count]));
+  const dbVotesByMember = new Map(
+    voteCountsRes.rows.map((r) => [r.membership_id, { floor: r.floor_vote_count, committee: r.committee_vote_count }]),
+  );
   const dbItemsByMember = new Map<string, UnifiedTexasForecastEvidenceItem[]>();
   for (const row of canonicalItemsRes.rows) {
     const fam: UnifiedTexasEvidenceFamily =
-      row.row_kind === 'vote' ? 'floor_vote' : classifyDbEvidenceFamily(row.source_kind);
+      row.row_kind === 'vote'
+        ? row.source_kind.toLowerCase().includes('committee')
+          ? 'committee_vote'
+          : 'floor_vote'
+        : classifyDbEvidenceFamily(row.source_kind);
     const list = dbItemsByMember.get(row.membership_id) ?? [];
     list.push({
       key: row.row_key,
@@ -381,17 +393,33 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
     const lrlId = extractTexasLrlId(row.external_key);
     const offline = lrlId ? readTexasSeatEvidenceCoverageDigest(`tx-lrl:${lrlId}`, isoAsOf, { maxItems }) : null;
     const dbEvByFamily = dbEvidenceCountsByMember.get(row.membership_id) ?? emptyCounts();
-    const dbVotes = dbVotesByMember.get(row.membership_id) ?? 0;
-    const hasCanonicalTec = hasCanonicalTecByMember.has(row.membership_id);
+    const dbVotes = dbVotesByMember.get(row.membership_id) ?? { floor: 0, committee: 0 };
+    const canonicalFamilies = canonicalFamiliesByMember.get(row.membership_id) ?? new Set<UnifiedTexasEvidenceFamily>();
 
     const countsByFamily = offline ? { ...offline.countsByFamily } : emptyCounts();
     let offlineAdjustedCount = offline?.stage1CorpusCount ?? 0;
-    if (hasCanonicalTec && countsByFamily.campaign_finance > 0) {
-      // Avoid double-counting offline aggregate tx:tec-finance:* summary when canonical DB TEC rows are admitted.
-      const offlineTecRemoved = (offline?.items ?? []).filter((i) => i.key.startsWith('tx:tec-finance:')).length;
-      const deduct = Math.min(countsByFamily.campaign_finance, Math.max(1, offlineTecRemoved));
-      countsByFamily.campaign_finance -= deduct;
-      offlineAdjustedCount = Math.max(0, offlineAdjustedCount - deduct);
+
+    // Avoid double-counting offline summaries when the same family is canonically admitted in PostgreSQL.
+    const dedupPrefixesByFamily: Array<[UnifiedTexasEvidenceFamily, readonly string[]]> = [
+      ['campaign_finance', ['tx:tec-finance:']],
+      ['lobbying', ['tx:tec-lobby:']],
+      ['scorecard_questionnaire', ['tx:scorecard:']],
+      ['testimony_role', ['tx:committee-role-89r:']],
+      ['website', ['tx:official-site:']],
+      ['statement', ['tx:capture:', 'tx:senate-press:', 'tx:house-media:']],
+    ];
+    for (const [fam, prefixes] of dedupPrefixesByFamily) {
+      if (canonicalFamilies.has(fam) && countsByFamily[fam] > 0) {
+        const offlineMatched = (offline?.items ?? []).filter((i) => prefixes.some((p) => i.key.startsWith(p))).length;
+        const deduct = Math.min(
+          countsByFamily[fam],
+          fam === 'scorecard_questionnaire' || fam === 'testimony_role' || fam === 'statement'
+            ? countsByFamily[fam]
+            : Math.max(1, offlineMatched),
+        );
+        countsByFamily[fam] -= deduct;
+        offlineAdjustedCount = Math.max(0, offlineAdjustedCount - deduct);
+      }
     }
 
     let dbEvidenceTotal = 0;
@@ -399,16 +427,20 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
       countsByFamily[fam] += dbEvByFamily[fam];
       dbEvidenceTotal += dbEvByFamily[fam];
     }
-    countsByFamily.floor_vote += dbVotes;
+    countsByFamily.floor_vote += dbVotes.floor;
+    countsByFamily.committee_vote += dbVotes.committee;
 
-    const canonicalDbCount = dbEvidenceTotal + dbVotes;
+    const canonicalDbCount = dbEvidenceTotal + dbVotes.floor + dbVotes.committee;
     const stage1CorpusCount = offlineAdjustedCount;
     const total = canonicalDbCount + stage1CorpusCount;
 
     const dbItems = dbItemsByMember.get(row.membership_id) ?? [];
-    const offlineItems = hasCanonicalTec
-      ? (offline?.items ?? []).filter((i) => !i.key.startsWith('tx:tec-finance:'))
-      : (offline?.items ?? []);
+    const offlineItems = (offline?.items ?? []).filter((i) => {
+      for (const [fam, prefixes] of dedupPrefixesByFamily) {
+        if (canonicalFamilies.has(fam) && prefixes.some((p) => i.key.startsWith(p))) return false;
+      }
+      return true;
+    });
     const combinedItems = [...dbItems, ...offlineItems].sort((a, b) => {
       const ta = a.usableAfter ? Date.parse(a.usableAfter) : 0;
       const tb = b.usableAfter ? Date.parse(b.usableAfter) : 0;

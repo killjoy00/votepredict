@@ -924,3 +924,17 @@ export async function executeRuntimeForecast(request: ForecastRuntimeRequest): P
     diagnostics,
   };
 }
+
+/**
+ * Read-only Stage 2 unified evidence accessor for Quick runtime consumers.
+ * Supports both Minnesota (`us-mn`) and Texas (`us-tx`, Stage 3 held) with
+ * strict as-of cutoffs, pagination, and SHA-256 provenance without altering
+ * any serving probabilities or model weights.
+ */
+export async function loadQuickRuntimeUnifiedEvidencePage(
+  input: Parameters<typeof import('./unified-evidence-runtime').queryForecastRuntimeUnifiedEvidencePage>[1],
+  db: Pick<PoolClient, 'query'> = pool,
+) {
+  const { queryForecastRuntimeUnifiedEvidencePage } = await import('./unified-evidence-runtime');
+  return queryForecastRuntimeUnifiedEvidencePage(db, input);
+}

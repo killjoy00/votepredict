@@ -69,10 +69,12 @@ test('Texas TEC campaign finance reconstructs exact point-in-time historical sna
   );
 });
 
+const migration0040DbUrl = process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL || process.env.DATABASE_URL;
+
 test('Migration 0040 projects native source_sha256 onto public.senate_evidence_v for standalone Senate tables', {
-  skip: !process.env.DATABASE_URL,
+  skip: !migration0040DbUrl,
 }, async () => {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  const pool = new Pool({ connectionString: migration0040DbUrl });
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
