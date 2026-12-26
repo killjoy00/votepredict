@@ -1911,6 +1911,52 @@ export const CANONICAL_MN_SENATE_EVIDENCE_V_SQL = `
    LIMIT $3
 `;
 
+/**
+ * Migration 0040+ `senate_evidence_v` reader projecting native original-document
+ * `se.source_sha256` across all 20 UNION ALL branches (scorecard snapshots, role
+ * snapshots, questionnaires, elections, district partisanship, bill text captures,
+ * statements, testimony, raw votes, and authorships), with fallback to source_documents.
+ */
+export const CANONICAL_MN_SENATE_EVIDENCE_V_WITH_SHA_SQL = `
+  SELECT se.evidence_type,
+         se.observed_on::text AS observed_on,
+         se.observed_basis,
+         se.value_text,
+         se.value_numeric::text AS value_numeric,
+         se.detail,
+         se.source_table,
+         se.source_row,
+         se.source_url,
+         COALESCE(se.source_sha256, sd_by_id.content_sha256, sd_by_url.content_sha256) AS source_sha256,
+         b.identifier AS bill_identifier,
+         s.slug AS session_slug
+    FROM senate_evidence_v se
+    JOIN memberships m ON m.id = se.membership_id
+    JOIN legislative_sessions s ON s.id = m.session_id
+    JOIN jurisdictions j ON j.id = s.jurisdiction_id AND j.slug = 'us-mn'
+    LEFT JOIN bills b ON b.id = se.bill_id
+    LEFT JOIN source_documents sd_by_id
+      ON se.source_sha256 IS NULL
+     AND sd_by_id.jurisdiction_id = j.id
+     AND se.source_table IN ('senate_raw_member_votes_v', 'senate_raw_vote_records_v', 'senate_author_journal_events')
+     AND split_part(se.source_row, ':', 1) ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+     AND sd_by_id.id = split_part(se.source_row, ':', 1)::uuid
+    LEFT JOIN LATERAL (
+      SELECT sd.content_sha256
+        FROM source_documents sd
+       WHERE sd.jurisdiction_id = j.id
+         AND se.source_url IS NOT NULL
+         AND sd.source_url = se.source_url
+       ORDER BY sd.fetched_at ASC, sd.id ASC
+       LIMIT 1
+    ) sd_by_url ON se.source_sha256 IS NULL AND sd_by_id.id IS NULL
+   WHERE m.legislator_id = $1::uuid
+     AND se.source_table NOT IN ('member_votes', 'evidence_items')
+     AND ($2::timestamptz IS NULL OR se.observed_on < ($2::timestamptz AT TIME ZONE 'UTC')::date)
+   ORDER BY se.observed_on DESC NULLS LAST, se.source_table ASC, se.source_row ASC
+   LIMIT $3
+`;
+
 type CanonicalEvidenceDbRow = {
   row_id: string;
   evidence_kind: string;
@@ -2399,16 +2445,26 @@ export async function loadMinnesotaUnifiedMemberEvidence(
   const limit = Math.min(25000, Math.max(1, input.limit ?? 10000));
   const asOf = cutoff.ms !== null ? input.asOf!.trim() : null;
 
-  const viewCheck = await db.query<{ has_senate_v: boolean }>(
-    "SELECT (to_regclass('senate_evidence_v') IS NOT NULL) AS has_senate_v",
-  );
+  const viewCheck = await db.query<{ has_senate_v: boolean; has_source_sha256: boolean }>(`
+    SELECT (to_regclass('senate_evidence_v') IS NOT NULL) AS has_senate_v,
+           EXISTS (
+             SELECT 1
+               FROM pg_attribute
+              WHERE attrelid = to_regclass('senate_evidence_v')
+                AND attname = 'source_sha256'
+                AND NOT attisdropped
+           ) AS has_source_sha256
+  `);
   const hasSenateView = Boolean(viewCheck.rows[0]?.has_senate_v);
+  const senateViewSql = viewCheck.rows[0]?.has_source_sha256
+    ? CANONICAL_MN_SENATE_EVIDENCE_V_WITH_SHA_SQL
+    : CANONICAL_MN_SENATE_EVIDENCE_V_SQL;
 
   const [evidenceRes, votesRes, senateViewRes] = await Promise.all([
     db.query<CanonicalEvidenceDbRow>(CANONICAL_MN_EVIDENCE_SQL, [input.legislatorId, asOf, limit]),
     db.query<CanonicalVoteDbRow>(CANONICAL_MN_VOTES_SQL, [input.legislatorId, asOf, limit]),
     hasSenateView
-      ? db.query<SenateEvidenceViewRow>(CANONICAL_MN_SENATE_EVIDENCE_V_SQL, [input.legislatorId, asOf, limit])
+      ? db.query<SenateEvidenceViewRow>(senateViewSql, [input.legislatorId, asOf, limit])
       : Promise.resolve({ rows: [] as SenateEvidenceViewRow[] }),
   ]);
 

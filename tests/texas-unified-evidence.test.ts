@@ -463,8 +463,15 @@ test('Re-audit TX regressions: C2 no Ericka Lomick 89R service, April 2025 media
       assert.equal(apr2025.mediaProfile.bioSummary, null, `${row.seatId} leaked 2026 bioSummary at April 2025`);
       assert.equal(apr2025.mediaProfile.campaignOrPersonalSites.length, 0, `${row.seatId} leaked 2026 campaign sites at April 2025`);
     }
-    assert.equal(apr2025.scorecards.length, 0, `${row.seatId} leaked undated scorecard at April 2025`);
-    assert.equal(apr2025.committees89R.length, 0, `${row.seatId} leaked 89R committee assignment at April 2025`);
+    // Only static 88R scorecards with verified pre-April-2025 publisher dates (Rice 2023-06-20/21) may appear;
+    // zero 89R scorecards and zero undated live-API scorecards (TFR/YCT) may leak at April 2025.
+    assert.equal(
+      apr2025.scorecards.filter((sc) => sc.session === '89R' || !/Rice/i.test(sc.organization)).length,
+      0,
+      `${row.seatId} leaked 89R or undated live-API scorecard at April 2025`,
+    );
+    const jan2025 = unified.readVerifiedTexasMemberEvidence(row.seatId, { asOf: '2025-01-15T00:00:00Z' })!;
+    assert.equal(jan2025.committees89R.length, 0, `${row.seatId} leaked 89R committee assignment before official 2025-01-17 appointmentDate`);
 
     const old1900 = unified.readVerifiedTexasMemberEvidence(row.seatId, { asOf: '1900-01-01T00:00:00Z' })!;
     assert.equal(old1900.records.length, 0);

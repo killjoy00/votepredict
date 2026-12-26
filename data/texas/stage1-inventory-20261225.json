@@ -290,7 +290,11 @@
       "legacyReceiptPath": "research/texas-tec-private-join-aggregate-receipt-20261215.json",
       "stagingSchemaPath": "research/texas-staging-postgres-schema.sql",
       "supersededReportsExcluded": 1527,
-      "supersededItemizedContribsExcluded": 417235
+      "supersededItemizedContribsExcluded": 417235,
+      "archiveSha256": "92b477fc61eb90460c44a2618458b4a181cfaf8485a421d84a35e4d5e4a4cd8e",
+      "archiveBytes": 1094561379,
+      "collectedAtUtc": "2026-12-26T18:02:04Z",
+      "perReportTimelinesIncluded": true
     },
     "tecLobbyingDisclosures2021to2026": {
       "path": "data/texas/tec-lobbying-2021-2026-20261225.json",
