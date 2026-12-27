@@ -106,10 +106,15 @@ test(
       assert.equal(second.evidence.witnessListsInserted, 0);
       assert.ok(second.evidence.skippedAlreadyPresent > 2_000);
 
+      // Use the database clock after admission; the strict cutoff must include newly inserted rows.
+      // A fixed calendar cutoff makes this integration test expire after that date.
+      const cutoff = await client.query<{ as_of: Date }>('SELECT clock_timestamp() AS as_of');
+      const asOf = new Date(cutoff.rows[0].as_of).toISOString();
+
       // 3. Verify zero double-counting in loadTexasUnifiedMemberEvidence for Bryan Hughes (tx-lrl:5544)
       const hughesDossier = await loadTexasUnifiedMemberEvidence(client, {
         identifier: 'tx-lrl:5544',
-        asOf: '2026-12-27T00:00:00.000Z',
+        asOf,
         limit: 500,
       });
       assert.ok(hughesDossier, 'Bryan Hughes dossier must load');
@@ -170,7 +175,7 @@ test(
       const txCoverage = await loadForecastRuntimeUnifiedEvidenceCoverage(client, {
         jurisdiction: 'us-tx',
         membershipIds: [hughesMembershipId],
-        asOf: '2026-12-27T00:00:00.000Z',
+        asOf,
         maxItems: 50,
       });
       assert.equal(txCoverage.version, FORECAST_RUNTIME_UNIFIED_EVIDENCE_VERSION);
@@ -186,15 +191,15 @@ test(
 
       // Verify Quick, Shadow, and Deep paginated runtime accessors all return identical canonical TX records
       const quickPage = await loadQuickRuntimeUnifiedEvidencePage(
-        { jurisdiction: 'us-tx', membershipId: hughesMembershipId, asOf: '2026-12-27T00:00:00.000Z', limit: 10, offset: 0 },
+        { jurisdiction: 'us-tx', membershipId: hughesMembershipId, asOf, limit: 10, offset: 0 },
         client,
       );
       const shadowPage = await loadQuickShadowUnifiedEvidencePage(
-        { jurisdiction: 'us-tx', membershipId: hughesMembershipId, asOf: '2026-12-27T00:00:00.000Z', limit: 10, offset: 0 },
+        { jurisdiction: 'us-tx', membershipId: hughesMembershipId, asOf, limit: 10, offset: 0 },
         client,
       );
       const deepPage = await loadDeepRuntimeUnifiedEvidencePage(
-        { jurisdiction: 'us-tx', membershipId: hughesMembershipId, asOf: '2026-12-27T00:00:00.000Z', limit: 10, offset: 0 },
+        { jurisdiction: 'us-tx', membershipId: hughesMembershipId, asOf, limit: 10, offset: 0 },
         client,
       );
       assert.equal(quickPage.servesProbabilityWeights, false);
@@ -224,11 +229,11 @@ test(
       const crossStateCoverage = await loadForecastRuntimeUnifiedEvidenceCoverage(client, {
         jurisdiction: 'us-mn',
         membershipIds: [hughesMembershipId],
-        asOf: '2026-12-27T00:00:00.000Z',
+        asOf,
       });
       assert.equal(crossStateCoverage.membersCovered, 0);
       const crossStatePage = await loadDeepRuntimeUnifiedEvidencePage(
-        { jurisdiction: 'us-mn', membershipId: hughesMembershipId, asOf: '2026-12-27T00:00:00.000Z' },
+        { jurisdiction: 'us-mn', membershipId: hughesMembershipId, asOf },
         client,
       );
       assert.equal(crossStatePage.total, 0);
