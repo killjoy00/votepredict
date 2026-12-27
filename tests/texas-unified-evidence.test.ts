@@ -399,8 +399,8 @@ test('Independent technical audit regressions: fail-closed asOf, zero null SHA-2
   const sen1 = unified.readVerifiedTexasMemberEvidence('senate-1')!;
   const sen1Roster = sen1.records.find((r) => r.key.startsWith('tx:roster-2026:'));
   assert.ok(sen1Roster);
-  assert.match(sen1Roster.sourceUrl, /2026_Texas_Senate_election/);
-  assert.doesNotMatch(sen1Roster.sourceUrl, /House_of_Representatives/);
+  assert.match(sen1Roster.sourceUrl, /senate\.texas\.gov/);
+  assert.doesNotMatch(sen1Roster.sourceUrl, /wikipedia\.org|house\.texas\.gov/i);
 
   // L1: Compact bill search matches spaced bill IDs
   const compactHit = unified.searchTexasStage1BillIndex({ q: 'HB1942', session: '88R' });
@@ -429,6 +429,70 @@ test('Independent technical audit regressions: fail-closed asOf, zero null SHA-2
     .filter((m) => m.lrlMemberId && bundle.profiles.some((p) => p.lrlId === m.lrlMemberId && p.session === '90R'))
     .reduce((acc, m) => acc + m.totals2021To2026.raised, 0);
   assert.ok(Math.abs(fin90RDollars - expected90RDollars) < 1, `90R finance mismatch: ${fin90RDollars} vs ${expected90RDollars}`);
+});
+
+test('Third-audit TX regressions: C1 Dutton committee votes, H3 TEC amendment history, H4 1900 target whitelist, and M2 official TX SOS roster sources', async () => {
+  const unified = await import('../src/sources/texas/unified-evidence.js');
+  const fs = await import('node:fs');
+
+  // C1: Harold Dutton Jr. (LRL 123) has 1,012 verified committee votes; Jill Dutton (LRL 5906) has 0
+  const haroldCmte = unified.readVerifiedTexasMemberCommitteeVotes('tx-lrl:123');
+  const jillCmte = unified.readVerifiedTexasMemberCommitteeVotes('tx-lrl:5906');
+  assert.ok(haroldCmte);
+  assert.ok(jillCmte);
+  assert.equal(haroldCmte.totalAllVotes, 1012, `Expected Harold Dutton Jr. to have 1,012 committee votes, got ${haroldCmte.totalAllVotes}`);
+  assert.equal(jillCmte.totalAllVotes, 0, `Expected Jill Dutton to have 0 committee votes, got ${jillCmte.totalAllVotes}`);
+
+  // H4: At 1900-01-01 across all 181 seats, zero future elected names, zero positive prefile counts, zero records
+  const roster = JSON.parse(fs.readFileSync('data/texas/90r-elected-roster-20261225.json', 'utf8')) as {
+    sources: Array<{ url: string; sha256: string }>;
+    seats: Array<{ seatId: string }>;
+  };
+  assert.equal(roster.seats.length, 181);
+  // M2: Zero Wikipedia sources in official 90R roster; official TX SOS results cited
+  assert.equal(roster.sources.filter((s) => /wikipedia\.org/i.test(s.url)).length, 0);
+  assert.ok(roster.sources.some((s) => /electionresults\.sos\.state\.tx\.us/i.test(s.url)));
+
+  let leakedNames = 0;
+  let leakedPrefiles = 0;
+  let leakedRecords = 0;
+  let leakedCrosswalks = 0;
+  for (const s of roster.seats) {
+    const d = unified.readVerifiedTexasMemberEvidence(s.seatId, { asOf: '1900-01-01T00:00:00Z' });
+    assert.ok(d);
+    if (d.records.length > 0) leakedRecords += d.records.length;
+    if (d.target.seat?.electedMemberName) leakedNames += 1;
+    if ((d.target.seat?.filed90RBillCount ?? 0) > 0) leakedPrefiles += 1;
+    if (d.target.crosswalk !== null) leakedCrosswalks += 1;
+  }
+  assert.equal(leakedRecords, 0);
+  assert.equal(leakedNames, 0);
+  assert.equal(leakedPrefiles, 0);
+  assert.equal(leakedCrosswalks, 0);
+
+  // H3: Historical TEC finance preserves amended filing periods on April 1, 2025 via half-open reportHistory
+  const tecDoc = JSON.parse(fs.readFileSync('data/texas/tec-campaign-finance-2021-2026-20261225.json', 'utf8')) as {
+    members: Array<{
+      targetKey: string;
+      lrlMemberId: number | null;
+      seatId90R: string | null;
+      reports?: Array<{ receivedDt: string | null }>;
+      reportHistory?: Array<{ receivedDt: string | null; supersededOnReceivedDt?: string | null }>;
+    }>;
+  };
+  let activeOnlyAtApr2025 = 0;
+  let pointInTimeAtApr2025 = 0;
+  for (const m of tecDoc.members) {
+    const id = m.seatId90R ?? (m.lrlMemberId ? `tx-lrl:${m.lrlMemberId}` : null);
+    if (!id) continue;
+    activeOnlyAtApr2025 += (m.reports ?? []).filter((r) => r.receivedDt && r.receivedDt <= '20250401').length;
+    const d = unified.readVerifiedTexasMemberEvidence(id, { asOf: '2025-04-01T23:59:59.999Z' });
+    pointInTimeAtApr2025 += d?.tecFinance?.totals2021To2026.reports ?? 0;
+  }
+  assert.ok(
+    pointInTimeAtApr2025 >= activeOnlyAtApr2025 + 18,
+    `Expected >=18 recovered amended filing periods at 2025-04-01 (got ${pointInTimeAtApr2025} vs active-only ${activeOnlyAtApr2025})`,
+  );
 });
 
 test('Re-audit TX regressions: C2 no Ericka Lomick 89R service, April 2025 media & 1900 target safety, full prefile texts, and refreshed inventory manifest', async () => {

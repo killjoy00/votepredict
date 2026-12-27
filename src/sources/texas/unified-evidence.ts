@@ -254,8 +254,11 @@ interface RawTecFinanceReport {
   filerIdent: string;
   reportInfoIdent: number;
   cycle: string;
+  periodStartDt?: string | null;
+  reportType?: string | null;
   receivedDt: string | null;
   periodEndDt: string | null;
+  supersededOnReceivedDt?: string | null;
   raised: number;
   spent: number;
   cashOnHand: number | null;
@@ -310,6 +313,7 @@ interface RawTecFinanceMember {
     }
   >;
   reports?: RawTecFinanceReport[];
+  reportHistory?: RawTecFinanceReport[];
   topDonors: Array<{ donor: string; amount: number; count: number }>;
   gamblingIndustryDonors: Array<{ donor: string; amount: number; count: number }>;
   isPointInTimeSnapshot?: boolean;
@@ -1370,6 +1374,15 @@ export interface VerifiedTexasMemberDossier {
  * LRL legislator, applying strict fail-closed `asOf` temporal filtering across
  * BOTH `records` AND every nested dossier object.
  */
+function texasSessionConvenedIso(sessionCode: string): string | null {
+  const m = /^(\d{2})R$/i.exec(sessionCode.trim());
+  if (!m) return null;
+  const num = Number(m[1]);
+  if (!Number.isFinite(num) || num < 3) return null;
+  const year = 1849 + (num - 1) * 2;
+  return toIsoDateFloor(`${year}-01-15`);
+}
+
 function redactTexasTargetForCutoff(
   target: ResolvedTexasTarget,
   asOfMs: number | null,
@@ -1377,37 +1390,83 @@ function redactTexasTargetForCutoff(
   if (asOfMs === null) return target;
   const captureEligible = isAvailableAsOf(toIsoDateFloor('2026-12-25'), asOfMs);
   const partisanshipEligible = isAvailableAsOf(toIsoDateFloor('2025-01-15'), asOfMs);
+  const prior89Eligible = isAvailableAsOf(toIsoDateFloor('2025-01-14'), asOfMs);
+
+  const eligibleSessions = (target.crosswalk?.sessionsServed ?? []).filter((sess) => {
+    const startIso = texasSessionConvenedIso(sess);
+    return startIso !== null && isAvailableAsOf(startIso, asOfMs);
+  });
+  const hadHistoricalService = eligibleSessions.length > 0;
+  const eligibleSessionSet = new Set(eligibleSessions.map((s) => s.toUpperCase()));
+
+  const proclamationEligible = Boolean(
+    target.seat?.vacancyProclamation?.issuedOn &&
+      isAvailableAsOf(toIsoDateFloor(target.seat.vacancyProclamation.issuedOn), asOfMs),
+  );
+
   const redactedSeat: RawRosterSeat | null = target.seat
-    ? {
-        ...target.seat,
-        status: captureEligible ? target.seat.status : 'withheld_before_asof',
-        vacant: captureEligible ? target.seat.vacant : false,
-        vacancyNote:
-          target.seat.vacancyProclamation?.issuedOn &&
-          isAvailableAsOf(toIsoDateFloor(target.seat.vacancyProclamation.issuedOn), asOfMs)
-            ? target.seat.vacancyNote
-            : captureEligible
-              ? target.seat.vacancyNote
-              : null,
-        vacancyProclamation:
-          target.seat.vacancyProclamation?.issuedOn &&
-          isAvailableAsOf(toIsoDateFloor(target.seat.vacancyProclamation.issuedOn), asOfMs)
-            ? target.seat.vacancyProclamation
-            : undefined,
-        election2026: captureEligible ? target.seat.election2026 : null,
-        districtPartisanship: partisanshipEligible ? target.seat.districtPartisanship : null,
-      }
+    ? captureEligible
+      ? target.seat
+      : {
+          seatId: target.seat.seatId,
+          chamber: target.seat.chamber,
+          district: target.seat.district,
+          electedMemberName: null,
+          party: null,
+          status: 'withheld_before_asof',
+          vacant: proclamationEligible ? target.seat.vacant : false,
+          vacancyNote: proclamationEligible ? target.seat.vacancyNote : null,
+          vacancyProclamation: proclamationEligible ? target.seat.vacancyProclamation : undefined,
+          lrlMemberId: hadHistoricalService ? target.seat.lrlMemberId : null,
+          wikiSlug: null,
+          prior89RMember: prior89Eligible ? target.seat.prior89RMember : null,
+          flippedParty: false,
+          election2026: null,
+          filed90RBillCount: 0,
+          districtPartisanship: partisanshipEligible ? target.seat.districtPartisanship : null,
+        }
     : null;
+
   const redactedCrosswalk: RawCrosswalkMember | null = target.crosswalk
-    ? {
-        ...target.crosswalk,
-        committees89R: captureEligible ? target.crosswalk.committees89R : [],
-      }
+    ? captureEligible
+      ? target.crosswalk
+      : hadHistoricalService
+        ? {
+            lrlMemberId: target.crosswalk.lrlMemberId,
+            fullName: target.crosswalk.fullName,
+            sortName: target.crosswalk.sortName,
+            party: target.crosswalk.party,
+            latestChamber: target.crosswalk.latestChamber,
+            latestDistrict: target.crosswalk.latestDistrict,
+            sessionsServed: eligibleSessions,
+            homeCityCounty: target.crosswalk.homeCityCounty,
+            lrlProfileUrl: target.crosswalk.lrlProfileUrl,
+            officialPageUrl: null,
+            committees89R: [],
+            journalPrintedNames: Object.fromEntries(
+              Object.entries(target.crosswalk.journalPrintedNames ?? {}).filter(([k]) => {
+                const sess = k.split(':')[0]?.toUpperCase() ?? '';
+                return eligibleSessionSet.has(sess);
+              }),
+            ),
+            is90RVerifiedReference: false,
+          }
+        : null
     : null;
+
   return {
-    ...target,
+    seatId: target.seatId,
+    lrlId: captureEligible || hadHistoricalService ? target.lrlId : null,
+    name: captureEligible
+      ? target.name
+      : hadHistoricalService && target.crosswalk
+        ? target.crosswalk.fullName
+        : (target.seatId ?? (target.lrlId ? `tx-lrl:${target.lrlId}` : 'Withheld before cutoff')),
+    party: captureEligible ? target.party : hadHistoricalService && target.crosswalk ? target.crosswalk.party : null,
+    chamber: target.chamber,
+    district: target.district,
     status90R: captureEligible ? target.status90R : 'withheld_before_asof',
-    vacant: captureEligible ? target.vacant : false,
+    vacant: captureEligible ? target.vacant : proclamationEligible ? target.vacant : false,
     seat: redactedSeat,
     crosswalk: redactedCrosswalk,
   };
@@ -1542,9 +1601,10 @@ export function readVerifiedTexasMemberEvidence(
   }
 
   // 2. Official TEC Campaign Finance 2021-2026 (COH + SPAC + statewide)
-  // Point-in-time reconstruction: when `asOf` is specified and per-report `receivedDt`
-  // timelines are available, compute exact historical totals strictly from reports
-  // received on or before `asOf` and redact post-cutoff itemized donor summaries.
+  // Point-in-time reconstruction: when `asOf` is specified and amendment `reportHistory`
+  // (or `reports`) is available, select the exact report version active on `asOf` using
+  // half-open `[receivedDt, supersededOnReceivedDt)` intervals so amended filing periods
+  // retain their pre-amendment report before replacement and never double-count.
   const rawTecFinance =
     (seatId ? idx.tecFinanceBySeat.get(seatId) : undefined) ??
     (lrlId ? idx.tecFinanceByLrl.get(lrlId) : undefined) ??
@@ -1556,15 +1616,30 @@ export function readVerifiedTexasMemberEvidence(
       toIsoDateFloor(rawTecFinance.totals2021To2026.latestReceivedDt ?? idx.tecFinanceMeta.collectedAtUtc) ??
       idx.tecFinanceMeta.collectedAtUtc;
 
-    if (asOfMs !== null && Array.isArray(rawTecFinance.reports) && rawTecFinance.reports.length > 0) {
-      const eligibleReports = rawTecFinance.reports.filter((rep) => {
+    const historyPool =
+      Array.isArray(rawTecFinance.reportHistory) && rawTecFinance.reportHistory.length > 0
+        ? rawTecFinance.reportHistory
+        : (rawTecFinance.reports ?? []);
+
+    if (asOfMs !== null && historyPool.length > 0) {
+      const eligibleReports = historyPool.filter((rep) => {
         const repUsable = toIsoDateFloor(rep.receivedDt ?? idx.tecFinanceMeta.collectedAtUtc);
         const repMs = parseInstant(repUsable);
-        return repMs !== null && repMs <= asOfMs;
+        if (repMs === null || repMs > asOfMs) return false;
+        if (rep.supersededOnReceivedDt) {
+          const supMs = parseInstant(toIsoDateFloor(rep.supersededOnReceivedDt));
+          if (supMs !== null && supMs <= asOfMs) return false;
+        }
+        return true;
       });
+      const currentActiveIds = new Set((rawTecFinance.reports ?? []).map((r) => r.reportInfoIdent));
+      const matchesCurrentSnapshot =
+        eligibleReports.length === currentActiveIds.size &&
+        eligibleReports.every((r) => currentActiveIds.has(r.reportInfoIdent));
+
       if (eligibleReports.length === 0) {
         projectedTec = null;
-      } else if (eligibleReports.length < rawTecFinance.reports.length) {
+      } else if (!matchesCurrentSnapshot) {
         const byCycle: RawTecFinanceMember['byCycle'] = {
           '2021-2022': { raised: 0, spent: 0, reports: 0, latestPeriodEnd: null, latestReceivedDt: null, latestCashOnHand: null, latestLoanBalance: null },
           '2023-2024': { raised: 0, spent: 0, reports: 0, latestPeriodEnd: null, latestReceivedDt: null, latestCashOnHand: null, latestLoanBalance: null },
@@ -1668,6 +1743,7 @@ export function readVerifiedTexasMemberEvidence(
           },
           byCycle,
           reports: eligibleReports,
+          reportHistory: eligibleReports,
           topDonors: [],
           gamblingIndustryDonors: [],
           isPointInTimeSnapshot: true,
@@ -2551,6 +2627,51 @@ export function filterUnifiedTexasEvidence(
 // Canonical DB + Stage 1 Corpus Unified Merger (us-tx scoped only)
 // ---------------------------------------------------------------------------
 
+export function classifyCanonicalTexasEvidenceSourceKind(sourceKind: string): UnifiedTexasEvidenceFamily {
+  const k = sourceKind.toLowerCase();
+  if (k.includes('committee') && (k.includes('minute') || k.includes('vote') || k.includes('roll'))) {
+    return 'committee_vote';
+  }
+  if (k.includes('floor') && (k.includes('journal') || k.includes('vote') || k.includes('roll'))) {
+    return 'floor_vote';
+  }
+  if (k.includes('finance') || k.includes('tec_campaign')) return 'campaign_finance';
+  if (k.includes('lobby')) return 'lobbying';
+  if (k.includes('scorecard') || k.includes('questionnaire')) return 'scorecard_questionnaire';
+  if (k.includes('committee_assignment') || k.includes('witness') || k.includes('prior_office')) return 'testimony_role';
+  if (k.includes('website')) return 'website';
+  if (k.includes('media') || k.includes('press') || k.includes('statement') || k.includes('gambling')) return 'statement';
+  if (k.includes('tec')) return 'campaign_finance';
+  return 'context';
+}
+
+export function isOfflineTexasRecordSupersededByCanonicalFamily(
+  recordKey: string,
+  canonicalFamiliesPresent: ReadonlySet<UnifiedTexasEvidenceFamily>,
+): boolean {
+  if (canonicalFamiliesPresent.has('campaign_finance') && recordKey.startsWith('tx:tec-finance:')) return true;
+  if (canonicalFamiliesPresent.has('lobbying') && recordKey.startsWith('tx:tec-lobby:')) return true;
+  if (canonicalFamiliesPresent.has('scorecard_questionnaire') && recordKey.startsWith('tx:scorecard:')) return true;
+  if (canonicalFamiliesPresent.has('testimony_role') && recordKey.startsWith('tx:committee-role-89r:')) return true;
+  if (canonicalFamiliesPresent.has('website') && recordKey.startsWith('tx:official-site:')) return true;
+  if (
+    canonicalFamiliesPresent.has('statement') &&
+    (recordKey.startsWith('tx:capture:') || recordKey.startsWith('tx:senate-press:') || recordKey.startsWith('tx:house-media:'))
+  ) {
+    return true;
+  }
+  if (canonicalFamiliesPresent.has('floor_vote') && recordKey.startsWith('tx:gambling-vote:')) return true;
+  if (canonicalFamiliesPresent.has('committee_vote') && recordKey.startsWith('tx:committee-votes:')) return true;
+  return false;
+}
+
+export function filterOfflineTexasRecordsForCanonicalFamilies<T extends { key: string }>(
+  records: readonly T[],
+  canonicalFamiliesPresent: ReadonlySet<UnifiedTexasEvidenceFamily>,
+): T[] {
+  return records.filter((r) => !isOfflineTexasRecordSupersededByCanonicalFamily(r.key, canonicalFamiliesPresent));
+}
+
 export async function loadTexasUnifiedMemberEvidence(
   db: Queryable,
   input: {
@@ -2559,11 +2680,13 @@ export async function loadTexasUnifiedMemberEvidence(
     limit?: number;
   },
 ): Promise<VerifiedTexasMemberDossier | null> {
+  const rawTarget = resolveTexasMemberTarget(input.identifier);
   const dossier = readVerifiedTexasMemberEvidence(input.identifier, { asOf: input.asOf });
   if (!dossier) return null;
   const cutoff = parseTexasCutoffInstant(input.asOf);
   if (!cutoff.valid) return dossier;
-  if (!dossier.target.lrlId) return dossier;
+  const lookupLrlId = rawTarget?.lrlId ?? dossier.target.lrlId;
+  if (!lookupLrlId) return dossier;
 
   const limit = Math.min(500, Math.max(1, input.limit ?? 200));
   const asOf = cutoff.ms !== null ? new Date(cutoff.ms).toISOString() : null;
@@ -2606,41 +2729,19 @@ export async function loadTexasUnifiedMemberEvidence(
           )
         ORDER BY COALESCE(ei.published_at, sd.fetched_at) DESC
         LIMIT $3`,
-      [`tx-lrl:${dossier.target.lrlId}`, asOf, limit],
+      [`tx-lrl:${lookupLrlId}`, asOf, limit],
     );
 
     if (evRes.rows.length > 0) {
-      const classifyDbSourceKind = (sourceKind: string): UnifiedTexasEvidenceFamily => {
-        const k = sourceKind.toLowerCase();
-        if (k.includes('finance') || k.includes('tec_campaign')) return 'campaign_finance';
-        if (k.includes('lobby')) return 'lobbying';
-        if (k.includes('scorecard') || k.includes('questionnaire')) return 'scorecard_questionnaire';
-        if (k.includes('committee_assignment') || k.includes('witness') || k.includes('prior_office')) return 'testimony_role';
-        if (k.includes('website')) return 'website';
-        if (k.includes('media') || k.includes('press') || k.includes('statement') || k.includes('gambling')) return 'statement';
-        if (k.includes('tec')) return 'campaign_finance';
-        return 'context';
-      };
-
       const canonicalFamiliesPresent = new Set<UnifiedTexasEvidenceFamily>(
-        evRes.rows.map((r) => classifyDbSourceKind(r.source_kind)),
+        evRes.rows.map((r) => classifyCanonicalTexasEvidenceSourceKind(r.source_kind)),
       );
-      const merged: UnifiedTexasEvidenceRecord[] = dossier.records.filter((r) => {
-        if (canonicalFamiliesPresent.has('campaign_finance') && r.key.startsWith('tx:tec-finance:')) return false;
-        if (canonicalFamiliesPresent.has('lobbying') && r.key.startsWith('tx:tec-lobby:')) return false;
-        if (canonicalFamiliesPresent.has('scorecard_questionnaire') && r.key.startsWith('tx:scorecard:')) return false;
-        if (canonicalFamiliesPresent.has('testimony_role') && r.key.startsWith('tx:committee-role-89r:')) return false;
-        if (canonicalFamiliesPresent.has('website') && r.key.startsWith('tx:official-site:')) return false;
-        if (
-          canonicalFamiliesPresent.has('statement') &&
-          (r.key.startsWith('tx:capture:') || r.key.startsWith('tx:senate-press:') || r.key.startsWith('tx:house-media:'))
-        ) {
-          return false;
-        }
-        return true;
-      });
+      const merged: UnifiedTexasEvidenceRecord[] = filterOfflineTexasRecordsForCanonicalFamilies(
+        dossier.records,
+        canonicalFamiliesPresent,
+      );
       for (const row of evRes.rows) {
-        const family = classifyDbSourceKind(row.source_kind);
+        const family = classifyCanonicalTexasEvidenceSourceKind(row.source_kind);
         merged.push({
           key: `tx:db:evidence:${row.id}`,
           family,
@@ -2970,8 +3071,10 @@ export function readVerifiedTexasMemberCommitteeVotes(
       const sourceUrl = vote.sourcePath
         ? `https://capitol.texas.gov/${vote.sourcePath.replace(/^\/+/, '')}`
         : 'https://capitol.texas.gov/';
+      const meetingBase = (vote.sourcePath ?? '').split('/').pop() ?? '';
+      const meetingStem = meetingBase.replace(/\.[^.]+$/, '').trim().toUpperCase() || `${vote.committeeCode}:${vote.date}`;
       allRows.push({
-        key: `${vote.session}:${vote.committeeCode}:${vote.date}:${vote.seq}`,
+        key: `${vote.session}:${meetingStem}:${vote.seq}`,
         session: vote.session,
         chamber: vote.chamber,
         committeeCode: vote.committeeCode,

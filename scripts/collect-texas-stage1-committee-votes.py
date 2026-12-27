@@ -121,6 +121,14 @@ def load_crosswalk():
             sn = norm_key(m.get("sortName") or "")
             if sn:
                 add(sess, ch, sn, lid)
+            # Also index surname after stripping generational suffixes (Jr., Sr., II, III, IV)
+            # so "Harold V. Dutton, Jr." indexes under "dutton" instead of "jr".
+            base_full = re.sub(r"\b(?:jr|sr|ii|iii|iv)\.?(?=$|,)", "", (m.get("fullName") or "").strip(), flags=re.I).strip(" ,")
+            base_parts = norm_key(base_full).split()
+            if len(base_parts) >= 2:
+                add(sess, ch, base_parts[-1], lid)
+                add(sess, ch, f"{base_parts[-1]}, {base_parts[0]}", lid)
+                add(sess, ch, f"{base_parts[-1]} {base_parts[0]}", lid)
 
     # Load 89R committee rosters for deterministic same-surname disambiguation
     cmte89_members: dict[str, list[tuple[int, str]]] = {}
@@ -146,38 +154,69 @@ def load_crosswalk():
     return idx, idx_any_sess, cmte89_members
 
 
-def resolve_member(idx, idx_any, cmte89_members, session: str, chamber: str, raw_name: str, cmte_code: str | None = None) -> int | None:
-    k = norm_key(raw_name)
+def _member_served_on(member_windows: dict[tuple[int, str], tuple[str, str]], lid: int, session: str, roll_date: str | None) -> bool:
+    if not roll_date:
+        return (lid, session) in member_windows
+    win = member_windows.get((lid, session))
+    if not win:
+        return False
+    return win[0] <= roll_date <= win[1]
+
+
+def resolve_member(
+    idx,
+    idx_any,
+    cmte89_members,
+    session: str,
+    chamber: str,
+    raw_name: str,
+    cmte_code: str | None = None,
+    roll_date: str | None = None,
+    member_windows: dict[tuple[int, str], tuple[str, str]] | None = None,
+) -> int | None:
+    cleaned_raw = re.sub(r"^(?:representative|rep\.?|senator|sen\.?)\s+", "", (raw_name or "").strip(), flags=re.I)
+    k = norm_key(cleaned_raw)
     if not k:
         return None
+
+    def filter_by_service(cands: set[int]) -> set[int]:
+        if not member_windows:
+            return cands
+        return {lid for lid in cands if _member_served_on(member_windows, lid, session, roll_date)}
+
     if chamber == "house" and (session, k) in EXPLICIT_HOUSE_ALIASES:
-        return EXPLICIT_HOUSE_ALIASES[(session, k)]
+        cand = EXPLICIT_HOUSE_ALIASES[(session, k)]
+        if not member_windows or _member_served_on(member_windows, cand, session, roll_date):
+            return cand
     for candidate_key in [k, k.replace(",", "").strip()]:
-        hits = idx.get((session, chamber, candidate_key))
-        if hits and len(hits) == 1:
+        hits = filter_by_service(set(idx.get((session, chamber, candidate_key)) or ()))
+        if len(hits) == 1:
             return next(iter(hits))
     if "," in k:
         last_part, first_part = [p.strip() for p in k.split(",", 1)]
         first_tok = first_part.split()[0] if first_part else ""
         if last_part and first_tok:
-            hits2 = idx.get((session, chamber, f"{last_part}, {first_tok}"))
-            if hits2 and len(hits2) == 1:
+            hits2 = filter_by_service(set(idx.get((session, chamber, f"{last_part}, {first_tok}")) or ()))
+            if len(hits2) == 1:
                 return next(iter(hits2))
             if len(first_tok) == 1:
                 cands = set()
                 for (s, ch, kk), lids in idx.items():
                     if s == session and ch == chamber and kk.startswith(f"{last_part}, {first_tok}"):
                         cands.update(lids)
+                cands = filter_by_service(cands)
                 if len(cands) == 1:
                     return next(iter(cands))
     if session == "89R" and chamber == "house" and cmte_code and cmte_code in cmte89_members:
-        cands_c = {lid for lid, full_n in cmte89_members[cmte_code] if full_n.split()[-1] == k or k in full_n.split()}
+        cands_c = filter_by_service({lid for lid, full_n in cmte89_members[cmte_code] if full_n.split()[-1] == k or k in full_n.split()})
         if len(cands_c) == 1:
             return next(iter(cands_c))
-    for candidate_key in [k, k.replace(",", "").strip()]:
-        hits = idx_any.get((chamber, candidate_key))
-        if hits and len(hits) == 1:
-            return next(iter(hits))
+    # Never assign cross-session candidates outside the roll's verified service window.
+    if not member_windows:
+        for candidate_key in [k, k.replace(",", "").strip()]:
+            hits = idx_any.get((chamber, candidate_key))
+            if hits and len(hits) == 1:
+                return next(iter(hits))
     return None
 
 

@@ -253,7 +253,7 @@ export async function exercisePaperHistory(pool:Pool){
  const statedUrl='https://example.test/'+tag+'/dated-roster';
  await storeHistoricalRoles(pool,roster,{sessionId:session,slug:'2023-2024',sourceUrl:statedUrl,body:'Official dated source retained today',originalSha:'e'.repeat(64),
   occurredOn:'2023-01-01',kind:'official_dated_roster',roles:[{senatorName:a,role:'Chair',committee:'Finance',startsOn:null,endsOn:null,rawContent:'Historical role fact'}]});
- const stated=await q("SELECT role_observed_on::text AS fact_date,observed_on=fetched_at::date AS actual_clock FROM senate_role_history_v WHERE source_url=$1",[statedUrl]);
+ const stated=await q("SELECT role_observed_on::text AS fact_date,observed_on=(fetched_at AT TIME ZONE 'UTC')::date AS actual_clock FROM senate_role_history_v WHERE source_url=$1",[statedUrl]);
  assert.equal(stated.fact_date,'2023-01-01');assert.equal(stated.actual_clock,true);
  assert.equal((await q("SELECT count(*)::int AS n FROM senate_evidence_asof('2023-04-01',$1) WHERE source_url=$2",[members[0],statedUrl])).n,0,'a printed roster date does not backdate current words');
  assert.ok(await captureArchivedHistory(pool,job,'20230301000000',Buffer.from(roleHtml),roster)>0);
