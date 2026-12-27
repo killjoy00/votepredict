@@ -672,21 +672,32 @@ def main() -> int:
         bbox_by_page = {r["pdfPage"]: r for r in bbox_rolls}
         all_pnos = sorted(set(bbox_by_page.keys()) | set(layout_by_page.keys()))
         found_any = False
+        def _is_admissible(roll_obj: dict[str, Any] | None) -> bool:
+            return bool(
+                roll_obj
+                and not roll_obj.get("quarantined")
+                and (roll_obj.get("tallyVerified") or roll_obj.get("ballotExtractionVerified"))
+            )
+
         for pno in all_pnos:
             br = bbox_by_page.get(pno)
             lr = layout_by_page.get(pno)
             # Prefer whichever passes strict verification (bbox preferred over layout; printed-tally verified preferred)
             chosen = None
-            if br and br["tallyVerified"] and not br["quarantined"]:
+            if _is_admissible(br) and br.get("tallyVerified"):
                 chosen = br
-            elif lr and lr["tallyVerified"] and not lr["quarantined"]:
+            elif _is_admissible(lr) and lr.get("tallyVerified"):
+                chosen = lr
+            elif _is_admissible(br):
+                chosen = br
+            elif _is_admissible(lr):
                 chosen = lr
             else:
                 chosen = br or lr
             if not chosen:
                 continue
             found_any = True
-            if chosen["tallyVerified"] and not chosen["quarantined"]:
+            if _is_admissible(chosen):
                 verified_rolls.append(chosen)
             else:
                 quarantined_rolls.append(chosen)
@@ -718,7 +729,7 @@ def main() -> int:
             item, sha, byte_len, rolls, held = fut.result()
             admitted_here = False
             for r in rolls:
-                if r["tallyVerified"] and not r["quarantined"]:
+                if (r.get("tallyVerified") or r.get("ballotExtractionVerified")) and not r.get("quarantined"):
                     verified_rolls.append(r)
                     scanned_verified_count += 1
                     admitted_here = True
@@ -753,6 +764,21 @@ def main() -> int:
         except OSError:
             pass
 
+    # Apply checked-in visually audited overrides (bill IDs, dates, handwritten totals, mismatch quarantines)
+    overrides_path = OUT_PATH.parent / "mn-house-committee-rollcalls-audited-overrides.json"
+    if overrides_path.exists():
+        ov_map = json.loads(overrides_path.read_text(encoding="utf-8")).get("overrides") or {}
+        kept_verified: list[dict[str, Any]] = []
+        for r in verified_rolls:
+            ov = ov_map.get(r["rollKey"])
+            if ov:
+                r.update(ov)
+            if r.get("quarantined"):
+                quarantined_rolls.append(r)
+            else:
+                kept_verified.append(r)
+        verified_rolls = kept_verified
+
     for r in verified_rolls:
         for b in r["ballots"]:
             if b["lrlId"] not in roster_by_lrl:
@@ -781,6 +807,7 @@ def main() -> int:
     distinct_bills = sorted({b for r in verified_rolls for b in r["billIdentifiers"]})
     verified_with_bills = sum(1 for r in verified_rolls if r["billIdentifiers"])
     printed_tally_reconciled = sum(1 for r in verified_rolls if r.get("tallyVerified") is True)
+    extraction_only_count = sum(1 for r in verified_rolls if r.get("tallyVerified") is not True)
     verified_by_mode: dict[str, int] = {}
     for r in verified_rolls:
         mode = r.get("verificationMode", "digital_printed_tally_verified")
@@ -796,6 +823,7 @@ def main() -> int:
             "totalArchiveRollCallPdfs": len(items),
             "verifiedNamedRolls": len(verified_rolls),
             "printedTallyReconciledRolls": printed_tally_reconciled,
+            "extractionOnlyNoPrintedTotalsRolls": extraction_only_count,
             "verifiedRollsByMode": verified_by_mode,
             "verifiedRollsWithBillIds": verified_with_bills,
             "verifiedMemberBallots": total_verified_ballots,

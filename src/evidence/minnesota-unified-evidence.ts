@@ -518,6 +518,9 @@ type VerifiedHouseCommitteeBallotRef = {
   outcome: string | null;
   printedAyes: number | null;
   printedNays: number | null;
+  countedAyes: number;
+  countedNays: number;
+  tallyVerified: boolean;
   choice: 'yea' | 'nay' | 'other';
   sourceUrl: string;
   sourceSha256: string;
@@ -532,6 +535,13 @@ const HOUSE_COMMITTEE_ROLLCALLS_BY_LRL = (() => {
     );
     if (!isVerified || roll.quarantined || seenRollKeys.has(roll.rollKey)) continue;
     seenRollKeys.add(roll.rollKey);
+    const countedAyes = roll.countedTally?.ayes ?? roll.ballots.filter((x) => x.choice === 'yea').length;
+    const countedNays = roll.countedTally?.nays ?? roll.ballots.filter((x) => x.choice === 'nay').length;
+    const printedAyes = roll.printedTally?.ayes ?? null;
+    const printedNays = roll.printedTally?.nays ?? null;
+    const tallyVerified = Boolean(
+      roll.tallyVerified && printedAyes !== null && printedNays !== null && printedAyes === countedAyes && printedNays === countedNays,
+    );
     for (const b of roll.ballots) {
       const lid = String(b.lrlId);
       const choice: 'yea' | 'nay' | 'other' =
@@ -547,8 +557,11 @@ const HOUSE_COMMITTEE_ROLLCALLS_BY_LRL = (() => {
         amendment: roll.amendment ?? null,
         motion: roll.motion,
         outcome: roll.outcome ?? null,
-        printedAyes: roll.printedTally?.ayes ?? null,
-        printedNays: roll.printedTally?.nays ?? null,
+        printedAyes,
+        printedNays,
+        countedAyes,
+        countedNays,
+        tallyVerified,
         choice,
         sourceUrl: roll.sourceUrl,
         sourceSha256: roll.sourceSha256,
@@ -1520,11 +1533,13 @@ export function readVerifiedMinnesotaReceiptBridge(
     });
   }
 
-  // 29. Official 94th Session Minnesota House committee archive tally-verified named roll calls
+  // 29. Official 94th Session Minnesota House committee archive named roll calls
   for (const hr of HOUSE_COMMITTEE_ROLLCALLS_BY_LRL.get(lrlId) ?? []) {
     const primaryBill = hr.billIdentifiers[0] ?? null;
     const tallyStr =
-      hr.printedAyes !== null && hr.printedNays !== null ? `${hr.printedAyes}–${hr.printedNays}` : 'verified tally';
+      hr.tallyVerified && hr.printedAyes !== null && hr.printedNays !== null
+        ? `printed tally ${hr.printedAyes}–${hr.printedNays} (reconciled)`
+        : `extracted ballots ${hr.countedAyes}–${hr.countedNays} (no printed totals row reconciled)`;
     const dayTag = hr.meetingOn ?? hr.postedOn ?? '2025-2026';
     pushIfAvailable({
       key: `receipt:mn-house-cmte-rollcall:${hr.rollKey}:${lrlId}`,
@@ -1534,7 +1549,7 @@ export function readVerifiedMinnesotaReceiptBridge(
       billIdentifier: primaryBill,
       sessionSlug: hr.session,
       label: `${hr.committeeName} (${dayTag}) · ${primaryBill ?? hr.motion}${hr.amendment ? ` ${hr.amendment}` : ''} committee roll call`,
-      excerpt: `${hr.motion} · tally ${tallyStr}${hr.outcome ? ` (${hr.outcome})` : ''} · posted ${hr.postedOn ?? 'archive'}`,
+      excerpt: `${hr.motion} · ${tallyStr}${hr.outcome ? ` (${hr.outcome})` : ''} · posted ${hr.postedOn ?? 'archive'}`,
       choice: hr.choice,
       stance: null,
       sourceUrl: hr.sourceUrl,

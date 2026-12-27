@@ -672,7 +672,7 @@ test('Minnesota Stage 1 collection gaps closed: 286 House archive roll calls (39
 
   assert.equal(rc.summary.totalArchiveRollCallPdfs, 286);
   assert.ok(rc.summary.verifiedNamedRolls >= 170, `Expected >= 170 verified MN House rolls, got ${rc.summary.verifiedNamedRolls}`);
-  assert.ok(rc.summary.verifiedMemberBallots >= 2800, `Expected >= 2800 verified ballots, got ${rc.summary.verifiedMemberBallots}`);
+  assert.ok(rc.summary.verifiedMemberBallots >= 2790, `Expected >= 2790 verified ballots, got ${rc.summary.verifiedMemberBallots}`);
   assert.ok(rc.summary.distinctHouseMembersLinked >= 130, `Expected >= 130 House members linked, got ${rc.summary.distinctHouseMembersLinked}`);
   assert.equal(rc.verifiedRolls.length, rc.summary.verifiedNamedRolls);
   assert.equal(rc.scannedImagePdfsHeld.length, rc.summary.scannedImagePdfsHeld);
@@ -944,6 +944,116 @@ test('Audit e6f91e15 MN fixes: all 35 complete MHP questionnaires exposed, zero 
     assertMinnesota2027Stage3Authorized('2027-2028', { [MINNESOTA_2027_STAGE3_AUTH_ENV]: 'true' }),
   );
 });
+
+test('Audit 2cdf9b19 MN fixes: zero misleading verified-tally labels, 152 printed tallies reconciled, mismatch 2eccca2e6209 quarantined, and audited overrides preserved', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { previewRoster } = await import('../src/legislators/preseason-preview.js');
+  const rc = JSON.parse(
+    readFileSync('data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.json', 'utf8'),
+  ) as {
+    summary: { verifiedNamedRolls: number; printedTallyReconciledRolls: number };
+    verifiedRolls: Array<{ rollKey: string; tallyVerified: boolean; printedTally: { ayes: number | null; nays: number | null } }>;
+    quarantinedRolls: Array<{ rollKey: string; quarantineReason?: string | null }>;
+  };
+  const overrides = JSON.parse(
+    readFileSync('data/evidence/mn-house-committee-rollcalls-audited-overrides.json', 'utf8'),
+  ) as { overrides: Record<string, unknown> };
+
+  assert.equal(rc.verifiedRolls.length, 175);
+  assert.equal(rc.summary.printedTallyReconciledRolls, 152);
+  assert.equal(rc.verifiedRolls.filter((r) => r.tallyVerified).length, 152);
+  assert.equal(rc.verifiedRolls.some((r) => r.rollKey === 'mn-house-cmte:2025-2026:2eccca2e6209:p1'), false);
+  assert.ok(rc.quarantinedRolls.some((r) => r.rollKey === 'mn-house-cmte:2025-2026:2eccca2e6209:p1'));
+  assert.ok(Object.keys(overrides.overrides).length >= 100);
+
+  // Zero misleading "verified tally" strings across all 201 projected members
+  for (const seat of previewRoster()) {
+    const recs = readVerifiedMinnesotaReceiptBridge(seat.lrlId, { memberName: seat.name });
+    for (const r of recs) {
+      if (r.key.startsWith('receipt:mn-house-cmte-rollcall:')) {
+        assert.equal(
+          /\bverified tally\b/i.test(r.excerpt ?? ''),
+          false,
+          `Misleading "verified tally" label found on ${r.key}: ${r.excerpt}`,
+        );
+      }
+    }
+  }
+});
+
+test(
+  'Postgres integration: migration 0042 enforces complete us-mn isolation across mixed-state senate_evidence_v branches including bill_text_captures and bill_inclusion_mentions',
+  {
+    skip: !(
+      (process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL || process.env.DATABASE_URL) &&
+      ['localhost', '127.0.0.1'].includes(
+        new URL(process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL || process.env.DATABASE_URL || 'postgres://x/y').hostname,
+      )
+    ),
+  },
+  async () => {
+    const { Pool } = await import('pg');
+    const { randomUUID } = await import('node:crypto');
+    const uri = process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL || process.env.DATABASE_URL!;
+    const pool = new Pool({ connectionString: uri, max: 1 });
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const tag = randomUUID().slice(0, 8);
+      const q1 = async <T extends Record<string, unknown>>(sql: string, params: unknown[] = []) =>
+        (await client.query<T>(sql, params)).rows[0];
+
+      const mnJ = (await q1<{ id: string }>("INSERT INTO jurisdictions(slug,name,country_code) VALUES('us-mn','Minnesota','US') ON CONFLICT(slug) DO UPDATE SET name=EXCLUDED.name RETURNING id::text")).id;
+      const txJ = (await q1<{ id: string }>("INSERT INTO jurisdictions(slug,name,country_code) VALUES('us-tx','Texas','US') ON CONFLICT(slug) DO UPDATE SET name=EXCLUDED.name RETURNING id::text")).id;
+      const mnCh = (await q1<{ id: string }>("INSERT INTO chambers(jurisdiction_id,slug,name,kind) VALUES($1,'senate','MN Senate','upper') ON CONFLICT(jurisdiction_id,slug) DO UPDATE SET name=EXCLUDED.name RETURNING id::text", [mnJ])).id;
+      const txCh = (await q1<{ id: string }>("INSERT INTO chambers(jurisdiction_id,slug,name,kind) VALUES($1,'senate','TX Senate','upper') ON CONFLICT(jurisdiction_id,slug) DO UPDATE SET name=EXCLUDED.name RETURNING id::text", [txJ])).id;
+      const mnSess = (await q1<{ id: string }>("INSERT INTO legislative_sessions(jurisdiction_id,slug,name,starts_on,ends_on) VALUES($1,$2,'MN Fixture','2025-01-01','2026-12-31') RETURNING id::text", [mnJ, `mn-iso-${tag}`])).id;
+      const txSess = (await q1<{ id: string }>("INSERT INTO legislative_sessions(jurisdiction_id,slug,name,starts_on,ends_on) VALUES($1,$2,'TX Fixture','2025-01-01','2026-12-31') RETURNING id::text", [txJ, `tx-iso-${tag}`])).id;
+
+      const mnBill = (await q1<{ id: string }>("INSERT INTO bills(session_id,originating_chamber_id,identifier,title) VALUES($1,$2,$3,'MN Bill') RETURNING id::text", [mnSess, mnCh, `SF9${tag.slice(0, 4)}`])).id;
+      const txBill = (await q1<{ id: string }>("INSERT INTO bills(session_id,originating_chamber_id,identifier,title) VALUES($1,$2,$3,'TX Bill') RETURNING id::text", [txSess, txCh, `SB9${tag.slice(0, 4)}`])).id;
+      const mnDoc = (await q1<{ id: string }>("INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,content_sha256) VALUES($1,$2,$3,'mn_fixture',$4,$5) RETURNING id::text", [mnJ, mnSess, mnCh, `https://senate.mn/iso/${tag}`, 'a'.repeat(64)])).id;
+      const txDoc = (await q1<{ id: string }>("INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,content_sha256) VALUES($1,$2,$3,'tx_fixture',$4,$5) RETURNING id::text", [txJ, txSess, txCh, `https://capitol.texas.gov/iso/${tag}`, 'b'.repeat(64)])).id;
+
+      // Insert matching MN + TX rows into senate_official_bill_text_captures & bill_inclusion_mentions & senate_committee_testimony_raw
+      await client.query(
+        `INSERT INTO senate_official_bill_text_captures(
+           session_id,bill_id,source_document_id,family,source_url,source_locator,printed_label,
+           raw_text,original_body_sha256,body_hash_provenance,extracted_text_sha256,archived_observed_at,fetched_at
+         )
+         VALUES ($1,$2,$3,'numbered_version',$4,'intro','Introduction','MN bill text',repeat('1',64),'fetched_original_bytes',repeat('3',64),'2025-02-01T00:00:00Z','2025-02-01T00:00:00Z'),
+                ($5,$6,$7,'numbered_version',$8,'intro','Introduction','TX bill text',repeat('2',64),'fetched_original_bytes',repeat('4',64),'2025-02-01T00:00:00Z','2025-02-01T00:00:00Z')`,
+        [mnSess, mnBill, mnDoc, `https://revisor.mn.gov/iso/${tag}`, txSess, txBill, txDoc, `https://capitol.texas.gov/billtext/iso/${tag}`],
+      );
+      await client.query(
+        `INSERT INTO bill_inclusion_mentions(mention_key,session_id,source_bill_id,target_bill_identifier,mention_type,mention_text,source_document_id,source_url,source_date,fetched_at)
+         VALUES ($1,$2,$3,'SF1','incorporated into','MN inclusion',$4,$5,'2025-02-02','2025-02-02T00:00:00Z'),
+                ($6,$7,$8,'SB1','incorporated into','TX inclusion',$9,$10,'2025-02-02','2025-02-02T00:00:00Z')`,
+        [`mn${tag}`.padEnd(64, '0'), mnSess, mnBill, mnDoc, `https://senate.mn/inc/${tag}`, `tx${tag}`.padEnd(64, '0'), txSess, txBill, txDoc, `https://capitol.texas.gov/inc/${tag}`],
+      );
+      await client.query(
+        `INSERT INTO senate_committee_testimony_raw(session_id,hearing_id,record_key,source_type,source_url,fetched_at,hearing_date,source_content_type,raw_content,bill_id)
+         VALUES ($1,1,$2,'hearing',$3,'2025-02-03T00:00:00Z','2025-02-03','text/plain','MN testimony',$4),
+                ($5,1,$6,'hearing',$7,'2025-02-03T00:00:00Z','2025-02-03','text/plain','TX testimony',$8)`,
+        [mnSess, `mn-test-${tag}`, `https://senate.mn/test/${tag}`, mnBill, txSess, `tx-test-${tag}`, `https://capitol.texas.gov/test/${tag}`, txBill],
+      );
+
+      const res = await client.query<{ bill_id: string; evidence_type: string }>(
+        `SELECT bill_id::text, evidence_type FROM public.senate_evidence_asof('2026-01-01'::date) WHERE bill_id IN ($1::uuid, $2::uuid)`,
+        [mnBill, txBill],
+      );
+      const mnHits = res.rows.filter((r) => r.bill_id === mnBill);
+      const txHits = res.rows.filter((r) => r.bill_id === txBill);
+      assert.equal(mnHits.length, 3, `Expected all 3 MN fixture rows in senate_evidence_asof, got ${mnHits.length}`);
+      assert.equal(txHits.length, 0, `Expected 0 TX fixture rows in senate_evidence_asof, got ${JSON.stringify(txHits)}`);
+    } finally {
+      await client.query('ROLLBACK').catch(() => {});
+      client.release();
+      await pool.end();
+    }
+  },
+);
+
 
 
 

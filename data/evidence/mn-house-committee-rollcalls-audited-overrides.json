@@ -1,0 +1,1917 @@
+{
+  "schemaVersion": "mn-house-committee-rollcalls-audited-overrides-v1",
+  "description": "Visually audited bill IDs, amendments, meeting dates, handwritten printed totals, and mismatch quarantines applied deterministically by scripts/collect-mn-house-committee-rollcalls.py.",
+  "overrides": {
+    "mn-house-cmte:2025-2026:00b415c05af3:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF3548"
+      ],
+      "amendment": null,
+      "motion": "H3548A22 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:018f7c4bcf75:p1": {
+      "meetingOn": "2026-03-12",
+      "billIdentifiers": [
+        "HF3656"
+      ],
+      "amendment": null,
+      "motion": "0312. 3656 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:051a9ec605b4:p1": {
+      "meetingOn": "2025-02-13",
+      "billIdentifiers": [
+        "HF8"
+      ],
+      "amendment": null,
+      "motion": "13Feb25 - Roll Calls.pdf",
+      "printedTally": {
+        "ayes": 5,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:051a9ec605b4:p2": {
+      "meetingOn": "2025-02-13",
+      "billIdentifiers": [
+        "HF8"
+      ],
+      "amendment": null,
+      "motion": "13Feb25 - Roll Calls.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 5,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:060beda6e6cc:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4074"
+      ],
+      "amendment": null,
+      "motion": "HF4074A6 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:0711c1483344:p1": {
+      "meetingOn": "2026-03-03",
+      "billIdentifiers": [
+        "HF2380"
+      ],
+      "amendment": null,
+      "motion": "HF2380-20260303-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 13,
+        "nays": 0,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:08c07532cbbf:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4252"
+      ],
+      "amendment": null,
+      "motion": "HF4252A13 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:0e9d9af108b6:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4074"
+      ],
+      "amendment": null,
+      "motion": "HF4074 A4 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:10505345a81b:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF3388"
+      ],
+      "amendment": null,
+      "motion": "HF3388 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 10,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:1119f2fdce99:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF3791"
+      ],
+      "amendment": null,
+      "motion": "H3791A1 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:1a43af04d801:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF5"
+      ],
+      "amendment": null,
+      "motion": "A2 roll call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:1b1e07ef0e1c:p1": {
+      "meetingOn": "2026-02-24",
+      "billIdentifiers": [],
+      "amendment": "A5",
+      "motion": "A5 roll call .pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:1de0ad8199e5:p1": {
+      "meetingOn": "2026-03-05",
+      "billIdentifiers": [
+        "HF3477"
+      ],
+      "amendment": "H3477A4",
+      "motion": "0305. 3477 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:1e6581743667:p1": {
+      "meetingOn": "2025-03-17",
+      "billIdentifiers": [],
+      "amendment": null,
+      "motion": "Motion to Adjourn",
+      "printedTally": {
+        "ayes": 5,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:1e6581743667:p2": {
+      "meetingOn": "2025-03-17",
+      "billIdentifiers": [],
+      "amendment": null,
+      "motion": "Motion to Recess",
+      "printedTally": {
+        "ayes": 5,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:20eb90d5022e:p1": {
+      "meetingOn": "2026-04-16",
+      "billIdentifiers": [
+        "HF3874"
+      ],
+      "amendment": null,
+      "motion": "HF3874-20260416-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:23d46b858d65:p1": {
+      "meetingOn": "2026-03-03",
+      "billIdentifiers": [
+        "HF3661"
+      ],
+      "amendment": null,
+      "motion": "HF3661-20260303-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:256241d0ff4a:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF3513"
+      ],
+      "amendment": null,
+      "motion": "HF3513 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 6,
+        "abstain": 1,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:288ef9b4d5ea:p1": {
+      "meetingOn": "2025-03-25",
+      "billIdentifiers": [
+        "HF1855"
+      ],
+      "amendment": null,
+      "motion": "HF1855-20250325-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:2cd0573c80ad:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF2904"
+      ],
+      "amendment": null,
+      "motion": "HF2904A1 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 13,
+        "nays": 0,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:2d12ae72a893:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4252"
+      ],
+      "amendment": null,
+      "motion": "HF4252A15 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:2eccca2e6209:p1": {
+      "quarantined": true,
+      "quarantineReason": "visual_printed_tally_mismatch_7_6_vs_6_7",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": false,
+      "ballotExtractionVerified": false,
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:320f0d7591ea:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF3441"
+      ],
+      "amendment": null,
+      "motion": "HF3441 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 3
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:3280d59e65ab:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4266"
+      ],
+      "amendment": null,
+      "motion": "HF4266 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:34278be1d1fd:p1": {
+      "meetingOn": "2026-05-13",
+      "billIdentifiers": [],
+      "amendment": null,
+      "motion": "Majority Report",
+      "printedTally": {
+        "ayes": 4,
+        "nays": null,
+        "abstain": 4,
+        "absent": null
+      },
+      "tallyVerified": false,
+      "ballotExtractionVerified": true,
+      "verificationMode": "digital_bbox_exact_no_totals_row",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:34e6cf9241c8:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4074"
+      ],
+      "amendment": null,
+      "motion": "HF4074A3 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:36f2b9f402a0:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF25"
+      ],
+      "amendment": null,
+      "motion": "HF25 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 11,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:38ec11143c8c:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4106"
+      ],
+      "amendment": null,
+      "motion": "HF4106 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 10,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:3ac8d82f8b6e:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF3845",
+        "HF3895"
+      ],
+      "amendment": null,
+      "motion": "HF3895_Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 5,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:3b49bf3c984a:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF1768"
+      ],
+      "amendment": null,
+      "motion": "HF1768 Roll Call sheet.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:3bc3b8f92abf:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4252"
+      ],
+      "amendment": null,
+      "motion": "HF4252A8 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:3fcd4489b07a:p1": {
+      "meetingOn": "2026-02-24",
+      "billIdentifiers": [],
+      "amendment": "A6",
+      "motion": "A6 roll call.pdf",
+      "printedTally": {
+        "ayes": 13,
+        "nays": 1,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:430a2427afc6:p1": {
+      "meetingOn": "2026-03-05",
+      "billIdentifiers": [
+        "HF3357"
+      ],
+      "amendment": null,
+      "motion": "0305. 3357 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:45a86253b2cf:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF13"
+      ],
+      "amendment": null,
+      "motion": "HF 13 A2 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:48cc5207b9aa:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF1214"
+      ],
+      "amendment": null,
+      "motion": "HF1214 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 15,
+        "nays": 0,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:4e59afa671ba:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "SF856"
+      ],
+      "amendment": null,
+      "motion": "SF856 roll call .pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:52f5aabea99f:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF5"
+      ],
+      "amendment": null,
+      "motion": "HF5 Roll Call Votes HF5 and Amendments.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:52f5aabea99f:p2": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF5"
+      ],
+      "amendment": null,
+      "motion": "HF5 Roll Call Votes HF5 and Amendments.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:52f5aabea99f:p4": {
+      "meetingOn": "2025-02-10",
+      "billIdentifiers": [
+        "HF5"
+      ],
+      "amendment": null,
+      "motion": "HF5 Roll Call Votes HF5 and Amendments.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:52f5aabea99f:p5": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF5"
+      ],
+      "amendment": null,
+      "motion": "HF5 Roll Call Votes HF5 and Amendments.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:5384eb250ad5:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF5"
+      ],
+      "amendment": null,
+      "motion": "DE roll call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:5640bda91c3b:p1": {
+      "meetingOn": "2025-03-06",
+      "billIdentifiers": [
+        "HF1852"
+      ],
+      "amendment": null,
+      "motion": "roll call.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:5ad198ea142b:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF3513"
+      ],
+      "amendment": null,
+      "motion": "HF3513 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:5c2fc7f1d21c:p1": {
+      "meetingOn": "2025-02-20",
+      "billIdentifiers": [
+        "HF845"
+      ],
+      "amendment": null,
+      "motion": "roll call.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:5ea8f040d72a:p1": {
+      "meetingOn": "2025-03-11",
+      "billIdentifiers": [
+        "HF787"
+      ],
+      "amendment": "DE1",
+      "motion": "roll call.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:605ecaae536e:p1": {
+      "meetingOn": "2026-02-26",
+      "billIdentifiers": [],
+      "amendment": null,
+      "motion": "Approval of Minutes for 02/26/26",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:6369c1ba2268:p1": {
+      "meetingOn": "2026-04-16",
+      "billIdentifiers": [
+        "HF3874"
+      ],
+      "amendment": null,
+      "motion": "HF3874A2-20260416-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:66b98887cd7b:p1": {
+      "meetingOn": "2026-03-05",
+      "billIdentifiers": [
+        "HF3480"
+      ],
+      "amendment": "H3480A2",
+      "motion": "0305 3480 Roll call.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:676a7372bbdc:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4074"
+      ],
+      "amendment": null,
+      "motion": "HF4074A5 Roll Call (2).pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:67e851fe501f:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF305"
+      ],
+      "amendment": null,
+      "motion": "HF305 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:69ba9a2b16d8:p1": {
+      "meetingOn": "2026-03-17",
+      "billIdentifiers": [
+        "HF3563"
+      ],
+      "amendment": null,
+      "motion": "roll call 3563.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:7236241b2a87:p1": {
+      "meetingOn": "2026-03-26",
+      "billIdentifiers": [
+        "HF4172"
+      ],
+      "amendment": null,
+      "motion": "0326. 4172 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:73b155d32c92:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF962"
+      ],
+      "amendment": null,
+      "motion": "Roll Call HF 962 A2.pdf",
+      "printedTally": {
+        "ayes": 9,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:75b78c040455:p1": {
+      "meetingOn": "2026-04-16",
+      "billIdentifiers": [
+        "HF3874"
+      ],
+      "amendment": null,
+      "motion": "HF3874A1-20260416-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:794309619860:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF12"
+      ],
+      "amendment": null,
+      "motion": "HF12_ Roll call sheets.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:794309619860:p2": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF12"
+      ],
+      "amendment": null,
+      "motion": "HF12_ Roll call sheets.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:7a16ddbb3a2b:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF37",
+        "HF3723"
+      ],
+      "amendment": null,
+      "motion": "HF3723_Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 5,
+        "nays": 5,
+        "abstain": 0,
+        "absent": 2
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:7bda47241800:p1": {
+      "meetingOn": "2025-02-26",
+      "billIdentifiers": [
+        "HF1101"
+      ],
+      "amendment": "A-1",
+      "motion": "2.26.25 Roll Call Vote Sheets.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:7bda47241800:p2": {
+      "meetingOn": "2025-02-26",
+      "billIdentifiers": [
+        "HF979"
+      ],
+      "amendment": "A1",
+      "motion": "2.26.25 Roll Call Vote Sheets.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:7e927aab8942:p1": {
+      "meetingOn": "2026-03-23",
+      "billIdentifiers": [
+        "HF3549"
+      ],
+      "amendment": null,
+      "motion": "3.23.26 Roll Call Vote Sheet.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:82e7231ec637:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF250",
+        "HF3507"
+      ],
+      "amendment": null,
+      "motion": "HF3507 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 3
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:84539f5888a5:p1": {
+      "meetingOn": "2025-02-24",
+      "billIdentifiers": [
+        "HF1063"
+      ],
+      "amendment": null,
+      "motion": "2.24.25 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 9,
+        "nays": 4,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:84ee2900d312:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF1250"
+      ],
+      "amendment": null,
+      "motion": "03 05 2025 HF1250_Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 9,
+        "nays": 0,
+        "abstain": 0,
+        "absent": 2
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:8b0b9e1028b8:p1": {
+      "meetingOn": "2026-04-09",
+      "billIdentifiers": [
+        "HF4077"
+      ],
+      "amendment": null,
+      "motion": "HF4077-20260409-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:8dca288fc61b:p1": {
+      "meetingOn": "2026-04-16",
+      "billIdentifiers": [
+        "HF3874"
+      ],
+      "amendment": null,
+      "motion": "HF3874A5-20260416-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:8ee72b5c3c54:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF11"
+      ],
+      "amendment": null,
+      "motion": "HF 11 Roll Call 1.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:9317b84a44af:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF1323"
+      ],
+      "amendment": null,
+      "motion": "HF1323 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:96cc72a99cc3:p1": {
+      "meetingOn": "2026-02-24",
+      "billIdentifiers": [],
+      "amendment": "A4",
+      "motion": "A4 roll call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:974ff07b290d:p4": {
+      "meetingOn": "2026-03-17",
+      "billIdentifiers": [
+        "HF4"
+      ],
+      "amendment": null,
+      "motion": "3.17.2026 Roll Call Final.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:9dad7097652e:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF400"
+      ],
+      "amendment": null,
+      "motion": "HF400 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 10,
+        "nays": 9,
+        "abstain": 1,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:9e3f6049be5e:p1": {
+      "meetingOn": "2026-02-24",
+      "billIdentifiers": [],
+      "amendment": "A7",
+      "motion": "A7 roll call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:9e63adbe70ef:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF5"
+      ],
+      "amendment": null,
+      "motion": "A1 roll call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:9fbabcd98189:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF3562"
+      ],
+      "amendment": null,
+      "motion": "HF3562 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 2
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:a1b14034dd12:p2": {
+      "meetingOn": "2026-03-24",
+      "billIdentifiers": [
+        "HF495"
+      ],
+      "amendment": null,
+      "motion": "3.24.2026 HF0495 Roll Call Final.pdf",
+      "printedTally": {
+        "ayes": null,
+        "nays": null,
+        "abstain": null,
+        "absent": null
+      },
+      "tallyVerified": false,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "visuallyAudited": true,
+      "clerkTotalsBlankOnSheet": true
+    },
+    "mn-house-cmte:2025-2026:abd14ceaa430:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF484"
+      ],
+      "amendment": null,
+      "motion": "HF484_RollCallVote.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:afc8151331e9:p1": {
+      "meetingOn": "2025-03-04",
+      "billIdentifiers": [
+        "HF1738"
+      ],
+      "amendment": null,
+      "motion": "roll call.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:bda74d18ec0d:p1": {
+      "meetingOn": "2026-02-24",
+      "billIdentifiers": [
+        "HF3477"
+      ],
+      "amendment": null,
+      "motion": "HF3477-20260224-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:ca2c9abac809:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4252"
+      ],
+      "amendment": null,
+      "motion": "HF4252A16 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:ca6a352f8035:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF1323"
+      ],
+      "amendment": null,
+      "motion": "HF1323 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:cdf6accd0844:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF189"
+      ],
+      "amendment": null,
+      "motion": "HF189 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:d02f0cb8314c:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF748"
+      ],
+      "amendment": null,
+      "motion": "HF748 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:d02fdf94da0e:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF354",
+        "HF3548"
+      ],
+      "amendment": null,
+      "motion": "H3548A21 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:d1d417413113:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF2614"
+      ],
+      "amendment": null,
+      "motion": "HF2614_Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 11,
+        "nays": 1,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:d2751d6bb31f:p1": {
+      "meetingOn": "2026-03-17",
+      "billIdentifiers": [
+        "HF4205"
+      ],
+      "amendment": null,
+      "motion": "HF4205-20260317-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:d298e50f62db:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF3513",
+        "SF444"
+      ],
+      "amendment": null,
+      "motion": "H3513A6 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:d4f9cbce4c94:p1": {
+      "meetingOn": "2026-03-24",
+      "billIdentifiers": [
+        "SF856"
+      ],
+      "amendment": null,
+      "motion": "Roll call 856.pdf",
+      "printedTally": {
+        "ayes": 13,
+        "nays": 1,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:d633713ded64:p1": {
+      "meetingOn": "2026-03-10",
+      "billIdentifiers": [
+        "HF3429",
+        "HF44"
+      ],
+      "amendment": null,
+      "motion": "HF3429-1-20260310-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:d882437b7592:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF16"
+      ],
+      "amendment": null,
+      "motion": "HF 16 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 10,
+        "nays": 9,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:db616f07605e:p1": {
+      "meetingOn": "2026-03-24",
+      "billIdentifiers": [
+        "HF483"
+      ],
+      "amendment": null,
+      "motion": "HF483_RollCallVote.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:e26916d8a0a9:p1": {
+      "meetingOn": "2025-02-12",
+      "billIdentifiers": [
+        "HF6"
+      ],
+      "amendment": null,
+      "motion": "HF0006_ 2.12.2025 Roll Call on HF0006.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:e4344b2843b8:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF9",
+        "HF924"
+      ],
+      "amendment": null,
+      "motion": "HF 924 DE1 Roll Call.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 1
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:ea04ede587d1:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF4",
+        "HF4252"
+      ],
+      "amendment": null,
+      "motion": "HF4252A14 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:ea72168e9d45:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF2"
+      ],
+      "amendment": null,
+      "motion": "27Feb25 ENRFP Roll Calls.pdf",
+      "printedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:ea72168e9d45:p2": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF2"
+      ],
+      "amendment": null,
+      "motion": "27Feb25 ENRFP Roll Calls.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:ec92c9f9fcc0:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF11"
+      ],
+      "amendment": null,
+      "motion": "HF 11- roll call 2.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:ed8ae8b8ee21:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF10"
+      ],
+      "amendment": null,
+      "motion": "HF10 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 11,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:ee5dbab5a09d:p1": {
+      "meetingOn": "2025-03-12",
+      "billIdentifiers": [
+        "HF1704"
+      ],
+      "amendment": "DE3",
+      "motion": "03.12.25 Roll Call Votes.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:ee5dbab5a09d:p2": {
+      "meetingOn": "2025-03-12",
+      "billIdentifiers": [
+        "HF1704"
+      ],
+      "amendment": null,
+      "motion": "HF1704 as amended",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:ee5dbab5a09d:p3": {
+      "meetingOn": "2025-03-12",
+      "billIdentifiers": [
+        "HF1704"
+      ],
+      "amendment": "A-3",
+      "motion": "03.12.25 Roll Call Votes.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:f15750544dc3:p1": {
+      "meetingOn": "2026-05-05",
+      "billIdentifiers": [],
+      "amendment": null,
+      "motion": "Subpoena",
+      "printedTally": {
+        "ayes": 5,
+        "nays": 3,
+        "abstain": null,
+        "absent": null
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "digital_printed_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:f2feb289640c:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "SF9"
+      ],
+      "amendment": null,
+      "motion": "A3 roll call.pdf",
+      "printedTally": {
+        "ayes": 14,
+        "nays": 0,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:f4436e8c7a4a:p1": {
+      "meetingOn": "2026-02-24",
+      "billIdentifiers": [],
+      "amendment": "A8",
+      "motion": "A8 roll call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:f66b884e3d2b:p1": {
+      "meetingOn": "2026-02-19",
+      "billIdentifiers": [
+        "SF856"
+      ],
+      "amendment": "S0856DE5",
+      "motion": "0219. 856 Roll call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:f6fbb427c022:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF214",
+        "HF24"
+      ],
+      "amendment": null,
+      "motion": "HF24 Roll Call Sheet.pdf",
+      "printedTally": {
+        "ayes": 11,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:fa5a243c9e1b:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF1167"
+      ],
+      "amendment": null,
+      "motion": "HF1167 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:fb3186f82581:p1": {
+      "meetingOn": "2026-03-10",
+      "billIdentifiers": [
+        "HF3483"
+      ],
+      "amendment": null,
+      "motion": "HF3483-20260310-Roll Call.pdf",
+      "printedTally": {
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:fe273b496f01:p1": {
+      "meetingOn": null,
+      "billIdentifiers": [
+        "HF14"
+      ],
+      "amendment": null,
+      "motion": "HF14 Roll Call Vote.pdf",
+      "printedTally": {
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": true,
+      "ballotExtractionVerified": true,
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
+      "visuallyAudited": true
+    }
+  }
+}
