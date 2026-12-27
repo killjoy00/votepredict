@@ -514,12 +514,14 @@ def main() -> int:
             flush=True,
         )
 
-        # 3) Parse cover.csv for 2021-2026 official filing totals.
+        # 3) Parse cover.csv for 2021-2026 official filing totals AND preserve full amendment history
         # Per TEC data dictionary, infoOnlyFlag=='Y' marks officially superseded/informational reports
-        # that MUST be excluded before deduplicating remaining active report versions.
-        print("3) Parsing cover.csv (excluding infoOnlyFlag=Y superseded reports)...", flush=True)
+        # that MUST be excluded from active current totals, while being preserved in `reportHistory`
+        # with `supersededOnReceivedDt` so historical `asOf` cutoffs see the exact filing active on that date.
+        print("3) Parsing cover.csv (active totals + point-in-time amendment history)...", flush=True)
         dedup_reports: dict[tuple[str, str, str, str], dict[str, Any]] = {}
         superseded_report_ids: set[str] = set()
+        superseded_cover_rows: list[dict[str, Any]] = []
         raw_cover_rows = 0
         info_only_cover_skipped = 0
         with zf.open("cover.csv") as f:
@@ -529,44 +531,134 @@ def main() -> int:
                 if fid not in matched_filers:
                     continue
                 rid_str = (row.get("reportInfoIdent") or "").strip()
+                rid = int(rid_str) if rid_str.isdigit() else 0
                 info_only = (row.get("infoOnlyFlag") or "").strip().upper() == "Y"
+                p_end = (row.get("periodEndDt") or row.get("filedDt") or row.get("receivedDt") or "").strip()
+                cyc = cycle_for_date(p_end)
+                p_start = (row.get("periodStartDt") or "").strip()
+                rtype = (row.get("reportTypeCd1") or "").strip()
+                due_dt = (row.get("dueDt") or "").strip()
+                rcv = (row.get("receivedDt") or row.get("filedDt") or "").strip()
+                rep_obj = {
+                    "filerIdent": fid,
+                    "cycle": cyc,
+                    "reportInfoIdent": rid,
+                    "periodStartDt": p_start,
+                    "periodEndDt": p_end,
+                    "reportType": rtype,
+                    "dueDt": due_dt,
+                    "receivedDt": rcv,
+                    "totalContrib": parse_money(row.get("totalContribAmount")),
+                    "totalExpend": parse_money(row.get("totalExpendAmount")),
+                    "cashOnHand": parse_money(row.get("contribsMaintainedAmount")),
+                    "hasCashOnHand": bool((row.get("contribsMaintainedAmount") or "").strip()),
+                    "loanBalance": parse_money(row.get("loanBalanceAmount")),
+                    "hasLoanBalance": bool((row.get("loanBalanceAmount") or "").strip()),
+                }
                 if info_only:
                     if rid_str:
                         superseded_report_ids.add(rid_str)
                     info_only_cover_skipped += 1
+                    if cyc:
+                        superseded_cover_rows.append(rep_obj)
                     continue
-                p_end = (row.get("periodEndDt") or row.get("filedDt") or row.get("receivedDt") or "").strip()
-                cyc = cycle_for_date(p_end)
                 if not cyc:
                     continue
                 raw_cover_rows += 1
-                p_start = (row.get("periodStartDt") or "").strip()
-                rtype = (row.get("reportTypeCd1") or "").strip()
-                rid = int(rid_str) if rid_str.isdigit() else 0
-                rcv = (row.get("receivedDt") or row.get("filedDt") or "").strip()
                 rkey = (fid, p_start, p_end, rtype)
                 prev = dedup_reports.get(rkey)
                 if prev is None or (rcv, rid) >= (prev["receivedDt"], prev["reportInfoIdent"]):
                     if prev is not None and prev["reportInfoIdent"]:
                         superseded_report_ids.add(str(prev["reportInfoIdent"]))
-                    dedup_reports[rkey] = {
-                        "filerIdent": fid,
-                        "cycle": cyc,
-                        "reportInfoIdent": rid,
-                        "receivedDt": rcv,
-                        "periodEndDt": p_end,
-                        "totalContrib": parse_money(row.get("totalContribAmount")),
-                        "totalExpend": parse_money(row.get("totalExpendAmount")),
-                        "cashOnHand": parse_money(row.get("contribsMaintainedAmount")),
-                        "hasCashOnHand": bool((row.get("contribsMaintainedAmount") or "").strip()),
-                        "loanBalance": parse_money(row.get("loanBalanceAmount")),
-                        "hasLoanBalance": bool((row.get("loanBalanceAmount") or "").strip()),
-                    }
+                        superseded_cover_rows.append(prev)
+                    dedup_reports[rkey] = rep_obj
                 elif rid_str:
                     superseded_report_ids.add(rid_str)
+                    superseded_cover_rows.append(rep_obj)
+
+        # Build half-open [receivedDt, supersededOnReceivedDt) amendment history
+        all_versions_by_filer: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        active_by_rkey = dedup_reports
+        for rep in dedup_reports.values():
+            all_versions_by_filer[rep["filerIdent"]].append({**rep, "_active": True})
+        for rep in superseded_cover_rows:
+            all_versions_by_filer[rep["filerIdent"]].append({**rep, "_active": False})
+
+        member_report_history: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for fid, vers in all_versions_by_filer.items():
+            tkey = filer_to_target[fid]
+            actives = [v for v in vers if v["_active"]]
+            by_rkey: dict[tuple[str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
+            for v in vers:
+                by_rkey[(v["filerIdent"], v["periodStartDt"], v["periodEndDt"], v["reportType"])].append(v)
+            for v in vers:
+                sup_on: str | None = None
+                if not v["_active"]:
+                    rkey = (v["filerIdent"], v["periodStartDt"], v["periodEndDt"], v["reportType"])
+                    later_same = sorted(
+                        (x for x in by_rkey[rkey] if (x["receivedDt"], x["reportInfoIdent"]) > (v["receivedDt"], v["reportInfoIdent"])),
+                        key=lambda x: (x["receivedDt"], x["reportInfoIdent"]),
+                    )
+                    if later_same:
+                        sup_on = later_same[0]["receivedDt"] or None
+                    else:
+                        # Handle amendments that changed period bounds or reportTypeCd1 (match dueDt / period overlap)
+                        later_act = sorted(
+                            (
+                                a
+                                for a in actives
+                                if (a["receivedDt"], a["reportInfoIdent"]) > (v["receivedDt"], v["reportInfoIdent"])
+                                and (
+                                    (v["dueDt"] and a["dueDt"] == v["dueDt"])
+                                    or (v["periodEndDt"] and a["periodEndDt"] == v["periodEndDt"])
+                                    or (
+                                        v["periodStartDt"]
+                                        and a["periodStartDt"]
+                                        and v["periodEndDt"]
+                                        and a["periodEndDt"]
+                                        and not (a["periodEndDt"] < v["periodStartDt"] or a["periodStartDt"] > v["periodEndDt"])
+                                    )
+                                )
+                            ),
+                            key=lambda a: (
+                                0 if (v["dueDt"] and a["dueDt"] == v["dueDt"]) else 1,
+                                a["receivedDt"],
+                                a["reportInfoIdent"],
+                            ),
+                        )
+                        if later_act:
+                            sup_on = later_act[0]["receivedDt"] or None
+                        else:
+                            # Fallback: any later active report by same filer, else receivedDt itself
+                            any_later = sorted(
+                                (a for a in actives if (a["receivedDt"], a["reportInfoIdent"]) > (v["receivedDt"], v["reportInfoIdent"])),
+                                key=lambda a: (a["receivedDt"], a["reportInfoIdent"]),
+                            )
+                            sup_on = (any_later[0]["receivedDt"] if any_later else v["receivedDt"]) or None
+                member_report_history[tkey].append(
+                    {
+                        "filerIdent": fid,
+                        "cycle": v["cycle"],
+                        "periodStartDt": v["periodStartDt"] or None,
+                        "periodEndDt": v["periodEndDt"] or None,
+                        "reportType": v["reportType"] or None,
+                        "reportInfoIdent": v["reportInfoIdent"],
+                        "receivedDt": v["receivedDt"] or None,
+                        "supersededOnReceivedDt": sup_on,
+                        "raised": round(v["totalContrib"], 2),
+                        "spent": round(v["totalExpend"], 2),
+                        "cashOnHand": round(v["cashOnHand"], 2) if v["hasCashOnHand"] else None,
+                        "loanBalance": round(v["loanBalance"], 2) if v["hasLoanBalance"] else None,
+                    }
+                )
+        for tkey in member_report_history:
+            member_report_history[tkey].sort(
+                key=lambda x: (x["periodEndDt"] or "", x["receivedDt"] or "", x["reportInfoIdent"])
+            )
         print(
             f"   Parsed {raw_cover_rows:,} active cover rows (skipped {info_only_cover_skipped:,} infoOnlyFlag=Y rows) "
-            f"-> {len(dedup_reports):,} admitted 2021-2026 filings ({len(superseded_report_ids):,} superseded report IDs excluded)",
+            f"-> {len(dedup_reports):,} admitted 2021-2026 filings ({len(superseded_report_ids):,} superseded report IDs excluded; "
+            f"{sum(len(v) for v in member_report_history.values()):,} history versions preserved)",
             flush=True,
         )
 
@@ -787,6 +879,7 @@ def main() -> int:
                 },
                 "byCycle": cycles_clean,
                 "reports": member_reports.get(tkey, []),
+                "reportHistory": member_report_history.get(tkey, []),
                 "topDonors": top_donors,
                 "gamblingIndustryDonors": gambling_donors,
             }

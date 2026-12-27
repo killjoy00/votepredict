@@ -724,11 +724,9 @@ export function resolveTexasHistoricalServiceWindow(
   let endsOn: string;
   if (maxEnd < bounds.endYear) {
     endsOn = `${maxEnd}-12-31`;
-  } else if (startsOn > meta.adjournsOn) {
-    // Special-election winner sworn after regular-session adjournment served through biennium end.
-    endsOn = bounds.bienniumEndsOn;
   } else {
-    endsOn = meta.adjournsOn;
+    // Texas legislators serve the entire two-year biennium (regular session + all called special sessions + interim).
+    endsOn = bounds.bienniumEndsOn;
   }
   if (endsOn < startsOn) {
     endsOn = `${maxEnd}-12-31`;

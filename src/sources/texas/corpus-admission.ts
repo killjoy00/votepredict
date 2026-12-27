@@ -109,6 +109,7 @@ export interface TexasFullCorpusAdmissionSummary {
     persistedVoteEvents: number;
     persistedMemberVotes: number;
     persistedEvidenceItems: number;
+    outsideTermMemberVotes: number;
   };
 }
 
@@ -140,6 +141,16 @@ function parentRegularSession(sessionCode: string): string {
   if (/^88[1-9]$/.test(up)) return '88R';
   if (/^89[1-9]$/.test(up)) return '89R';
   return up;
+}
+
+export function extractTexasCommitteeMeetingStem(
+  sourcePath: string | null | undefined,
+  committeeCode: string,
+  date: string,
+): string {
+  const base = (sourcePath ?? '').split('/').pop() ?? '';
+  const stem = base.replace(/\.[^.]+$/, '').trim().toUpperCase();
+  return stem || `${committeeCode}:${date}`;
 }
 
 function normalizeBillIdentifier(raw: string | null | undefined): string | null {
@@ -311,21 +322,34 @@ async function ensureSourceDocumentsBatch(
   return idByKey;
 }
 
+interface TexasMembershipWindow {
+  membershipId: string;
+  sessionCode: string;
+  chamber: 'house' | 'senate';
+  startsOn: string | null;
+  endsOn: string | null;
+}
+
 async function loadTexasMembershipIndex(client: PoolClient, jurisdictionId: string): Promise<{
   byLrlSessionChamber: Map<string, string>;
   byLrlSession: Map<string, string>;
   latestByLrl: Map<number, string>;
+  windowsByLrl: Map<number, TexasMembershipWindow[]>;
 }> {
   const res = await client.query<{
     membership_id: string;
     external_key: string;
     session_slug: string;
     chamber_slug: string;
+    starts_on: string | null;
+    ends_on: string | null;
   }>(
     `SELECT m.id::text AS membership_id,
             l.external_key,
             s.slug AS session_slug,
-            c.slug AS chamber_slug
+            c.slug AS chamber_slug,
+            to_char(m.starts_on, 'YYYY-MM-DD') AS starts_on,
+            to_char(m.ends_on, 'YYYY-MM-DD') AS ends_on
        FROM memberships m
        JOIN legislators l ON l.id = m.legislator_id
        JOIN legislative_sessions s ON s.id = m.session_id
@@ -337,11 +361,13 @@ async function loadTexasMembershipIndex(client: PoolClient, jurisdictionId: stri
   const byLrlSessionChamber = new Map<string, string>();
   const byLrlSession = new Map<string, string>();
   const latestByLrl = new Map<number, string>();
+  const windowsByLrl = new Map<number, TexasMembershipWindow[]>();
   for (const row of res.rows) {
     const m = /^tx-lrl:(\d+)$/.exec(row.external_key);
     if (!m) continue;
     const lrlId = Number(m[1]);
     const sessCode = row.session_slug.toUpperCase();
+    const chamber: 'house' | 'senate' = row.chamber_slug === 'senate' ? 'senate' : 'house';
     byLrlSessionChamber.set(`${lrlId}:${sessCode}:${row.chamber_slug}`, row.membership_id);
     if (!byLrlSession.has(`${lrlId}:${sessCode}`)) {
       byLrlSession.set(`${lrlId}:${sessCode}`, row.membership_id);
@@ -349,8 +375,17 @@ async function loadTexasMembershipIndex(client: PoolClient, jurisdictionId: stri
     if (!latestByLrl.has(lrlId)) {
       latestByLrl.set(lrlId, row.membership_id);
     }
+    const list = windowsByLrl.get(lrlId) ?? [];
+    list.push({
+      membershipId: row.membership_id,
+      sessionCode: sessCode,
+      chamber,
+      startsOn: row.starts_on,
+      endsOn: row.ends_on,
+    });
+    windowsByLrl.set(lrlId, list);
   }
-  return { byLrlSessionChamber, byLrlSession, latestByLrl };
+  return { byLrlSessionChamber, byLrlSession, latestByLrl, windowsByLrl };
 }
 
 async function loadTexasBillIndex(client: PoolClient, jurisdictionId: string): Promise<Map<string, string>> {
@@ -424,6 +459,28 @@ export async function admitTexasStage1Corpus(
       if (exact) return exact;
     }
     return memberships.byLrlSession.get(`${lrlId}:${reg}`) ?? memberships.latestByLrl.get(lrlId) ?? null;
+  };
+  const resolveMembershipForVoteDate = (
+    lrlId: number,
+    sessionCode: string,
+    chamber: 'house' | 'senate',
+    occurredOn: string,
+  ): string | null => {
+    const windows = memberships.windowsByLrl.get(lrlId);
+    if (!windows || windows.length === 0) return null;
+    const reg = parentRegularSession(sessionCode);
+    const inWindow = (w: TexasMembershipWindow): boolean => {
+      if (!w.startsOn || !w.endsOn) return false;
+      return occurredOn >= w.startsOn && occurredOn <= w.endsOn;
+    };
+    const exactSessionChamber = windows.find((w) => w.sessionCode === reg && w.chamber === chamber && inWindow(w));
+    if (exactSessionChamber) return exactSessionChamber.membershipId;
+    const exactSession = windows.find((w) => w.sessionCode === reg && inWindow(w));
+    if (exactSession) return exactSession.membershipId;
+    const chamberWindow = windows.find((w) => w.chamber === chamber && inWindow(w));
+    if (chamberWindow) return chamberWindow.membershipId;
+    const anyWindow = windows.find((w) => inWindow(w));
+    return anyWindow ? anyWindow.membershipId : null;
   };
 
   // -------------------------------------------------------------------------
@@ -842,7 +899,7 @@ export async function admitTexasStage1Corpus(
            FROM UNNEST($1::uuid[], $2::uuid[], $3::text[], $4::text[], $5::text[], $6::int[], $7::text[])
                 AS u(event_id, membership_id, source_name, norm_name, choice, ordinal, metadata)
          ON CONFLICT (vote_event_id, normalized_member_name) DO UPDATE SET
-           membership_id = COALESCE(EXCLUDED.membership_id, member_votes.membership_id),
+           membership_id = EXCLUDED.membership_id,
            choice = EXCLUDED.choice,
            metadata = member_votes.metadata || EXCLUDED.metadata`,
         [
@@ -887,7 +944,8 @@ export async function admitTexasStage1Corpus(
           if (!normName || seenNorm.has(normName)) continue;
           seenNorm.add(normName);
           const lrlId = printedNameToLrl.get(`${shardPrefix}\0${trimmed.toLowerCase()}`) ?? null;
-          const membershipId = lrlId !== null ? resolveMembership(lrlId, v.session, v.chamber) : null;
+          const membershipId =
+            lrlId !== null ? resolveMembershipForVoteDate(lrlId, v.session, v.chamber, v.occurredOn) : null;
           mvBuf.push({
             eventId,
             membershipId,
@@ -1042,20 +1100,35 @@ export async function admitTexasStage1Corpus(
       const sha = validSha256OrFallback(f?.sha256, `tx-cmte-doc:${sourceUrl}`);
       const sourceDocId = cmteSourceDocMap.get(`${sourceUrl}\0${sha}`);
       if (!sourceDocId) continue;
-      const externalKey = `cmte:${sessCode}:${v.committeeCode}:${v.date}:${v.seq}`;
+      const meetingStem = extractTexasCommitteeMeetingStem(v.sourcePath, v.committeeCode, v.date);
+      const externalKey = `cmte:${sessCode}:${meetingStem}:${v.seq}`;
       const billKey = compactBillKey(sessCode, v.billId);
       const billId = billKey ? billIdByCompactKey.get(billKey) ?? null : null;
       const yeas = Math.max(0, v.printedTally?.ayes ?? 0);
       const nays = Math.max(0, v.printedTally?.nays ?? 0);
       const other = Math.max(0, (v.printedTally?.pnv ?? 0) + (v.printedTally?.absent ?? 0));
       const outcomeLower = (v.outcome ?? '').toLowerCase();
-      const passed = outcomeLower.includes('fail') || outcomeLower.includes('not adopted')
-        ? false
-        : outcomeLower.includes('favor') || outcomeLower.includes('adopt') || outcomeLower.includes('pass') || outcomeLower.includes('report')
-          ? true
-          : null;
+      const passed =
+        outcomeLower.includes('fail') ||
+        outcomeLower.includes('not adopted') ||
+        outcomeLower.includes('defeated') ||
+        outcomeLower.includes('lost')
+          ? false
+          : outcomeLower.includes('prevail') ||
+              outcomeLower.includes('carried') ||
+              outcomeLower.includes('carry') ||
+              outcomeLower.includes('favor') ||
+              outcomeLower.includes('adopt') ||
+              outcomeLower.includes('pass') ||
+              outcomeLower.includes('report')
+            ? true
+            : null;
       if (!v.hasNamedBallots) committeeAnonymousTallyOnlyRolls += 1;
-      cmteEventDedup.set(`${sessionId}\0${chamberId}\0${externalKey}`, {
+      const dedupKey = `${sessionId}\0${chamberId}\0${externalKey}`;
+      if (cmteEventDedup.has(dedupKey)) {
+        throw new Error(`Texas committee vote external_key collision on ${externalKey} (${v.sourcePath ?? 'no-path'})`);
+      }
+      cmteEventDedup.set(dedupKey, {
         sessionId,
         chamberId,
         billId,
@@ -1072,6 +1145,7 @@ export async function admitTexasStage1Corpus(
           venue: 'committee',
           committeeCode: v.committeeCode,
           committeeName: v.committeeName,
+          meetingStem,
           billIdentifier: v.billId,
           outcome: v.outcome,
           hasNamedBallots: Boolean(v.hasNamedBallots),
@@ -1082,6 +1156,11 @@ export async function admitTexasStage1Corpus(
     }
 
     const cmteEventRows = [...cmteEventDedup.values()];
+    if (cmteEventRows.length !== selectedCmte.length) {
+      throw new Error(
+        `Texas committee vote event reconciliation failed: expected ${selectedCmte.length} events, prepared ${cmteEventRows.length}`,
+      );
+    }
     const cmteEventIdByKey = new Map<string, string>();
     const EV_BATCH = 1000;
     for (let i = 0; i < cmteEventRows.length; i += EV_BATCH) {
@@ -1104,6 +1183,7 @@ export async function admitTexasStage1Corpus(
            )
          ON CONFLICT (session_id, chamber_id, external_key) DO UPDATE SET
            bill_id = COALESCE(EXCLUDED.bill_id, vote_events.bill_id),
+           passed = EXCLUDED.passed,
            metadata = vote_events.metadata || EXCLUDED.metadata
          RETURNING id::text, session_id::text, chamber_id::text, external_key`,
         [
@@ -1145,7 +1225,7 @@ export async function admitTexasStage1Corpus(
            FROM UNNEST($1::uuid[], $2::uuid[], $3::text[], $4::text[], $5::text[], $6::int[], $7::text[])
                 AS u(event_id, membership_id, source_name, norm_name, choice, ordinal, metadata)
          ON CONFLICT (vote_event_id, normalized_member_name) DO UPDATE SET
-           membership_id = COALESCE(EXCLUDED.membership_id, member_votes.membership_id),
+           membership_id = EXCLUDED.membership_id,
            choice = EXCLUDED.choice,
            metadata = member_votes.metadata || EXCLUDED.metadata`,
         [
@@ -1163,6 +1243,7 @@ export async function admitTexasStage1Corpus(
       cmvBuf = [];
     };
 
+    let expectedCommitteeNamedBallots = 0;
     for (const ev of cmteEventRows) {
       const v = ev.vote;
       if (!v.hasNamedBallots || !Array.isArray(v.ballots) || v.ballots.length === 0) continue;
@@ -1177,10 +1258,12 @@ export async function admitTexasStage1Corpus(
         const normName = normalizeTexasName(rawName);
         if (!normName || seenNorm.has(normName)) continue;
         seenNorm.add(normName);
+        expectedCommitteeNamedBallots += 1;
         const vLower = (b.v ?? '').toLowerCase();
         const choice: 'yea' | 'nay' | 'other' =
           vLower === 'aye' || vLower === 'yea' ? 'yea' : vLower === 'nay' || vLower === 'no' ? 'nay' : 'other';
-        const membershipId = typeof b.id === 'number' ? resolveMembership(b.id, v.session, chamber) : null;
+        const membershipId =
+          typeof b.id === 'number' ? resolveMembershipForVoteDate(b.id, v.session, chamber, v.date) : null;
         cmvBuf.push({
           eventId,
           membershipId,
@@ -1196,6 +1279,11 @@ export async function admitTexasStage1Corpus(
       }
     }
     await flushCmteVotes();
+    if (committeeMemberVotesUpserted !== expectedCommitteeNamedBallots) {
+      throw new Error(
+        `Texas committee ballot reconciliation failed: expected ${expectedCommitteeNamedBallots} ballots, upserted ${committeeMemberVotesUpserted}`,
+      );
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -1876,6 +1964,9 @@ export async function admitTexasStage1Corpus(
     vote_events: number;
     member_votes: number;
     evidence_items: number;
+    committee_vote_events: number;
+    committee_member_votes: number;
+    outside_term_member_votes: number;
   }>(
     `SELECT
        (SELECT count(*)::int FROM legislators WHERE jurisdiction_id = $1) AS legislators,
@@ -1887,10 +1978,48 @@ export async function admitTexasStage1Corpus(
        (SELECT count(*)::int FROM bill_versions bv JOIN bills b ON b.id = bv.bill_id JOIN legislative_sessions s ON s.id = b.session_id WHERE s.jurisdiction_id = $1) AS bill_versions,
        (SELECT count(*)::int FROM vote_events ve JOIN legislative_sessions s ON s.id = ve.session_id WHERE s.jurisdiction_id = $1) AS vote_events,
        (SELECT count(*)::int FROM member_votes mv JOIN vote_events ve ON ve.id = mv.vote_event_id JOIN legislative_sessions s ON s.id = ve.session_id WHERE s.jurisdiction_id = $1) AS member_votes,
-       (SELECT count(*)::int FROM evidence_items ei JOIN source_documents sd ON sd.id = ei.source_document_id WHERE sd.jurisdiction_id = $1) AS evidence_items`,
+       (SELECT count(*)::int FROM evidence_items ei JOIN source_documents sd ON sd.id = ei.source_document_id WHERE sd.jurisdiction_id = $1) AS evidence_items,
+       (SELECT count(*)::int
+          FROM vote_events ve
+          JOIN legislative_sessions s ON s.id = ve.session_id
+          JOIN source_documents sd ON sd.id = ve.source_document_id
+         WHERE s.jurisdiction_id = $1
+           AND sd.source_kind = 'texas_committee_minutes') AS committee_vote_events,
+       (SELECT count(*)::int
+          FROM member_votes mv
+          JOIN vote_events ve ON ve.id = mv.vote_event_id
+          JOIN legislative_sessions s ON s.id = ve.session_id
+          JOIN source_documents sd ON sd.id = ve.source_document_id
+         WHERE s.jurisdiction_id = $1
+           AND sd.source_kind = 'texas_committee_minutes') AS committee_member_votes,
+       (SELECT count(*)::int
+          FROM member_votes mv
+          JOIN vote_events ve ON ve.id = mv.vote_event_id
+          JOIN memberships m ON m.id = mv.membership_id
+          JOIN legislators l ON l.id = m.legislator_id
+         WHERE l.jurisdiction_id = $1
+           AND (m.starts_on IS NULL OR m.ends_on IS NULL OR ve.occurred_on NOT BETWEEN m.starts_on AND m.ends_on)) AS outside_term_member_votes`,
     [jurisdictionId],
   );
   const rec = reconRes.rows[0];
+
+  if (rec.outside_term_member_votes !== 0) {
+    throw new Error(
+      `Texas pre-commit reconciliation failed: ${rec.outside_term_member_votes} member_votes fall outside their assigned membership service window`,
+    );
+  }
+  if (familySet.has('committee_votes')) {
+    if (rec.committee_vote_events < committeeVoteEventsUpserted) {
+      throw new Error(
+        `Texas pre-commit reconciliation failed: upserted ${committeeVoteEventsUpserted} committee vote_events but only ${rec.committee_vote_events} persisted`,
+      );
+    }
+    if (rec.committee_member_votes < committeeMemberVotesUpserted) {
+      throw new Error(
+        `Texas pre-commit reconciliation failed: upserted ${committeeMemberVotesUpserted} committee member_votes but only ${rec.committee_member_votes} persisted`,
+      );
+    }
+  }
 
   return {
     admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
@@ -1938,6 +2067,7 @@ export async function admitTexasStage1Corpus(
       persistedVoteEvents: rec.vote_events,
       persistedMemberVotes: rec.member_votes,
       persistedEvidenceItems: rec.evidence_items,
+      outsideTermMemberVotes: rec.outside_term_member_votes,
     },
   };
 }

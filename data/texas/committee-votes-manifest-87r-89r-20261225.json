@@ -12,8 +12,8 @@
   "zeroFabricationNote": "House committee minutes contain printed named roll-call ballots (verified against printed tallies); Senate committee minutes record aggregate roll-call tallies only, so individual Senate committee ballots are intentionally left empty rather than fabricated.",
   "shard": {
     "path": "data/texas/committee-votes-87r-89r-20261225.json.gz",
-    "sha256": "4aa2c779214d795fafeb332dbfe6b25aa20e5036714b0dadc1a98e423e2c3b82",
-    "compressedBytes": 541207,
+    "sha256": "46e74154a2df0285647dea15aea3ad07965e13eae52f986ab96de1324c2b9b63",
+    "compressedBytes": 541328,
     "uncompressedBytes": 13439520
   },
   "summary": {

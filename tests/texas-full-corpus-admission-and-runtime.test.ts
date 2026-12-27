@@ -207,9 +207,53 @@ test(
       assert.equal(deepPage.servesProbabilityWeights, false);
       assert.equal(quickPage.total, shadowPage.total);
       assert.equal(quickPage.total, deepPage.total);
+      assert.equal(quickPage.total, hughesDigest.total, 'Paginated Quick total must reconcile 1:1 with coverage digest total');
+      assert.deepEqual(quickPage.countsByFamily, hughesDigest.countsByFamily, 'Paginated countsByFamily must reconcile 1:1 with coverage digest');
       assert.ok(quickPage.total >= 10);
       assert.equal(quickPage.items.length, 10);
       assert.equal(quickPage.hasMore, quickPage.total > 10);
+
+      // Verify zero outside-term member votes & non-null committee outcomes (TX-H1 & TX-H2)
+      assert.equal(first.reconciliation.outsideTermMemberVotes, 0);
+      const cmteOutcomesRes = await client.query<{ total: number; non_null_passed: number }>(
+        `SELECT count(*)::int AS total,
+                count(*) FILTER (WHERE ve.passed IS NOT NULL)::int AS non_null_passed
+           FROM vote_events ve
+           JOIN source_documents sd ON sd.id = ve.source_document_id
+           JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
+          WHERE sd.source_kind = 'texas_committee_minutes'`,
+      );
+      assert.ok(
+        cmteOutcomesRes.rows[0].non_null_passed >= cmteOutcomesRes.rows[0].total - 2,
+        `Expected prevailed/carried committee votes to map passed boolean, got ${JSON.stringify(cmteOutcomesRes.rows[0])}`,
+      );
+
+      // Verify canonical floor_vote count reconciles 1:1 between PostgreSQL, digest, and paginated Quick/Shadow/Deep
+      const canonicalFloorRes = await client.query<{ c: number }>(
+        `SELECT count(*)::int AS c
+           FROM member_votes mv
+           JOIN memberships m ON m.id = mv.membership_id
+           JOIN legislators l ON l.id = m.legislator_id
+           JOIN vote_events ve ON ve.id = mv.vote_event_id
+           JOIN source_documents sd ON sd.id = ve.source_document_id
+           JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
+          WHERE l.external_key = 'tx-lrl:5544'
+            AND sd.source_kind NOT ILIKE '%committee%'
+            AND ve.occurred_on < ($1::timestamptz AT TIME ZONE 'UTC')::date
+            AND sd.fetched_at < $1::timestamptz
+            AND mv.created_at < $1::timestamptz`,
+        [asOf],
+      );
+      const canonicalFloorCount = canonicalFloorRes.rows[0].c;
+      const quickFloorPage = await loadQuickRuntimeUnifiedEvidencePage(
+        { jurisdiction: 'us-tx', membershipId: hughesMembershipId, asOf, family: 'floor_vote', limit: 500, offset: 0 },
+        client,
+      );
+      if (canonicalFloorCount > 0) {
+        assert.equal(hughesDigest.countsByFamily.floor_vote, canonicalFloorCount);
+        assert.equal(quickFloorPage.total, canonicalFloorCount);
+        assert.ok(quickFloorPage.items.every((i) => i.origin === 'canonical_db' && i.family === 'floor_vote'));
+      }
 
       // Strict asOf fail-closed checks through shared runtime bridge
       const historic1900 = await queryForecastRuntimeUnifiedEvidencePage(client, {
@@ -225,7 +269,7 @@ test(
       });
       assert.equal(invalidDate.total, 0);
 
-      // Cross-state isolation: querying Texas membership via us-mn bridge must return 0 coverage & 0 items
+      // Cross-state isolation: querying Texas membership via us-mn bridge AND SQL senate_evidence_asof must return 0 rows
       const crossStateCoverage = await loadForecastRuntimeUnifiedEvidenceCoverage(client, {
         jurisdiction: 'us-mn',
         membershipIds: [hughesMembershipId],
@@ -237,6 +281,18 @@ test(
         client,
       );
       assert.equal(crossStatePage.total, 0);
+
+      const senateSqlLeakRes = await client.query<{ view_rows: number; fn_rows: number }>(
+        `SELECT
+           (SELECT count(*)::int FROM public.senate_evidence_v e
+              JOIN memberships m ON m.id = e.membership_id
+              JOIN legislators l ON l.id = m.legislator_id
+              JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-tx') AS view_rows,
+           (SELECT count(*)::int FROM public.senate_evidence_asof('2027-01-01'::date, $1::uuid)) AS fn_rows`,
+        [hughesMembershipId],
+      );
+      assert.equal(senateSqlLeakRes.rows[0].view_rows, 0, 'senate_evidence_v must NEVER return us-tx rows');
+      assert.equal(senateSqlLeakRes.rows[0].fn_rows, 0, 'senate_evidence_asof must NEVER return us-tx rows');
     } finally {
       await client.query('ROLLBACK');
       client.release();

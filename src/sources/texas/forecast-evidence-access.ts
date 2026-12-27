@@ -4,7 +4,9 @@ import {
   TEXAS_STAGE2_WIRED_SOURCES,
   UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
   UNIFIED_TX_EVIDENCE_FAMILIES,
+  classifyCanonicalTexasEvidenceSourceKind,
   extractTexasLrlId,
+  filterOfflineTexasRecordsForCanonicalFamilies,
   loadTexasUnifiedMemberEvidence,
   parseTexasCutoffInstant,
   readTexasStage2ReadinessSummary,
@@ -200,18 +202,6 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
 
   const maxItems = Math.min(500, Math.max(1, options.maxItems ?? 50));
 
-  const classifyDbEvidenceFamily = (sourceKind: string): UnifiedTexasEvidenceFamily => {
-    const k = sourceKind.toLowerCase();
-    if (k.includes('finance') || k.includes('tec_campaign')) return 'campaign_finance';
-    if (k.includes('lobby')) return 'lobbying';
-    if (k.includes('scorecard') || k.includes('questionnaire')) return 'scorecard_questionnaire';
-    if (k.includes('committee_assignment') || k.includes('witness') || k.includes('prior_office')) return 'testimony_role';
-    if (k.includes('website')) return 'website';
-    if (k.includes('media') || k.includes('press') || k.includes('statement') || k.includes('gambling')) return 'statement';
-    if (k.includes('tec')) return 'campaign_finance';
-    return 'context';
-  };
-
   const evidenceCountsRes = await client.query<{
     membership_id: string;
     source_kind: string;
@@ -354,7 +344,7 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
   const canonicalFamiliesByMember = new Map<string, Set<UnifiedTexasEvidenceFamily>>();
   for (const row of evidenceCountsRes.rows) {
     const bucket = dbEvidenceCountsByMember.get(row.membership_id) ?? emptyCounts();
-    const fam = classifyDbEvidenceFamily(row.source_kind);
+    const fam = classifyCanonicalTexasEvidenceSourceKind(row.source_kind);
     bucket[fam] += row.row_count;
     dbEvidenceCountsByMember.set(row.membership_id, bucket);
     if (row.row_count > 0) {
@@ -373,7 +363,7 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
         ? row.source_kind.toLowerCase().includes('committee')
           ? 'committee_vote'
           : 'floor_vote'
-        : classifyDbEvidenceFamily(row.source_kind);
+        : classifyCanonicalTexasEvidenceSourceKind(row.source_kind);
     const list = dbItemsByMember.get(row.membership_id) ?? [];
     list.push({
       key: row.row_key,
@@ -392,34 +382,25 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
   for (const row of identityRes.rows) {
     const lrlId = extractTexasLrlId(row.external_key);
     const offline = lrlId ? readTexasSeatEvidenceCoverageDigest(`tx-lrl:${lrlId}`, isoAsOf, { maxItems }) : null;
+    const offlineDossier = lrlId ? readVerifiedTexasMemberEvidence(`tx-lrl:${lrlId}`, { asOf: isoAsOf }) : null;
     const dbEvByFamily = dbEvidenceCountsByMember.get(row.membership_id) ?? emptyCounts();
     const dbVotes = dbVotesByMember.get(row.membership_id) ?? { floor: 0, committee: 0 };
-    const canonicalFamilies = canonicalFamiliesByMember.get(row.membership_id) ?? new Set<UnifiedTexasEvidenceFamily>();
+    const canonicalFamilies = new Set<UnifiedTexasEvidenceFamily>(
+      canonicalFamiliesByMember.get(row.membership_id) ?? [],
+    );
+    if (dbVotes.floor > 0) canonicalFamilies.add('floor_vote');
+    if (dbVotes.committee > 0) canonicalFamilies.add('committee_vote');
 
-    const countsByFamily = offline ? { ...offline.countsByFamily } : emptyCounts();
-    let offlineAdjustedCount = offline?.stage1CorpusCount ?? 0;
+    // Compute exact non-overlapping Stage 1 offline records using the exact same
+    // deduplication rules as `queryTexasUnifiedForecastEvidence` so digest totals
+    // reconcile 1:1 with full paginated retrieval across every family.
+    const nonOverlappingOffline = offlineDossier
+      ? filterOfflineTexasRecordsForCanonicalFamilies(offlineDossier.records, canonicalFamilies)
+      : [];
 
-    // Avoid double-counting offline summaries when the same family is canonically admitted in PostgreSQL.
-    const dedupPrefixesByFamily: Array<[UnifiedTexasEvidenceFamily, readonly string[]]> = [
-      ['campaign_finance', ['tx:tec-finance:']],
-      ['lobbying', ['tx:tec-lobby:']],
-      ['scorecard_questionnaire', ['tx:scorecard:']],
-      ['testimony_role', ['tx:committee-role-89r:']],
-      ['website', ['tx:official-site:']],
-      ['statement', ['tx:capture:', 'tx:senate-press:', 'tx:house-media:']],
-    ];
-    for (const [fam, prefixes] of dedupPrefixesByFamily) {
-      if (canonicalFamilies.has(fam) && countsByFamily[fam] > 0) {
-        const offlineMatched = (offline?.items ?? []).filter((i) => prefixes.some((p) => i.key.startsWith(p))).length;
-        const deduct = Math.min(
-          countsByFamily[fam],
-          fam === 'scorecard_questionnaire' || fam === 'testimony_role' || fam === 'statement'
-            ? countsByFamily[fam]
-            : Math.max(1, offlineMatched),
-        );
-        countsByFamily[fam] -= deduct;
-        offlineAdjustedCount = Math.max(0, offlineAdjustedCount - deduct);
-      }
+    const countsByFamily = emptyCounts();
+    for (const r of nonOverlappingOffline) {
+      countsByFamily[r.family] += 1;
     }
 
     let dbEvidenceTotal = 0;
@@ -431,16 +412,11 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
     countsByFamily.committee_vote += dbVotes.committee;
 
     const canonicalDbCount = dbEvidenceTotal + dbVotes.floor + dbVotes.committee;
-    const stage1CorpusCount = offlineAdjustedCount;
+    const stage1CorpusCount = nonOverlappingOffline.length;
     const total = canonicalDbCount + stage1CorpusCount;
 
     const dbItems = dbItemsByMember.get(row.membership_id) ?? [];
-    const offlineItems = (offline?.items ?? []).filter((i) => {
-      for (const [fam, prefixes] of dedupPrefixesByFamily) {
-        if (canonicalFamilies.has(fam) && prefixes.some((p) => i.key.startsWith(p))) return false;
-      }
-      return true;
-    });
+    const offlineItems = nonOverlappingOffline.map(toForecastItem);
     const combinedItems = [...dbItems, ...offlineItems].sort((a, b) => {
       const ta = a.usableAfter ? Date.parse(a.usableAfter) : 0;
       const tb = b.usableAfter ? Date.parse(b.usableAfter) : 0;
@@ -518,8 +494,10 @@ export interface PaginatedTexasForecastEvidencePage {
 /**
  * Paginated, queryable Stage 2 Texas evidence interface shared across
  * presentation and read-only forecasting consumers (`stage3ForecastingStatus: 'held'`).
- * Merges canonical `us-tx` PostgreSQL rows and Stage 1 corpus records with
- * deduplicated TEC finance, provenance SHA-256, and strict `asOf` safety.
+ * Queries ALL canonical `us-tx` PostgreSQL `evidence_items` AND `member_votes`
+ * (floor + committee) plus non-overlapping Stage 1 corpus records, with exact
+ * `countsByFamily` parity against `loadTexasUnifiedEvidenceCoverageForMemberships`,
+ * SHA-256 provenance, and strict `asOf` safety.
  */
 export async function queryTexasUnifiedForecastEvidence(
   client: Pick<PoolClient, 'query'>,
@@ -553,9 +531,10 @@ export async function queryTexasUnifiedForecastEvidence(
   };
   const cutoff = parseTexasCutoffInstant(input.asOf);
   if (!cutoff.valid || cutoff.ms === null) return empty;
+  const isoAsOf = new Date(cutoff.ms).toISOString();
 
-  const idRes = await client.query<{ external_key: string }>(
-    `SELECT l.external_key
+  const idRes = await client.query<{ legislator_id: string; external_key: string }>(
+    `SELECT l.id::text AS legislator_id, l.external_key
        FROM memberships m
        JOIN legislators l ON l.id = m.legislator_id
        JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-tx'
@@ -564,26 +543,184 @@ export async function queryTexasUnifiedForecastEvidence(
     [input.membershipId],
   );
   const extKey = idRes.rows[0]?.external_key;
+  const legislatorId = idRes.rows[0]?.legislator_id;
   const lrlId = extKey ? extractTexasLrlId(extKey) : null;
-  if (!lrlId) return empty;
+  if (!lrlId || !legislatorId) return empty;
 
-  const dossier = await loadTexasUnifiedMemberEvidence(client, {
-    identifier: `tx-lrl:${lrlId}`,
-    asOf: new Date(cutoff.ms).toISOString(),
-    limit: 500,
+  const offlineDossier = readVerifiedTexasMemberEvidence(`tx-lrl:${lrlId}`, { asOf: isoAsOf });
+  const seatId = offlineDossier?.target.seatId ?? null;
+  const GAMBLING_RE = /\b(gambl|casino|sports\s*bet|wager|pari-?mutuel|lottery|horse\s*rac)/i;
+
+  const [evRes, voteRes] = await Promise.all([
+    client.query<{
+      id: string;
+      claim: string;
+      excerpt: string | null;
+      stance: string | null;
+      source_kind: string;
+      source_url: string;
+      source_sha256: string | null;
+      usable_after: string | null;
+      bill_identifier: string | null;
+      session_slug: string | null;
+    }>(
+      `SELECT ei.id::text,
+              ei.claim,
+              ei.excerpt,
+              ei.stance::text AS stance,
+              sd.source_kind,
+              sd.source_url,
+              sd.content_sha256 AS source_sha256,
+              GREATEST(sd.fetched_at, ei.created_at, COALESCE(ei.published_at, sd.fetched_at))::text AS usable_after,
+              b.identifier AS bill_identifier,
+              s.slug AS session_slug
+         FROM memberships pm
+         JOIN evidence_items ei ON ei.membership_id = pm.id
+         JOIN source_documents sd ON sd.id = ei.source_document_id
+         JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
+         LEFT JOIN bills b ON b.id = ei.bill_id
+         LEFT JOIN legislative_sessions s ON s.id = pm.session_id
+        WHERE pm.legislator_id = $1::uuid
+          AND sd.fetched_at < $2::timestamptz
+          AND ei.created_at < $2::timestamptz
+          AND (ei.published_at IS NULL OR ei.published_at < $2::timestamptz)
+          AND NOT EXISTS (
+            SELECT 1 FROM evidence_relationships er
+             WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
+          )
+        ORDER BY COALESCE(ei.published_at, ei.created_at) DESC, ei.id DESC`,
+      [legislatorId, isoAsOf],
+    ),
+    client.query<{
+      id: string;
+      source_kind: string;
+      source_url: string;
+      source_sha256: string | null;
+      bill_identifier: string | null;
+      session_slug: string | null;
+      choice: 'yea' | 'nay' | 'other';
+      motion_text: string;
+      occurred_on: string;
+      external_key: string;
+      usable_after: string | null;
+    }>(
+      `SELECT mv.id::text,
+              sd.source_kind,
+              sd.source_url,
+              sd.content_sha256 AS source_sha256,
+              b.identifier AS bill_identifier,
+              s.slug AS session_slug,
+              mv.choice::text AS choice,
+              ve.motion_text,
+              to_char(ve.occurred_on, 'YYYY-MM-DD') AS occurred_on,
+              ve.external_key,
+              GREATEST(sd.fetched_at, mv.created_at, ve.created_at)::text AS usable_after
+         FROM memberships pm
+         JOIN member_votes mv ON mv.membership_id = pm.id
+         JOIN vote_events ve ON ve.id = mv.vote_event_id
+         JOIN legislative_sessions s ON s.id = ve.session_id
+         JOIN source_documents sd ON sd.id = ve.source_document_id
+         JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
+         LEFT JOIN bills b ON b.id = ve.bill_id
+        WHERE pm.legislator_id = $1::uuid
+          AND ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
+          AND sd.fetched_at < $2::timestamptz
+          AND mv.created_at < $2::timestamptz
+        ORDER BY ve.occurred_on DESC, mv.id DESC`,
+      [legislatorId, isoAsOf],
+    ),
+  ]);
+
+  const canonicalFamilies = new Set<UnifiedTexasEvidenceFamily>();
+  const canonicalRecords: Array<{ rec: UnifiedTexasEvidenceRecord; sortMs: number }> = [];
+
+  for (const row of evRes.rows) {
+    const fam = classifyCanonicalTexasEvidenceSourceKind(row.source_kind);
+    canonicalFamilies.add(fam);
+    const sortMs = row.usable_after ? Date.parse(row.usable_after) || 0 : 0;
+    canonicalRecords.push({
+      sortMs,
+      rec: {
+        key: `tx:db:evidence:${row.id}`,
+        family: fam,
+        origin: 'canonical_db',
+        seatId,
+        lrlId,
+        billIdentifier: row.bill_identifier,
+        sessionSlug: row.session_slug,
+        label: row.claim,
+        excerpt: row.excerpt,
+        choice: null,
+        stance: row.stance,
+        sourceUrl: row.source_url,
+        sourceSha256: row.source_sha256,
+        usableAfter: row.usable_after,
+        gamblingRelated: GAMBLING_RE.test(`${row.claim} ${row.excerpt ?? ''}`),
+      },
+    });
+  }
+
+  for (const row of voteRes.rows) {
+    const isCommittee = row.source_kind.toLowerCase().includes('committee');
+    const fam: UnifiedTexasEvidenceFamily = isCommittee ? 'committee_vote' : 'floor_vote';
+    canonicalFamilies.add(fam);
+    const occurredMs = Date.parse(`${row.occurred_on}T00:00:00.000Z`) || 0;
+    canonicalRecords.push({
+      sortMs: occurredMs,
+      rec: {
+        key: `tx:db:vote:${row.id}`,
+        family: fam,
+        origin: 'canonical_db',
+        seatId,
+        lrlId,
+        billIdentifier: row.bill_identifier,
+        sessionSlug: row.session_slug,
+        label: `${(row.session_slug ?? '').toUpperCase()} ${row.occurred_on}${row.bill_identifier ? ` ${row.bill_identifier}` : ''}: ${row.motion_text}`,
+        excerpt: `${isCommittee ? 'Committee' : 'Floor'} roll ${row.external_key} · choice: ${row.choice}`,
+        choice: row.choice,
+        stance: null,
+        sourceUrl: row.source_url,
+        sourceSha256: row.source_sha256,
+        usableAfter: row.usable_after,
+        gamblingRelated: GAMBLING_RE.test(`${row.motion_text} ${row.bill_identifier ?? ''}`),
+      },
+    });
+  }
+
+  const nonOverlappingOffline = offlineDossier
+    ? filterOfflineTexasRecordsForCanonicalFamilies(offlineDossier.records, canonicalFamilies)
+    : [];
+
+  const mergedWithSort: Array<{ rec: UnifiedTexasEvidenceRecord; sortMs: number }> = [
+    ...canonicalRecords,
+    ...nonOverlappingOffline.map((rec) => ({
+      rec,
+      sortMs: rec.usableAfter ? Date.parse(rec.usableAfter) || 0 : 0,
+    })),
+  ];
+
+  mergedWithSort.sort((a, b) => {
+    if (b.sortMs !== a.sortMs) return b.sortMs - a.sortMs;
+    return a.rec.key.localeCompare(b.rec.key);
   });
-  if (!dossier) return empty;
+
+  const countsByFamily = emptyCounts();
+  for (const entry of mergedWithSort) {
+    countsByFamily[entry.rec.family] += 1;
+  }
 
   const billCompact = input.billIdentifier
     ? input.billIdentifier.toUpperCase().replace(/[^A-Z0-9]/g, '')
     : null;
-  const filtered = dossier.records.filter((r) => {
-    if (family !== 'all' && r.family !== family) return false;
-    if (billCompact && (!r.billIdentifier || r.billIdentifier.toUpperCase().replace(/[^A-Z0-9]/g, '') !== billCompact)) {
-      return false;
-    }
-    return true;
-  });
+  const filtered = mergedWithSort
+    .map((e) => e.rec)
+    .filter((r) => {
+      if (family !== 'all' && r.family !== family) return false;
+      if (billCompact && (!r.billIdentifier || r.billIdentifier.toUpperCase().replace(/[^A-Z0-9]/g, '') !== billCompact)) {
+        return false;
+      }
+      return true;
+    });
 
   return {
     accessVersion: TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION,
@@ -598,7 +735,7 @@ export async function queryTexasUnifiedForecastEvidence(
     limit,
     offset,
     hasMore: offset + limit < filtered.length,
-    countsByFamily: dossier.summary.countsByFamily,
+    countsByFamily,
     items: filtered.slice(offset, offset + limit),
   };
 }
