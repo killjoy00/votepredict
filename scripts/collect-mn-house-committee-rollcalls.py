@@ -758,6 +758,20 @@ def main() -> int:
             if b["lrlId"] not in roster_by_lrl:
                 raise RuntimeError(f"IDENTITY ERROR: ballot lrlId {b['lrlId']} not in official 94th House LRL roster")
 
+    dedup_verified: dict[str, dict] = {}
+    for r in verified_rolls:
+        rk = r["rollKey"]
+        if rk not in dedup_verified:
+            dedup_verified[rk] = r
+    verified_rolls = list(dedup_verified.values())
+
+    dedup_quarantined: dict[str, dict] = {}
+    for q in quarantined_rolls:
+        rk = q["rollKey"]
+        if rk not in dedup_quarantined:
+            dedup_quarantined[rk] = q
+    quarantined_rolls = list(dedup_quarantined.values())
+
     verified_rolls.sort(key=lambda r: (r["postedOn"] or "", r["meetingOn"] or "", r["rollKey"]))
     quarantined_rolls.sort(key=lambda r: (r["postedOn"] or "", r["rollKey"]))
     scanned_pdfs_held.sort(key=lambda r: (r["postedOn"] or "", r["sourceUrl"]))
@@ -766,6 +780,7 @@ def main() -> int:
     distinct_members = len({b["lrlId"] for r in verified_rolls for b in r["ballots"]})
     distinct_bills = sorted({b for r in verified_rolls for b in r["billIdentifiers"]})
     verified_with_bills = sum(1 for r in verified_rolls if r["billIdentifiers"])
+    printed_tally_reconciled = sum(1 for r in verified_rolls if r.get("tallyVerified") is True)
     verified_by_mode: dict[str, int] = {}
     for r in verified_rolls:
         mode = r.get("verificationMode", "digital_printed_tally_verified")
@@ -780,6 +795,7 @@ def main() -> int:
         "summary": {
             "totalArchiveRollCallPdfs": len(items),
             "verifiedNamedRolls": len(verified_rolls),
+            "printedTallyReconciledRolls": printed_tally_reconciled,
             "verifiedRollsByMode": verified_by_mode,
             "verifiedRollsWithBillIds": verified_with_bills,
             "verifiedMemberBallots": total_verified_ballots,

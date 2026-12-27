@@ -685,10 +685,32 @@ async function insertMemberPredictions(
     ) VALUES ${placeholders.join(', ')}`, values);
 }
 
+export const MINNESOTA_2027_STAGE3_AUTH_ENV = 'VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027' as const;
+
+/** Explicit jurisdiction-specific Stage 3 authorization gate for Minnesota 2027-2028
+ * forecast execution across Quick, Deep, and Introduction entry points. */
+export function assertMinnesota2027Stage3Authorized(
+  sessionSlug: string,
+  env: Record<string, string | undefined> = process.env,
+): void {
+  if (sessionSlug === '2027-2028') {
+    const authorized = ['1', 'true', 'yes'].includes(
+      env[MINNESOTA_2027_STAGE3_AUTH_ENV]?.trim().toLowerCase() ?? '',
+    );
+    if (!authorized) {
+      throw new ForecastRuntimeError(
+        'SOURCE_NOT_READY',
+        `Minnesota 2027-2028 Stage 3 forecasting is held pending explicit authorization (${MINNESOTA_2027_STAGE3_AUTH_ENV}=true).`,
+      );
+    }
+  }
+}
+
 /** Minnesota serving models must never be applied to another jurisdiction, even
  * if a caller passes a valid UUID or a colliding session slug. */
 export async function assertMinnesotaRuntimeScope(request:ForecastRuntimeRequest):Promise<void>{
   const subject=request.subject;
+  assertMinnesota2027Stage3Authorized(subject.sessionSlug);
   const result=await pool.query(`
     SELECT f.id FROM forecasts f
     JOIN chambers c ON c.id=f.target_chamber_id

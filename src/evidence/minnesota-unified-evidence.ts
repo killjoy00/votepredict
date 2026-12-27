@@ -525,8 +525,13 @@ type VerifiedHouseCommitteeBallotRef = {
 
 const HOUSE_COMMITTEE_ROLLCALLS_BY_LRL = (() => {
   const map = new Map<string, VerifiedHouseCommitteeBallotRef[]>();
+  const seenRollKeys = new Set<string>();
   for (const roll of mnHouseCommitteeRollcalls.verifiedRolls) {
-    if (!roll.tallyVerified || roll.quarantined) continue;
+    const isVerified = Boolean(
+      roll.tallyVerified || (roll as { ballotExtractionVerified?: boolean }).ballotExtractionVerified,
+    );
+    if (!isVerified || roll.quarantined || seenRollKeys.has(roll.rollKey)) continue;
+    seenRollKeys.add(roll.rollKey);
     for (const b of roll.ballots) {
       const lid = String(b.lrlId);
       const choice: 'yea' | 'nay' | 'other' =
@@ -1432,12 +1437,21 @@ export function readVerifiedMinnesotaReceiptBridge(
   }
 
   // 26. 2027 Incoming freshmen pilot verified campaign & housing questionnaire sources (40 attempted in pilot)
+  const completeMhpQuestionnaireUrls = new Set(
+    (QUESTIONNAIRES_BY_LRL.get(lrlId) ?? [])
+      .filter((q) => q.sourceId === 'mhp_2026_housing_questionnaire' && q.sourceUrl)
+      .map((q) => q.sourceUrl.replace(/\/+$/, '').toLowerCase()),
+  );
   const pilotRow = INCOMING_PILOT_BY_LRL.get(lrlId);
   if (pilotRow) {
     for (const ev of pilotRow.evidence) {
       const sha = ev.bodySha256 ?? '';
       const excerptText = 'excerpt' in ev && typeof ev.excerpt === 'string' && ev.excerpt ? ev.excerpt : null;
       const isQuest = ev.kind.includes('questionnaire') || ev.kind.includes('housing');
+      if (isQuest && completeMhpQuestionnaireUrls.has(ev.url.replace(/\/+$/, '').toLowerCase())) {
+        // Prefer the complete verified MHP questionnaire (full structured Q&A + verified publisher timestamp).
+        continue;
+      }
       pushIfAvailable({
         key: `receipt:incoming-2027-pilot:${ev.kind}:${sha ? sha.slice(0, 12) : ev.url}:${lrlId}`,
         family: isQuest ? 'questionnaire_scorecard' : 'website',
@@ -1552,19 +1566,8 @@ export function readVerifiedMinnesotaReceiptBridge(
     });
   }
 
-  // 31. Verified 2026 Minnesota candidate questionnaires (MNCPA 67-district guide + MHP housing questionnaire)
-  const pilotMhpUrls = new Set(
-    (pilotRow?.evidence ?? [])
-      .filter((ev) => ev.kind.includes('questionnaire') || ev.kind.includes('housing'))
-      .map((ev) => ev.url.replace(/\/+$/, '').toLowerCase()),
-  );
+  // 31. Verified 2026 Minnesota candidate questionnaires (MNCPA 67-district guide + all 35 complete MHP housing questionnaires)
   for (const q of QUESTIONNAIRES_BY_LRL.get(lrlId) ?? []) {
-    if (
-      q.sourceId === 'mhp_2026_housing_questionnaire' &&
-      pilotMhpUrls.has(q.sourceUrl.replace(/\/+$/, '').toLowerCase())
-    ) {
-      continue;
-    }
     const qAny = q as {
       publishedAt?: string | null;
       publishedOn?: string | null;
@@ -2320,16 +2323,22 @@ export function readVerifiedMinnesotaBillReceipts(
         }))
     : [];
 
+  const seenHouseCommitteeKeys = new Set<string>();
   const houseCommitteeRolls = mnHouseCommitteeRollcalls.verifiedRolls
     .filter((roll) => {
-      if (!roll.tallyVerified || roll.quarantined) return false;
+      const isVerified = Boolean(
+        roll.tallyVerified || (roll as { ballotExtractionVerified?: boolean }).ballotExtractionVerified,
+      );
+      if (!isVerified || roll.quarantined || seenHouseCommitteeKeys.has(roll.rollKey)) return false;
       if (!matchesSession(roll.session)) return false;
       const matchesBill = (roll.billIdentifiers ?? []).some(
         (b) => normalizeMinnesotaBillIdentifier(b) === target,
       );
       if (!matchesBill) return false;
       const avail = roll.postedOn ? toIsoDateFloor(roll.postedOn) : null;
-      return isAvailableAsOf(avail, asOfMs);
+      if (!isAvailableAsOf(avail, asOfMs)) return false;
+      seenHouseCommitteeKeys.add(roll.rollKey);
+      return true;
     })
     .map((roll) => ({
       rollKey: roll.rollKey,
