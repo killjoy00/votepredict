@@ -677,7 +677,10 @@ test('Minnesota Stage 1 collection gaps closed: 286 House archive roll calls (39
   assert.equal(rc.verifiedRolls.length, rc.summary.verifiedNamedRolls);
   assert.equal(rc.scannedImagePdfsHeld.length, rc.summary.scannedImagePdfsHeld);
   for (const roll of rc.verifiedRolls) {
-    assert.equal(roll.tallyVerified, true);
+    assert.ok(
+      roll.tallyVerified || (roll as { ballotExtractionVerified?: boolean }).ballotExtractionVerified,
+      `${roll.rollKey} must be printed-tally or strict-extraction verified`,
+    );
     assert.equal(roll.quarantined, false);
     assert.equal(roll.uniqueMemberChoices, true);
     assert.match(roll.sourceSha256, /^[a-f0-9]{64}$/);
@@ -864,6 +867,82 @@ test('Re-audit MN regressions: C3 Angela/Carla Nelson, C4 House LRL IDs, HF1615/
     mockDb as never,
   );
   assert.notEqual(page2.items[0]?.key, page1.items[0]?.key);
+});
+
+test('Audit e6f91e15 MN fixes: all 35 complete MHP questionnaires exposed, zero duplicate rollKeys, HF1063/HF1101/HF3480 bills & dates, honest tallyVerified, and 2027 Quick/Deep Stage 3 guard', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { assertMinnesota2027Stage3Authorized, MINNESOTA_2027_STAGE3_AUTH_ENV } = await import('../src/forecasting/runtime.js');
+
+  // 1. All 35 complete MHP questionnaires exposed through readVerifiedMinnesotaReceiptBridge (0 bypassed by pilot previews)
+  const sq = JSON.parse(
+    readFileSync('data/evidence/mn-scorecards-and-questionnaires-20261225.json', 'utf8'),
+  ) as {
+    questionnaires: Array<{ lrlId: string; key: string; sourceId: string; name: string }>;
+  };
+  const mhp = sq.questionnaires.filter((q) => q.sourceId === 'mhp_2026_housing_questionnaire');
+  assert.equal(mhp.length, 35);
+  for (const q of mhp) {
+    const recs = readVerifiedMinnesotaReceiptBridge(q.lrlId);
+    const hit = recs.find((r) => r.key === `receipt:${q.key}`);
+    assert.ok(hit, `Complete MHP questionnaire ${q.key} (${q.name}) was bypassed by pilot preview`);
+    assert.ok((hit.excerpt?.length ?? 0) > 600, `Complete MHP questionnaire ${q.key} must expose full structured responses`);
+  }
+
+  // 2. Zero duplicate rollKeys, HF4266/HF1323 deduplicated, honest tallyVerified, valid 2025-2026 dates, recovered HF1063/HF1101/HF3480
+  const rc = JSON.parse(
+    readFileSync('data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.json', 'utf8'),
+  ) as {
+    verifiedRolls: Array<{
+      rollKey: string;
+      meetingOn: string | null;
+      billIdentifiers: string[];
+      amendment: string | null;
+      printedTally: { ayes: number | null; nays: number | null };
+      countedTally: { ayes: number; nays: number };
+      tallyVerified: boolean;
+      ballotExtractionVerified?: boolean;
+    }>;
+  };
+  const rollKeys = new Set(rc.verifiedRolls.map((r) => r.rollKey));
+  assert.equal(rollKeys.size, rc.verifiedRolls.length, 'verifiedRolls must have zero duplicate rollKeys');
+
+  for (const roll of rc.verifiedRolls) {
+    if (roll.meetingOn) {
+      assert.ok(
+        roll.meetingOn.startsWith('2025-') || roll.meetingOn.startsWith('2026-'),
+        `Out-of-session meetingOn date ${roll.meetingOn} on ${roll.rollKey}`,
+      );
+    }
+    if (roll.tallyVerified) {
+      assert.notEqual(roll.printedTally.ayes, null, `${roll.rollKey} marked tallyVerified without printedTally.ayes`);
+      assert.notEqual(roll.printedTally.nays, null, `${roll.rollKey} marked tallyVerified without printedTally.nays`);
+      assert.equal(roll.printedTally.ayes, roll.countedTally.ayes);
+      assert.equal(roll.printedTally.nays, roll.countedTally.nays);
+    }
+  }
+
+  const hf4266 = readVerifiedMinnesotaBillReceipts('HF4266', { sessionSlug: '2025-2026' });
+  assert.equal(hf4266.houseCommitteeRolls.length, 1, 'HF4266 must not have duplicate committee roll');
+  const hf1323 = readVerifiedMinnesotaBillReceipts('HF1323', { sessionSlug: '2025-2026' });
+  const hf1323UniqueKeys = new Set(hf1323.houseCommitteeRolls.map((r) => r.rollKey));
+  assert.equal(hf1323UniqueKeys.size, hf1323.houseCommitteeRolls.length, 'HF1323 must not have duplicate rollKeys');
+
+  const hf1063 = readVerifiedMinnesotaBillReceipts('HF1063', { sessionSlug: '2025-2026' });
+  assert.ok(hf1063.houseCommitteeRolls.some((r) => r.meetingOn === '2025-02-24'), 'Feb 24 HF1063 roll call must be indexed');
+  const hf1101 = readVerifiedMinnesotaBillReceipts('HF1101', { sessionSlug: '2025-2026' });
+  assert.ok(hf1101.houseCommitteeRolls.some((r) => r.meetingOn === '2025-02-26'), 'Feb 26 HF1101 A-1 roll call must be indexed');
+  const hf3480 = readVerifiedMinnesotaBillReceipts('HF3480', { sessionSlug: '2025-2026' });
+  assert.ok(hf3480.houseCommitteeRolls.some((r) => r.meetingOn === '2026-03-05'), 'Mar 5 2026 HF3480 roll call must have corrected date');
+
+  // 3. Explicit 2027 Stage 3 authorization guard enforces hold on Quick & Deep runtime entry points
+  assert.doesNotThrow(() => assertMinnesota2027Stage3Authorized('2025-2026', {}));
+  assert.throws(
+    () => assertMinnesota2027Stage3Authorized('2027-2028', {}),
+    /VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027/,
+  );
+  assert.doesNotThrow(() =>
+    assertMinnesota2027Stage3Authorized('2027-2028', { [MINNESOTA_2027_STAGE3_AUTH_ENV]: 'true' }),
+  );
 });
 
 

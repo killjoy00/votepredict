@@ -382,6 +382,13 @@ def parse_digital_pdf_bbox(
         elif re.search(r"FAILED\s*[:_]*\s*X|\bFAILED\b|\bMOTION\s+FAILED\b", footer_block, re.I):
             outcome = "failed"
 
+        has_printed_reconciled = (
+            has_printed_totals
+            and counted_ayes == printed_ayes
+            and counted_nays == printed_nays
+        )
+        if meeting_on and not (meeting_on.startswith("2025-") or meeting_on.startswith("2026-")):
+            meeting_on = None
         key_seed = f"{item['session']}:{sha256[:12]}:p{pno}"
         results.append(
             {
@@ -408,7 +415,8 @@ def parse_digital_pdf_bbox(
                     "abstain": counted_abstain,
                     "absent": counted_absent,
                 },
-                "tallyVerified": tally_verified,
+                "tallyVerified": bool(tally_verified and has_printed_reconciled),
+                "ballotExtractionVerified": bool(tally_verified),
                 "uniqueMemberChoices": unique_ids,
                 "quarantined": not tally_verified,
                 "quarantineReason": ";".join(quarantine_reasons) if quarantine_reasons else None,
@@ -714,6 +722,8 @@ def parse_scanned_pdf_grid_ink(
             if not unique_ids:
                 q_reasons.append("duplicate_member_choice")
 
+            if meeting_on and not (meeting_on.startswith("2025-") or meeting_on.startswith("2026-")):
+                meeting_on = None
             key_seed = f"{item['session']}:{sha256[:12]}:p{pno}"
             verified_or_q.append(
                 {
@@ -727,7 +737,7 @@ def parse_scanned_pdf_grid_ink(
                     "amendment": None,
                     "motion": item["fileName"],
                     "outcome": None,
-                    "verificationMode": "scanned_grid_ink_strict_verified" if strict_verified else "quarantined_scanned",
+                    "verificationMode": "scanned_grid_ink_verified_no_printed_totals" if strict_verified else "quarantined_scanned",
                     "scanOrientationDeg": deg,
                     "minInkMarginRatio": round(min_margin_ratio, 2) if min_margin_ratio < 999.0 else 999.0,
                     "printedTally": {"ayes": None, "nays": None, "abstain": None, "absent": None},
@@ -737,7 +747,8 @@ def parse_scanned_pdf_grid_ink(
                         "abstain": counted_abstain,
                         "absent": counted_absent,
                     },
-                    "tallyVerified": strict_verified,
+                    "tallyVerified": False,
+                    "ballotExtractionVerified": strict_verified,
                     "uniqueMemberChoices": unique_ids,
                     "quarantined": not strict_verified,
                     "quarantineReason": ";".join(q_reasons) if q_reasons else None,
