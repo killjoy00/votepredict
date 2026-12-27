@@ -597,7 +597,18 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     };
     const amendment=await addAmendment('timely-amendment','2027-01-29T12:00:00Z');
     await addAmendment('late-amendment','2027-02-02T12:00:00Z');
-    const first = await executeQuickRuntimeForecast(request);
+    await assert.rejects(
+      () => executeQuickRuntimeForecast(request),
+      /VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027/,
+    );
+    let first: Awaited<ReturnType<typeof executeQuickRuntimeForecast>>;
+    try {
+      process.env.VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027 = 'true';
+      first = await executeQuickRuntimeForecast(request);
+    } finally {
+      if (prevStage3Auth === undefined) delete process.env.VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027;
+      else process.env.VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027 = prevStage3Auth;
+    }
     assert.equal(first.revisionNumber,1);
     assert.equal(first.modelVersion,'member-eb-v1.2-decay180');
     assert.equal(first.members.length,134);
@@ -667,7 +678,14 @@ test('clean database rehearses 2027 session rollover, official-source bootstrap,
     assert.equal((await db.query<{text_hash:string}>('SELECT text_hash FROM bill_versions WHERE id=$1',[initialVersion.id])).rows[0].text_hash,initialHash);
     assert.equal((await ensureProspectiveEvidenceForecasts()).seededForecasts,0);
 
-    const second = await executeQuickRuntimeForecast({...request,asOf:'2027-02-03T12:00:00Z'});
+    let second: Awaited<ReturnType<typeof executeQuickRuntimeForecast>>;
+    try {
+      process.env.VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027 = 'true';
+      second = await executeQuickRuntimeForecast({...request,asOf:'2027-02-03T12:00:00Z'});
+    } finally {
+      if (prevStage3Auth === undefined) delete process.env.VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027;
+      else process.env.VOTEPREDICT_AUTHORIZE_MN_STAGE3_2027 = prevStage3Auth;
+    }
     assert.equal(second.revisionNumber,2);
     assert.equal(second.modelVersion,first.modelVersion);
     const sealedSecond = await sealedRevision(second.revisionId);
