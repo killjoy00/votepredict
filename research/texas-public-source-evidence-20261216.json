@@ -19911,6 +19911,331 @@
       ],
       "archiveNote": "Internet Archive CDX requests for both identified domains returned Temporarily Offline HTML instead of capture indexes. Previously verified alternate original records and all five campaign-source exceptions remain unchanged."
     },
+    "campaignSourceFinalReview20261226": {
+      "reviewedOn": "2026-12-26",
+      "scope": "Bounded targeted recheck of the five residual campaign-site screens. Newly surfaced public sources and prior ledger evidence are distinguished from campaign pages. Web-rendered texts were inspected; raw byte hashes are not claimed. The six older named ballots are a targeted excerpt outside the 86R–90R corpus, not a complete roll or an addition to the 3,800-disposition total.",
+      "reviewStatus": "complete_with_unavailable_source_exceptions",
+      "reopenCondition": "Reopen only if a substantive original campaign page, attributable new interview or official record becomes available; do not treat no finding or unavailable material as a stance.",
+      "seats": [
+        {
+          "identityLrlId": 5882,
+          "seatKey": "us-tx:90r:house:22",
+          "memberName": "Christian Manuel",
+          "campaignDisposition": "original_policy_pages_unavailable",
+          "reviewedSources": [
+            {
+              "url": "https://christian-manuel.squarespace.com/issues",
+              "result": "unavailable_in_web_reader"
+            },
+            {
+              "url": "https://christian-manuel.squarespace.com/newsletters",
+              "result": "unavailable_in_web_reader"
+            },
+            {
+              "url": "https://www.beaumontenterprise.com/news/article/Texas-rep-District-22-candidates-debate-public-17118179.php",
+              "result": "new_attributed_2022_candidate_debate_report"
+            },
+            {
+              "url": "https://www.beaumontenterprise.com/news/article/ELEX-TXREP-22-16940752.php",
+              "result": "candidate_guide_no_gambling_match"
+            },
+            {
+              "url": "https://ballotpedia.org/Christian_Manuel",
+              "result": "2022_candidate_connection_not_completed"
+            }
+          ],
+          "priorEvidenceKeys": [
+            "tx:90r:candidate-gambling:5882:gambling_expansion_general",
+            "tx:88r:house:journal-record:1537",
+            "tx:88r:house:journal-record:1538"
+          ],
+          "note": "Search under the historical name Christian Manuel Hayes yielded a publisher-attributed 2022 casino-funding position; it is not a direct transcript. The prior 2024 general gambling Q&A remains separate."
+        },
+        {
+          "identityLrlId": 5691,
+          "seatKey": "us-tx:90r:house:36",
+          "memberName": "Sergio Muñoz, Jr.",
+          "campaignDisposition": "original_policy_pages_unavailable",
+          "reviewedSources": [
+            {
+              "url": "https://ballotpedia.org/Sergio_Munoz,_Jr.",
+              "result": "2016_campaign_themes_reproduced_by_secondary_publisher_no_gambling_statement_in_excerpt"
+            },
+            {
+              "url": "https://www.branch.vote/races/2026-texas-general-election-tx-state-state-representative-tx-state-house-36/candidates/sergio-mu%C3%B1oz-jr",
+              "result": "secondary_guide_not_original_candidate_statement"
+            },
+            {
+              "url": "https://www.house.texas.gov/index.php/members/2060/biography",
+              "result": "official_biography_not_gambling_position"
+            }
+          ],
+          "priorEvidenceKeys": [
+            "tx:88r:house:journal-record:1537",
+            "tx:88r:house:journal-record:1451",
+            "tx:88r:house:journal-record:1541"
+          ],
+          "note": "Ballotpedia reproduces part of his 2016 campaign platform and reports no Candidate Connection responses in 2020–2026. It is not an original campaign capture. Already-recorded 2023 constitutional and second-reading implementation yeas and combined casino bill nay remain bill-specific."
+        },
+        {
+          "identityLrlId": 116,
+          "seatKey": "us-tx:90r:house:111",
+          "memberName": "Yvonne Davis",
+          "campaignDisposition": "no_usable_original_policy_page",
+          "reviewedSources": [
+            {
+              "url": "https://ivoterguide.com/candidate/2933/race/6687/election/791",
+              "result": "no_gambling_text_match"
+            },
+            {
+              "url": "https://ivoterguide.com/candidate/2933/race/6687/election/943",
+              "result": "no_gambling_text_match"
+            },
+            {
+              "url": "https://teachthevote.org/Candidates/Yvonne-Davis",
+              "result": "2026_survey_not_completed"
+            },
+            {
+              "url": "https://journals.house.texas.gov/hjrnl/77r/pdf/day58.pdf#page=65",
+              "result": "new_targeted_named_tribal_gaming_vote"
+            },
+            {
+              "url": "https://journals.house.texas.gov/hjrnl/77r/pdf/day59.pdf#page=20",
+              "result": "new_targeted_named_tribal_gaming_vote"
+            }
+          ],
+          "priorEvidenceKeys": [
+            "tx:90r:candidate-gambling:116:casino_and_sports_package_2023_process_context",
+            "tx:88r:house:journal-record:1537",
+            "tx:88r:house:journal-record:1538",
+            "tx:88r:house:journal-record:1443"
+          ],
+          "note": "The historical 2001 House votes augment the already recorded later direct remarks, combined proposal authorship and floor votes. No inference about current stance."
+        },
+        {
+          "identityLrlId": 123,
+          "seatKey": "us-tx:90r:house:142",
+          "memberName": "Harold V. Dutton, Jr.",
+          "campaignDisposition": "original_policy_pages_unavailable",
+          "reviewedSources": [
+            {
+              "url": "https://haroldduttonforstaterepresentative.com/",
+              "result": "unavailable_in_web_reader"
+            },
+            {
+              "url": "https://ivoterguide.com/candidate/2954/race/3819/election/791",
+              "result": "historical_questionnaire_no_admissible_gambling_answer"
+            },
+            {
+              "url": "https://ivoterguide.com/candidate/2954",
+              "result": "no_gambling_text_match"
+            },
+            {
+              "url": "https://www.houstonvotersguide.org/candidates/harold-v-dutton-jr",
+              "result": "prior_reviewed_first_person_guide_no_target_question"
+            },
+            {
+              "url": "https://journals.house.texas.gov/hjrnl/77r/pdf/day58.pdf#page=65",
+              "result": "new_targeted_named_tribal_gaming_vote"
+            },
+            {
+              "url": "https://journals.house.texas.gov/hjrnl/77r/pdf/day59.pdf#page=20",
+              "result": "new_targeted_named_tribal_gaming_vote"
+            }
+          ],
+          "priorEvidenceKeys": [
+            "tx:87r:HB1121",
+            "tx:87r:HJR68",
+            "tx:86r:HJR49",
+            "tx:88r:HJR105",
+            "tx:88r:house:journal-record:1538"
+          ],
+          "note": "Existing proposal-specific authorship is stronger than a missing campaign webpage. Do not infer a position from an opponent or supporter's allegations."
+        },
+        {
+          "identityLrlId": 179,
+          "seatKey": "us-tx:90r:senate:20",
+          "memberName": "Juan “Chuy” Hinojosa",
+          "campaignDisposition": "original_policy_pages_unavailable",
+          "reviewedSources": [
+            {
+              "url": "https://www.senatorhinojosa.com/",
+              "result": "unavailable_in_web_reader"
+            },
+            {
+              "url": "https://mosthistory.org/wp-content/uploads/2021/03/The-Monitor_Bearing-Witness-lead-story_Oct-11-2020.pdf#page=2",
+              "result": "candidate_paid_2020_campaign_ad_identifies_domain_no_gambling_text"
+            },
+            {
+              "url": "https://edinburgpolitics.com/2007/09/05/sen-hinojosa-to-hold-campaign-kick-offs-september-6-in-corpus-christi-september-13-in-mcallen/",
+              "result": "publisher_verifies_historical_campaign_domain"
+            },
+            {
+              "url": "https://www.myplainview.com/news/article/Hinojosa-to-push-for-re-opening-of-Tigua-casino-8744752.php",
+              "result": "new_attributed_2002_statement"
+            },
+            {
+              "url": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB514&LegSess=77R",
+              "result": "new_official_2001_authorship_and_actions"
+            }
+          ],
+          "priorEvidenceKeys": [
+            "tx:90r:candidate-gambling:179:sports_wagering_2023_referendum_and_implementation",
+            "tx:88r:SB715",
+            "tx:88r:SJR39",
+            "tx:89r:SJR65",
+            "tx:87r:SB736"
+          ],
+          "note": "The paid campaign ad substantiates the candidate-owned domain but is not a campaign policy page. Official 2001 authorship and ballots relate only to tribal gaming, distinct from 2023 mobile wagering."
+        }
+      ],
+      "reportedPositionEvidence": [
+        {
+          "key": "tx:2022:hd22:5882:reported-casino-education-funding",
+          "identityLrlId": 5882,
+          "memberName": "Christian Manuel Hayes",
+          "sourceType": "original_publisher_attributed_debate_report",
+          "sourceUrl": "https://www.beaumontenterprise.com/news/article/Texas-rep-District-22-candidates-debate-public-17118179.php",
+          "publishedOn": "2022-04-22",
+          "statementDate": null,
+          "topic": "casino_gaming_education_funding",
+          "classification": "reported_interest_in_casino_revenue_for_education",
+          "summary": "The local reporter attributes interest in using casino gambling to fund education to the HD22 candidate following the education debate.",
+          "locator": "Paragraph following the link about Deshotel not seeking a twelfth term; outside topics discussed during the debate.",
+          "limitation": "Reporter paraphrase, not a verbatim statement. No specific casino proposal, tax rate, mobile wagering or current position established."
+        },
+        {
+          "key": "tx:2002:hd40:179:tribal-casino-reopening",
+          "identityLrlId": 179,
+          "memberName": "Juan Chuy Hinojosa",
+          "sourceType": "original_publisher_report_with_direct_statement",
+          "sourceUrl": "https://www.myplainview.com/news/article/Hinojosa-to-push-for-re-opening-of-Tigua-casino-8744752.php",
+          "publishedOn": "2002-08-23",
+          "statementDate": "2002-08-23",
+          "topic": "tribal_casino_reopening",
+          "classification": "supports_reopening_tigua_speaking_rock_casino",
+          "summary": "While serving in the House, Hinojosa announced plans to file legislation to permit reopening the Tigua casino, arguing the issue concerned fairness to tribal sovereign nations.",
+          "locator": "Publication date and paragraphs 51–76 of rendered article.",
+          "limitation": "Historical, specific tribal facility and anticipated bill; not statewide commercial casino or present-day support. Earlier than the main corpus."
+        }
+      ],
+      "historicalTargetedAuthorship": [
+        {
+          "identityLrlId": 179,
+          "historicalChamber": "house",
+          "historicalDistrict": 40,
+          "measureKey": "tx:77r:HB514",
+          "role": "primary_author",
+          "filedOn": "2001-01-09",
+          "lastActionOn": "2001-04-27",
+          "lastAction": "senate_referred_business_and_commerce",
+          "sourceUrl": "https://capitol.texas.gov/billlookup/History.aspx?Bill=HB514&LegSess=77R",
+          "corroborationUrl": "https://www.lrl.texas.gov/legis/billsearch/BillDetails.cfm?billNumberDetail=514&billSuffixDetail=&billtypeDetail=HB&legSession=77-0",
+          "topic": "tribal_gaming_defense_to_prosecution",
+          "limitation": "Specific legal defense for recognized tribal gaming, not commercial casinos or sports wagering. House passed; no enactment claimed."
+        }
+      ],
+      "historicalTargetedVoteEvidence": [
+        {
+          "eventKey": "tx:77r:house:journal-record:199",
+          "measureKey": "tx:77r:HB514",
+          "actionDate": "2001-04-24",
+          "eventType": "second_reading_passage_to_engrossment",
+          "printedPage": 1487,
+          "sourceUrl": "https://journals.house.texas.gov/hjrnl/77r/pdf/day58.pdf#page=65",
+          "printedTally": {
+            "yea": 82,
+            "nay": 60,
+            "present_not_voting": 3
+          },
+          "namedVotes": [
+            [
+              116,
+              111,
+              "Davis, Y.",
+              "yea"
+            ],
+            [
+              123,
+              142,
+              "Dutton",
+              "yea"
+            ],
+            [
+              179,
+              40,
+              "Hinojosa",
+              "yea"
+            ]
+          ]
+        },
+        {
+          "eventKey": "tx:77r:house:journal-record:209",
+          "measureKey": "tx:77r:HB514",
+          "actionDate": "2001-04-25",
+          "eventType": "third_reading_final_house_passage",
+          "printedPage": 1516,
+          "sourceUrl": "https://journals.house.texas.gov/hjrnl/77r/pdf/day59.pdf#page=20",
+          "printedTally": {
+            "yea": 83,
+            "nay": 62,
+            "present_not_voting": 2
+          },
+          "namedVotes": [
+            [
+              116,
+              111,
+              "Davis, Y.",
+              "yea"
+            ],
+            [
+              123,
+              142,
+              "Dutton",
+              "yea"
+            ],
+            [
+              179,
+              40,
+              "Hinojosa",
+              "yea"
+            ]
+          ]
+        }
+      ],
+      "historicalNamedVoteColumns": [
+        "identityLrlId",
+        "historicalHouseDistrict",
+        "printedName",
+        "recordedVote"
+      ],
+      "historicalIdentitySources": [
+        {
+          "identityLrlId": 116,
+          "historicalHouseDistrict": 111,
+          "sourceUrl": "https://lrl.texas.gov/legeLeaders/members/memberdisplay.cfm?memberID=116"
+        },
+        {
+          "identityLrlId": 123,
+          "historicalHouseDistrict": 142,
+          "sourceUrl": "https://lrl.texas.gov/legeLeaders/members/memberdisplay.cfm?memberID=123"
+        },
+        {
+          "identityLrlId": 179,
+          "historicalHouseDistrict": 40,
+          "sourceUrl": "https://lrl.texas.gov/legeLeaders/members/memberDisplay.cfm?memberID=179"
+        }
+      ],
+      "counts": {
+        "reviewedSeats": 5,
+        "originalCampaignPolicyPagesRecovered": 0,
+        "boundedScreensConcludedWithSourceExceptions": 5,
+        "newAttributedPolicyReports": 2,
+        "newHistoricalAuthorRoles": 1,
+        "newHistoricalTargetedVoteEvents": 2,
+        "newHistoricalTargetedNamedVotes": 6
+      }
+    },
     "exclusions": [
       "No inferred position from campaign silence, donations, endorsements, or allegations in opposition materials.",
       "No stance recorded from unmatched or inaccessible sources. No candidate-site mobile-specific, casino-specific or prediction-market stance verified in this bounded pass.",
