@@ -8,6 +8,7 @@ import {
   filterUnifiedTexasEvidence,
   loadTexasUnifiedMemberEvidence,
   normalizeTexasSeatId,
+  parseTexasCutoffInstant,
   readTexas90RSeatDirectory,
   readTexasStage2ReadinessSummary,
   readVerifiedTexasBillReceipts,
@@ -67,7 +68,7 @@ test('readTexasStage2ReadinessSummary verifies 181/181 seats bridged, 178/178 TE
   assert.ok(readiness.indexedBills86Rto89R >= 48_000);
   assert.equal(readiness.gamblingFloorRolls87Rto89R, 86);
   assert.equal(readiness.gamblingAnalysesAndFiscalNotes, 39);
-  assert.equal(readiness.gamblingWitnessHearings, 9);
+  assert.equal(readiness.gamblingWitnessHearings, 43);
   assert.ok(readiness.committeeVotes87Rto89R >= 14_000);
   assert.ok(readiness.specialSessionFloorVotes >= 1100);
   assert.ok(readiness.scorecardEntries >= 1800);
@@ -134,7 +135,7 @@ test('readTexas90RSeatDirectory, gambling corpus, bill index search, and fail-cl
   assert.ok(gambling.prefiles90R.length >= 14);
   assert.equal(gambling.floorRolls87Rto89R.length, 86);
   assert.equal(gambling.analysesAndFiscalNotes.length, 39);
-  assert.equal(gambling.witnessHearings.length, 9);
+  assert.equal(gambling.witnessHearings.length, 43);
   assert.ok(gambling.topGamblingRecipients.length > 0);
 
   const dossier = readVerifiedTexasMemberEvidence('house-82')!;
@@ -158,7 +159,8 @@ test('loadTexasUnifiedMemberEvidence merges canonical us-tx DB evidence and degr
   assert.ok(fallback.summary.stage1CorpusCount > 0);
 
   const mockDb = {
-    async query() {
+    async query(sql: string) {
+      if (sql.includes('JOIN member_votes')) return { rows: [] };
       return {
         rows: [
           {
@@ -480,6 +482,7 @@ test('Third-audit TX regressions: C1 Dutton committee votes, H3 TEC amendment hi
   // H3: Historical TEC finance preserves amended filing periods on April 1, 2025 via half-open reportHistory
   const tecDoc = JSON.parse(fs.readFileSync('data/texas/tec-campaign-finance-2021-2026-20261225.json', 'utf8')) as {
     members: Array<{
+      tecFilers: Array<{ filerIdent: string }>;
       targetKey: string;
       lrlMemberId: number | null;
       seatId90R: string | null;
@@ -487,18 +490,22 @@ test('Third-audit TX regressions: C1 Dutton committee votes, H3 TEC amendment hi
       reportHistory?: Array<{ receivedDt: string | null; supersededOnReceivedDt?: string | null }>;
     }>;
   };
+  // Reconcile the same people and filers at both cutoffs. Projected seat holders can differ.
   let activeOnlyAtApr2025 = 0;
   let pointInTimeAtApr2025 = 0;
   for (const m of tecDoc.members) {
-    const id = m.seatId90R ?? (m.lrlMemberId ? `tx-lrl:${m.lrlMemberId}` : null);
-    if (!id) continue;
-    activeOnlyAtApr2025 += (m.reports ?? []).filter((r) => r.receivedDt && r.receivedDt <= '20250401').length;
-    const d = unified.readVerifiedTexasMemberEvidence(id, { asOf: '2025-04-01T23:59:59.999Z' });
-    pointInTimeAtApr2025 += d?.tecFinance?.totals2021To2026.reports ?? 0;
+    const ids = m.tecFilers.map(f => `tx-tec:${f.filerIdent}`);
+    if (!ids.length) continue;
+    activeOnlyAtApr2025 += (m.reports ?? []).filter(r => r.receivedDt && r.receivedDt <= '20250401').length;
+    for (const id of ids) {
+      const d = unified.readVerifiedTexasMemberEvidence(id, { asOf: '2025-04-02T00:00:00Z' });
+      pointInTimeAtApr2025 += d?.tecFinance?.totals2021To2026.reports ?? 0;
+    }
   }
-  assert.ok(
-    pointInTimeAtApr2025 >= activeOnlyAtApr2025 + 18,
-    `Expected >=18 recovered amended filing periods at 2025-04-01 (got ${pointInTimeAtApr2025} vs active-only ${activeOnlyAtApr2025})`,
+  assert.equal(pointInTimeAtApr2025, 2977);
+  assert.equal(
+    pointInTimeAtApr2025, activeOnlyAtApr2025 + 26,
+    `Expected 26 recovered amended filing periods at 2025-04-01 (got ${pointInTimeAtApr2025} vs active-only ${activeOnlyAtApr2025})`,
   );
 });
 
@@ -789,7 +796,7 @@ test('Fourth-audit TX regressions: C1 special-session committee bills, C2 captio
       } | null;
     }>;
   };
-  const SOS_SHA = '71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642';
+  const SOS_SHA = '0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d';
   const HD61_RECOUNT_SHA = 'b15e60322680960dbd35a66eabc40d1bcc874a61a0f4f833568d16f037400474';
   const upSeats = roster.seats.filter((s) => s.election2026?.upIn2026 === true);
   assert.equal(upSeats.length, 166);
@@ -868,3 +875,70 @@ test('Fourth-audit TX regressions: C1 special-session committee bills, C2 captio
 
 
 
+
+test('Historical seat lookups use the incumbent at the cutoff and independent TEC filer lookups do not imply a win', async () => {
+  const seats = readTexas90RSeatDirectory({}, 200).rows;
+  assert.equal(seats.length, 181);
+  for (const asOf of ['1900-01-01', '2025-01-14', '2025-04-01', '2026-11-02']) {
+    for (const s of seats) {
+      const d = readVerifiedTexasMemberEvidence(s.seatId, { asOf })!;
+      assert.equal(d.target.status90R, 'withheld_before_asof');
+      assert.ok(d.records.every(r => !r.key.includes('seat90r:') && r.lrlId === d.target.lrlId));
+      if (d.tecFinance) {
+        assert.equal(d.tecFinance.is90RMember, false);
+        assert.equal(d.tecFinance.status90R, 'withheld_before_asof');
+        assert.equal(d.tecFinance.seatId90R, null);
+        assert.equal(d.tecFinance.lrlMemberId, d.target.lrlId);
+        assert.ok(d.tecFinance.tecFilers.every(f => !('holdDistrict' in f) && !('seekDistrict' in f)));
+        assert.equal(d.tecFinance.totals2021To2026.itemizedContribAmount, 0);
+      }
+    }
+  }
+  const asOf = '2025-04-01';
+  const hd1 = readVerifiedTexasMemberEvidence('TX-H-001', { asOf })!;
+  assert.equal(hd1.target.name, 'Gary VanDeaver');
+  assert.equal(hd1.target.lrlId, 5767);
+  assert.deepEqual(hd1.tecFinance, readVerifiedTexasMemberEvidence('tx-lrl:5767', { asOf })!.tecFinance);
+  const incumbent = readVerifiedTexasMemberEvidence('tx-lrl:5737', { asOf })!;
+  assert.equal(incumbent.target.chamber, 'house');
+  assert.equal(incumbent.target.district, 9);
+  assert.equal(incumbent.target.seatId, null);
+  assert.equal(readVerifiedTexasMemberEvidence('senate-9', { asOf })!.target.name, 'Kelly Hancock');
+  assert.equal(readVerifiedTexasMemberEvidence('senate-4', { asOf })!.target.name, 'Brandon Creighton');
+  const fid = readVerifiedTexasMemberEvidence('TX-H-001')!.tecFinance!.tecFilers[0].filerIdent;
+  const candidate = readVerifiedTexasMemberEvidence(`tx-tec:${fid}`, { asOf })!;
+  assert.match(candidate.target.name, /Spencer/);
+  assert.equal(candidate.target.seatId, null);
+  assert.ok(candidate.tecFinance!.reports!.every(r => r.filerIdent === fid));
+  assert.equal(candidate.tecFinance!.is90RMember, false);
+  assert.equal(readVerifiedTexasMemberEvidence(`tx-tec:${fid}`, { asOf: '1900-01-01' })!.tecFinance, null);
+  assert.equal(parseTexasCutoffInstant('2025-04-01T23:30:00').valid, false);
+  assert.equal(parseTexasCutoffInstant('2025-04-01T23:30:00-05:00').ms, Date.parse('2025-04-02T04:30:00Z'));
+  const disconnected = { query: async () => { throw new Error('offline'); } };
+  const dossier = await loadTexasUnifiedMemberEvidence(disconnected as never, { identifier: 'tx-lrl:5544', asOf });
+  assert.equal(dossier?.summary.countsByFamily.floor_vote, 2691);
+  const { readTexasSeatEvidenceCoverageDigest } = await import('../src/sources/texas/forecast-evidence-access.js');
+  const offline = readTexasSeatEvidenceCoverageDigest('tx-lrl:5544', asOf);
+  assert.deepEqual(offline?.countsByFamily, dossier?.summary.countsByFamily);
+});
+
+test('Caption-qualified hearings preserve registrations, written submissions and full names across pages', () => {
+  const { witnessHearings, totalWitnessEntries } = readVerifiedTexasGamblingCorpus();
+  assert.equal(totalWitnessEntries, 450);
+  assert.equal(witnessHearings.length, 43);
+  assert.equal(new Set(witnessHearings.map(h => h.session + h.billIdentifier)).size, 34);
+  for (const [key, expected] of Object.entries({
+    '88R:HB1942:house': 47, '88R:HB2138:house': 8, '88R:HB2843:house': 40, '89R:SB1346:house': 1,
+  })) assert.equal(witnessHearings.find(h => h.key === key)?.witnesses.length, expected);
+  const bill = witnessHearings.find(h => h.key === '88R:HB2138:house')!;
+  assert.equal(bill.counts.registeredNotTestifying, 3);
+  assert.equal(bill.counts.testified, 5);
+  assert.equal(witnessHearings.find(h => h.key === '89R:SB1346:house')!.counts.testified, 0);
+  assert.ok(witnessHearings.some(h => h.counts.writtenTestimony > 0));
+  for (const h of witnessHearings) {
+    assert.match(h.sourceUrl, /^https:\/\/capitol\.texas\.gov\//);
+    assert.equal(h.totalWitnesses, h.counts.FOR + h.counts.AGAINST + h.counts.ON);
+    assert.equal(h.totalWitnesses, h.counts.testified + h.counts.registeredNotTestifying + h.counts.writtenTestimony);
+    assert.ok(h.witnesses.every(w => w.entry.includes('(') && !/^(?:\d+|Austin, TX)$/.test(w.entry)));
+  }
+});

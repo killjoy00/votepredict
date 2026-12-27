@@ -6,9 +6,13 @@ import {
   UNIFIED_TX_EVIDENCE_FAMILIES,
   classifyCanonicalTexasEvidenceSourceKind,
   extractTexasLrlId,
-  filterOfflineTexasRecordsForCanonicalFamilies,
+  offlineTexasRecords,
+  withFloorLedger,
   isTexasGamblingCaption,
   loadTexasUnifiedMemberEvidence,
+  loadTexasMemberRecords,
+  TX_EVIDENCE_VISIBLE,
+  TX_VOTE_VISIBLE,
   parseTexasCutoffInstant,
   readTexasStage2ReadinessSummary,
   readVerifiedTexasBillDetail,
@@ -113,8 +117,9 @@ export function readTexasSeatEvidenceCoverageDigest(
   if (!cutoff.valid || cutoff.ms === null) return null;
   const isoAsOf = new Date(cutoff.ms).toISOString();
 
-  const dossier = readVerifiedTexasMemberEvidence(identifier, { asOf: isoAsOf });
-  if (!dossier) return null;
+  const base = readVerifiedTexasMemberEvidence(identifier, { asOf: isoAsOf });
+  if (!base) return null;
+  const dossier = withFloorLedger(base, cutoff.ms);
 
   const floorVotes = readVerifiedTexasMemberFloorVotes(identifier, { asOf: isoAsOf, pageSize: 1 });
   const committeeVotes = readVerifiedTexasMemberCommitteeVotes(identifier, { asOf: isoAsOf, pageSize: 1 });
@@ -196,6 +201,8 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
        FROM memberships m
        JOIN legislators l ON l.id = m.legislator_id
        JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-tx'
+       JOIN legislative_sessions ms ON ms.id = m.session_id AND ms.jurisdiction_id = j.id
+       JOIN chambers mc ON mc.id = m.chamber_id AND mc.jurisdiction_id = j.id
       WHERE m.id = ANY($1::uuid[])`,
     [membershipIds],
   );
@@ -213,6 +220,8 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
          FROM memberships m
          JOIN legislators l ON l.id = m.legislator_id
          JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-tx'
+       JOIN legislative_sessions ms ON ms.id = m.session_id AND ms.jurisdiction_id = j.id
+       JOIN chambers mc ON mc.id = m.chamber_id AND mc.jurisdiction_id = j.id
         WHERE m.id = ANY($1::uuid[])
      )
      SELECT t.membership_id::text,
@@ -220,17 +229,13 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
             count(*)::int AS row_count
        FROM targets t
        JOIN memberships pm ON pm.legislator_id = t.legislator_id
+       JOIN legislative_sessions term ON term.id = pm.session_id
+       JOIN chambers house ON house.id = pm.chamber_id AND house.jurisdiction_id = term.jurisdiction_id
        JOIN evidence_items ei ON ei.membership_id = pm.id
        JOIN source_documents sd ON sd.id = ei.source_document_id
-       JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
-      WHERE (
-              (ei.published_at IS NOT NULL AND ei.published_at < $2::timestamptz)
-              OR (ei.published_at IS NULL AND sd.fetched_at < $2::timestamptz AND ei.created_at < $2::timestamptz)
-            )
-        AND NOT EXISTS (
-          SELECT 1 FROM evidence_relationships er
-           WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
-        )
+       JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx' AND term.jurisdiction_id = j.id
+       LEFT JOIN bills b ON b.id = ei.bill_id
+      WHERE ${TX_EVIDENCE_VISIBLE}
       GROUP BY t.membership_id, sd.source_kind`,
     [membershipIds, isoAsOf],
   );
@@ -245,6 +250,8 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
          FROM memberships m
          JOIN legislators l ON l.id = m.legislator_id
          JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-tx'
+       JOIN legislative_sessions ms ON ms.id = m.session_id AND ms.jurisdiction_id = j.id
+       JOIN chambers mc ON mc.id = m.chamber_id AND mc.jurisdiction_id = j.id
         WHERE m.id = ANY($1::uuid[])
      )
      SELECT t.membership_id::text,
@@ -252,11 +259,15 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
             count(*) FILTER (WHERE sd.source_kind ILIKE '%committee%')::int AS committee_vote_count
        FROM targets t
        JOIN memberships pm ON pm.legislator_id = t.legislator_id
+       JOIN legislative_sessions term ON term.id = pm.session_id
+       JOIN chambers house ON house.id = pm.chamber_id AND house.jurisdiction_id = term.jurisdiction_id
        JOIN member_votes mv ON mv.membership_id = pm.id
        JOIN vote_events ve ON ve.id = mv.vote_event_id
+       JOIN legislative_sessions s ON s.id = ve.session_id
        JOIN source_documents sd ON sd.id = ve.source_document_id
-       JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
-      WHERE ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
+       JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx' AND term.jurisdiction_id = j.id
+       LEFT JOIN bills b ON b.id = ve.bill_id
+      WHERE ${TX_VOTE_VISIBLE}
       GROUP BY t.membership_id`,
     [membershipIds, isoAsOf],
   );
@@ -280,6 +291,8 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
          FROM memberships m
          JOIN legislators l ON l.id = m.legislator_id
          JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-tx'
+       JOIN legislative_sessions ms ON ms.id = m.session_id AND ms.jurisdiction_id = j.id
+       JOIN chambers mc ON mc.id = m.chamber_id AND mc.jurisdiction_id = j.id
         WHERE m.id = ANY($1::uuid[])
      ),
      ranked_evidence AS (
@@ -298,18 +311,13 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
               row_number() OVER (PARTITION BY t.membership_id ORDER BY COALESCE(ei.published_at, ei.created_at) DESC, ei.id DESC) AS rn
          FROM targets t
          JOIN memberships pm ON pm.legislator_id = t.legislator_id
+         JOIN legislative_sessions term ON term.id = pm.session_id
+         JOIN chambers house ON house.id = pm.chamber_id AND house.jurisdiction_id = term.jurisdiction_id
          JOIN evidence_items ei ON ei.membership_id = pm.id
          JOIN source_documents sd ON sd.id = ei.source_document_id
-         JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
+         JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx' AND term.jurisdiction_id = j.id
          LEFT JOIN bills b ON b.id = ei.bill_id
-        WHERE (
-                (ei.published_at IS NOT NULL AND ei.published_at < $2::timestamptz)
-                OR (ei.published_at IS NULL AND sd.fetched_at < $2::timestamptz AND ei.created_at < $2::timestamptz)
-              )
-          AND NOT EXISTS (
-            SELECT 1 FROM evidence_relationships er
-             WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
-          )
+        WHERE ${TX_EVIDENCE_VISIBLE}
      ),
      ranked_votes AS (
        SELECT t.membership_id::text AS membership_id,
@@ -327,12 +335,15 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
               row_number() OVER (PARTITION BY t.membership_id ORDER BY ve.occurred_on DESC, mv.id DESC) AS rn
          FROM targets t
          JOIN memberships pm ON pm.legislator_id = t.legislator_id
+         JOIN legislative_sessions term ON term.id = pm.session_id
+         JOIN chambers house ON house.id = pm.chamber_id AND house.jurisdiction_id = term.jurisdiction_id
          JOIN member_votes mv ON mv.membership_id = pm.id
          JOIN vote_events ve ON ve.id = mv.vote_event_id
+         JOIN legislative_sessions s ON s.id = ve.session_id
          JOIN source_documents sd ON sd.id = ve.source_document_id
-         JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
+         JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx' AND term.jurisdiction_id = j.id
          LEFT JOIN bills b ON b.id = ve.bill_id
-        WHERE ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
+        WHERE ${TX_VOTE_VISIBLE}
      )
      SELECT membership_id, row_key, row_kind, source_kind, bill_identifier, bill_title, bill_is_gambling, choice, stance, label_text, source_sha256, usable_after
        FROM ranked_evidence
@@ -402,7 +413,7 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
     // deduplication rules as `queryTexasUnifiedForecastEvidence` so digest totals
     // reconcile 1:1 with full paginated retrieval across every family.
     const nonOverlappingOffline = offlineDossier
-      ? filterOfflineTexasRecordsForCanonicalFamilies(offlineDossier.records, canonicalFamilies)
+      ? offlineTexasRecords(offlineDossier, canonicalFamilies, cutoff.ms)
       : [];
 
     const countsByFamily = emptyCounts();
@@ -545,6 +556,8 @@ export async function queryTexasUnifiedForecastEvidence(
        FROM memberships m
        JOIN legislators l ON l.id = m.legislator_id
        JOIN jurisdictions j ON j.id = l.jurisdiction_id AND j.slug = 'us-tx'
+       JOIN legislative_sessions ms ON ms.id = m.session_id AND ms.jurisdiction_id = j.id
+       JOIN chambers mc ON mc.id = m.chamber_id AND mc.jurisdiction_id = j.id
       WHERE m.id = $1::uuid
       LIMIT 1`,
     [input.membershipId],
@@ -555,184 +568,16 @@ export async function queryTexasUnifiedForecastEvidence(
   if (!lrlId || !legislatorId) return empty;
 
   const offlineDossier = readVerifiedTexasMemberEvidence(`tx-lrl:${lrlId}`, { asOf: isoAsOf });
-  const seatId = offlineDossier?.target.seatId ?? null;
-
-  const [evRes, voteRes] = await Promise.all([
-    client.query<{
-      id: string;
-      claim: string;
-      excerpt: string | null;
-      stance: string | null;
-      source_kind: string;
-      source_url: string;
-      source_sha256: string | null;
-      usable_after: string | null;
-      bill_identifier: string | null;
-      bill_title: string | null;
-      bill_is_gambling: boolean;
-      session_slug: string | null;
-    }>(
-      `SELECT ei.id::text,
-              ei.claim,
-              ei.excerpt,
-              ei.stance::text AS stance,
-              sd.source_kind,
-              sd.source_url,
-              sd.content_sha256 AS source_sha256,
-              COALESCE(ei.published_at, GREATEST(sd.fetched_at, ei.created_at))::text AS usable_after,
-              b.identifier AS bill_identifier,
-              b.title AS bill_title,
-              COALESCE((b.metadata->>'isGamblingRelated')::boolean, false) AS bill_is_gambling,
-              s.slug AS session_slug
-         FROM memberships pm
-         JOIN evidence_items ei ON ei.membership_id = pm.id
-         JOIN source_documents sd ON sd.id = ei.source_document_id
-         JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
-         LEFT JOIN bills b ON b.id = ei.bill_id
-         LEFT JOIN legislative_sessions s ON s.id = pm.session_id
-        WHERE pm.legislator_id = $1::uuid
-          AND (
-                (ei.published_at IS NOT NULL AND ei.published_at < $2::timestamptz)
-                OR (ei.published_at IS NULL AND sd.fetched_at < $2::timestamptz AND ei.created_at < $2::timestamptz)
-              )
-          AND NOT EXISTS (
-            SELECT 1 FROM evidence_relationships er
-             WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
-          )
-        ORDER BY COALESCE(ei.published_at, ei.created_at) DESC, ei.id DESC`,
-      [legislatorId, isoAsOf],
-    ),
-    client.query<{
-      id: string;
-      source_kind: string;
-      source_url: string;
-      source_sha256: string | null;
-      bill_identifier: string | null;
-      bill_title: string | null;
-      bill_is_gambling: boolean;
-      session_slug: string | null;
-      choice: 'yea' | 'nay' | 'other';
-      motion_text: string;
-      occurred_on: string;
-      external_key: string;
-      usable_after: string | null;
-    }>(
-      `SELECT mv.id::text,
-              sd.source_kind,
-              sd.source_url,
-              sd.content_sha256 AS source_sha256,
-              b.identifier AS bill_identifier,
-              b.title AS bill_title,
-              COALESCE((b.metadata->>'isGamblingRelated')::boolean, false) AS bill_is_gambling,
-              s.slug AS session_slug,
-              mv.choice::text AS choice,
-              ve.motion_text,
-              to_char(ve.occurred_on, 'YYYY-MM-DD') AS occurred_on,
-              ve.external_key,
-              (to_char(ve.occurred_on, 'YYYY-MM-DD') || 'T23:59:59.999Z') AS usable_after
-         FROM memberships pm
-         JOIN member_votes mv ON mv.membership_id = pm.id
-         JOIN vote_events ve ON ve.id = mv.vote_event_id
-         JOIN legislative_sessions s ON s.id = ve.session_id
-         JOIN source_documents sd ON sd.id = ve.source_document_id
-         JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
-         LEFT JOIN bills b ON b.id = ve.bill_id
-        WHERE pm.legislator_id = $1::uuid
-          AND ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
-        ORDER BY ve.occurred_on DESC, mv.id DESC`,
-      [legislatorId, isoAsOf],
-    ),
-  ]);
-
-  const canonicalFamilies = new Set<UnifiedTexasEvidenceFamily>();
-  const canonicalRecords: Array<{ rec: UnifiedTexasEvidenceRecord; sortMs: number }> = [];
-
-  for (const row of evRes.rows) {
-    const fam = classifyCanonicalTexasEvidenceSourceKind(row.source_kind);
-    canonicalFamilies.add(fam);
-    const sortMs = row.usable_after ? Date.parse(row.usable_after) || 0 : 0;
-    canonicalRecords.push({
-      sortMs,
-      rec: {
-        key: `tx:db:evidence:${row.id}`,
-        family: fam,
-        origin: 'canonical_db',
-        seatId,
-        lrlId,
-        billIdentifier: row.bill_identifier,
-        sessionSlug: row.session_slug,
-        label: row.claim,
-        excerpt: row.excerpt,
-        choice: null,
-        stance: row.stance,
-        sourceUrl: row.source_url,
-        sourceSha256: row.source_sha256,
-        usableAfter: row.usable_after,
-        gamblingRelated:
-          Boolean(row.bill_is_gambling) ||
-          isTexasGamblingCaption(row.bill_title) ||
-          isTexasGamblingCaption(`${row.claim} ${row.excerpt ?? ''}`),
-      },
-    });
-  }
-
-  for (const row of voteRes.rows) {
-    const isCommittee = row.source_kind.toLowerCase().includes('committee');
-    const fam: UnifiedTexasEvidenceFamily = isCommittee ? 'committee_vote' : 'floor_vote';
-    canonicalFamilies.add(fam);
-    const occurredMs = Date.parse(`${row.occurred_on}T00:00:00.000Z`) || 0;
-    canonicalRecords.push({
-      sortMs: occurredMs,
-      rec: {
-        key: `tx:db:vote:${row.id}`,
-        family: fam,
-        origin: 'canonical_db',
-        seatId,
-        lrlId,
-        billIdentifier: row.bill_identifier,
-        sessionSlug: row.session_slug,
-        label: `${(row.session_slug ?? '').toUpperCase()} ${row.occurred_on}${row.bill_identifier ? ` ${row.bill_identifier}` : ''}: ${row.motion_text}`,
-        excerpt: `${isCommittee ? 'Committee' : 'Floor'} roll ${row.external_key} · choice: ${row.choice}`,
-        choice: row.choice,
-        stance: null,
-        sourceUrl: row.source_url,
-        sourceSha256: row.source_sha256,
-        usableAfter: row.usable_after,
-        gamblingRelated:
-          Boolean(row.bill_is_gambling) ||
-          isTexasGamblingCaption(row.bill_title) ||
-          isTexasGamblingCaption(row.motion_text),
-      },
-    });
-  }
-
-  const nonOverlappingOffline = offlineDossier
-    ? filterOfflineTexasRecordsForCanonicalFamilies(offlineDossier.records, canonicalFamilies)
-    : [];
-
-  const mergedWithSort: Array<{ rec: UnifiedTexasEvidenceRecord; sortMs: number }> = [
-    ...canonicalRecords,
-    ...nonOverlappingOffline.map((rec) => ({
-      rec,
-      sortMs: rec.usableAfter ? Date.parse(rec.usableAfter) || 0 : 0,
-    })),
-  ];
-
-  mergedWithSort.sort((a, b) => {
-    if (b.sortMs !== a.sortMs) return b.sortMs - a.sortMs;
-    return a.rec.key.localeCompare(b.rec.key);
-  });
-
+  const records = await loadTexasMemberRecords(client, lrlId, isoAsOf, offlineDossier);
   const countsByFamily = emptyCounts();
-  for (const entry of mergedWithSort) {
-    countsByFamily[entry.rec.family] += 1;
+  for (const record of records) {
+    countsByFamily[record.family] += 1;
   }
 
   const billCompact = input.billIdentifier
     ? input.billIdentifier.toUpperCase().replace(/[^A-Z0-9]/g, '')
     : null;
-  const filtered = mergedWithSort
-    .map((e) => e.rec)
+  const filtered = records
     .filter((r) => {
       if (family !== 'all' && r.family !== family) return false;
       if (billCompact && (!r.billIdentifier || r.billIdentifier.toUpperCase().replace(/[^A-Z0-9]/g, '') !== billCompact)) {

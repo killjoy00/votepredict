@@ -216,9 +216,9 @@
     },
     "gamblingWitnessLists87Rto89R": {
       "path": "data/texas/gambling-witness-lists-87r-89r-20261225.json",
-      "witnessListFilesCollected": 9,
-      "distinctBillsWithHearings": 7,
-      "totalWitnessEntries": 73
+      "witnessListFilesCollected": 43,
+      "distinctBillsWithHearings": 34,
+      "totalWitnessEntries": 450
     },
     "witnessListsCatalog87Rto89R": {
       "manifestPath": "data/texas/witness-lists-catalog-manifest-87r-89r-20261225.json",

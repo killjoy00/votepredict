@@ -6,7 +6,7 @@ import {
   TEXAS_ALL_SESSION_SPECS,
   TEXAS_CORPUS_ADMISSION_VERSION,
 } from '../src/sources/texas/corpus-admission';
-import { loadTexasUnifiedMemberEvidence } from '../src/sources/texas/unified-evidence';
+import { collectMemberFloorVotes, loadTexasUnifiedMemberEvidence, filterUnifiedTexasEvidence, readVerifiedTexasMemberFloorVotes } from '../src/sources/texas/unified-evidence';
 import {
   FORECAST_RUNTIME_UNIFIED_EVIDENCE_VERSION,
   loadForecastRuntimeUnifiedEvidenceCoverage,
@@ -305,6 +305,35 @@ test(
         assert.equal(hughesApr2025.total, 2691);
         assert.equal(hughesDec2026.total, 4495);
 
+        for (const [day, quick] of [['2025-04-01', hughesApr2025], ['2026-12-26', hughesDec2026]] as const) {
+          const member = await loadTexasUnifiedMemberEvidence(client, { identifier: 'tx-lrl:5544', asOf: day });
+          assert.ok(member);
+          const profile = filterUnifiedTexasEvidence(member.records, { family: 'floor_vote', pageSize: 10 });
+          assert.equal(profile.total, quick.total);
+          assert.deepEqual(profile.rows.map(r => r.key), quick.items.map(r => r.key));
+          const ledger = readVerifiedTexasMemberFloorVotes('tx-lrl:5544', { asOf: day });
+          assert.equal(ledger?.total, quick.total);
+          const allFloor = member.records.filter(r => r.family === 'floor_vote');
+          assert.equal(new Set(allFloor.map(r => r.key)).size, quick.total);
+          const expected = new Map(collectMemberFloorVotes(5544, Date.parse(day)).map(r => [r.eventKey, r.choice]));
+          assert.equal(expected.size, quick.total);
+          for (const r of allFloor) {
+            assert.equal(r.lrlId, 5544);
+            assert.ok(r.eventKey);
+            assert.equal(expected.get(r.eventKey), r.choice, r.eventKey);
+            expected.delete(r.eventKey);
+          }
+          assert.equal(expected.size, 0);
+        }
+        const list = await client.query(
+          `SELECT count(*)::integer AS hearings,
+                  sum(jsonb_array_length(ei.metadata->'witnesses'))::integer AS entries
+             FROM evidence_items ei JOIN source_documents sd ON sd.id = ei.source_document_id
+             JOIN jurisdictions j ON j.id = sd.jurisdiction_id
+            WHERE j.slug = 'us-tx' AND sd.source_kind = 'texas_witness_list'
+              AND ei.metadata ? 'witnesses' AND ei.membership_id IS NULL AND ei.bill_id IS NOT NULL`,
+        );
+        assert.deepEqual(list.rows, [{ hearings: 43, entries: 450 }]);
         const hughesSb643 = await loadQuickRuntimeUnifiedEvidencePage(
           { jurisdiction: 'us-tx', membershipId: hughesMembershipId, asOf: '2027-01-01T00:00:00.000Z', family: 'floor_vote', billIdentifier: 'SB 643', limit: 20, offset: 0 },
           client,

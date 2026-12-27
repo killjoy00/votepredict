@@ -395,6 +395,7 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
           )}
           {dossier && dossier.gamblingVotes.length > 0 ? (
             <table>
+              <caption>Gambling-related floor votes · showing {Math.min(20, dossier.gamblingVotes.length)} of {dossier.gamblingVotes.length}</caption>
               <thead>
                 <tr>
                   <th>Date</th>

@@ -80,7 +80,7 @@ export async function GET(
     legislator: {
       seatId: dossier.target.seatId,
       lrlId: dossier.target.lrlId,
-      externalKey: dossier.target.lrlId ? `tx-lrl:${dossier.target.lrlId}` : dossier.target.seatId,
+      externalKey: dossier.target.lrlId ? `tx-lrl:${dossier.target.lrlId}` : dossier.target.seatId ?? lookupIdentifier,
       name: dossier.target.name,
       party: dossier.target.party,
       chamber: dossier.target.chamber,

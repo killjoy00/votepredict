@@ -121,7 +121,12 @@ export async function exerciseRepair(pool:Pool){
  const byType=(type:string)=>rows.filter(r=>r.evidence_type===type);
  assert.equal(byType('bill_chief_author')[0].observed_basis,'journal.introduction');
  assert.equal(byType('press_statement_member')[0].value_text,'Actual complete statement words');
- assert.match(byType('candidate_questionnaire')[0].value_text,/Actual answer/);
+ // The fixture also includes an unlinked challenger. SQL row order is unspecified.
+ const responses=byType('candidate_questionnaire');
+ const linked=responses.find(r=>r.source_row===q);
+ assert.equal(linked?.membership_id,member);
+ assert.match(linked.value_text,/Actual answer/);
+ assert.equal(responses.find(r=>r.source_row===challenger)?.membership_id,null);
  for(const type of ['press_statement_member','candidate_questionnaire','scorecard_score','committee_role','leadership_role','bill_text_version'])
    assert.equal(new Date(byType(type)[0].observed_on).toISOString().slice(0,10),'2026-10-17',type);
  assert.equal(byType('bill_text_version')[0].value_text,'Actual full bill text');
