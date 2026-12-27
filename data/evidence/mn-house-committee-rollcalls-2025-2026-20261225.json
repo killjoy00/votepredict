@@ -10,18 +10,18 @@
   },
   "summary": {
     "totalArchiveRollCallPdfs": 286,
-    "verifiedNamedRolls": 176,
+    "verifiedNamedRolls": 175,
     "verifiedRollsByMode": {
-      "scanned_grid_ink_visual_tally_verified": 19,
-      "scanned_grid_ink_verified_no_printed_totals": 86,
+      "scanned_grid_ink_visual_tally_verified": 103,
       "digital_printed_tally_verified": 49,
+      "scanned_grid_ink_verified_no_printed_totals": 1,
       "digital_bbox_exact_no_totals_row": 22
     },
-    "verifiedRollsWithBillIds": 166,
-    "verifiedMemberBallots": 2804,
+    "verifiedRollsWithBillIds": 165,
+    "verifiedMemberBallots": 2791,
     "distinctHouseMembersLinked": 132,
-    "distinctBillsLinked": 126,
-    "quarantinedRolls": 93,
+    "distinctBillsLinked": 125,
+    "quarantinedRolls": 94,
     "quarantinedDigitalRolls": 2,
     "unparsedDigitalPdfsHeld": 0,
     "scannedImagePdfsHeld": 127,
@@ -33,9 +33,10 @@
       "engine": "pil-grid-ink-4.5x + tesseract-5.3.4",
       "verdict": "strict_grid_ink_extraction_applied_remaining_sheets_explicitly_held"
     },
-    "printedTallyReconciledRolls": 68,
+    "printedTallyReconciledRolls": 152,
     "proceduralNonBillRolls": 5,
-    "billIdOmittedOnOriginalSheetRolls": 5
+    "billIdOmittedOnOriginalSheetRolls": 5,
+    "extractionOnlyNoPrintedTotalsRolls": 23
   },
   "verifiedRolls": [
     {
@@ -93,7 +94,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "\u2018SMITH, Andy",
+          "printedName": "‘SMITH, Andy",
           "choice": "nay"
         },
         {
@@ -105,7 +106,7 @@
         {
           "lrlId": "15538",
           "name": "John Burkel",
-          "printedName": "BURKEL, Jon OS\u2122",
+          "printedName": "BURKEL, Jon OS™",
           "choice": "yea"
         },
         {
@@ -213,7 +214,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy\u201d",
+          "printedName": "SMITH, Andy”",
           "choice": "yea"
         },
         {
@@ -225,7 +226,7 @@
         {
           "lrlId": "15538",
           "name": "John Burkel",
-          "printedName": "BURKEL, Jon\u201d",
+          "printedName": "BURKEL, Jon”",
           "choice": "nay"
         },
         {
@@ -237,13 +238,13 @@
         {
           "lrlId": "15631",
           "name": "Steve Gander",
-          "printedName": "GANDER, Steve\u201d",
+          "printedName": "GANDER, Steve”",
           "choice": "nay"
         },
         {
           "lrlId": "15603",
           "name": "Steven E. Jacob",
-          "printedName": "JACOB, Steven\u201d",
+          "printedName": "JACOB, Steven”",
           "choice": "nay"
         },
         {
@@ -255,13 +256,13 @@
         {
           "lrlId": "15468",
           "name": "Fue Lee",
-          "printedName": "LEE,Fue 0\u201d",
+          "printedName": "LEE,Fue 0”",
           "choice": "yea"
         },
         {
           "lrlId": "15534",
           "name": "Nathan Nelson",
-          "printedName": "\u2018NELSON, Nathan",
+          "printedName": "‘NELSON, Nathan",
           "choice": "nay"
         },
         {
@@ -333,7 +334,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy\u201d",
+          "printedName": "SMITH, Andy”",
           "choice": "yea"
         },
         {
@@ -357,13 +358,13 @@
         {
           "lrlId": "15631",
           "name": "Steve Gander",
-          "printedName": "GANDER, Steve\u201d",
+          "printedName": "GANDER, Steve”",
           "choice": "nay"
         },
         {
           "lrlId": "15603",
           "name": "Steven E. Jacob",
-          "printedName": "JACOB, Steven\u201d",
+          "printedName": "JACOB, Steven”",
           "choice": "nay"
         },
         {
@@ -381,7 +382,7 @@
         {
           "lrlId": "15534",
           "name": "Nathan Nelson",
-          "printedName": "\u2018NELSON, Nathan\u201d",
+          "printedName": "‘NELSON, Nathan”",
           "choice": "nay"
         },
         {
@@ -396,125 +397,6 @@
       "fileName": "2.26.25 Roll Call Vote Sheets.pdf",
       "pdfPage": 2,
       "visuallyAudited": true,
-      "ballotExtractionVerified": true
-    },
-    {
-      "rollKey": "mn-house-cmte:2025-2026:2eccca2e6209:p1",
-      "session": "2025-2026",
-      "chamber": "house",
-      "committeeName": "Agriculture Finance and Policy",
-      "meetingOn": "2025-03-05",
-      "postedOn": "2025-11-17",
-      "billIdentifiers": [
-        "HF1503"
-      ],
-      "amendment": null,
-      "motion": "03.05.25 HF1503_A2 Amendment Roll-Call Vote.pdf",
-      "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
-      "scanOrientationDeg": 270,
-      "minInkMarginRatio": 74.02,
-      "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
-      },
-      "countedTally": {
-        "ayes": 6,
-        "nays": 7,
-        "abstain": 0,
-        "absent": 0
-      },
-      "tallyVerified": false,
-      "uniqueMemberChoices": true,
-      "quarantined": false,
-      "quarantineReason": null,
-      "unresolvedNames": [],
-      "ballots": [
-        {
-          "lrlId": "15301",
-          "name": "Paul H. Anderson",
-          "printedName": "ANDERSON, Paul: Chair",
-          "choice": "nay"
-        },
-        {
-          "lrlId": "15601",
-          "name": "Bobbie V. Harder",
-          "printedName": "Bobbie: Vice Chair HARDER,",
-          "choice": "nay"
-        },
-        {
-          "lrlId": "12282",
-          "name": "Rick Hansen",
-          "printedName": "Rick HANSEN,",
-          "choice": "yea"
-        },
-        {
-          "lrlId": "15606",
-          "name": "Andrew Smith",
-          "printedName": "SMITH, Andy\u201d",
-          "choice": "yea"
-        },
-        {
-          "lrlId": "15551",
-          "name": "Esther Agbaje",
-          "printedName": "AGBAJE, Esther",
-          "choice": "yea"
-        },
-        {
-          "lrlId": "15538",
-          "name": "John Burkel",
-          "printedName": "BURKEL, John",
-          "choice": "nay"
-        },
-        {
-          "lrlId": "15542",
-          "name": "Luke Frederick",
-          "printedName": "FREDERICK, Luke",
-          "choice": "yea"
-        },
-        {
-          "lrlId": "15631",
-          "name": "Steve Gander",
-          "printedName": "GANDER, Steve\u201d",
-          "choice": "nay"
-        },
-        {
-          "lrlId": "15603",
-          "name": "Steven E. Jacob",
-          "printedName": "JACOB, Steven",
-          "choice": "nay"
-        },
-        {
-          "lrlId": "15626",
-          "name": "Bryan Lawrence",
-          "printedName": "LAWRENCE, Bryan",
-          "choice": "nay"
-        },
-        {
-          "lrlId": "15468",
-          "name": "Fue Lee",
-          "printedName": "LEE,Fue",
-          "choice": "yea"
-        },
-        {
-          "lrlId": "15534",
-          "name": "Nathan Nelson",
-          "printedName": "\u2018NELSON, Nathan",
-          "choice": "nay"
-        },
-        {
-          "lrlId": "15510",
-          "name": "Samantha Vang",
-          "printedName": "VANG, Samantha",
-          "choice": "yea"
-        }
-      ],
-      "sourceUrl": "https://www.house.mn.gov/comm/docs/EhwmqxA-HE2aD6_SO70X3g.pdf",
-      "sourceSha256": "2eccca2e620998f299d344affbb7ece2a90cd6edb2cb1d32908c2c8eb2456ea0",
-      "fileName": "03.05.25 HF1503_A2 Amendment Roll-Call Vote.pdf",
-      "pdfPage": 1,
       "ballotExtractionVerified": true
     },
     {
@@ -614,7 +496,7 @@
         {
           "lrlId": "15468",
           "name": "Fue Lee",
-          "printedName": "LEE,Fue 2 )\u2014S",
+          "printedName": "LEE,Fue 2 )—S",
           "choice": "nay"
         },
         {
@@ -692,7 +574,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy\u201d",
+          "printedName": "SMITH, Andy”",
           "choice": "nay"
         },
         {
@@ -704,7 +586,7 @@
         {
           "lrlId": "15538",
           "name": "John Burkel",
-          "printedName": "BURKEL, John\u201d",
+          "printedName": "BURKEL, John”",
           "choice": "yea"
         },
         {
@@ -716,7 +598,7 @@
         {
           "lrlId": "15631",
           "name": "Steve Gander",
-          "printedName": "GANDER, Steve\u201d",
+          "printedName": "GANDER, Steve”",
           "choice": "yea"
         },
         {
@@ -812,7 +694,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy\u201d",
+          "printedName": "SMITH, Andy”",
           "choice": "nay"
         },
         {
@@ -854,7 +736,7 @@
         {
           "lrlId": "15468",
           "name": "Fue Lee",
-          "printedName": "LEE,Fueo 2)\u201d",
+          "printedName": "LEE,Fueo 2)”",
           "choice": "nay"
         },
         {
@@ -890,14 +772,14 @@
       "amendment": null,
       "motion": "HF1768 Roll Call sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -905,7 +787,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -994,7 +876,8 @@
       "sourceSha256": "3b49bf3c984a30da70ac40008046f9e2f00bde356a1068aea8654825a7dc416d",
       "fileName": "HF1768 Roll Call sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:8ee72b5c3c54:p1",
@@ -1009,14 +892,14 @@
       "amendment": null,
       "motion": "HF 11 Roll Call 1.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 6,
@@ -1024,7 +907,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -1113,7 +996,8 @@
       "sourceSha256": "8ee72b5c3c54569cdae47ea5b59357ce9d578f3430f83bbc47e2c2ee044fd436",
       "fileName": "HF 11 Roll Call 1.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:ec92c9f9fcc0:p1",
@@ -1128,14 +1012,14 @@
       "amendment": null,
       "motion": "HF 11- roll call 2.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -1143,7 +1027,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -1232,7 +1116,8 @@
       "sourceSha256": "ec92c9f9fcc0bee844e3aa8e3add9076a3560af8db8acf89f04cb84c573f2e38",
       "fileName": "HF 11- roll call 2.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:5c2fc7f1d21c:p1",
@@ -2403,14 +2288,14 @@
       "amendment": null,
       "motion": "HF25 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 11,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 11,
@@ -2418,7 +2303,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -2463,7 +2348,7 @@
         {
           "lrlId": "15517",
           "name": "Steve Elkins",
-          "printedName": "ELKINS, Steve\u2019",
+          "printedName": "ELKINS, Steve’",
           "choice": "nay"
         },
         {
@@ -2555,7 +2440,8 @@
       "sourceSha256": "36f2b9f402a03d077ca98cbfd7791df01cdf068ad70a6af650624b71dfa919f5",
       "fileName": "HF25 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:45a86253b2cf:p1",
@@ -2570,14 +2456,14 @@
       "amendment": null,
       "motion": "HF 13 A2 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 15.43,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 8,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 8,
@@ -2585,7 +2471,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -2710,7 +2596,8 @@
       "sourceSha256": "45a86253b2cf1a4da9bef9bb826b18ffd18cc0fdb99bf8e35801a2b5a265b8f8",
       "fileName": "HF 13 A2 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:73b155d32c92:p1",
@@ -2725,14 +2612,14 @@
       "amendment": null,
       "motion": "Roll Call HF 962 A2.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 9,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 9,
@@ -2740,7 +2627,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -2865,7 +2752,8 @@
       "sourceSha256": "73b155d32c92fd6550843533b6e4c1afa9d3192bc88acdb46573316245de0ebb",
       "fileName": "Roll Call HF 962 A2.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:794309619860:p1",
@@ -2880,14 +2768,14 @@
       "amendment": null,
       "motion": "HF12_ Roll call sheets.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -2895,7 +2783,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -2984,7 +2872,8 @@
       "sourceSha256": "7943096198603c2999147c65dcdc7acf3c02975f01815e0cb13ca909df2f27ce",
       "fileName": "HF12_ Roll call sheets.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:794309619860:p2",
@@ -2999,14 +2888,14 @@
       "amendment": null,
       "motion": "HF12_ Roll call sheets.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 6,
@@ -3014,7 +2903,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -3103,7 +2992,8 @@
       "sourceSha256": "7943096198603c2999147c65dcdc7acf3c02975f01815e0cb13ca909df2f27ce",
       "fileName": "HF12_ Roll call sheets.pdf",
       "pdfPage": 2,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:84ee2900d312:p1",
@@ -3118,14 +3008,14 @@
       "amendment": null,
       "motion": "03 05 2025 HF1250_Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 9,
+        "nays": 0,
+        "abstain": 0,
+        "absent": 2
       },
       "countedTally": {
         "ayes": 9,
@@ -3133,7 +3023,7 @@
         "abstain": 0,
         "absent": 2
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -3210,7 +3100,8 @@
       "sourceSha256": "84ee2900d31291729362d8f8d691253fcbf696c4214f7195a6886ff8f3104453",
       "fileName": "03 05 2025 HF1250_Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:d882437b7592:p1",
@@ -3225,14 +3116,14 @@
       "amendment": null,
       "motion": "HF 16 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 9.72,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 10,
+        "nays": 9,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 10,
@@ -3240,7 +3131,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -3365,7 +3256,8 @@
       "sourceSha256": "d882437b7592194063e9801f769826521850b2552d0f1537d87dd995fd88c386",
       "fileName": "HF 16 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:e4344b2843b8:p1",
@@ -3381,14 +3273,14 @@
       "amendment": null,
       "motion": "HF 924 DE1 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 11.96,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 8,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 8,
@@ -3396,7 +3288,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -3521,7 +3413,8 @@
       "sourceSha256": "e4344b2843b8cfc4da3c9852eab373543e2517162658778cb4ec29f52c013a08",
       "fileName": "HF 924 DE1 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:ea72168e9d45:p1",
@@ -3536,14 +3429,14 @@
       "amendment": null,
       "motion": "27Feb25 ENRFP Roll Calls.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 6,
@@ -3551,7 +3444,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -3640,7 +3533,8 @@
       "sourceSha256": "ea72168e9d458dd229847a92b50d66456031489bd294208b31b20e5010bfde1d",
       "fileName": "27Feb25 ENRFP Roll Calls.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:ea72168e9d45:p2",
@@ -3655,14 +3549,14 @@
       "amendment": null,
       "motion": "27Feb25 ENRFP Roll Calls.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -3670,7 +3564,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -3759,7 +3653,8 @@
       "sourceSha256": "ea72168e9d458dd229847a92b50d66456031489bd294208b31b20e5010bfde1d",
       "fileName": "27Feb25 ENRFP Roll Calls.pdf",
       "pdfPage": 2,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:ed8ae8b8ee21:p1",
@@ -3774,14 +3669,14 @@
       "amendment": null,
       "motion": "HF10 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 11,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 11,
@@ -3789,7 +3684,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -3926,7 +3821,8 @@
       "sourceSha256": "ed8ae8b8ee21e9753b475e136d3725791465aac44750e1934b318564dfb20a4b",
       "fileName": "HF10 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:f6fbb427c022:p1",
@@ -3942,14 +3838,14 @@
       "amendment": null,
       "motion": "HF24 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 11,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 11,
@@ -3957,7 +3853,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -4094,7 +3990,8 @@
       "sourceSha256": "f6fbb427c02296fea0145dd1b0d900850f52d64b7bff70e5695b04d880c0d3a7",
       "fileName": "HF24 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:e26916d8a0a9:p1",
@@ -4109,14 +4006,14 @@
       "amendment": null,
       "motion": "HF0006_ 2.12.2025 Roll Call on HF0006.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -4124,7 +4021,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -4213,7 +4110,8 @@
       "sourceSha256": "e26916d8a0a9755f06ba8e0922ea0e10a5c77cfdec515ae67d34957236bec687",
       "fileName": "HF0006_ 2.12.2025 Roll Call on HF0006.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:051a9ec605b4:p1",
@@ -4228,14 +4126,14 @@
       "amendment": null,
       "motion": "13Feb25 - Roll Calls.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 5,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 5,
@@ -4243,7 +4141,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -4348,14 +4246,14 @@
       "amendment": null,
       "motion": "13Feb25 - Roll Calls.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 5,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 7,
@@ -4363,7 +4261,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -4585,14 +4483,14 @@
       "amendment": null,
       "motion": "HF5 Roll Call Votes HF5 and Amendments.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 8,
@@ -4600,7 +4498,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -4701,7 +4599,8 @@
       "sourceSha256": "52f5aabea99f23523530db53acc4a27f6b5ae2246bb6b821f9015dbe0b4da90d",
       "fileName": "HF5 Roll Call Votes HF5 and Amendments.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:52f5aabea99f:p2",
@@ -4716,14 +4615,14 @@
       "amendment": null,
       "motion": "HF5 Roll Call Votes HF5 and Amendments.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -4731,7 +4630,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -4832,7 +4731,8 @@
       "sourceSha256": "52f5aabea99f23523530db53acc4a27f6b5ae2246bb6b821f9015dbe0b4da90d",
       "fileName": "HF5 Roll Call Votes HF5 and Amendments.pdf",
       "pdfPage": 2,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:52f5aabea99f:p5",
@@ -4847,14 +4747,14 @@
       "amendment": null,
       "motion": "HF5 Roll Call Votes HF5 and Amendments.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 109.47,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -4862,7 +4762,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -4963,7 +4863,8 @@
       "sourceSha256": "52f5aabea99f23523530db53acc4a27f6b5ae2246bb6b821f9015dbe0b4da90d",
       "fileName": "HF5 Roll Call Votes HF5 and Amendments.pdf",
       "pdfPage": 5,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:52f5aabea99f:p4",
@@ -4978,14 +4879,14 @@
       "amendment": null,
       "motion": "HF5 Roll Call Votes HF5 and Amendments.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -4993,7 +4894,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -5094,7 +4995,8 @@
       "sourceSha256": "52f5aabea99f23523530db53acc4a27f6b5ae2246bb6b821f9015dbe0b4da90d",
       "fileName": "HF5 Roll Call Votes HF5 and Amendments.pdf",
       "pdfPage": 4,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:48cc5207b9aa:p1",
@@ -5109,14 +5011,14 @@
       "amendment": null,
       "motion": "HF1214 Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 15,
+        "nays": 0,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 15,
@@ -5124,7 +5026,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -5225,7 +5127,8 @@
       "sourceSha256": "48cc5207b9aa3094fa757c089b2a00a395eaf0358958f0f0cce220ef2cbbdefb",
       "fileName": "HF1214 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:67e851fe501f:p1",
@@ -5240,14 +5143,14 @@
       "amendment": null,
       "motion": "HF305 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -5255,7 +5158,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -5356,7 +5259,8 @@
       "sourceSha256": "67e851fe501fdc890bea6b0900b42e4a216de9ea9cb07211e105e9a1bdedfe59",
       "fileName": "HF305 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:cdf6accd0844:p1",
@@ -5371,14 +5275,14 @@
       "amendment": null,
       "motion": "HF189 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 309.82,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -5386,7 +5290,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -5487,7 +5391,8 @@
       "sourceSha256": "cdf6accd0844af70cdad4841d49af85d33d56ed5ab6c47437c83bb40bbade6fc",
       "fileName": "HF189 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:fe273b496f01:p1",
@@ -5502,14 +5407,14 @@
       "amendment": null,
       "motion": "HF14 Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 8,
@@ -5517,7 +5422,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -5618,7 +5523,8 @@
       "sourceSha256": "fe273b496f0150b4f02d35bbaac55652f916441aea034040c88884006836a601",
       "fileName": "HF14 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:d02f0cb8314c:p1",
@@ -5633,14 +5539,14 @@
       "amendment": null,
       "motion": "HF748 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 8,
@@ -5648,7 +5554,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -5749,7 +5655,8 @@
       "sourceSha256": "d02f0cb8314c151752710a0dc5c1c5afeffdeabd8988c277a5d281fa3da44271",
       "fileName": "HF748 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:fa5a243c9e1b:p1",
@@ -5764,14 +5671,14 @@
       "amendment": null,
       "motion": "HF1167 Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 37.32,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 8,
@@ -5779,7 +5686,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -5880,7 +5787,8 @@
       "sourceSha256": "fa5a243c9e1b632a2f0f413e3320595367c4211d18d2284ca9af5f2c48f19fd7",
       "fileName": "HF1167 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:1f982a0230f2:p1",
@@ -6012,7 +5920,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "yea"
         },
@@ -6189,7 +6097,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "yea"
         },
@@ -6366,7 +6274,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "yea"
         },
@@ -6543,7 +6451,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "nay"
         },
@@ -6720,7 +6628,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "absent"
         },
@@ -6903,7 +6811,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "yea"
         },
@@ -7049,8 +6957,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
-          "printedName": "P\u00e9rez-Vega, Maria Isa",
+          "name": "María Isa Pérez-Vega",
+          "printedName": "Pérez-Vega, Maria Isa",
           "choice": "nay"
         },
         {
@@ -7086,14 +6994,14 @@
       "amendment": null,
       "motion": "HF4252A13 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -7101,7 +7009,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -7196,7 +7104,8 @@
       "sourceSha256": "08c07532cbbf0101fceb3f3cfebfacf68f9355b65479e74cf884be31836d7efa",
       "fileName": "HF4252A13 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:2d12ae72a893:p1",
@@ -7211,14 +7120,14 @@
       "amendment": null,
       "motion": "HF4252A15 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -7226,7 +7135,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -7321,7 +7230,8 @@
       "sourceSha256": "2d12ae72a8934289a6f2a208fa01f970502839c2592768d244b49fa01c73e7a6",
       "fileName": "HF4252A15 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:3bc3b8f92abf:p1",
@@ -7336,14 +7246,14 @@
       "amendment": null,
       "motion": "HF4252A8 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -7351,7 +7261,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -7446,7 +7356,8 @@
       "sourceSha256": "3bc3b8f92abfad63c2c91bfea5929e494f7db8a1839411097ebce1ba5ddfae6f",
       "fileName": "HF4252A8 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:ca2c9abac809:p1",
@@ -7461,14 +7372,14 @@
       "amendment": null,
       "motion": "HF4252A16 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -7476,7 +7387,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -7571,7 +7482,8 @@
       "sourceSha256": "ca2c9abac809528dbe6c51b30ca8a07cea84c0a971a20066167a04fd3c21b9fb",
       "fileName": "HF4252A16 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:ca6a352f8035:p1",
@@ -7586,14 +7498,14 @@
       "amendment": null,
       "motion": "HF1323 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -7601,7 +7513,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -7696,7 +7608,8 @@
       "sourceSha256": "ca6a352f803548468e83ace2978da96c22c502054a17d1b394d56db8f25f56d8",
       "fileName": "HF1323 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:ea04ede587d1:p1",
@@ -7712,14 +7625,14 @@
       "amendment": null,
       "motion": "HF4252A14 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 5.74,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -7727,7 +7640,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -7822,7 +7735,8 @@
       "sourceSha256": "ea04ede587d188cf5931ece19f889f62667bcbac95a9aa11e8e34446cfbcfe99",
       "fileName": "HF4252A14 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:abd14ceaa430:p1",
@@ -7837,14 +7751,14 @@
       "amendment": null,
       "motion": "HF484_RollCallVote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 6,
@@ -7852,7 +7766,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -7947,7 +7861,8 @@
       "sourceSha256": "abd14ceaa4303830b7aad6ab2c4d4e8e00a891af0a51a76db7cc5212f0ea1a34",
       "fileName": "HF484_RollCallVote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:db616f07605e:p1",
@@ -7962,14 +7877,14 @@
       "amendment": null,
       "motion": "HF483_RollCallVote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 6,
@@ -7977,7 +7892,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -8072,7 +7987,8 @@
       "sourceSha256": "db616f07605e9ddef5526c4ed04ee67d72bfedd66492efed397666f290af1b5e",
       "fileName": "HF483_RollCallVote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:ac3760234deb:p1",
@@ -9995,14 +9911,14 @@
       "amendment": null,
       "motion": "HF4266 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 7,
@@ -10010,7 +9926,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -10105,7 +10021,8 @@
       "sourceSha256": "3280d59e65ab70ba6516178597803fb572aedaccbb6058e0fae5a9726502240b",
       "fileName": "HF4266 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:9317b84a44af:p1",
@@ -10120,14 +10037,14 @@
       "amendment": null,
       "motion": "HF1323 Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -10135,7 +10052,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -10230,7 +10147,8 @@
       "sourceSha256": "9317b84a44af0e543d71575c095a0d2ad6b7839255174224b3778241f8e6fe2e",
       "fileName": "HF1323 Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:ccf1e1f1ad2b:p1",
@@ -11083,7 +11001,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "nay"
         },
@@ -11266,7 +11184,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "nay"
         },
@@ -11449,7 +11367,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "nay"
         },
@@ -11632,7 +11550,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "yea"
         },
@@ -11815,7 +11733,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "nay"
         },
@@ -11876,14 +11794,14 @@
       "amendment": null,
       "motion": "HF3895_Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 5,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 5,
@@ -11891,7 +11809,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -11974,7 +11892,8 @@
       "sourceSha256": "3ac8d82f8b6eacc2ed8cfb375ed5004b208b73d9f3576d0edef870c211bfcc92",
       "fileName": "HF3895_Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:7a16ddbb3a2b:p1",
@@ -11990,14 +11909,14 @@
       "amendment": null,
       "motion": "HF3723_Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 5,
+        "nays": 5,
+        "abstain": 0,
+        "absent": 2
       },
       "countedTally": {
         "ayes": 5,
@@ -12005,7 +11924,7 @@
         "abstain": 0,
         "absent": 2
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -12088,7 +12007,8 @@
       "sourceSha256": "7a16ddbb3a2bc3a6eddf22d6d79c55e8961be47ab90aa48ac9cf62b3532f5860",
       "fileName": "HF3723_Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:d1d417413113:p1",
@@ -12103,14 +12023,14 @@
       "amendment": null,
       "motion": "HF2614_Roll Call Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 10.57,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 11,
+        "nays": 1,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 11,
@@ -12118,7 +12038,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -12201,7 +12121,8 @@
       "sourceSha256": "d1d4174131139229eb5704f2345f959a8fa5f811f53ffc86bbb64e6ef45b3a60",
       "fileName": "HF2614_Roll Call Sheet.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:1119f2fdce99:p1",
@@ -12216,14 +12137,14 @@
       "amendment": null,
       "motion": "H3791A1 Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 16.46,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 8,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 8,
@@ -12231,7 +12152,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -12338,7 +12259,8 @@
       "sourceSha256": "1119f2fdce9907bdf920961f1206acb09e1d826358af03fed83dc37614dd49ca",
       "fileName": "H3791A1 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:256241d0ff4a:p1",
@@ -12353,14 +12275,14 @@
       "amendment": null,
       "motion": "HF3513 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 8,
+        "nays": 6,
+        "abstain": 1,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 8,
@@ -12368,7 +12290,7 @@
         "abstain": 1,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -12475,7 +12397,8 @@
       "sourceSha256": "256241d0ff4abc53bc7f35abfb7cdee7d3d90a53e206169016129398c46b028b",
       "fileName": "HF3513 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:5ad198ea142b:p1",
@@ -12490,14 +12413,14 @@
       "amendment": null,
       "motion": "HF3513 Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 14.95,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 8,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 8,
@@ -12505,7 +12428,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -12612,7 +12535,8 @@
       "sourceSha256": "5ad198ea142be1ad1c846a23920adab901b5fca54001fb11d1d5126ce8ae7563",
       "fileName": "HF3513 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:d298e50f62db:p1",
@@ -12628,14 +12552,14 @@
       "amendment": null,
       "motion": "H3513A6 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 8.13,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 8,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 7,
@@ -12643,7 +12567,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -12750,7 +12674,8 @@
       "sourceSha256": "d298e50f62dbacb6670fa21e0347d60eb3a918b1642e711c5727179d2c96595e",
       "fileName": "H3513A6 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:320f0d7591ea:p1",
@@ -12765,14 +12690,14 @@
       "amendment": null,
       "motion": "HF3441 Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 18.18,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 3
       },
       "countedTally": {
         "ayes": 6,
@@ -12780,7 +12705,7 @@
         "abstain": 0,
         "absent": 3
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -12887,7 +12812,8 @@
       "sourceSha256": "320f0d7591ea64fd6491c7f504a68e368ce1e1a27000146183f1061ea07b7e7d",
       "fileName": "HF3441 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:82e7231ec637:p1",
@@ -12903,14 +12829,14 @@
       "amendment": null,
       "motion": "HF3507 Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 3
       },
       "countedTally": {
         "ayes": 6,
@@ -12918,7 +12844,7 @@
         "abstain": 0,
         "absent": 3
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -13025,7 +12951,8 @@
       "sourceSha256": "82e7231ec6375d1805e9aad20c654ba43378f1036fba2db10e8773bdacfeda8c",
       "fileName": "HF3507 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:9fbabcd98189:p1",
@@ -13040,14 +12967,14 @@
       "amendment": null,
       "motion": "HF3562 Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 9.49,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 2
       },
       "countedTally": {
         "ayes": 7,
@@ -13055,7 +12982,7 @@
         "abstain": 0,
         "absent": 2
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -13162,7 +13089,8 @@
       "sourceSha256": "9fbabcd98189f5f15c57d302ee8e8b54b73a37b67d286ad37e11714980306d01",
       "fileName": "HF3562 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:00b415c05af3:p1",
@@ -13177,14 +13105,14 @@
       "amendment": null,
       "motion": "H3548A22 Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 7.27,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 8,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 8,
@@ -13192,7 +13120,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -13219,7 +13147,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "Andy \u2014 Co-Vice Chair SMITH,",
+          "printedName": "Andy — Co-Vice Chair SMITH,",
           "choice": "yea"
         },
         {
@@ -13287,7 +13215,8 @@
       "sourceSha256": "00b415c05af3c457d4dc4087e833845e256c3383a3b1724beb154e824d421846",
       "fileName": "H3548A22 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:060beda6e6cc:p1",
@@ -13302,14 +13231,14 @@
       "amendment": null,
       "motion": "HF4074A6 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -13317,7 +13246,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -13412,7 +13341,8 @@
       "sourceSha256": "060beda6e6cc0bde3f6701dcb337d6362f25d84c2cdb99dfaf06ff7d391584f1",
       "fileName": "HF4074A6 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:34e6cf9241c8:p1",
@@ -13427,14 +13357,14 @@
       "amendment": null,
       "motion": "HF4074A3 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -13442,7 +13372,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -13537,7 +13467,8 @@
       "sourceSha256": "34e6cf9241c8d4a41cf05df4c5078aa220f5247467a19f1d9771677a976aebc4",
       "fileName": "HF4074A3 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:676a7372bbdc:p1",
@@ -13552,14 +13483,14 @@
       "amendment": null,
       "motion": "HF4074A5 Roll Call (2).pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -13567,7 +13498,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -13662,7 +13593,8 @@
       "sourceSha256": "676a7372bbdc3ff7bc22ab33a5e255be9c90551734af5e53384e86747c867d55",
       "fileName": "HF4074A5 Roll Call (2).pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:d02fdf94da0e:p1",
@@ -13678,14 +13610,14 @@
       "amendment": null,
       "motion": "H3548A21 Roll Call Vote.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 7.83,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -13693,7 +13625,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -13720,7 +13652,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "Andy \u2014 Co-Vice Chair SMITH,",
+          "printedName": "Andy — Co-Vice Chair SMITH,",
           "choice": "nay"
         },
         {
@@ -13788,7 +13720,8 @@
       "sourceSha256": "d02fdf94da0e1fae8c1126ea9e36a7b243ab8b63ff61bdf312d9b222d40e38dc",
       "fileName": "H3548A21 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:f66b884e3d2b:p1",
@@ -13929,14 +13862,14 @@
       "amendment": null,
       "motion": "3.23.26 Roll Call Vote Sheet.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 13.04,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -13944,7 +13877,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -14055,14 +13988,14 @@
       "amendment": null,
       "motion": "HF4074 A4 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -14070,7 +14003,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -14165,7 +14098,8 @@
       "sourceSha256": "0e9d9af108b6cb3db0ff6beb1d7a4d3408eec34b44f02ef22c7942e7ed89e27f",
       "fileName": "HF4074 A4 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:2cd0573c80ad:p1",
@@ -14180,14 +14114,14 @@
       "amendment": null,
       "motion": "HF2904A1 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 13,
+        "nays": 0,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 13,
@@ -14195,7 +14129,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -14210,7 +14144,7 @@
         {
           "lrlId": "15441",
           "name": "Jim Nash",
-          "printedName": "NASH, JIM \u00b0 (GOP Chair)",
+          "printedName": "NASH, JIM ° (GOP Chair)",
           "choice": "yea"
         },
         {
@@ -14290,7 +14224,8 @@
       "sourceSha256": "2cd0573c80ad9c3bfed351714ead10fd00d1ff09e26d3d1c478614e947d2a723",
       "fileName": "HF2904A1 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:605ecaae536e:p1",
@@ -14601,14 +14536,14 @@
       "amendment": null,
       "motion": "HF3388 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 7.37,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 10,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 10,
@@ -14616,7 +14551,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -14625,7 +14560,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O\u2019DRISCOLL, Tim Chair",
+          "printedName": "O’DRISCOLL, Tim Chair",
           "choice": "yea"
         },
         {
@@ -14747,7 +14682,8 @@
       "sourceSha256": "10505345a81bdb464ef3770b5c92fdde4b2007ea861945a8248db93367394fae",
       "fileName": "HF3388 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:38ec11143c8c:p1",
@@ -14762,14 +14698,14 @@
       "amendment": null,
       "motion": "HF4106 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 10,
+        "nays": 10,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 10,
@@ -14777,7 +14713,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -14786,7 +14722,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O\u2019DRISCOLL, Tim Chair",
+          "printedName": "O’DRISCOLL, Tim Chair",
           "choice": "yea"
         },
         {
@@ -14908,7 +14844,8 @@
       "sourceSha256": "38ec11143c8ce8262a268a2c27e4d3023b0beb2359be9d54de4c9bc5f3162b85",
       "fileName": "HF4106 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:9dad7097652e:p1",
@@ -14923,14 +14860,14 @@
       "amendment": null,
       "motion": "HF400 Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 90,
       "minInkMarginRatio": 7.66,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 10,
+        "nays": 9,
+        "abstain": 1,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 10,
@@ -14938,7 +14875,7 @@
         "abstain": 1,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -14947,7 +14884,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O\u2019DRISCOLL, Tim Chair",
+          "printedName": "O’DRISCOLL, Tim Chair",
           "choice": "yea"
         },
         {
@@ -15069,7 +15006,8 @@
       "sourceSha256": "9dad7097652e97a1983820c118f28f9d8bfd4c48227efd170f1162f6f33f4ae0",
       "fileName": "HF400 Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:312d67f96406:p1",
@@ -15966,7 +15904,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O\u2019DRISCOLL, Tim Co-Chair",
+          "printedName": "O’DRISCOLL, Tim Co-Chair",
           "choice": "nay"
         },
         {
@@ -16125,7 +16063,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O\u2019DRISCOLL, Tim Co-Chair",
+          "printedName": "O’DRISCOLL, Tim Co-Chair",
           "choice": "nay"
         },
         {
@@ -16284,7 +16222,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O\u2019DRISCOLL, Tim Co-Chair",
+          "printedName": "O’DRISCOLL, Tim Co-Chair",
           "choice": "nay"
         },
         {
@@ -17046,14 +16984,14 @@
       "amendment": null,
       "motion": "3.17.2026 Roll Call Final.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 11.8,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 7,
@@ -17061,7 +16999,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -17135,7 +17073,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -17156,7 +17094,8 @@
       "sourceSha256": "974ff07b290d8f7eed699338b6f8909ab9899dbcc8491a4949a4303dbf3a1fb5",
       "fileName": "3.17.2026 Roll Call Final.pdf",
       "pdfPage": 4,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:a1b14034dd12:p2",
@@ -17260,7 +17199,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         },
@@ -17281,7 +17220,9 @@
       "sourceSha256": "a1b14034dd124804003c35f08bd5f2dade2034cc1647763686504bd6a71fd039",
       "fileName": "3.24.2026 HF0495 Roll Call Final.pdf",
       "pdfPage": 2,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "clerkTotalsBlankOnSheet": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:15bf17f6d832:p1",
@@ -17764,8 +17705,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
-          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
+          "name": "María Isa Pérez-Vega",
+          "printedName": "PÉREZ-VEGA, María Isa",
           "choice": "yea"
         },
         {
@@ -19012,8 +18953,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
-          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
+          "name": "María Isa Pérez-Vega",
+          "printedName": "PÉREZ-VEGA, María Isa",
           "choice": "absent"
         },
         {
@@ -19517,8 +19458,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
-          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
+          "name": "María Isa Pérez-Vega",
+          "printedName": "PÉREZ-VEGA, María Isa",
           "choice": "yea"
         },
         {
@@ -19640,8 +19581,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
-          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
+          "name": "María Isa Pérez-Vega",
+          "printedName": "PÉREZ-VEGA, María Isa",
           "choice": "yea"
         },
         {
@@ -19763,8 +19704,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
-          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
+          "name": "María Isa Pérez-Vega",
+          "printedName": "PÉREZ-VEGA, María Isa",
           "choice": "nay"
         },
         {
@@ -19886,8 +19827,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
-          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
+          "name": "María Isa Pérez-Vega",
+          "printedName": "PÉREZ-VEGA, María Isa",
           "choice": "yea"
         },
         {
@@ -20009,8 +19950,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
-          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
+          "name": "María Isa Pérez-Vega",
+          "printedName": "PÉREZ-VEGA, María Isa",
           "choice": "yea"
         },
         {
@@ -20534,14 +20475,14 @@
       "amendment": null,
       "motion": "A2 roll call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -20549,7 +20490,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -20644,7 +20585,8 @@
       "sourceSha256": "1a43af04d8014930d5cb175776044e87d42260dff254865e373a708fc5f23410",
       "fileName": "A2 roll call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:4e59afa671ba:p1",
@@ -20659,14 +20601,14 @@
       "amendment": null,
       "motion": "SF856 roll call .pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 34.14,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -20674,7 +20616,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -20689,7 +20631,7 @@
         {
           "lrlId": "15512",
           "name": "Ginny Klevorn",
-          "printedName": "KLEVORN, Ginny \u2014 Co-Chair",
+          "printedName": "KLEVORN, Ginny — Co-Chair",
           "choice": "nay"
         },
         {
@@ -20769,7 +20711,8 @@
       "sourceSha256": "4e59afa671ba9ccd67f830121886256dd3445310b1b30307c53fc741d184e15a",
       "fileName": "SF856 roll call .pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:5384eb250ad5:p1",
@@ -20784,14 +20727,14 @@
       "amendment": null,
       "motion": "DE roll call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -20799,7 +20742,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -20894,7 +20837,8 @@
       "sourceSha256": "5384eb250ad591d928dfbeb9d039f592e219542baaf12fc1704df61fa870440a",
       "fileName": "DE roll call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:9e63adbe70ef:p1",
@@ -20909,14 +20853,14 @@
       "amendment": null,
       "motion": "A1 roll call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 23.57,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -20924,7 +20868,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -21019,7 +20963,8 @@
       "sourceSha256": "9e63adbe70efcf9825b6306de11a28ba3165c2adb1c90ad0315d560a5d93757b",
       "fileName": "A1 roll call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:f2feb289640c:p1",
@@ -21034,14 +20979,14 @@
       "amendment": null,
       "motion": "A3 roll call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 14,
+        "nays": 0,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 14,
@@ -21049,7 +20994,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -21144,7 +21089,8 @@
       "sourceSha256": "f2feb289640cf7880d3c9c1b0198ebeb0da3f1df10ff77f5bbdb65dfe012d002",
       "fileName": "A3 roll call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:1b1e07ef0e1c:p1",
@@ -21157,14 +21103,14 @@
       "amendment": "A5",
       "motion": "A5 roll call .pdf",
       "outcome": "failed",
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 36.48,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -21172,7 +21118,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -21282,14 +21228,14 @@
       "amendment": "A6",
       "motion": "A6 roll call.pdf",
       "outcome": "passed",
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 13,
+        "nays": 1,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 13,
@@ -21297,7 +21243,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -21407,14 +21353,14 @@
       "amendment": "A4",
       "motion": "A4 roll call.pdf",
       "outcome": "failed",
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 9.92,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -21422,7 +21368,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -21532,14 +21478,14 @@
       "amendment": "A7",
       "motion": "A7 roll call.pdf",
       "outcome": "failed",
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 11.59,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -21547,7 +21493,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -21562,7 +21508,7 @@
         {
           "lrlId": "15512",
           "name": "Ginny Klevorn",
-          "printedName": "KLEVORN, Ginny \u2014 Co-Chair",
+          "printedName": "KLEVORN, Ginny — Co-Chair",
           "choice": "yea"
         },
         {
@@ -21657,14 +21603,14 @@
       "amendment": "A8",
       "motion": "A8 roll call.pdf",
       "outcome": "failed",
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 14.42,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -21672,7 +21618,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -21784,14 +21730,14 @@
       "amendment": null,
       "motion": "roll call 3563.pdf",
       "outcome": "failed",
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 13.19,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -21799,7 +21745,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -21910,14 +21856,14 @@
       "amendment": null,
       "motion": "Roll call 856.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 10.64,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 13,
+        "nays": 1,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 13,
@@ -21925,7 +21871,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -22480,14 +22426,14 @@
       "amendment": null,
       "motion": "HF1855-20250325-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -22495,7 +22441,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -22590,7 +22536,8 @@
       "sourceSha256": "288ef9b4d5ea9b4729a290728f49e4ba502de7a2e7fab27c097b77ef394997b2",
       "fileName": "HF1855-20250325-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:bda74d18ec0d:p1",
@@ -22605,14 +22552,14 @@
       "amendment": null,
       "motion": "HF3477-20260224-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 49.67,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 7,
@@ -22620,7 +22567,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -22715,7 +22662,8 @@
       "sourceSha256": "bda74d18ec0dedc52fffb06c627c775477a22cb02f1c5346a09f9d7804a73311",
       "fileName": "HF3477-20260224-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:0711c1483344:p1",
@@ -22730,14 +22678,14 @@
       "amendment": null,
       "motion": "HF2380-20260303-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 257.92,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 13,
+        "nays": 0,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 13,
@@ -22745,7 +22693,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -22840,7 +22788,8 @@
       "sourceSha256": "0711c1483344df58bf7e3541e081a7b9e6762abed6d364f32f1c641fbe7b9b7f",
       "fileName": "HF2380-20260303-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:23d46b858d65:p1",
@@ -22855,14 +22804,14 @@
       "amendment": null,
       "motion": "HF3661-20260303-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 1
       },
       "countedTally": {
         "ayes": 7,
@@ -22870,7 +22819,7 @@
         "abstain": 0,
         "absent": 1
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -22965,7 +22914,8 @@
       "sourceSha256": "23d46b858d650ceca6317be8cef6121638204b216fc0344aa8a1e9379b5a4054",
       "fileName": "HF3661-20260303-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:d633713ded64:p1",
@@ -22981,14 +22931,14 @@
       "amendment": null,
       "motion": "HF3429-1-20260310-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -22996,7 +22946,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -23091,7 +23041,8 @@
       "sourceSha256": "d633713ded64a6e6e480dc6d6cebc34c3af5399cca9b44a9f97fa44027a11339",
       "fileName": "HF3429-1-20260310-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:fb3186f82581:p1",
@@ -23106,14 +23057,14 @@
       "amendment": null,
       "motion": "HF3483-20260310-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -23121,7 +23072,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -23216,7 +23167,8 @@
       "sourceSha256": "fb3186f8258185f58330ebdd8afb51946222756d0a29aae46d88b4d5a23b2c97",
       "fileName": "HF3483-20260310-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:d2751d6bb31f:p1",
@@ -23231,14 +23183,14 @@
       "amendment": null,
       "motion": "HF4205-20260317-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -23246,7 +23198,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -23341,7 +23293,8 @@
       "sourceSha256": "d2751d6bb31f15b9ce87e7e38ddfb29fec62d12c2c1dc2e43c6c04ca9f1472e0",
       "fileName": "HF4205-20260317-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:8b0b9e1028b8:p1",
@@ -23356,14 +23309,14 @@
       "amendment": null,
       "motion": "HF4077-20260409-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -23371,7 +23324,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -23466,7 +23419,8 @@
       "sourceSha256": "8b0b9e1028b82cefcfcae5e291ec6ced73f7bbf89a0f03b18d313b0d024a3a51",
       "fileName": "HF4077-20260409-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:20eb90d5022e:p1",
@@ -23481,14 +23435,14 @@
       "amendment": null,
       "motion": "HF3874-20260416-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -23496,7 +23450,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -23591,7 +23545,8 @@
       "sourceSha256": "20eb90d5022ed93e62124cde1437201fa8ba100ea1c36d5b1cd0164a2e942bba",
       "fileName": "HF3874-20260416-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:6369c1ba2268:p1",
@@ -23606,14 +23561,14 @@
       "amendment": null,
       "motion": "HF3874A2-20260416-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -23621,7 +23576,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -23716,7 +23671,8 @@
       "sourceSha256": "6369c1ba22689749e2f094d9c38b2df9c27a828101d55214976b00446cbfe586",
       "fileName": "HF3874A2-20260416-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:75b78c040455:p1",
@@ -23731,14 +23687,14 @@
       "amendment": null,
       "motion": "HF3874A1-20260416-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -23746,7 +23702,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -23841,7 +23797,8 @@
       "sourceSha256": "75b78c040455f65a0b377915cfbcbbdd06bf0e4f0cb9c4ff52b0740e71da4c43",
       "fileName": "HF3874A1-20260416-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:8dca288fc61b:p1",
@@ -23856,14 +23813,14 @@
       "amendment": null,
       "motion": "HF3874A5-20260416-Roll Call.pdf",
       "outcome": null,
-      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "scanOrientationDeg": 0,
       "minInkMarginRatio": 999.0,
       "printedTally": {
-        "ayes": null,
-        "nays": null,
-        "abstain": null,
-        "absent": null
+        "ayes": 7,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
       },
       "countedTally": {
         "ayes": 7,
@@ -23871,7 +23828,7 @@
         "abstain": 0,
         "absent": 0
       },
-      "tallyVerified": false,
+      "tallyVerified": true,
       "uniqueMemberChoices": true,
       "quarantined": false,
       "quarantineReason": null,
@@ -23966,7 +23923,8 @@
       "sourceSha256": "8dca288fc61b4bc4904402b1984f1575d097c2bfab836c785f59c4466ab1f195",
       "fileName": "HF3874A5-20260416-Roll Call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "visuallyAudited": true
     }
   ],
   "quarantinedRolls": [
@@ -24003,7 +23961,7 @@
       "quarantined": true,
       "quarantineReason": "ambiguous_ink_rows:1",
       "unresolvedNames": [
-        "\u201cHussein, Sanrakab\u2014\u2014,(top=yea:0.3532,2nd=0.1239)"
+        "“Hussein, Sanrakab——,(top=yea:0.3532,2nd=0.1239)"
       ],
       "ballots": [
         {
@@ -24469,7 +24427,7 @@
       "quarantineReason": "ambiguous_ink_rows:2",
       "unresolvedNames": [
         "Bee: al(top=nay:0.1177,2nd=0.0803)",
-        "Author: V\\ \u00a2(top=absent:0.3051,2nd=0.2855)"
+        "Author: V\\ ¢(top=absent:0.3051,2nd=0.2855)"
       ],
       "ballots": [
         {
@@ -26285,7 +26243,7 @@
       "quarantineReason": "unresolved_names:2;ambiguous_ink_rows:2",
       "unresolvedNames": [
         "beg Ben r /",
-        "beg razt\u00e9r, Cedrick",
+        "beg raztér, Cedrick",
         "xX Hussein, Samakab(top=yea:0.2017,2nd=0.1190)",
         "Johnson, Wayne(top=yea:0.0957,2nd=0.0156)"
       ],
@@ -27411,7 +27369,7 @@
       "quarantined": true,
       "quarantineReason": "unresolved_names:1;ambiguous_ink_rows:1",
       "unresolvedNames": [
-        "Tes senti \u2018a",
+        "Tes senti ‘a",
         "HARDER, Bobbie(top=nay:0.0579,2nd=0.0259)"
       ],
       "ballots": [
@@ -30397,7 +30355,7 @@
       "quarantined": true,
       "quarantineReason": "unresolved_names:1",
       "unresolvedNames": [
-        "\u2018SACOB,Stevenstst\u2014<\u2014s\u2014sS"
+        "‘SACOB,Stevenstst—<—s—sS"
       ],
       "ballots": [
         {
@@ -30415,61 +30373,61 @@
         {
           "lrlId": "15601",
           "name": "Bobbie V. Harder",
-          "printedName": "\u201cHARDER, Bobbie; Vice Chair",
+          "printedName": "“HARDER, Bobbie; Vice Chair",
           "choice": "nay"
         },
         {
           "lrlId": "15551",
           "name": "Esther Agbaje",
-          "printedName": "\u2018AGBAJE,Esther s\u2014s\u2014S",
+          "printedName": "‘AGBAJE,Esther s—s—S",
           "choice": "yea"
         },
         {
           "lrlId": "15538",
           "name": "John Burkel",
-          "printedName": "Jon \u2018BURKEL, \u2014~\u2014~\u2014S\u2014",
+          "printedName": "Jon ‘BURKEL, —~—~—S—",
           "choice": "nay"
         },
         {
           "lrlId": "15542",
           "name": "Luke Frederick",
-          "printedName": "\u2018FREDERICK,Luke",
+          "printedName": "‘FREDERICK,Luke",
           "choice": "yea"
         },
         {
           "lrlId": "15631",
           "name": "Steve Gander",
-          "printedName": "\u2018GANDER, Steve t\u2014<\u2018i\u2018isCS\u2122S",
+          "printedName": "‘GANDER, Steve t—<‘i‘isCS™S",
           "choice": "nay"
         },
         {
           "lrlId": "15650",
           "name": "David Gottfried",
-          "printedName": "\u2018GOTTFRIED,David ss s\u2014s",
+          "printedName": "‘GOTTFRIED,David ss s—s",
           "choice": "yea"
         },
         {
           "lrlId": "15626",
           "name": "Bryan Lawrence",
-          "printedName": "LAWRENCE, Bryan\u201d",
+          "printedName": "LAWRENCE, Bryan”",
           "choice": "nay"
         },
         {
           "lrlId": "15468",
           "name": "Fue Lee",
-          "printedName": "\u2018LEE,Fue)\u2014\u2014",
+          "printedName": "‘LEE,Fue)——",
           "choice": "yea"
         },
         {
           "lrlId": "15534",
           "name": "Nathan Nelson",
-          "printedName": "Nathan \u2018NELSON, \u2014\u2014S",
+          "printedName": "Nathan ‘NELSON, ——S",
           "choice": "nay"
         },
         {
           "lrlId": "15510",
           "name": "Samantha Vang",
-          "printedName": "\u2018VANG,Samantha is",
+          "printedName": "‘VANG,Samantha is",
           "choice": "yea"
         }
       ],
@@ -30771,7 +30729,7 @@
         {
           "lrlId": "15611",
           "name": "Josiah Hill",
-          "printedName": "HILL, Josiah \u2014 Vice Chair",
+          "printedName": "HILL, Josiah — Vice Chair",
           "choice": "nay"
         },
         {
@@ -30901,7 +30859,7 @@
         {
           "lrlId": "15611",
           "name": "Josiah Hill",
-          "printedName": "HILL, Josiah \u2014 Vice Chair",
+          "printedName": "HILL, Josiah — Vice Chair",
           "choice": "nay"
         },
         {
@@ -30989,7 +30947,7 @@
         {
           "lrlId": "15611",
           "name": "Josiah Hill",
-          "printedName": "HILL, Josiah Vice Chair \u2014",
+          "printedName": "HILL, Josiah Vice Chair —",
           "choice": "yea"
         },
         {
@@ -31097,10 +31055,10 @@
         "wedzinski",
         "/ang",
         "Vest",
-        "\u2018ouakim",
+        "‘ouakim",
         "Racker",
-        "\u2018into \u2014\u2014_\u2014\u2014\u2014$\u2014\u2014\u2014(top=yea:0.1420,2nd=0.0693)",
-        "68 \u2014\u2014_\u2014\u2014\u2014$\u2014\u2014\u2014 chomaker +(top=absent:0.1098,2nd=0.0717)"
+        "‘into ——_———$———(top=yea:0.1420,2nd=0.0693)",
+        "68 ——_———$——— chomaker +(top=absent:0.1098,2nd=0.0717)"
       ],
       "ballots": [
         {
@@ -31124,7 +31082,7 @@
         {
           "lrlId": "15314",
           "name": "Peggy Scott",
-          "printedName": "\u2018hair Scott",
+          "printedName": "‘hair Scott",
           "choice": "nay"
         },
         {
@@ -31504,7 +31462,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy \u2014_Co-Vice Chair",
+          "printedName": "SMITH, Andy —_Co-Vice Chair",
           "choice": "nay"
         },
         {
@@ -31996,7 +31954,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O\u2019DRISCOLL, Tim Co-Chair",
+          "printedName": "O’DRISCOLL, Tim Co-Chair",
           "choice": "nay"
         },
         {
@@ -32212,7 +32170,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "absent"
         },
@@ -32329,7 +32287,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         }
@@ -32433,7 +32391,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -32543,7 +32501,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         },
@@ -32657,7 +32615,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -32770,7 +32728,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -32890,7 +32848,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         },
@@ -33011,7 +32969,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         },
@@ -33126,7 +33084,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -33240,7 +33198,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         },
@@ -33367,7 +33325,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -33475,7 +33433,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "name": "María Isa Pérez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -33689,7 +33647,7 @@
         {
           "lrlId": "15638",
           "name": "Katie Jones",
-          "printedName": "JONES, Katie \u2018",
+          "printedName": "JONES, Katie ‘",
           "choice": "nay"
         },
         {
@@ -34105,7 +34063,7 @@
         {
           "lrlId": "15512",
           "name": "Ginny Klevorn",
-          "printedName": "KLEVORN, Ginny \u2014 Co-Chair",
+          "printedName": "KLEVORN, Ginny — Co-Chair",
           "choice": "nay"
         },
         {
@@ -34297,6 +34255,126 @@
       "sourceSha256": "e7150065beb785f67d8a4155bafd183ce14aee3d1904047cf64c30d036f92831",
       "fileName": "roll call 3395.pdf",
       "pdfPage": 1
+    },
+    {
+      "rollKey": "mn-house-cmte:2025-2026:2eccca2e6209:p1",
+      "session": "2025-2026",
+      "chamber": "house",
+      "committeeName": "Agriculture Finance and Policy",
+      "meetingOn": "2025-03-05",
+      "postedOn": "2025-11-17",
+      "billIdentifiers": [
+        "HF1503"
+      ],
+      "amendment": null,
+      "motion": "03.05.25 HF1503_A2 Amendment Roll-Call Vote.pdf",
+      "outcome": null,
+      "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
+      "scanOrientationDeg": 270,
+      "minInkMarginRatio": 74.02,
+      "printedTally": {
+        "ayes": 7,
+        "nays": 6,
+        "abstain": 0,
+        "absent": 0
+      },
+      "countedTally": {
+        "ayes": 6,
+        "nays": 7,
+        "abstain": 0,
+        "absent": 0
+      },
+      "tallyVerified": false,
+      "uniqueMemberChoices": true,
+      "quarantined": true,
+      "quarantineReason": "visual_printed_tally_mismatch_7_6_vs_6_7",
+      "unresolvedNames": [],
+      "ballots": [
+        {
+          "lrlId": "15301",
+          "name": "Paul H. Anderson",
+          "printedName": "ANDERSON, Paul: Chair",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15601",
+          "name": "Bobbie V. Harder",
+          "printedName": "Bobbie: Vice Chair HARDER,",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "12282",
+          "name": "Rick Hansen",
+          "printedName": "Rick HANSEN,",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15606",
+          "name": "Andrew Smith",
+          "printedName": "SMITH, Andy”",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15551",
+          "name": "Esther Agbaje",
+          "printedName": "AGBAJE, Esther",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15538",
+          "name": "John Burkel",
+          "printedName": "BURKEL, John",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15542",
+          "name": "Luke Frederick",
+          "printedName": "FREDERICK, Luke",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15631",
+          "name": "Steve Gander",
+          "printedName": "GANDER, Steve”",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15603",
+          "name": "Steven E. Jacob",
+          "printedName": "JACOB, Steven",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15626",
+          "name": "Bryan Lawrence",
+          "printedName": "LAWRENCE, Bryan",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15468",
+          "name": "Fue Lee",
+          "printedName": "LEE,Fue",
+          "choice": "yea"
+        },
+        {
+          "lrlId": "15534",
+          "name": "Nathan Nelson",
+          "printedName": "‘NELSON, Nathan",
+          "choice": "nay"
+        },
+        {
+          "lrlId": "15510",
+          "name": "Samantha Vang",
+          "printedName": "VANG, Samantha",
+          "choice": "yea"
+        }
+      ],
+      "sourceUrl": "https://www.house.mn.gov/comm/docs/EhwmqxA-HE2aD6_SO70X3g.pdf",
+      "sourceSha256": "2eccca2e620998f299d344affbb7ece2a90cd6edb2cb1d32908c2c8eb2456ea0",
+      "fileName": "03.05.25 HF1503_A2 Amendment Roll-Call Vote.pdf",
+      "pdfPage": 1,
+      "ballotExtractionVerified": false,
+      "visuallyAudited": true
     }
   ],
   "unparsedDigitalPdfsHeld": [],
