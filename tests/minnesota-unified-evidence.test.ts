@@ -1054,6 +1054,237 @@ test(
   },
 );
 
+test('Audit-5 MN regressions: all 11 multi-bill House rolls fixed bidirectionally, HF495 p2 A3/failed, and offset-free timestamp rejection', async () => {
+  const fs = await import('node:fs');
+  const mn = await import('../src/evidence/minnesota-unified-evidence.js');
+
+  // 1. Offset-free timestamps containing a time component must be rejected deterministically across timezones
+  assert.equal(mn.parseCutoffInstant('2025-04-01T23:30:00').valid, false);
+  assert.equal(mn.parseCutoffInstant('2025-04-01 23:30:00').valid, false);
+  assert.equal(mn.parseCutoffInstant('2025-04-01').valid, true);
+  assert.equal(mn.parseCutoffInstant('2025-04-01T23:30:00Z').valid, true);
+  assert.equal(mn.parseCutoffInstant('2025-04-01T23:30:00-05:00').valid, true);
+
+  // 2. Zero multi-bill rolls remain in verified MN House committee rollcalls, and uncertain candidates never overlap confirmed bills
+  const doc = JSON.parse(
+    fs.readFileSync('data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.json', 'utf8'),
+  ) as {
+    verifiedRolls: Array<{
+      rollKey: string;
+      billIdentifiers: string[];
+      uncertainBillCandidates?: string[];
+      billAssociationHeldReason?: string;
+      amendment: string | null;
+      outcome: string | null;
+      ballots: Array<{ lrlId: string }>;
+    }>;
+  };
+  const byKey = new Map(doc.verifiedRolls.map((r) => [r.rollKey, r]));
+  assert.equal(
+    doc.verifiedRolls.filter((r) => r.billIdentifiers.length > 1).length,
+    0,
+    'Zero MN House committee rolls may retain multiple unconfirmed bill IDs',
+  );
+  for (const r of doc.verifiedRolls) {
+    const unc = new Set(r.uncertainBillCandidates ?? []);
+    assert.equal(
+      r.billIdentifiers.filter((b) => unc.has(b)).length,
+      0,
+      `Roll ${r.rollKey} overlaps billIdentifiers with uncertainBillCandidates`,
+    );
+  }
+
+  // Exact Audit-5 check on LRL 15536 e4344b2843b8:p1 -> HF924 DE1 (and absent from HF9)
+  const m15536 = mn.readVerifiedMinnesotaReceiptBridge('15536', { asOf: '2027-01-01' });
+  const rec924 = m15536.find((r) => r.key.includes('e4344b2843b8:p1'));
+  assert.ok(rec924, 'LRL 15536 must contain e4344b2843b8:p1');
+  assert.equal(rec924.billIdentifier, 'HF924');
+  assert.match(rec924.label, /HF924/);
+  assert.match(rec924.label, /DE1/);
+  assert.doesNotMatch(rec924.label, /\bHF9\b/);
+
+  // Bidirectional checks for all 11 Audit-5 rows
+  const cases: Array<{
+    rollKey: string;
+    expectedBill: string | null;
+    expectedAmendment?: string;
+    forbiddenBills: string[];
+  }> = [
+    { rollKey: 'mn-house-cmte:2025-2026:e4344b2843b8:p1', expectedBill: 'HF924', expectedAmendment: 'DE1', forbiddenBills: ['HF9'] },
+    { rollKey: 'mn-house-cmte:2025-2026:f6fbb427c022:p1', expectedBill: 'HF24', forbiddenBills: ['HF214'] },
+    { rollKey: 'mn-house-cmte:2025-2026:ea04ede587d1:p1', expectedBill: 'HF4252', expectedAmendment: 'A14', forbiddenBills: ['HF4'] },
+    { rollKey: 'mn-house-cmte:2025-2026:dd60d3419594:p1', expectedBill: 'HF3879', expectedAmendment: 'A8', forbiddenBills: ['HF38'] },
+    { rollKey: 'mn-house-cmte:2025-2026:3ac8d82f8b6e:p1', expectedBill: 'HF3895', expectedAmendment: 'as amended', forbiddenBills: ['HF3845'] },
+    { rollKey: 'mn-house-cmte:2025-2026:7a16ddbb3a2b:p1', expectedBill: 'HF3723', forbiddenBills: ['HF37'] },
+    { rollKey: 'mn-house-cmte:2025-2026:82e7231ec637:p1', expectedBill: 'HF3507', forbiddenBills: ['HF250'] },
+    { rollKey: 'mn-house-cmte:2025-2026:d02fdf94da0e:p1', expectedBill: 'HF3548', expectedAmendment: 'A21', forbiddenBills: ['HF354'] },
+    { rollKey: 'mn-house-cmte:2025-2026:d298e50f62db:p1', expectedBill: 'HF3513', expectedAmendment: 'A6', forbiddenBills: ['SF444'] },
+    { rollKey: 'mn-house-cmte:2025-2026:5e1977c76f5c:p1', expectedBill: null, forbiddenBills: ['HF4449', 'HF4492'] },
+    { rollKey: 'mn-house-cmte:2025-2026:d633713ded64:p1', expectedBill: 'HF3429', forbiddenBills: ['HF44'] },
+  ];
+
+  for (const c of cases) {
+    const roll = byKey.get(c.rollKey);
+    assert.ok(roll, `Missing roll ${c.rollKey}`);
+    const sampleLrl = roll.ballots[0]?.lrlId;
+    assert.ok(sampleLrl);
+    const memberRec = mn
+      .readVerifiedMinnesotaReceiptBridge(sampleLrl, { asOf: '2027-01-01' })
+      .find((r) => r.key.includes(c.rollKey));
+    assert.ok(memberRec, `Missing member receipt for ${c.rollKey} on LRL ${sampleLrl}`);
+    assert.equal(memberRec.billIdentifier, c.expectedBill, `Wrong member billIdentifier for ${c.rollKey}`);
+    if (c.expectedAmendment) {
+      assert.equal(roll.amendment, c.expectedAmendment, `Wrong amendment on ${c.rollKey}`);
+      assert.ok(memberRec.label.includes(c.expectedAmendment), `Label missing amendment ${c.expectedAmendment} on ${c.rollKey}`);
+    }
+    if (c.expectedBill) {
+      const goodLookup = mn.readVerifiedMinnesotaBillReceipts(c.expectedBill, { sessionSlug: '2025-2026' });
+      assert.ok(
+        JSON.stringify(goodLookup).includes(c.rollKey),
+        `Confirmed bill ${c.expectedBill} must return ${c.rollKey}`,
+      );
+    } else {
+      assert.ok(roll.billAssociationHeldReason, `Disputed roll ${c.rollKey} must record billAssociationHeldReason`);
+    }
+    for (const badBill of c.forbiddenBills) {
+      const badLookup = mn.readVerifiedMinnesotaBillReceipts(badBill, { sessionSlug: '2025-2026' });
+      assert.equal(
+        JSON.stringify(badLookup).includes(c.rollKey),
+        false,
+        `Unsupported/disputed bill ${badBill} must NOT return ${c.rollKey}`,
+      );
+    }
+  }
+
+  // HF 495 page 2 visibly marks A3 and failed motion
+  const hf495p2 = byKey.get('mn-house-cmte:2025-2026:a1b14034dd12:p2');
+  assert.ok(hf495p2);
+  assert.equal(hf495p2.amendment, 'A3');
+  assert.equal(hf495p2.outcome, 'failed');
+});
+
+test(
+  'Audit-5 PG18: migration 0043 blocks cross-linked MN/TX floor-vote and testimony fixtures and discloses canonical truncation',
+  {
+    skip: !(
+      (process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL || process.env.DATABASE_URL) &&
+      ['localhost', '127.0.0.1'].includes(
+        new URL(process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL || process.env.DATABASE_URL || 'postgres://x/y').hostname,
+      )
+    ),
+  },
+  async () => {
+    const { Pool } = await import('pg');
+    const { randomUUID } = await import('node:crypto');
+    const mn = await import('../src/evidence/minnesota-unified-evidence.js');
+    const uri = process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL || process.env.DATABASE_URL!;
+    const pool = new Pool({ connectionString: uri, max: 1 });
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const tag = randomUUID().slice(0, 8);
+      const q1 = async <T extends Record<string, unknown>>(sql: string, params: unknown[] = []) =>
+        (await client.query<T>(sql, params)).rows[0];
+
+      const mnJ = (await q1<{ id: string }>("INSERT INTO jurisdictions(slug,name,country_code) VALUES('us-mn','Minnesota','US') ON CONFLICT(slug) DO UPDATE SET name=EXCLUDED.name RETURNING id::text")).id;
+      const txJ = (await q1<{ id: string }>("INSERT INTO jurisdictions(slug,name,country_code) VALUES('us-tx','Texas','US') ON CONFLICT(slug) DO UPDATE SET name=EXCLUDED.name RETURNING id::text")).id;
+      const mnCh = (await q1<{ id: string }>("INSERT INTO chambers(jurisdiction_id,slug,name,kind) VALUES($1,'senate','MN Senate','upper') ON CONFLICT(jurisdiction_id,slug) DO UPDATE SET name=EXCLUDED.name RETURNING id::text", [mnJ])).id;
+      const txCh = (await q1<{ id: string }>("INSERT INTO chambers(jurisdiction_id,slug,name,kind) VALUES($1,'senate','TX Senate','upper') ON CONFLICT(jurisdiction_id,slug) DO UPDATE SET name=EXCLUDED.name RETURNING id::text", [txJ])).id;
+      const mnSess = (await q1<{ id: string }>("INSERT INTO legislative_sessions(jurisdiction_id,slug,name,starts_on,ends_on) VALUES($1,$2,'MN Cross','2025-01-01','2026-12-31') RETURNING id::text", [mnJ, `mn-xl-${tag}`])).id;
+      const txSess = (await q1<{ id: string }>("INSERT INTO legislative_sessions(jurisdiction_id,slug,name,starts_on,ends_on) VALUES($1,$2,'TX Cross','2025-01-01','2026-12-31') RETURNING id::text", [txJ, `tx-xl-${tag}`])).id;
+
+      const mnBill = (await q1<{ id: string }>("INSERT INTO bills(session_id,originating_chamber_id,identifier,title) VALUES($1,$2,$3,'MN Control Bill') RETURNING id::text", [mnSess, mnCh, `SF8${tag.slice(0, 4)}`])).id;
+      const txBill = (await q1<{ id: string }>("INSERT INTO bills(session_id,originating_chamber_id,identifier,title) VALUES($1,$2,$3,'TX Foreign Bill') RETURNING id::text", [txSess, txCh, `SB8${tag.slice(0, 4)}`])).id;
+      const mnLeg = (await q1<{ id: string }>("INSERT INTO legislators(jurisdiction_id,external_key,name,normalized_name) VALUES($1,$2,'MN Senator Fixture','mn senator fixture') RETURNING id::text", [mnJ, `lrl:xl-${tag}`])).id;
+      const txLeg = (await q1<{ id: string }>("INSERT INTO legislators(jurisdiction_id,external_key,name,normalized_name) VALUES($1,$2,'TX Senator Fixture','tx senator fixture') RETURNING id::text", [txJ, `tx-lrl:xl-${tag}`])).id;
+      const mnMem = (await q1<{ id: string }>("INSERT INTO memberships(legislator_id,session_id,chamber_id,district,party,title,starts_on,ends_on) VALUES($1,$2,$3,'1','DFL','Senator','2025-01-01','2026-12-31') RETURNING id::text", [mnLeg, mnSess, mnCh])).id;
+      const txMem = (await q1<{ id: string }>("INSERT INTO memberships(legislator_id,session_id,chamber_id,district,party,title,starts_on,ends_on) VALUES($1,$2,$3,'1','R','Senator','2025-01-01','2026-12-31') RETURNING id::text", [txLeg, txSess, txCh])).id;
+      const mnDoc = (await q1<{ id: string }>("INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,content_sha256) VALUES($1,$2,$3,'senate_journal',$4,$5) RETURNING id::text", [mnJ, mnSess, mnCh, `https://senate.mn/xl/${tag}`, 'c'.repeat(64)])).id;
+
+      // Exact Audit-5 3-case fixture: keep MN session + MN source, vary only bill & membership
+      const cases = [
+        { label: 'mn_mn', bill: mnBill, mem: mnMem, expectedView: 2, expectedUnscoped: 2, expectedScoped: 2 },
+        { label: 'tx_bill_mn_mem', bill: txBill, mem: mnMem, expectedView: 0, expectedUnscoped: 0, expectedScoped: 0 },
+        { label: 'mn_bill_tx_mem', bill: mnBill, mem: txMem, expectedView: 0, expectedUnscoped: 0, expectedScoped: 0 },
+      ];
+      for (const c of cases) {
+        const ve = (await q1<{ id: string }>(
+          `INSERT INTO vote_events(session_id,chamber_id,bill_id,source_document_id,external_key,vote_kind,motion_text,occurred_on,yea_count,nay_count,other_count,passed,is_passage)
+           VALUES($1,$2,$3,$4,$5,'passage','Passage','2025-03-01',34,33,0,true,true) RETURNING id::text`,
+          [mnSess, mnCh, c.bill, mnDoc, `xl-${tag}-${c.label}`],
+        )).id;
+        await client.query(
+          `INSERT INTO member_votes(vote_event_id,membership_id,source_member_name,normalized_member_name,choice,source_ordinal)
+           VALUES($1,$2,'Fixture','fixture','yea',1)`,
+          [ve, c.mem],
+        );
+        await client.query(
+          `INSERT INTO senate_committee_testimony_raw(session_id,hearing_id,record_key,source_type,source_url,fetched_at,hearing_date,source_content_type,raw_content,bill_id,membership_id)
+           VALUES($1,1,$2,'hearing',$3,'2025-03-02T00:00:00Z','2025-03-02','text/plain','Fixture testimony',$4,$5)`,
+          [mnSess, `xl-test-${tag}-${c.label}`, `https://senate.mn/xl-test/${tag}/${c.label}`, c.bill, c.mem],
+        );
+      }
+
+      // Verify exact counts: ONLY the 2 MN-bill + MN-member control rows appear!
+      const viewRes = await client.query<{ c: number }>(
+        `SELECT count(*)::int AS c FROM public.senate_evidence_v
+          WHERE bill_id IN ($1::uuid, $2::uuid) OR membership_id IN ($3::uuid, $4::uuid)`,
+        [mnBill, txBill, mnMem, txMem],
+      );
+      const unscopedRes = await client.query<{ c: number }>(
+        `SELECT count(*)::int AS c FROM public.senate_evidence_asof('2026-01-01'::date)
+          WHERE bill_id IN ($1::uuid, $2::uuid) OR membership_id IN ($3::uuid, $4::uuid)`,
+        [mnBill, txBill, mnMem, txMem],
+      );
+      const scopedMnRes = await client.query<{ c: number }>(
+        `SELECT count(*)::int AS c FROM public.senate_evidence_asof('2026-01-01'::date, $1::uuid)`,
+        [mnMem],
+      );
+      const txBillLeakRes = await client.query<{ c: number }>(
+        `SELECT count(*)::int AS c FROM public.senate_evidence_v WHERE bill_id = $1::uuid`,
+        [txBill],
+      );
+      const txMemLeakRes = await client.query<{ c: number }>(
+        `SELECT count(*)::int AS c FROM public.senate_evidence_v WHERE membership_id = $1::uuid`,
+        [txMem],
+      );
+
+      assert.equal(viewRes.rows[0].c, 2, 'Only the 2 MN-bill + MN-member control rows may appear in senate_evidence_v');
+      assert.equal(unscopedRes.rows[0].c, 2, 'Only the 2 MN-bill + MN-member control rows may appear in unscoped senate_evidence_asof');
+      assert.equal(scopedMnRes.rows[0].c, 2, 'Only the 2 MN-bill + MN-member control rows may appear in MN-scoped senate_evidence_asof');
+      assert.equal(txBillLeakRes.rows[0].c, 0, 'Zero rows pointing to a TX bill may appear in senate_evidence_v');
+      assert.equal(txMemLeakRes.rows[0].c, 0, 'Zero rows pointing to a TX membership may appear in senate_evidence_v');
+
+      // Truncation disclosure check: insert 3 canonical evidence items, query with limit=2 -> truncated=true, canonicalTotalCount >= 3
+      for (let i = 0; i < 3; i += 1) {
+        await client.query(
+          `INSERT INTO evidence_items(
+             membership_id,source_document_id,evidence_kind,claim,excerpt,published_at,
+             source_quality,relevance,freshness,extraction_method,extraction_version,confidence
+           )
+           VALUES($1,$2,'direct_statement',$3,$4,'2025-03-05T00:00:00Z','official','direct','current','fixture','v1',0.9)`,
+          [mnMem, mnDoc, `Trunc test ${i}`, `Excerpt ${i}`],
+        );
+      }
+      const truncSummary = await mn.loadMinnesotaUnifiedMemberEvidence(client, {
+        legislatorId: mnLeg,
+        lrlId: null,
+        limit: 2,
+        maxRecent: 2,
+      });
+      assert.equal(truncSummary.truncated, true);
+      assert.equal(truncSummary.maxReturnedCanonicalRows, 2);
+      assert.ok((truncSummary.canonicalTotalCount ?? 0) > (truncSummary.canonicalFetchedCount ?? 0));
+      assert.equal(truncSummary.canonicalDbCount, truncSummary.canonicalTotalCount);
+    } finally {
+      await client.query('ROLLBACK').catch(() => {});
+      client.release();
+      await pool.end();
+    }
+  },
+);
+
+
 
 
 

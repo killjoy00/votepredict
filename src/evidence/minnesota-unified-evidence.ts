@@ -165,6 +165,10 @@ export interface UnifiedMinnesotaEvidenceSummary {
   total: number;
   canonicalDbCount: number;
   verifiedReceiptCount: number;
+  truncated?: boolean;
+  canonicalTotalCount?: number;
+  canonicalFetchedCount?: number;
+  maxReturnedCanonicalRows?: number;
   countsByFamily: Record<UnifiedMinnesotaEvidenceFamily, number>;
   latestUsableAfter: string | null;
   coverageDigestSha256: string;
@@ -248,7 +252,7 @@ function emptyCounts(): Record<UnifiedMinnesotaEvidenceFamily, number> {
 }
 
 const STRICT_ISO_INSTANT_RE =
-  /^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(?:Z|([+-])(\d{2}):?(\d{2}))?)?$/;
+  /^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,3})?)?(?:Z|([+-])(\d{2}):?(\d{2})))?$/;
 
 function parseInstant(value: string | null | undefined): number | null {
   if (!value) return null;
@@ -2484,16 +2488,24 @@ export async function loadMinnesotaUnifiedMemberEvidence(
     ? CANONICAL_MN_SENATE_EVIDENCE_V_WITH_SHA_SQL
     : CANONICAL_MN_SENATE_EVIDENCE_V_SQL;
 
+  const fetchLimit = limit + 1;
   const [evidenceRes, votesRes, senateViewRes] = await Promise.all([
-    db.query<CanonicalEvidenceDbRow>(CANONICAL_MN_EVIDENCE_SQL, [input.legislatorId, asOf, limit]),
-    db.query<CanonicalVoteDbRow>(CANONICAL_MN_VOTES_SQL, [input.legislatorId, asOf, limit]),
+    db.query<CanonicalEvidenceDbRow>(CANONICAL_MN_EVIDENCE_SQL, [input.legislatorId, asOf, fetchLimit]),
+    db.query<CanonicalVoteDbRow>(CANONICAL_MN_VOTES_SQL, [input.legislatorId, asOf, fetchLimit]),
     hasSenateView
-      ? db.query<SenateEvidenceViewRow>(senateViewSql, [input.legislatorId, asOf, limit])
+      ? db.query<SenateEvidenceViewRow>(senateViewSql, [input.legislatorId, asOf, fetchLimit])
       : Promise.resolve({ rows: [] as SenateEvidenceViewRow[] }),
   ]);
 
+  const evTruncated = evidenceRes.rows.length > limit;
+  const votesTruncated = votesRes.rows.length > limit;
+  const senateTruncated = senateViewRes.rows.length > limit;
+  const evRows = evTruncated ? evidenceRes.rows.slice(0, limit) : evidenceRes.rows;
+  const voteRows = votesTruncated ? votesRes.rows.slice(0, limit) : votesRes.rows;
+  const senateRows = senateTruncated ? senateViewRes.rows.slice(0, limit) : senateViewRes.rows;
+
   const records: UnifiedMinnesotaEvidenceRecord[] = [];
-  for (const row of evidenceRes.rows) {
+  for (const row of evRows) {
     records.push({
       key: `db:evidence:${row.row_id}`,
       family: classifyCanonicalEvidenceFamily(row),
@@ -2512,7 +2524,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
     });
   }
 
-  for (const row of votesRes.rows) {
+  for (const row of voteRows) {
     const isCommittee = row.source_kind.toLowerCase().includes('committee');
     records.push({
       key: `db:vote:${row.row_id}`,
@@ -2532,7 +2544,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
     });
   }
 
-  for (const row of senateViewRes.rows) {
+  for (const row of senateRows) {
     const family = classifySenateEvidenceViewFamily(row.evidence_type);
     const labelType = row.evidence_type.replaceAll('_', ' ');
     const label = row.bill_identifier
@@ -2565,7 +2577,83 @@ export async function loadMinnesotaUnifiedMemberEvidence(
     records.push(...readVerifiedMinnesotaReceiptBridge(input.lrlId, { asOf: asOf ?? undefined, memberName: input.memberName }));
   }
 
-  return summarizeUnifiedMinnesotaEvidence(records, input.maxRecent ?? 16);
+  const summary = summarizeUnifiedMinnesotaEvidence(records, input.maxRecent ?? 16);
+  const canonicalFetchedCount = summary.canonicalDbCount;
+  const truncated = evTruncated || votesTruncated || senateTruncated;
+
+  let canonicalTotalCount = canonicalFetchedCount;
+  if (truncated) {
+    const [evExact, votesExact, senateExact] = await Promise.all([
+      evTruncated
+        ? db.query<{ c: number }>(
+            `SELECT count(*)::int AS c
+               FROM evidence_items ei
+               JOIN source_documents sd ON sd.id = ei.source_document_id
+               JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-mn'
+               JOIN memberships m ON m.id = ei.membership_id
+               JOIN legislative_sessions s ON s.id = m.session_id AND s.jurisdiction_id = j.id
+              WHERE m.legislator_id = $1::uuid
+                AND NOT EXISTS (
+                  SELECT 1 FROM evidence_relationships er
+                   WHERE er.to_evidence_id = ei.id
+                     AND er.relation_kind = 'supersedes'
+                )
+                AND ($2::timestamptz IS NULL OR (
+                  sd.fetched_at < $2::timestamptz
+                  AND ei.created_at < $2::timestamptz
+                  AND (ei.published_at IS NULL OR ei.published_at < $2::timestamptz)
+                ))`,
+            [input.legislatorId, asOf],
+          )
+        : Promise.resolve({ rows: [{ c: evRows.length }] }),
+      votesTruncated
+        ? db.query<{ c: number }>(
+            `SELECT count(*)::int AS c
+               FROM member_votes mv
+               JOIN memberships m ON m.id = mv.membership_id
+               JOIN vote_events ve ON ve.id = mv.vote_event_id AND ve.session_id = m.session_id AND ve.chamber_id = m.chamber_id
+               JOIN legislative_sessions s ON s.id = ve.session_id
+               JOIN jurisdictions j ON j.id = s.jurisdiction_id AND j.slug = 'us-mn'
+               JOIN source_documents sd ON sd.id = ve.source_document_id AND sd.jurisdiction_id = j.id
+              WHERE m.legislator_id = $1::uuid
+                AND ($2::timestamptz IS NULL OR (
+                  ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
+                  AND sd.fetched_at < $2::timestamptz
+                  AND mv.created_at < $2::timestamptz
+                ))`,
+            [input.legislatorId, asOf],
+          )
+        : Promise.resolve({ rows: [{ c: voteRows.length }] }),
+      senateTruncated && hasSenateView
+        ? db.query<{ c: number }>(
+            `SELECT count(*)::int AS c
+               FROM senate_evidence_v se
+               JOIN memberships m ON m.id = se.membership_id
+               JOIN legislative_sessions s ON s.id = m.session_id
+               JOIN jurisdictions j ON j.id = s.jurisdiction_id AND j.slug = 'us-mn'
+              WHERE m.legislator_id = $1::uuid
+                AND se.source_table NOT IN ('member_votes', 'evidence_items')
+                AND ($2::timestamptz IS NULL OR se.observed_on < ($2::timestamptz AT TIME ZONE 'UTC')::date)`,
+            [input.legislatorId, asOf],
+          )
+        : Promise.resolve({ rows: [{ c: senateRows.length }] }),
+    ]);
+    const extraCanonical =
+      Math.max(0, (evExact.rows[0]?.c ?? evRows.length) - evRows.length) +
+      Math.max(0, (votesExact.rows[0]?.c ?? voteRows.length) - voteRows.length) +
+      Math.max(0, (senateExact.rows[0]?.c ?? senateRows.length) - senateRows.length);
+    canonicalTotalCount = canonicalFetchedCount + extraCanonical;
+  }
+
+  return {
+    ...summary,
+    total: canonicalTotalCount + summary.verifiedReceiptCount,
+    canonicalDbCount: canonicalTotalCount,
+    truncated,
+    canonicalTotalCount,
+    canonicalFetchedCount,
+    maxReturnedCanonicalRows: limit,
+  };
 }
 
 /**
