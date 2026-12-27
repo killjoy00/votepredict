@@ -2011,6 +2011,14 @@ export async function admitTexasStage1Corpus(
   // -------------------------------------------------------------------------
   // 6. PRE-COMMIT RECONCILIATION AGAINST ACTUAL PERSISTED `us-tx` ROWS
   // -------------------------------------------------------------------------
+  // A previous rolled-back rehearsal can leave zero-row planner statistics.
+  // Autovacuum cannot see the new ballots until this transaction commits. Refresh
+  // estimates before counting a full ledger so the joins do not rescan millions
+  // of ballots for each membership. Keep small, bounded preview imports cheap.
+  if (floorMemberVotesUpserted + committeeMemberVotesUpserted >= 100_000) {
+    await client.query(`ANALYZE legislative_sessions, legislators, memberships, source_documents,
+                               bills, bill_versions, vote_events, member_votes, evidence_items`);
+  }
   const reconRes = await client.query<{
     legislators: number;
     memberships: number;
