@@ -764,7 +764,7 @@ def main() -> int:
         except OSError:
             pass
 
-    # Apply checked-in visually audited overrides (bill IDs, dates, handwritten totals, mismatch quarantines)
+    # Apply checked-in visually audited overrides (bill IDs, amendments, outcomes, dates, handwritten totals, mismatch quarantines)
     overrides_path = OUT_PATH.parent / "mn-house-committee-rollcalls-audited-overrides.json"
     if overrides_path.exists():
         ov_map = json.loads(overrides_path.read_text(encoding="utf-8")).get("overrides") or {}
@@ -780,6 +780,32 @@ def main() -> int:
         verified_rolls = kept_verified
 
     for r in verified_rolls:
+        # Re-validate ballots, identities, printed tallies, and bill IDs AFTER overrides
+        counted_ayes = sum(1 for b in r["ballots"] if b.get("choice") == "yea")
+        counted_nays = sum(1 for b in r["ballots"] if b.get("choice") == "nay")
+        counted_abstain = sum(1 for b in r["ballots"] if b.get("choice") == "abstain")
+        counted_absent = sum(1 for b in r["ballots"] if b.get("choice") == "absent")
+        r["countedTally"] = {
+            "ayes": counted_ayes,
+            "nays": counted_nays,
+            "abstain": counted_abstain,
+            "absent": counted_absent,
+        }
+        if r.get("tallyVerified") is True:
+            pt = r.get("printedTally") or {}
+            if pt.get("ayes") != counted_ayes or pt.get("nays") != counted_nays:
+                raise RuntimeError(
+                    f"TALLY RECONCILIATION ERROR after overrides on {r['rollKey']}: "
+                    f"printed={pt} vs counted={r['countedTally']}"
+                )
+        uncertain = set(r.get("uncertainBillCandidates") or [])
+        confirmed_bills = list(dict.fromkeys(r.get("billIdentifiers") or []))
+        overlap = [b for b in confirmed_bills if b in uncertain]
+        if overlap:
+            raise RuntimeError(
+                f"BILL ID ERROR after overrides on {r['rollKey']}: uncertain candidates {overlap} present in billIdentifiers"
+            )
+        r["billIdentifiers"] = confirmed_bills
         for b in r["ballots"]:
             if b["lrlId"] not in roster_by_lrl:
                 raise RuntimeError(f"IDENTITY ERROR: ballot lrlId {b['lrlId']} not in official 94th House LRL roster")
@@ -806,12 +832,23 @@ def main() -> int:
     distinct_members = len({b["lrlId"] for r in verified_rolls for b in r["ballots"]})
     distinct_bills = sorted({b for r in verified_rolls for b in r["billIdentifiers"]})
     verified_with_bills = sum(1 for r in verified_rolls if r["billIdentifiers"])
+    verified_with_held_bill = sum(1 for r in verified_rolls if r.get("billAssociationHeldReason"))
     printed_tally_reconciled = sum(1 for r in verified_rolls if r.get("tallyVerified") is True)
     extraction_only_count = sum(1 for r in verified_rolls if r.get("tallyVerified") is not True)
     verified_by_mode: dict[str, int] = {}
     for r in verified_rolls:
         mode = r.get("verificationMode", "digital_printed_tally_verified")
         verified_by_mode[mode] = verified_by_mode.get(mode, 0) + 1
+
+    detected_tesseract_version = "unknown"
+    try:
+        tv = subprocess.run(["tesseract", "--version"], capture_output=True, text=True, check=False)
+        first_line = (tv.stdout or tv.stderr or "").splitlines()[0] if (tv.stdout or tv.stderr) else ""
+        m_tv = re.search(r"(\d+\.\d+(?:\.\d+)?)", first_line)
+        if m_tv:
+            detected_tesseract_version = m_tv.group(1)
+    except OSError:
+        pass
 
     payload = {
         "schemaVersion": "mn-stage1-house-committee-rollcalls-v2",
@@ -826,6 +863,7 @@ def main() -> int:
             "extractionOnlyNoPrintedTotalsRolls": extraction_only_count,
             "verifiedRollsByMode": verified_by_mode,
             "verifiedRollsWithBillIds": verified_with_bills,
+            "verifiedRollsWithHeldBillAssociation": verified_with_held_bill,
             "verifiedMemberBallots": total_verified_ballots,
             "distinctHouseMembersLinked": distinct_members,
             "distinctBillsLinked": len(distinct_bills),
@@ -838,7 +876,8 @@ def main() -> int:
                 "scannedRollsStrictlyVerified": scanned_verified_count,
                 "scannedRollsQuarantined": scanned_quarantined_count,
                 "scannedPdfsRemainingHeld": len(scanned_pdfs_held),
-                "engine": "pil-grid-ink-4.5x + tesseract-5.3.4",
+                "engine": f"pil-grid-ink-4.5x + tesseract-{detected_tesseract_version}",
+                "tesseractVersion": detected_tesseract_version,
                 "verdict": "strict_grid_ink_extraction_applied_remaining_sheets_explicitly_held",
             },
         },

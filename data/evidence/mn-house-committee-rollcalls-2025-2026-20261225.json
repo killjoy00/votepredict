@@ -17,10 +17,10 @@
       "scanned_grid_ink_verified_no_printed_totals": 1,
       "digital_bbox_exact_no_totals_row": 22
     },
-    "verifiedRollsWithBillIds": 165,
+    "verifiedRollsWithBillIds": 164,
     "verifiedMemberBallots": 2791,
     "distinctHouseMembersLinked": 132,
-    "distinctBillsLinked": 125,
+    "distinctBillsLinked": 115,
     "quarantinedRolls": 94,
     "quarantinedDigitalRolls": 2,
     "unparsedDigitalPdfsHeld": 0,
@@ -36,7 +36,8 @@
     "printedTallyReconciledRolls": 152,
     "proceduralNonBillRolls": 5,
     "billIdOmittedOnOriginalSheetRolls": 5,
-    "extractionOnlyNoPrintedTotalsRolls": 23
+    "extractionOnlyNoPrintedTotalsRolls": 23,
+    "verifiedRollsWithHeldBillAssociation": 1
   },
   "verifiedRolls": [
     {
@@ -94,7 +95,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "‘SMITH, Andy",
+          "printedName": "\u2018SMITH, Andy",
           "choice": "nay"
         },
         {
@@ -106,7 +107,7 @@
         {
           "lrlId": "15538",
           "name": "John Burkel",
-          "printedName": "BURKEL, Jon OS™",
+          "printedName": "BURKEL, Jon OS\u2122",
           "choice": "yea"
         },
         {
@@ -214,7 +215,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy”",
+          "printedName": "SMITH, Andy\u201d",
           "choice": "yea"
         },
         {
@@ -226,7 +227,7 @@
         {
           "lrlId": "15538",
           "name": "John Burkel",
-          "printedName": "BURKEL, Jon”",
+          "printedName": "BURKEL, Jon\u201d",
           "choice": "nay"
         },
         {
@@ -238,13 +239,13 @@
         {
           "lrlId": "15631",
           "name": "Steve Gander",
-          "printedName": "GANDER, Steve”",
+          "printedName": "GANDER, Steve\u201d",
           "choice": "nay"
         },
         {
           "lrlId": "15603",
           "name": "Steven E. Jacob",
-          "printedName": "JACOB, Steven”",
+          "printedName": "JACOB, Steven\u201d",
           "choice": "nay"
         },
         {
@@ -256,13 +257,13 @@
         {
           "lrlId": "15468",
           "name": "Fue Lee",
-          "printedName": "LEE,Fue 0”",
+          "printedName": "LEE,Fue 0\u201d",
           "choice": "yea"
         },
         {
           "lrlId": "15534",
           "name": "Nathan Nelson",
-          "printedName": "‘NELSON, Nathan",
+          "printedName": "\u2018NELSON, Nathan",
           "choice": "nay"
         },
         {
@@ -334,7 +335,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy”",
+          "printedName": "SMITH, Andy\u201d",
           "choice": "yea"
         },
         {
@@ -358,13 +359,13 @@
         {
           "lrlId": "15631",
           "name": "Steve Gander",
-          "printedName": "GANDER, Steve”",
+          "printedName": "GANDER, Steve\u201d",
           "choice": "nay"
         },
         {
           "lrlId": "15603",
           "name": "Steven E. Jacob",
-          "printedName": "JACOB, Steven”",
+          "printedName": "JACOB, Steven\u201d",
           "choice": "nay"
         },
         {
@@ -382,7 +383,7 @@
         {
           "lrlId": "15534",
           "name": "Nathan Nelson",
-          "printedName": "‘NELSON, Nathan”",
+          "printedName": "\u2018NELSON, Nathan\u201d",
           "choice": "nay"
         },
         {
@@ -496,7 +497,7 @@
         {
           "lrlId": "15468",
           "name": "Fue Lee",
-          "printedName": "LEE,Fue 2 )—S",
+          "printedName": "LEE,Fue 2 )\u2014S",
           "choice": "nay"
         },
         {
@@ -574,7 +575,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy”",
+          "printedName": "SMITH, Andy\u201d",
           "choice": "nay"
         },
         {
@@ -586,7 +587,7 @@
         {
           "lrlId": "15538",
           "name": "John Burkel",
-          "printedName": "BURKEL, John”",
+          "printedName": "BURKEL, John\u201d",
           "choice": "yea"
         },
         {
@@ -598,7 +599,7 @@
         {
           "lrlId": "15631",
           "name": "Steve Gander",
-          "printedName": "GANDER, Steve”",
+          "printedName": "GANDER, Steve\u201d",
           "choice": "yea"
         },
         {
@@ -694,7 +695,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy”",
+          "printedName": "SMITH, Andy\u201d",
           "choice": "nay"
         },
         {
@@ -736,7 +737,7 @@
         {
           "lrlId": "15468",
           "name": "Fue Lee",
-          "printedName": "LEE,Fueo 2)”",
+          "printedName": "LEE,Fueo 2)\u201d",
           "choice": "nay"
         },
         {
@@ -2348,7 +2349,7 @@
         {
           "lrlId": "15517",
           "name": "Steve Elkins",
-          "printedName": "ELKINS, Steve’",
+          "printedName": "ELKINS, Steve\u2019",
           "choice": "nay"
         },
         {
@@ -3267,10 +3268,9 @@
       "meetingOn": null,
       "postedOn": "2025-11-19",
       "billIdentifiers": [
-        "HF9",
         "HF924"
       ],
-      "amendment": null,
+      "amendment": "DE1",
       "motion": "HF 924 DE1 Roll Call.pdf",
       "outcome": null,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
@@ -3414,7 +3414,10 @@
       "fileName": "HF 924 DE1 Roll Call.pdf",
       "pdfPage": 1,
       "ballotExtractionVerified": true,
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF9"
+      ]
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:ea72168e9d45:p1",
@@ -3832,7 +3835,6 @@
       "meetingOn": null,
       "postedOn": "2025-11-19",
       "billIdentifiers": [
-        "HF214",
         "HF24"
       ],
       "amendment": null,
@@ -3991,7 +3993,10 @@
       "fileName": "HF24 Roll Call Sheet.pdf",
       "pdfPage": 1,
       "ballotExtractionVerified": true,
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF214"
+      ]
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:e26916d8a0a9:p1",
@@ -5920,7 +5925,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "yea"
         },
@@ -6097,7 +6102,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "yea"
         },
@@ -6274,7 +6279,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "yea"
         },
@@ -6451,7 +6456,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "nay"
         },
@@ -6628,7 +6633,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "absent"
         },
@@ -6811,7 +6816,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "yea"
         },
@@ -6957,8 +6962,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
-          "printedName": "Pérez-Vega, Maria Isa",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "printedName": "P\u00e9rez-Vega, Maria Isa",
           "choice": "nay"
         },
         {
@@ -7619,10 +7624,9 @@
       "meetingOn": null,
       "postedOn": "2026-04-24",
       "billIdentifiers": [
-        "HF4",
         "HF4252"
       ],
-      "amendment": null,
+      "amendment": "A14",
       "motion": "HF4252A14 Roll Call Sheet.pdf",
       "outcome": null,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
@@ -7736,7 +7740,10 @@
       "fileName": "HF4252A14 Roll Call Sheet.pdf",
       "pdfPage": 1,
       "ballotExtractionVerified": true,
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF4"
+      ]
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:abd14ceaa430:p1",
@@ -10269,10 +10276,9 @@
       "meetingOn": null,
       "postedOn": "2026-07-15",
       "billIdentifiers": [
-        "HF38",
         "HF3879"
       ],
-      "amendment": null,
+      "amendment": "A8",
       "motion": "HF3879 A8 roll call.pdf",
       "outcome": null,
       "verificationMode": "digital_printed_tally_verified",
@@ -10371,7 +10377,10 @@
       "sourceSha256": "dd60d34195945588a0cb8514aa8e089061db55ef4dfab8797a3df4273654e127",
       "fileName": "HF3879 A8 roll call.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "uncertainBillCandidates": [
+        "HF38"
+      ]
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:89f1f1b16d8e:p1",
@@ -11001,7 +11010,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "nay"
         },
@@ -11184,7 +11193,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "nay"
         },
@@ -11367,7 +11376,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "nay"
         },
@@ -11550,7 +11559,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "yea"
         },
@@ -11733,7 +11742,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria Isa - DFL",
           "choice": "nay"
         },
@@ -11788,10 +11797,9 @@
       "meetingOn": null,
       "postedOn": "2026-07-22",
       "billIdentifiers": [
-        "HF3845",
         "HF3895"
       ],
-      "amendment": null,
+      "amendment": "as amended",
       "motion": "HF3895_Roll Call Sheet.pdf",
       "outcome": null,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
@@ -11893,7 +11901,10 @@
       "fileName": "HF3895_Roll Call Sheet.pdf",
       "pdfPage": 1,
       "ballotExtractionVerified": true,
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF3845"
+      ]
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:7a16ddbb3a2b:p1",
@@ -11903,7 +11914,6 @@
       "meetingOn": null,
       "postedOn": "2026-07-22",
       "billIdentifiers": [
-        "HF37",
         "HF3723"
       ],
       "amendment": null,
@@ -12008,7 +12018,10 @@
       "fileName": "HF3723_Roll Call Sheet.pdf",
       "pdfPage": 1,
       "ballotExtractionVerified": true,
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF37"
+      ]
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:d1d417413113:p1",
@@ -12546,10 +12559,9 @@
       "meetingOn": null,
       "postedOn": "2026-07-29",
       "billIdentifiers": [
-        "HF3513",
-        "SF444"
+        "HF3513"
       ],
-      "amendment": null,
+      "amendment": "A6",
       "motion": "H3513A6 Roll Call.pdf",
       "outcome": null,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
@@ -12675,7 +12687,10 @@
       "fileName": "H3513A6 Roll Call.pdf",
       "pdfPage": 1,
       "ballotExtractionVerified": true,
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "SF444"
+      ]
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:320f0d7591ea:p1",
@@ -12823,7 +12838,6 @@
       "meetingOn": null,
       "postedOn": "2026-07-30",
       "billIdentifiers": [
-        "HF250",
         "HF3507"
       ],
       "amendment": null,
@@ -12952,7 +12966,10 @@
       "fileName": "HF3507 Roll Call Vote.pdf",
       "pdfPage": 1,
       "ballotExtractionVerified": true,
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF250"
+      ]
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:9fbabcd98189:p1",
@@ -13147,7 +13164,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "Andy — Co-Vice Chair SMITH,",
+          "printedName": "Andy \u2014 Co-Vice Chair SMITH,",
           "choice": "yea"
         },
         {
@@ -13604,10 +13621,9 @@
       "meetingOn": null,
       "postedOn": "2026-07-31",
       "billIdentifiers": [
-        "HF354",
         "HF3548"
       ],
-      "amendment": null,
+      "amendment": "A21",
       "motion": "H3548A21 Roll Call Vote.pdf",
       "outcome": null,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
@@ -13652,7 +13668,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "Andy — Co-Vice Chair SMITH,",
+          "printedName": "Andy \u2014 Co-Vice Chair SMITH,",
           "choice": "nay"
         },
         {
@@ -13721,7 +13737,10 @@
       "fileName": "H3548A21 Roll Call Vote.pdf",
       "pdfPage": 1,
       "ballotExtractionVerified": true,
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF354"
+      ]
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:f66b884e3d2b:p1",
@@ -14144,7 +14163,7 @@
         {
           "lrlId": "15441",
           "name": "Jim Nash",
-          "printedName": "NASH, JIM ° (GOP Chair)",
+          "printedName": "NASH, JIM \u00b0 (GOP Chair)",
           "choice": "yea"
         },
         {
@@ -14560,7 +14579,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O’DRISCOLL, Tim Chair",
+          "printedName": "O\u2019DRISCOLL, Tim Chair",
           "choice": "yea"
         },
         {
@@ -14722,7 +14741,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O’DRISCOLL, Tim Chair",
+          "printedName": "O\u2019DRISCOLL, Tim Chair",
           "choice": "yea"
         },
         {
@@ -14884,7 +14903,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O’DRISCOLL, Tim Chair",
+          "printedName": "O\u2019DRISCOLL, Tim Chair",
           "choice": "yea"
         },
         {
@@ -15904,7 +15923,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O’DRISCOLL, Tim Co-Chair",
+          "printedName": "O\u2019DRISCOLL, Tim Co-Chair",
           "choice": "nay"
         },
         {
@@ -16063,7 +16082,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O’DRISCOLL, Tim Co-Chair",
+          "printedName": "O\u2019DRISCOLL, Tim Co-Chair",
           "choice": "nay"
         },
         {
@@ -16222,7 +16241,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O’DRISCOLL, Tim Co-Chair",
+          "printedName": "O\u2019DRISCOLL, Tim Co-Chair",
           "choice": "nay"
         },
         {
@@ -17073,7 +17092,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -17107,9 +17126,9 @@
       "billIdentifiers": [
         "HF495"
       ],
-      "amendment": null,
+      "amendment": "A3",
       "motion": "3.24.2026 HF0495 Roll Call Final.pdf",
-      "outcome": null,
+      "outcome": "failed",
       "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
       "scanOrientationDeg": 270,
       "minInkMarginRatio": 64.84,
@@ -17199,7 +17218,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         },
@@ -17705,8 +17724,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
-          "printedName": "PÉREZ-VEGA, María Isa",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
           "choice": "yea"
         },
         {
@@ -18953,8 +18972,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
-          "printedName": "PÉREZ-VEGA, María Isa",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
           "choice": "absent"
         },
         {
@@ -19094,10 +19113,7 @@
       "committeeName": "TRANSPORTATION FINANCE AND POLICY COMMITTEE",
       "meetingOn": "2026-04-13",
       "postedOn": "2026-09-02",
-      "billIdentifiers": [
-        "HF4449",
-        "HF4492"
-      ],
+      "billIdentifiers": [],
       "amendment": "H4449A2",
       "motion": "HF 4492A2 Roll Call Vote.pdf",
       "outcome": null,
@@ -19221,7 +19237,12 @@
       "sourceSha256": "5e1977c76f5c98f3a8d6fb089901bac98141dafe345bf07520f0e296f3959c86",
       "fileName": "HF 4492A2 Roll Call Vote.pdf",
       "pdfPage": 1,
-      "ballotExtractionVerified": true
+      "ballotExtractionVerified": true,
+      "uncertainBillCandidates": [
+        "HF4449",
+        "HF4492"
+      ],
+      "billAssociationHeldReason": "sheet_hf4449_vs_filename_hf4492_disagreement"
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:9779b72de381:p1",
@@ -19458,8 +19479,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
-          "printedName": "PÉREZ-VEGA, María Isa",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
           "choice": "yea"
         },
         {
@@ -19581,8 +19602,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
-          "printedName": "PÉREZ-VEGA, María Isa",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
           "choice": "yea"
         },
         {
@@ -19704,8 +19725,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
-          "printedName": "PÉREZ-VEGA, María Isa",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
           "choice": "nay"
         },
         {
@@ -19827,8 +19848,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
-          "printedName": "PÉREZ-VEGA, María Isa",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
           "choice": "yea"
         },
         {
@@ -19950,8 +19971,8 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
-          "printedName": "PÉREZ-VEGA, María Isa",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
+          "printedName": "P\u00c9REZ-VEGA, Mar\u00eda Isa",
           "choice": "yea"
         },
         {
@@ -20631,7 +20652,7 @@
         {
           "lrlId": "15512",
           "name": "Ginny Klevorn",
-          "printedName": "KLEVORN, Ginny — Co-Chair",
+          "printedName": "KLEVORN, Ginny \u2014 Co-Chair",
           "choice": "nay"
         },
         {
@@ -21508,7 +21529,7 @@
         {
           "lrlId": "15512",
           "name": "Ginny Klevorn",
-          "printedName": "KLEVORN, Ginny — Co-Chair",
+          "printedName": "KLEVORN, Ginny \u2014 Co-Chair",
           "choice": "yea"
         },
         {
@@ -22925,10 +22946,9 @@
       "meetingOn": "2026-03-10",
       "postedOn": "2026-09-16",
       "billIdentifiers": [
-        "HF3429",
-        "HF44"
+        "HF3429"
       ],
-      "amendment": null,
+      "amendment": "HF3429-1",
       "motion": "HF3429-1-20260310-Roll Call.pdf",
       "outcome": null,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
@@ -23042,7 +23062,10 @@
       "fileName": "HF3429-1-20260310-Roll Call.pdf",
       "pdfPage": 1,
       "ballotExtractionVerified": true,
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF44"
+      ]
     },
     {
       "rollKey": "mn-house-cmte:2025-2026:fb3186f82581:p1",
@@ -23961,7 +23984,7 @@
       "quarantined": true,
       "quarantineReason": "ambiguous_ink_rows:1",
       "unresolvedNames": [
-        "“Hussein, Sanrakab——,(top=yea:0.3532,2nd=0.1239)"
+        "\u201cHussein, Sanrakab\u2014\u2014,(top=yea:0.3532,2nd=0.1239)"
       ],
       "ballots": [
         {
@@ -24427,7 +24450,7 @@
       "quarantineReason": "ambiguous_ink_rows:2",
       "unresolvedNames": [
         "Bee: al(top=nay:0.1177,2nd=0.0803)",
-        "Author: V\\ ¢(top=absent:0.3051,2nd=0.2855)"
+        "Author: V\\ \u00a2(top=absent:0.3051,2nd=0.2855)"
       ],
       "ballots": [
         {
@@ -26243,7 +26266,7 @@
       "quarantineReason": "unresolved_names:2;ambiguous_ink_rows:2",
       "unresolvedNames": [
         "beg Ben r /",
-        "beg raztér, Cedrick",
+        "beg razt\u00e9r, Cedrick",
         "xX Hussein, Samakab(top=yea:0.2017,2nd=0.1190)",
         "Johnson, Wayne(top=yea:0.0957,2nd=0.0156)"
       ],
@@ -27369,7 +27392,7 @@
       "quarantined": true,
       "quarantineReason": "unresolved_names:1;ambiguous_ink_rows:1",
       "unresolvedNames": [
-        "Tes senti ‘a",
+        "Tes senti \u2018a",
         "HARDER, Bobbie(top=nay:0.0579,2nd=0.0259)"
       ],
       "ballots": [
@@ -30355,7 +30378,7 @@
       "quarantined": true,
       "quarantineReason": "unresolved_names:1",
       "unresolvedNames": [
-        "‘SACOB,Stevenstst—<—s—sS"
+        "\u2018SACOB,Stevenstst\u2014<\u2014s\u2014sS"
       ],
       "ballots": [
         {
@@ -30373,61 +30396,61 @@
         {
           "lrlId": "15601",
           "name": "Bobbie V. Harder",
-          "printedName": "“HARDER, Bobbie; Vice Chair",
+          "printedName": "\u201cHARDER, Bobbie; Vice Chair",
           "choice": "nay"
         },
         {
           "lrlId": "15551",
           "name": "Esther Agbaje",
-          "printedName": "‘AGBAJE,Esther s—s—S",
+          "printedName": "\u2018AGBAJE,Esther s\u2014s\u2014S",
           "choice": "yea"
         },
         {
           "lrlId": "15538",
           "name": "John Burkel",
-          "printedName": "Jon ‘BURKEL, —~—~—S—",
+          "printedName": "Jon \u2018BURKEL, \u2014~\u2014~\u2014S\u2014",
           "choice": "nay"
         },
         {
           "lrlId": "15542",
           "name": "Luke Frederick",
-          "printedName": "‘FREDERICK,Luke",
+          "printedName": "\u2018FREDERICK,Luke",
           "choice": "yea"
         },
         {
           "lrlId": "15631",
           "name": "Steve Gander",
-          "printedName": "‘GANDER, Steve t—<‘i‘isCS™S",
+          "printedName": "\u2018GANDER, Steve t\u2014<\u2018i\u2018isCS\u2122S",
           "choice": "nay"
         },
         {
           "lrlId": "15650",
           "name": "David Gottfried",
-          "printedName": "‘GOTTFRIED,David ss s—s",
+          "printedName": "\u2018GOTTFRIED,David ss s\u2014s",
           "choice": "yea"
         },
         {
           "lrlId": "15626",
           "name": "Bryan Lawrence",
-          "printedName": "LAWRENCE, Bryan”",
+          "printedName": "LAWRENCE, Bryan\u201d",
           "choice": "nay"
         },
         {
           "lrlId": "15468",
           "name": "Fue Lee",
-          "printedName": "‘LEE,Fue)——",
+          "printedName": "\u2018LEE,Fue)\u2014\u2014",
           "choice": "yea"
         },
         {
           "lrlId": "15534",
           "name": "Nathan Nelson",
-          "printedName": "Nathan ‘NELSON, ——S",
+          "printedName": "Nathan \u2018NELSON, \u2014\u2014S",
           "choice": "nay"
         },
         {
           "lrlId": "15510",
           "name": "Samantha Vang",
-          "printedName": "‘VANG,Samantha is",
+          "printedName": "\u2018VANG,Samantha is",
           "choice": "yea"
         }
       ],
@@ -30729,7 +30752,7 @@
         {
           "lrlId": "15611",
           "name": "Josiah Hill",
-          "printedName": "HILL, Josiah — Vice Chair",
+          "printedName": "HILL, Josiah \u2014 Vice Chair",
           "choice": "nay"
         },
         {
@@ -30859,7 +30882,7 @@
         {
           "lrlId": "15611",
           "name": "Josiah Hill",
-          "printedName": "HILL, Josiah — Vice Chair",
+          "printedName": "HILL, Josiah \u2014 Vice Chair",
           "choice": "nay"
         },
         {
@@ -30947,7 +30970,7 @@
         {
           "lrlId": "15611",
           "name": "Josiah Hill",
-          "printedName": "HILL, Josiah Vice Chair —",
+          "printedName": "HILL, Josiah Vice Chair \u2014",
           "choice": "yea"
         },
         {
@@ -31055,10 +31078,10 @@
         "wedzinski",
         "/ang",
         "Vest",
-        "‘ouakim",
+        "\u2018ouakim",
         "Racker",
-        "‘into ——_———$———(top=yea:0.1420,2nd=0.0693)",
-        "68 ——_———$——— chomaker +(top=absent:0.1098,2nd=0.0717)"
+        "\u2018into \u2014\u2014_\u2014\u2014\u2014$\u2014\u2014\u2014(top=yea:0.1420,2nd=0.0693)",
+        "68 \u2014\u2014_\u2014\u2014\u2014$\u2014\u2014\u2014 chomaker +(top=absent:0.1098,2nd=0.0717)"
       ],
       "ballots": [
         {
@@ -31082,7 +31105,7 @@
         {
           "lrlId": "15314",
           "name": "Peggy Scott",
-          "printedName": "‘hair Scott",
+          "printedName": "\u2018hair Scott",
           "choice": "nay"
         },
         {
@@ -31462,7 +31485,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy —_Co-Vice Chair",
+          "printedName": "SMITH, Andy \u2014_Co-Vice Chair",
           "choice": "nay"
         },
         {
@@ -31954,7 +31977,7 @@
         {
           "lrlId": "15364",
           "name": "Tim O'Driscoll",
-          "printedName": "O’DRISCOLL, Tim Co-Chair",
+          "printedName": "O\u2019DRISCOLL, Tim Co-Chair",
           "choice": "nay"
         },
         {
@@ -32170,7 +32193,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "absent"
         },
@@ -32287,7 +32310,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         }
@@ -32391,7 +32414,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -32501,7 +32524,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         },
@@ -32615,7 +32638,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -32728,7 +32751,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -32848,7 +32871,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         },
@@ -32969,7 +32992,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         },
@@ -33084,7 +33107,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -33198,7 +33221,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "yea"
         },
@@ -33325,7 +33348,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -33433,7 +33456,7 @@
         },
         {
           "lrlId": "15574",
-          "name": "María Isa Pérez-Vega",
+          "name": "Mar\u00eda Isa P\u00e9rez-Vega",
           "printedName": "PEREZ-VEGA, Maria",
           "choice": "nay"
         },
@@ -33647,7 +33670,7 @@
         {
           "lrlId": "15638",
           "name": "Katie Jones",
-          "printedName": "JONES, Katie ‘",
+          "printedName": "JONES, Katie \u2018",
           "choice": "nay"
         },
         {
@@ -34063,7 +34086,7 @@
         {
           "lrlId": "15512",
           "name": "Ginny Klevorn",
-          "printedName": "KLEVORN, Ginny — Co-Chair",
+          "printedName": "KLEVORN, Ginny \u2014 Co-Chair",
           "choice": "nay"
         },
         {
@@ -34311,7 +34334,7 @@
         {
           "lrlId": "15606",
           "name": "Andrew Smith",
-          "printedName": "SMITH, Andy”",
+          "printedName": "SMITH, Andy\u201d",
           "choice": "yea"
         },
         {
@@ -34335,7 +34358,7 @@
         {
           "lrlId": "15631",
           "name": "Steve Gander",
-          "printedName": "GANDER, Steve”",
+          "printedName": "GANDER, Steve\u201d",
           "choice": "nay"
         },
         {
@@ -34359,7 +34382,7 @@
         {
           "lrlId": "15534",
           "name": "Nathan Nelson",
-          "printedName": "‘NELSON, Nathan",
+          "printedName": "\u2018NELSON, Nathan",
           "choice": "nay"
         },
         {

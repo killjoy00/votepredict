@@ -1,6 +1,6 @@
 {
   "schemaVersion": "mn-house-committee-rollcalls-audited-overrides-v1",
-  "description": "Visually audited bill IDs, amendments, meeting dates, handwritten printed totals, and mismatch quarantines applied deterministically by scripts/collect-mn-house-committee-rollcalls.py.",
+  "description": "Visually audited bill IDs, amendments, outcomes, meeting dates, handwritten printed totals, held bill-disagreement flags, and mismatch quarantines applied deterministically by scripts/collect-mn-house-committee-rollcalls.py.",
   "overrides": {
     "mn-house-cmte:2025-2026:00b415c05af3:p1": {
       "meetingOn": null,
@@ -496,10 +496,9 @@
     "mn-house-cmte:2025-2026:3ac8d82f8b6e:p1": {
       "meetingOn": null,
       "billIdentifiers": [
-        "HF3845",
         "HF3895"
       ],
-      "amendment": null,
+      "amendment": "as amended",
       "motion": "HF3895_Roll Call Sheet.pdf",
       "printedTally": {
         "ayes": 5,
@@ -510,7 +509,11 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF3845"
+      ],
+      "committeeName": "Elections Finance"
     },
     "mn-house-cmte:2025-2026:3b49bf3c984a:p1": {
       "meetingOn": null,
@@ -780,6 +783,16 @@
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "visuallyAudited": true
     },
+    "mn-house-cmte:2025-2026:5e1977c76f5c:p1": {
+      "billIdentifiers": [],
+      "amendment": "H4449A2",
+      "uncertainBillCandidates": [
+        "HF4449",
+        "HF4492"
+      ],
+      "billAssociationHeldReason": "sheet_hf4449_vs_filename_hf4492_disagreement",
+      "committeeName": "TRANSPORTATION FINANCE AND POLICY COMMITTEE"
+    },
     "mn-house-cmte:2025-2026:5ea8f040d72a:p1": {
       "meetingOn": "2025-03-11",
       "billIdentifiers": [
@@ -997,7 +1010,6 @@
     "mn-house-cmte:2025-2026:7a16ddbb3a2b:p1": {
       "meetingOn": null,
       "billIdentifiers": [
-        "HF37",
         "HF3723"
       ],
       "amendment": null,
@@ -1011,7 +1023,11 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF37"
+      ],
+      "committeeName": "Elections Finance"
     },
     "mn-house-cmte:2025-2026:7bda47241800:p1": {
       "meetingOn": "2025-02-26",
@@ -1070,7 +1086,6 @@
     "mn-house-cmte:2025-2026:82e7231ec637:p1": {
       "meetingOn": null,
       "billIdentifiers": [
-        "HF250",
         "HF3507"
       ],
       "amendment": null,
@@ -1084,7 +1099,11 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF250"
+      ],
+      "committeeName": "Transportation Finance and Policy"
     },
     "mn-house-cmte:2025-2026:84539f5888a5:p1": {
       "meetingOn": "2025-02-24",
@@ -1303,7 +1322,7 @@
       "billIdentifiers": [
         "HF495"
       ],
-      "amendment": null,
+      "amendment": "A3",
       "motion": "3.24.2026 HF0495 Roll Call Final.pdf",
       "printedTally": {
         "ayes": null,
@@ -1315,7 +1334,9 @@
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_verified_no_printed_totals",
       "visuallyAudited": true,
-      "clerkTotalsBlankOnSheet": true
+      "clerkTotalsBlankOnSheet": true,
+      "outcome": "failed",
+      "committeeName": "Children and Families Finance and Policy"
     },
     "mn-house-cmte:2025-2026:abd14ceaa430:p1": {
       "meetingOn": null,
@@ -1446,10 +1467,9 @@
     "mn-house-cmte:2025-2026:d02fdf94da0e:p1": {
       "meetingOn": null,
       "billIdentifiers": [
-        "HF354",
         "HF3548"
       ],
-      "amendment": null,
+      "amendment": "A21",
       "motion": "H3548A21 Roll Call Vote.pdf",
       "printedTally": {
         "ayes": 7,
@@ -1460,7 +1480,11 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF354"
+      ],
+      "committeeName": "Agriculture Finance and Policy"
     },
     "mn-house-cmte:2025-2026:d1d417413113:p1": {
       "meetingOn": null,
@@ -1501,10 +1525,9 @@
     "mn-house-cmte:2025-2026:d298e50f62db:p1": {
       "meetingOn": null,
       "billIdentifiers": [
-        "HF3513",
-        "SF444"
+        "HF3513"
       ],
-      "amendment": null,
+      "amendment": "A6",
       "motion": "H3513A6 Roll Call.pdf",
       "printedTally": {
         "ayes": 7,
@@ -1515,7 +1538,11 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "SF444"
+      ],
+      "committeeName": "Transportation Finance and Policy"
     },
     "mn-house-cmte:2025-2026:d4f9cbce4c94:p1": {
       "meetingOn": "2026-03-24",
@@ -1538,10 +1565,9 @@
     "mn-house-cmte:2025-2026:d633713ded64:p1": {
       "meetingOn": "2026-03-10",
       "billIdentifiers": [
-        "HF3429",
-        "HF44"
+        "HF3429"
       ],
-      "amendment": null,
+      "amendment": "HF3429-1",
       "motion": "HF3429-1-20260310-Roll Call.pdf",
       "printedTally": {
         "ayes": 7,
@@ -1552,7 +1578,11 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF44"
+      ],
+      "committeeName": "JUDICIARY FINANCE"
     },
     "mn-house-cmte:2025-2026:d882437b7592:p1": {
       "meetingOn": null,
@@ -1590,6 +1620,16 @@
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "visuallyAudited": true
     },
+    "mn-house-cmte:2025-2026:dd60d3419594:p1": {
+      "billIdentifiers": [
+        "HF3879"
+      ],
+      "amendment": "A8",
+      "uncertainBillCandidates": [
+        "HF38"
+      ],
+      "committeeName": "Minnesota House Committee"
+    },
     "mn-house-cmte:2025-2026:e26916d8a0a9:p1": {
       "meetingOn": "2025-02-12",
       "billIdentifiers": [
@@ -1611,10 +1651,9 @@
     "mn-house-cmte:2025-2026:e4344b2843b8:p1": {
       "meetingOn": null,
       "billIdentifiers": [
-        "HF9",
         "HF924"
       ],
-      "amendment": null,
+      "amendment": "DE1",
       "motion": "HF 924 DE1 Roll Call.pdf",
       "printedTally": {
         "ayes": 8,
@@ -1625,15 +1664,18 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF9"
+      ],
+      "committeeName": "Public Safety Finance and Policy"
     },
     "mn-house-cmte:2025-2026:ea04ede587d1:p1": {
       "meetingOn": null,
       "billIdentifiers": [
-        "HF4",
         "HF4252"
       ],
-      "amendment": null,
+      "amendment": "A14",
       "motion": "HF4252A14 Roll Call Sheet.pdf",
       "printedTally": {
         "ayes": 7,
@@ -1644,7 +1686,11 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF4"
+      ],
+      "committeeName": "Higher Education Finance and Policy"
     },
     "mn-house-cmte:2025-2026:ea72168e9d45:p1": {
       "meetingOn": null,
@@ -1843,7 +1889,6 @@
     "mn-house-cmte:2025-2026:f6fbb427c022:p1": {
       "meetingOn": null,
       "billIdentifiers": [
-        "HF214",
         "HF24"
       ],
       "amendment": null,
@@ -1857,7 +1902,11 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "uncertainBillCandidates": [
+        "HF214"
+      ],
+      "committeeName": "HEALTH FINANCE COMMITTEE"
     },
     "mn-house-cmte:2025-2026:fa5a243c9e1b:p1": {
       "meetingOn": null,
