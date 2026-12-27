@@ -668,36 +668,119 @@ export function parseTexasCutoffInstant(asOf: string | null | undefined): { vali
   return { valid: true, ms };
 }
 
-function toIsoDateFloor(dateStr: string | null | undefined, maxCapIso?: string | null): string | null {
-  if (!dateStr) return null;
-  const trimmed = dateStr.trim();
-  if (/^\d{4}-\d{2}-\d{2}T/.test(trimmed)) return trimmed;
-  // Conservative end-of-day UTC floor so same-day events never leak before occurring
-  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return `${trimmed}T23:59:59.999Z`;
-  const compact = trimmed.match(/^(\d{4})(\d{2})(\d{2})$/);
-  if (compact) return `${compact[1]}-${compact[2]}-${compact[3]}T23:59:59.999Z`;
-  // Handle biennium year ranges (e.g., "2025-2026", "2015-2016", "2026-2027") conservatively
-  const biennium = trimmed.match(/^(\d{4})\s*[-–]\s*(\d{4})$/);
-  if (biennium) {
-    const endIso = `${biennium[2]}-12-31T23:59:59.999Z`;
-    const capMs = parseInstant(maxCapIso);
-    const endMs = parseInstant(endIso);
-    if (capMs !== null && endMs !== null && endMs > capMs) {
-      return new Date(capMs).toISOString();
-    }
-    return endIso;
+const MONTH_NAME_TO_NUM: Record<string, number> = {
+  jan: 1, january: 1,
+  feb: 2, february: 2,
+  mar: 3, march: 3,
+  apr: 4, april: 4,
+  may: 5,
+  jun: 6, june: 6,
+  jul: 7, july: 7,
+  aug: 8, august: 8,
+  sep: 9, sept: 9, september: 9,
+  oct: 10, october: 10,
+  nov: 11, november: 11,
+  dec: 12, december: 12,
+};
+
+function buildValidUtcEndOfDay(year: number, month: number, day: number): string | null {
+  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return null;
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day
+  ) {
+    return null;
   }
-  const yearOnly = trimmed.match(/^(\d{4})$/);
-  if (yearOnly) return `${yearOnly[1]}-12-31T23:59:59.999Z`;
-  const parsed = Date.parse(trimmed);
-  if (!Number.isFinite(parsed)) return null;
-  const dayIso = `${new Date(parsed).toISOString().slice(0, 10)}T23:59:59.999Z`;
+  return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}T23:59:59.999Z`;
+}
+
+function capIsoAtMax(iso: string | null, maxCapIso?: string | null): string | null {
+  if (!iso) return null;
   const capMs = parseInstant(maxCapIso);
-  const dayMs = parseInstant(dayIso);
-  if (capMs !== null && dayMs !== null && dayMs > capMs) {
+  const valMs = parseInstant(iso);
+  if (capMs !== null && valMs !== null && valMs > capMs) {
     return new Date(capMs).toISOString();
   }
-  return dayIso;
+  return iso;
+}
+
+/**
+ * Deterministic, timezone-independent conservative UTC availability floor.
+ * Date-only, month-only, season-only, biennium, and year-only strings resolve to the
+ * conservative end of the stated period in UTC (`T23:59:59.999Z`) without calling
+ * local-timezone `Date.parse` on ambiguous text.
+ */
+export function toIsoDateFloor(dateStr: string | null | undefined, maxCapIso?: string | null): string | null {
+  if (!dateStr) return null;
+  const trimmed = dateStr.trim();
+  if (!trimmed) return null;
+
+  // Full ISO timestamp with explicit timezone offset or Z
+  if (/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(trimmed)) {
+    const parsed = parseTexasCutoffInstant(trimmed);
+    return parsed.valid && parsed.ms !== null ? new Date(parsed.ms).toISOString() : null;
+  }
+  // ISO timestamp without timezone suffix: treat calendar date conservatively in UTC
+  const isoDatePrefix = /^(\d{4})-(\d{2})-(\d{2})(?:[T\s].*)?$/.exec(trimmed);
+  if (isoDatePrefix) {
+    return capIsoAtMax(
+      buildValidUtcEndOfDay(Number(isoDatePrefix[1]), Number(isoDatePrefix[2]), Number(isoDatePrefix[3])),
+      maxCapIso,
+    );
+  }
+  // Compact YYYYMMDD (e.g. TEC receivedDt "20250401")
+  const compact = /^(\d{4})(\d{2})(\d{2})$/.exec(trimmed);
+  if (compact) {
+    return capIsoAtMax(
+      buildValidUtcEndOfDay(Number(compact[1]), Number(compact[2]), Number(compact[3])),
+      maxCapIso,
+    );
+  }
+  // US slash date M/D/YYYY or MM/DD/YYYY (e.g. TLO committee appointmentDate "1/17/2025")
+  const slash = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(trimmed);
+  if (slash) {
+    return capIsoAtMax(
+      buildValidUtcEndOfDay(Number(slash[3]), Number(slash[1]), Number(slash[2])),
+      maxCapIso,
+    );
+  }
+  // Natural-language Month D, YYYY (e.g. "August 15, 2025")
+  const monthDayYear = /^([A-Za-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(trimmed);
+  if (monthDayYear) {
+    const m = MONTH_NAME_TO_NUM[monthDayYear[1].toLowerCase()];
+    if (!m) return null;
+    return capIsoAtMax(buildValidUtcEndOfDay(Number(monthDayYear[3]), m, Number(monthDayYear[2])), maxCapIso);
+  }
+  // Month-year only (e.g. "February 2025"): conservative LAST day of that month in UTC
+  const monthYear = /^([A-Za-z]+)\.?\s+(\d{4})$/.exec(trimmed);
+  if (monthYear) {
+    const token = monthYear[1].toLowerCase();
+    const year = Number(monthYear[2]);
+    const m = MONTH_NAME_TO_NUM[token];
+    if (m) {
+      const lastDay = new Date(Date.UTC(year, m, 0)).getUTCDate();
+      return capIsoAtMax(buildValidUtcEndOfDay(year, m, lastDay), maxCapIso);
+    }
+    if (token === 'spring') return capIsoAtMax(buildValidUtcEndOfDay(year, 6, 21), maxCapIso);
+    if (token === 'summer') return capIsoAtMax(buildValidUtcEndOfDay(year, 9, 22), maxCapIso);
+    if (token === 'fall' || token === 'autumn') return capIsoAtMax(buildValidUtcEndOfDay(year, 12, 21), maxCapIso);
+    if (token === 'winter') return capIsoAtMax(buildValidUtcEndOfDay(year, 12, 31), maxCapIso);
+    return null;
+  }
+  // Biennium year ranges (e.g. "2025-2026", "2015-2016") conservatively end Dec 31 of end year
+  const biennium = /^(\d{4})\s*[-–]\s*(\d{4})$/.exec(trimmed);
+  if (biennium) {
+    return capIsoAtMax(buildValidUtcEndOfDay(Number(biennium[2]), 12, 31), maxCapIso);
+  }
+  // Year-only (e.g. "2025") conservatively ends Dec 31 in UTC
+  const yearOnly = /^(\d{4})$/.exec(trimmed);
+  if (yearOnly) {
+    return capIsoAtMax(buildValidUtcEndOfDay(Number(yearOnly[1]), 12, 31), maxCapIso);
+  }
+  return null;
 }
 
 function isAvailableAsOf(usableAfter: string | null, asOfMs: number | null): boolean {

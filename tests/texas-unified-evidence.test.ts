@@ -843,6 +843,25 @@ test('Fourth-audit TX regressions: C1 special-session committee bills, C2 captio
     false,
     'HD-1 dossier at 2025-04-01 must not contain October 11, 2025 political narrative',
   );
+
+  // Self-audit regressions: deterministic UTC end-of-period date parsing (no local-TZ Date.parse, no 1st-of-month/Jan-1 leaks)
+  assert.equal(unified.toIsoDateFloor('1/17/2025'), '2025-01-17T23:59:59.999Z');
+  assert.equal(unified.toIsoDateFloor('9/12/2025'), '2025-09-12T23:59:59.999Z');
+  assert.equal(unified.toIsoDateFloor('February 2025'), '2025-02-28T23:59:59.999Z');
+  assert.equal(unified.toIsoDateFloor('February 2024'), '2024-02-29T23:59:59.999Z');
+  assert.equal(unified.toIsoDateFloor('August 15, 2025'), '2025-08-15T23:59:59.999Z');
+  assert.equal(unified.toIsoDateFloor('Fall 2025'), '2025-12-21T23:59:59.999Z');
+  assert.equal(unified.toIsoDateFloor('2025'), '2025-12-31T23:59:59.999Z');
+  assert.equal(unified.toIsoDateFloor('2026-02-30'), null);
+  assert.equal(unified.parseTexasCutoffInstant('2026-02-30').valid, false);
+
+  // Evidence API routes validate calendar dates via cutoff parsers and MN route lifts 5,000 truncation cap to 25,000
+  const txApiRoute = fs.readFileSync('src/app/api/texas/legislators/[legislatorId]/evidence/route.ts', 'utf8');
+  assert.match(txApiRoute, /parseTexasCutoffInstant\(trimmed\)\.valid/);
+  const mnApiRoute = fs.readFileSync('src/app/api/legislators/[legislatorId]/evidence/route.ts', 'utf8');
+  assert.match(mnApiRoute, /parseCutoffInstant\(trimmed\)\.valid/);
+  assert.match(mnApiRoute, /limit:\s*25000/);
+  assert.match(mnApiRoute, /maxRecent:\s*25000/);
 });
 
 
