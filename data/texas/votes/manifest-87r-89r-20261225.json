@@ -28,8 +28,8 @@
       "session": "87R",
       "chamber": "house",
       "shardFile": "data/texas/votes/87r-house-votes.json.gz",
-      "shardBytes": 159794,
-      "shardSha256": "f778f7daa51869871247d939e0d2f61ce12838efe0b36d0a225e7110dfad85fe",
+      "shardBytes": 160720,
+      "shardSha256": "448db6f2edae6d707303f9920c6b5cf45bbb0c7f4c1a873318b7c3d084abe848",
       "journalFilesListed": 85,
       "journalFilesFetched": 85,
       "fetchErrors": 0,
@@ -807,17 +807,19 @@
           "rollCallCount": 8
         }
       ],
-      "compressedBytes": 159962,
+      "compressedBytes": 160720,
       "dissentOnlyPrintedRolls": 0,
       "effectiveTallyVerifiedRollCalls": 1746,
-      "effectiveTallyVerificationRate": 1.0
+      "effectiveTallyVerificationRate": 1.0,
+      "sha256": "448db6f2edae6d707303f9920c6b5cf45bbb0c7f4c1a873318b7c3d084abe848",
+      "gamblingVotes": 9
     },
     {
       "session": "87R",
       "chamber": "senate",
       "shardFile": "data/texas/votes/87r-senate-votes.json.gz",
-      "shardBytes": 78562,
-      "shardSha256": "a55e4d3d03e4ec48c0e5dbd97acd33c0662b76bb45b57cc925d3b60b5013554d",
+      "shardBytes": 79339,
+      "shardSha256": "fc29ffa372ac261acfa280b3ec4225fbbd04ee827ddd0cc2fb0737fd6de96c0e",
       "journalFilesListed": 70,
       "journalFilesFetched": 70,
       "fetchErrors": 0,
@@ -1460,19 +1462,21 @@
           "rollCallCount": 8
         }
       ],
-      "compressedBytes": 76430,
+      "compressedBytes": 79339,
       "dissentOnlyPrintedRolls": 117,
       "effectiveTallyVerifiedRollCalls": 903,
       "effectiveTallyVerificationRate": 1.0,
       "journalReferenceRecoveredRolls": 158,
-      "journalReferenceRecoveredPassageRolls": 124
+      "journalReferenceRecoveredPassageRolls": 124,
+      "sha256": "fc29ffa372ac261acfa280b3ec4225fbbd04ee827ddd0cc2fb0737fd6de96c0e",
+      "gamblingVotes": 8
     },
     {
       "session": "88R",
       "chamber": "house",
       "shardFile": "data/texas/votes/88r-house-votes.json.gz",
-      "shardBytes": 204543,
-      "shardSha256": "6153b8908d74940743de47dfc71f7fafb64800807d88e21867e1be7f96a4eeae",
+      "shardBytes": 205755,
+      "shardSha256": "c4c35773234d59ae74969ab3cbe93b68384e8e35ee716e4ae6863d9aec5bc1b5",
       "journalFilesListed": 88,
       "journalFilesFetched": 88,
       "fetchErrors": 0,
@@ -2277,17 +2281,19 @@
           "rollCallCount": 3
         }
       ],
-      "compressedBytes": 204555,
+      "compressedBytes": 205755,
       "dissentOnlyPrintedRolls": 0,
       "effectiveTallyVerifiedRollCalls": 2188,
-      "effectiveTallyVerificationRate": 1.0
+      "effectiveTallyVerificationRate": 1.0,
+      "sha256": "c4c35773234d59ae74969ab3cbe93b68384e8e35ee716e4ae6863d9aec5bc1b5",
+      "gamblingVotes": 30
     },
     {
       "session": "88R",
       "chamber": "senate",
       "shardFile": "data/texas/votes/88r-senate-votes.json.gz",
-      "shardBytes": 112240,
-      "shardSha256": "bef04f81525eddd6e992944e47e2bb0196ef9a043bd51b0ea06e0297335e668b",
+      "shardBytes": 113247,
+      "shardSha256": "1dd259e6b2fbdeb35ca7e4b2d0eefe4ec29b06af6a92f0595f96a95e9eb1a618",
       "journalFilesListed": 87,
       "journalFilesFetched": 87,
       "fetchErrors": 0,
@@ -3083,19 +3089,21 @@
           "rollCallCount": 4
         }
       ],
-      "compressedBytes": 107716,
+      "compressedBytes": 113247,
       "dissentOnlyPrintedRolls": 150,
       "effectiveTallyVerifiedRollCalls": 1547,
       "effectiveTallyVerificationRate": 1.0,
       "journalReferenceRecoveredRolls": 429,
-      "journalReferenceRecoveredPassageRolls": 359
+      "journalReferenceRecoveredPassageRolls": 359,
+      "sha256": "1dd259e6b2fbdeb35ca7e4b2d0eefe4ec29b06af6a92f0595f96a95e9eb1a618",
+      "gamblingVotes": 18
     },
     {
       "session": "89R",
       "chamber": "house",
       "shardFile": "data/texas/votes/89r-house-votes.json.gz",
-      "shardBytes": 383395,
-      "shardSha256": "a081ff384fa625d63c4eecc15176fbc74c3510afd017ebc7c7a42ff2d5102a20",
+      "shardBytes": 384630,
+      "shardSha256": "7469a05c73f8bb54c36f6ddbbff61b2c70d04dfedbfd730f8f9480450597dd77",
       "journalFilesListed": 98,
       "journalFilesFetched": 98,
       "fetchErrors": 0,
@@ -3990,17 +3998,19 @@
           "rollCallCount": 5
         }
       ],
-      "compressedBytes": 383498,
+      "compressedBytes": 384630,
       "dissentOnlyPrintedRolls": 0,
       "effectiveTallyVerifiedRollCalls": 4083,
-      "effectiveTallyVerificationRate": 1.0
+      "effectiveTallyVerificationRate": 1.0,
+      "sha256": "7469a05c73f8bb54c36f6ddbbff61b2c70d04dfedbfd730f8f9480450597dd77",
+      "gamblingVotes": 13
     },
     {
       "session": "89R",
       "chamber": "senate",
       "shardFile": "data/texas/votes/89r-senate-votes.json.gz",
-      "shardBytes": 146529,
-      "shardSha256": "7591e33a00474cd2e01e251a7755ed1ac8bc3763ecaa4e88002eafde49122eae",
+      "shardBytes": 147445,
+      "shardSha256": "e29e29b8fcbb36613a83998412c52f58a55ea9aa4a4f8709cda420fc9d1c4e78",
       "journalFilesListed": 93,
       "journalFilesFetched": 93,
       "fetchErrors": 0,
@@ -4850,12 +4860,14 @@
           "rollCallCount": 3
         }
       ],
-      "compressedBytes": 139796,
+      "compressedBytes": 147445,
       "dissentOnlyPrintedRolls": 202,
       "effectiveTallyVerifiedRollCalls": 2114,
       "effectiveTallyVerificationRate": 1.0,
       "journalReferenceRecoveredRolls": 628,
-      "journalReferenceRecoveredPassageRolls": 455
+      "journalReferenceRecoveredPassageRolls": 455,
+      "sha256": "e29e29b8fcbb36613a83998412c52f58a55ea9aa4a4f8709cda420fc9d1c4e78",
+      "gamblingVotes": 8
     }
   ]
 }

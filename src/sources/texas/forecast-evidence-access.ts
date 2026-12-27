@@ -7,6 +7,7 @@ import {
   classifyCanonicalTexasEvidenceSourceKind,
   extractTexasLrlId,
   filterOfflineTexasRecordsForCanonicalFamilies,
+  isTexasGamblingCaption,
   loadTexasUnifiedMemberEvidence,
   parseTexasCutoffInstant,
   readTexasStage2ReadinessSummary,
@@ -222,9 +223,10 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
        JOIN evidence_items ei ON ei.membership_id = pm.id
        JOIN source_documents sd ON sd.id = ei.source_document_id
        JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
-      WHERE sd.fetched_at < $2::timestamptz
-        AND ei.created_at < $2::timestamptz
-        AND (ei.published_at IS NULL OR ei.published_at < $2::timestamptz)
+      WHERE (
+              (ei.published_at IS NOT NULL AND ei.published_at < $2::timestamptz)
+              OR (ei.published_at IS NULL AND sd.fetched_at < $2::timestamptz AND ei.created_at < $2::timestamptz)
+            )
         AND NOT EXISTS (
           SELECT 1 FROM evidence_relationships er
            WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
@@ -255,8 +257,6 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
        JOIN source_documents sd ON sd.id = ve.source_document_id
        JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
       WHERE ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
-        AND sd.fetched_at < $2::timestamptz
-        AND mv.created_at < $2::timestamptz
       GROUP BY t.membership_id`,
     [membershipIds, isoAsOf],
   );
@@ -267,6 +267,8 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
     row_kind: 'vote' | 'evidence';
     source_kind: string;
     bill_identifier: string | null;
+    bill_title: string | null;
+    bill_is_gambling: boolean;
     choice: 'yea' | 'nay' | 'other' | null;
     stance: string | null;
     label_text: string | null;
@@ -286,11 +288,13 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
               'evidence'::text AS row_kind,
               sd.source_kind,
               b.identifier AS bill_identifier,
+              b.title AS bill_title,
+              COALESCE((b.metadata->>'isGamblingRelated')::boolean, false) AS bill_is_gambling,
               NULL::text AS choice,
               ei.stance::text AS stance,
               ei.claim AS label_text,
               sd.content_sha256 AS source_sha256,
-              GREATEST(sd.fetched_at, ei.created_at, COALESCE(ei.published_at, sd.fetched_at))::text AS usable_after,
+              COALESCE(ei.published_at, GREATEST(sd.fetched_at, ei.created_at))::text AS usable_after,
               row_number() OVER (PARTITION BY t.membership_id ORDER BY COALESCE(ei.published_at, ei.created_at) DESC, ei.id DESC) AS rn
          FROM targets t
          JOIN memberships pm ON pm.legislator_id = t.legislator_id
@@ -298,9 +302,10 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
          JOIN source_documents sd ON sd.id = ei.source_document_id
          JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
          LEFT JOIN bills b ON b.id = ei.bill_id
-        WHERE sd.fetched_at < $2::timestamptz
-          AND ei.created_at < $2::timestamptz
-          AND (ei.published_at IS NULL OR ei.published_at < $2::timestamptz)
+        WHERE (
+                (ei.published_at IS NOT NULL AND ei.published_at < $2::timestamptz)
+                OR (ei.published_at IS NULL AND sd.fetched_at < $2::timestamptz AND ei.created_at < $2::timestamptz)
+              )
           AND NOT EXISTS (
             SELECT 1 FROM evidence_relationships er
              WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
@@ -312,11 +317,13 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
               'vote'::text AS row_kind,
               sd.source_kind,
               b.identifier AS bill_identifier,
+              b.title AS bill_title,
+              COALESCE((b.metadata->>'isGamblingRelated')::boolean, false) AS bill_is_gambling,
               mv.choice::text AS choice,
               NULL::text AS stance,
               ve.motion_text AS label_text,
               sd.content_sha256 AS source_sha256,
-              GREATEST(sd.fetched_at, mv.created_at, ve.created_at)::text AS usable_after,
+              (to_char(ve.occurred_on, 'YYYY-MM-DD') || 'T23:59:59.999Z') AS usable_after,
               row_number() OVER (PARTITION BY t.membership_id ORDER BY ve.occurred_on DESC, mv.id DESC) AS rn
          FROM targets t
          JOIN memberships pm ON pm.legislator_id = t.legislator_id
@@ -326,20 +333,17 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
          JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
          LEFT JOIN bills b ON b.id = ve.bill_id
         WHERE ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
-          AND sd.fetched_at < $2::timestamptz
-          AND mv.created_at < $2::timestamptz
      )
-     SELECT membership_id, row_key, row_kind, source_kind, bill_identifier, choice, stance, label_text, source_sha256, usable_after
+     SELECT membership_id, row_key, row_kind, source_kind, bill_identifier, bill_title, bill_is_gambling, choice, stance, label_text, source_sha256, usable_after
        FROM ranked_evidence
       WHERE rn <= $3
      UNION ALL
-     SELECT membership_id, row_key, row_kind, source_kind, bill_identifier, choice, stance, label_text, source_sha256, usable_after
+     SELECT membership_id, row_key, row_kind, source_kind, bill_identifier, bill_title, bill_is_gambling, choice, stance, label_text, source_sha256, usable_after
        FROM ranked_votes
       WHERE rn <= $3`,
     [membershipIds, isoAsOf, maxItems],
   );
 
-  const GAMBLING_RE = /\b(gambl|casino|sports\s*bet|wager|pari-?mutuel|lottery|horse\s*rac)/i;
   const dbEvidenceCountsByMember = new Map<string, Record<UnifiedTexasEvidenceFamily, number>>();
   const canonicalFamiliesByMember = new Map<string, Set<UnifiedTexasEvidenceFamily>>();
   for (const row of evidenceCountsRes.rows) {
@@ -373,7 +377,10 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
       choice: row.choice,
       stance: row.stance,
       usableAfter: row.usable_after,
-      gamblingRelated: GAMBLING_RE.test(row.label_text ?? ''),
+      gamblingRelated:
+        Boolean(row.bill_is_gambling) ||
+        isTexasGamblingCaption(row.bill_title) ||
+        isTexasGamblingCaption(row.label_text),
       sourceSha256: row.source_sha256,
     });
     dbItemsByMember.set(row.membership_id, list);
@@ -549,7 +556,6 @@ export async function queryTexasUnifiedForecastEvidence(
 
   const offlineDossier = readVerifiedTexasMemberEvidence(`tx-lrl:${lrlId}`, { asOf: isoAsOf });
   const seatId = offlineDossier?.target.seatId ?? null;
-  const GAMBLING_RE = /\b(gambl|casino|sports\s*bet|wager|pari-?mutuel|lottery|horse\s*rac)/i;
 
   const [evRes, voteRes] = await Promise.all([
     client.query<{
@@ -562,6 +568,8 @@ export async function queryTexasUnifiedForecastEvidence(
       source_sha256: string | null;
       usable_after: string | null;
       bill_identifier: string | null;
+      bill_title: string | null;
+      bill_is_gambling: boolean;
       session_slug: string | null;
     }>(
       `SELECT ei.id::text,
@@ -571,8 +579,10 @@ export async function queryTexasUnifiedForecastEvidence(
               sd.source_kind,
               sd.source_url,
               sd.content_sha256 AS source_sha256,
-              GREATEST(sd.fetched_at, ei.created_at, COALESCE(ei.published_at, sd.fetched_at))::text AS usable_after,
+              COALESCE(ei.published_at, GREATEST(sd.fetched_at, ei.created_at))::text AS usable_after,
               b.identifier AS bill_identifier,
+              b.title AS bill_title,
+              COALESCE((b.metadata->>'isGamblingRelated')::boolean, false) AS bill_is_gambling,
               s.slug AS session_slug
          FROM memberships pm
          JOIN evidence_items ei ON ei.membership_id = pm.id
@@ -581,9 +591,10 @@ export async function queryTexasUnifiedForecastEvidence(
          LEFT JOIN bills b ON b.id = ei.bill_id
          LEFT JOIN legislative_sessions s ON s.id = pm.session_id
         WHERE pm.legislator_id = $1::uuid
-          AND sd.fetched_at < $2::timestamptz
-          AND ei.created_at < $2::timestamptz
-          AND (ei.published_at IS NULL OR ei.published_at < $2::timestamptz)
+          AND (
+                (ei.published_at IS NOT NULL AND ei.published_at < $2::timestamptz)
+                OR (ei.published_at IS NULL AND sd.fetched_at < $2::timestamptz AND ei.created_at < $2::timestamptz)
+              )
           AND NOT EXISTS (
             SELECT 1 FROM evidence_relationships er
              WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
@@ -597,6 +608,8 @@ export async function queryTexasUnifiedForecastEvidence(
       source_url: string;
       source_sha256: string | null;
       bill_identifier: string | null;
+      bill_title: string | null;
+      bill_is_gambling: boolean;
       session_slug: string | null;
       choice: 'yea' | 'nay' | 'other';
       motion_text: string;
@@ -609,12 +622,14 @@ export async function queryTexasUnifiedForecastEvidence(
               sd.source_url,
               sd.content_sha256 AS source_sha256,
               b.identifier AS bill_identifier,
+              b.title AS bill_title,
+              COALESCE((b.metadata->>'isGamblingRelated')::boolean, false) AS bill_is_gambling,
               s.slug AS session_slug,
               mv.choice::text AS choice,
               ve.motion_text,
               to_char(ve.occurred_on, 'YYYY-MM-DD') AS occurred_on,
               ve.external_key,
-              GREATEST(sd.fetched_at, mv.created_at, ve.created_at)::text AS usable_after
+              (to_char(ve.occurred_on, 'YYYY-MM-DD') || 'T23:59:59.999Z') AS usable_after
          FROM memberships pm
          JOIN member_votes mv ON mv.membership_id = pm.id
          JOIN vote_events ve ON ve.id = mv.vote_event_id
@@ -624,8 +639,6 @@ export async function queryTexasUnifiedForecastEvidence(
          LEFT JOIN bills b ON b.id = ve.bill_id
         WHERE pm.legislator_id = $1::uuid
           AND ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date
-          AND sd.fetched_at < $2::timestamptz
-          AND mv.created_at < $2::timestamptz
         ORDER BY ve.occurred_on DESC, mv.id DESC`,
       [legislatorId, isoAsOf],
     ),
@@ -655,7 +668,10 @@ export async function queryTexasUnifiedForecastEvidence(
         sourceUrl: row.source_url,
         sourceSha256: row.source_sha256,
         usableAfter: row.usable_after,
-        gamblingRelated: GAMBLING_RE.test(`${row.claim} ${row.excerpt ?? ''}`),
+        gamblingRelated:
+          Boolean(row.bill_is_gambling) ||
+          isTexasGamblingCaption(row.bill_title) ||
+          isTexasGamblingCaption(`${row.claim} ${row.excerpt ?? ''}`),
       },
     });
   }
@@ -682,7 +698,10 @@ export async function queryTexasUnifiedForecastEvidence(
         sourceUrl: row.source_url,
         sourceSha256: row.source_sha256,
         usableAfter: row.usable_after,
-        gamblingRelated: GAMBLING_RE.test(`${row.motion_text} ${row.bill_identifier ?? ''}`),
+        gamblingRelated:
+          Boolean(row.bill_is_gambling) ||
+          isTexasGamblingCaption(row.bill_title) ||
+          isTexasGamblingCaption(row.motion_text),
       },
     });
   }

@@ -155,6 +155,10 @@ interface RawRosterSeat {
     marginPct?: number | null;
     totalVotes?: number | null;
     declaredIneligible?: boolean;
+    recountCertifiedOn?: string | null;
+    sourceTitle?: string | null;
+    sourceUrl?: string | null;
+    sourceSha256?: string | null;
   } | null;
   filed90RBillCount: number;
   districtPartisanship: {
@@ -468,7 +472,14 @@ function readTexasJson<T>(relativeFile: string): T {
 // Normalization & strict Texas-only identity helpers
 // ---------------------------------------------------------------------------
 
-const GAMBLING_TEXT = /\b(gambl(?:ing|e)|sports?\s+(?:betting|wager(?:ing)?)|casino|destination\s+resort|lottery|pari-?mutuel|horse\s+rac(?:ing|e)|bingo|charitable\s+raffle|eight-?liner|sweepstakes|fantasy\s+sports?|prediction\s+markets?|gaming)\b/i;
+const GAMBLING_TEXT = /\b(gambl(?:ing|e)|sports?\s+(?:betting|wager(?:ing)?)|casino|destination\s+resort|lottery|lotteries|pari-?mutuel|horse\s+rac(?:ing|e)|greyhound|bingo|raffle\w*|eight-?liner\w*|amusement\s+redemption\s+machine\w*|sweepstakes|slot\s+machine\w*|fantasy\s+sports?|prediction\s+markets?|gaming\s+commission|gaming)\b/i;
+
+export const TEXAS_GAMBLING_CAPTION_RE =
+  /\b(?:gambl\w*|wager\w*|sports\s+bet\w*|casino\w*|destination\s+resort\w*|lottery|lotteries|bingo|raffle\w*|horse\s+rac\w*|greyhound|pari-?mutuel|eight-?liner\w*|gaming\s+commission|amusement\s+redemption\s+machine\w*|sweepstakes|slot\s+machine\w*)\b/i;
+
+export function isTexasGamblingCaption(caption: string | null | undefined): boolean {
+  return Boolean(caption && TEXAS_GAMBLING_CAPTION_RE.test(caption));
+}
 
 /**
  * Strict Texas LRL parser: accepts ONLY `tx-lrl:<digits>`.
@@ -1529,6 +1540,8 @@ export function readVerifiedTexasMemberEvidence(
         : e.upIn2026 === false
           ? `Senate holdover (${seat.party ?? '—'}) — not on 2026 ballot`
           : `${seat.electedMemberName} (${seat.party ?? '—'}) ${e.winnerPct?.toFixed(1) ?? '—'}% (${e.winnerVotes?.toLocaleString('en-US') ?? '—'} votes)${e.runnerUpName ? ` vs ${e.runnerUpName} (${e.runnerUpParty ?? '—'}) · margin +${e.marginPct?.toFixed(1) ?? '—'} pts` : ''}`;
+      const electionSourceUrl = e.sourceUrl ?? chamberRosterSrc?.url ?? 'https://lrl.texas.gov/';
+      const electionSourceSha256 = e.sourceSha256 ?? chamberRosterSrc?.sha256 ?? null;
       pushIfAvailable({
         key: `tx:roster-2026:${seat.seatId}`,
         family: 'context',
@@ -1541,8 +1554,8 @@ export function readVerifiedTexasMemberEvidence(
         excerpt,
         choice: null,
         stance: null,
-        sourceUrl: chamberRosterSrc?.url ?? 'https://lrl.texas.gov/',
-        sourceSha256: chamberRosterSrc?.sha256 ?? null,
+        sourceUrl: electionSourceUrl,
+        sourceSha256: electionSourceSha256,
         usableAfter: toIsoDateFloor('2026-12-25'),
         gamblingRelated: false,
       });
@@ -1632,6 +1645,11 @@ export function readVerifiedTexasMemberEvidence(
         }
         return true;
       });
+      const sanitizedEligibleReports = eligibleReports.map((rep) => ({
+        ...rep,
+        isSuperseded: false,
+        supersededOnReceivedDt: null,
+      }));
       const currentActiveIds = new Set((rawTecFinance.reports ?? []).map((r) => r.reportInfoIdent));
       const matchesCurrentSnapshot =
         eligibleReports.length === currentActiveIds.size &&
@@ -1656,7 +1674,7 @@ export function readVerifiedTexasMemberEvidence(
         let latestCashOnHand: number | null = null;
         let latestLoanBalance: number | null = null;
 
-        for (const rep of eligibleReports) {
+        for (const rep of sanitizedEligibleReports) {
           totalRaised += rep.raised;
           totalSpent += rep.spent;
           if (!byCycle[rep.cycle]) {
@@ -1717,6 +1735,7 @@ export function readVerifiedTexasMemberEvidence(
               spent: fs.spent,
               reports: fs.reports,
               itemizedContribCount: 0,
+              itemizedContribAmount: 0,
               latestPeriodEnd: fs.latestPeriodEnd,
               latestReceivedDt: fs.latestReceivedDt,
               latestCashOnHand: fs.latestCashOnHand,
@@ -1731,7 +1750,7 @@ export function readVerifiedTexasMemberEvidence(
           totals2021To2026: {
             raised: Math.round(totalRaised * 100) / 100,
             spent: Math.round(totalSpent * 100) / 100,
-            reports: eligibleReports.length,
+            reports: sanitizedEligibleReports.length,
             itemizedContribCount: 0,
             itemizedContribAmount: 0,
             latestPeriodEnd,
@@ -1742,12 +1761,34 @@ export function readVerifiedTexasMemberEvidence(
             gamblingIndustryContribCount: 0,
           },
           byCycle,
-          reports: eligibleReports,
-          reportHistory: eligibleReports,
+          reports: sanitizedEligibleReports,
+          reportHistory: sanitizedEligibleReports,
           topDonors: [],
           gamblingIndustryDonors: [],
           isPointInTimeSnapshot: true,
           itemizedDonorsHeldForHistoricalCutoff: true,
+        };
+      } else {
+        // Current active snapshot matches eligible reports at asOfMs; still filter
+        // reportHistory so no post-asOf supersededOnReceivedDt can ever leak.
+        const safeHistory = historyPool
+          .filter((rep) => {
+            const repUsable = toIsoDateFloor(rep.receivedDt ?? idx.tecFinanceMeta.collectedAtUtc);
+            const repMs = parseInstant(repUsable);
+            return repMs !== null && repMs <= asOfMs;
+          })
+          .map((rep) => {
+            if (!rep.supersededOnReceivedDt) return rep;
+            const supMs = parseInstant(toIsoDateFloor(rep.supersededOnReceivedDt));
+            if (supMs === null || supMs > asOfMs) {
+              return { ...rep, isSuperseded: false, supersededOnReceivedDt: null };
+            }
+            return rep;
+          });
+        projectedTec = {
+          ...rawTecFinance,
+          reports: sanitizedEligibleReports,
+          reportHistory: safeHistory,
         };
       }
     }
@@ -2058,8 +2099,8 @@ export function readVerifiedTexasMemberEvidence(
       }
     }
 
-    // Strictly filter mediaProfile fields by asOfMs so earlier house newsletters never leak
-    // 2026 bioSummary, campaign sites, or later press citations into historical cutoffs.
+    // Strictly whitelist mediaProfile fields by asOfMs so earlier press citations never leak
+    // untyped 2026 fields (e.g. district2026Summary, externalLinks), bioSummary, or campaign sites.
     if (profileCaptureEligible) {
       eligibleMediaProfile = {
         ...rawMediaProfile,
@@ -2068,14 +2109,24 @@ export function readVerifiedTexasMemberEvidence(
       };
     } else if (eligibleCaptures.length > 0 || eligiblePressCitations.length > 0) {
       eligibleMediaProfile = {
-        ...rawMediaProfile,
-        bioSummary: null,
+        seatId: rawMediaProfile.seatId,
+        chamber: rawMediaProfile.chamber,
+        district: rawMediaProfile.district,
+        electedMemberName: safeTarget.name,
+        party: safeTarget.party,
+        status: safeTarget.status90R ?? 'withheld_before_asof',
+        vacant: safeTarget.vacant,
+        lrlMemberId: safeTarget.lrlId,
         wikiUrl: null,
+        bioSummary: null,
+        campaignOrPersonalSites: [],
         ballotpediaUrl: null,
         votesmartUrl: null,
         texasTribuneUrl: null,
         atpeQuestionnaireUrl: null,
-        campaignOrPersonalSites: [],
+        officialHouseMediaCount: 0,
+        officialHouseNewsletterCount: 0,
+        officialSenatePressReleaseCount: 0,
         verifiedCampaignPageCaptures: eligibleCaptures,
         pressCitations2026: eligiblePressCitations,
       };
@@ -2702,6 +2753,8 @@ export async function loadTexasUnifiedMemberEvidence(
       source_sha256: string | null;
       usable_after: string | null;
       bill_identifier: string | null;
+      bill_title: string | null;
+      bill_is_gambling: boolean;
       session_slug: string | null;
     }>(
       `SELECT ei.id::text,
@@ -2711,8 +2764,10 @@ export async function loadTexasUnifiedMemberEvidence(
               sd.source_kind,
               sd.source_url,
               sd.content_sha256 AS source_sha256,
-              COALESCE(ei.published_at, sd.fetched_at)::text AS usable_after,
+              COALESCE(ei.published_at, GREATEST(sd.fetched_at, ei.created_at))::text AS usable_after,
               b.identifier AS bill_identifier,
+              b.title AS bill_title,
+              COALESCE((b.metadata->>'isGamblingRelated')::boolean, false) AS bill_is_gambling,
               s.slug AS session_slug
          FROM evidence_items ei
          JOIN memberships m ON m.id = ei.membership_id
@@ -2722,12 +2777,16 @@ export async function loadTexasUnifiedMemberEvidence(
          LEFT JOIN bills b ON b.id = ei.bill_id
          LEFT JOIN legislative_sessions s ON s.id = m.session_id
         WHERE l.external_key = $1
-          AND ($2::timestamptz IS NULL OR COALESCE(ei.published_at, sd.fetched_at) < $2::timestamptz)
+          AND (
+                $2::timestamptz IS NULL
+                OR (ei.published_at IS NOT NULL AND ei.published_at < $2::timestamptz)
+                OR (ei.published_at IS NULL AND sd.fetched_at < $2::timestamptz AND ei.created_at < $2::timestamptz)
+              )
           AND NOT EXISTS (
             SELECT 1 FROM evidence_relationships er
              WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
           )
-        ORDER BY COALESCE(ei.published_at, sd.fetched_at) DESC
+        ORDER BY COALESCE(ei.published_at, ei.created_at) DESC
         LIMIT $3`,
       [`tx-lrl:${lookupLrlId}`, asOf, limit],
     );
@@ -2757,7 +2816,10 @@ export async function loadTexasUnifiedMemberEvidence(
           sourceUrl: row.source_url,
           sourceSha256: row.source_sha256,
           usableAfter: row.usable_after,
-          gamblingRelated: GAMBLING_TEXT.test(`${row.claim} ${row.excerpt ?? ''}`),
+          gamblingRelated:
+            Boolean(row.bill_is_gambling) ||
+            isTexasGamblingCaption(row.bill_title) ||
+            GAMBLING_TEXT.test(`${row.claim} ${row.excerpt ?? ''}`),
         });
       }
       const deduped = deduplicateAndSort(merged);

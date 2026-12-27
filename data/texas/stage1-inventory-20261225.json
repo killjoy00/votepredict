@@ -104,11 +104,11 @@
     },
     "gamblingAnalysesAndFiscalNotes87Rto89R": {
       "path": "data/texas/gambling-analyses-fiscalnotes-87r-89r-20261225.json",
-      "gamblingBillsChecked": 18,
-      "totalDocumentsCollected": 82,
-      "billAnalysesCount": 35,
-      "fiscalNotesCount": 47,
-      "uniqueBillsWithDocs": 18,
+      "gamblingBillsChecked": 9,
+      "totalDocumentsCollected": 39,
+      "billAnalysesCount": 16,
+      "fiscalNotesCount": 23,
+      "uniqueBillsWithDocs": 9,
       "fetchErrors": 0
     },
     "officialMemberWebsites": {
@@ -208,17 +208,17 @@
     },
     "gamblingVotes87Rto89R": {
       "path": "data/texas/gambling-87r-89r-votes-20261225.json",
-      "totalRollCalls": 60,
-      "namedRollCalls": 45,
-      "tallyVerifiedRollCalls": 43,
-      "individualMemberChoices": 5081,
-      "distinctBillCount": 16
+      "totalRollCalls": 86,
+      "namedRollCalls": 68,
+      "tallyVerifiedRollCalls": 65,
+      "individualMemberChoices": 8043,
+      "distinctBillCount": 25
     },
     "gamblingWitnessLists87Rto89R": {
       "path": "data/texas/gambling-witness-lists-87r-89r-20261225.json",
-      "witnessListFilesCollected": 24,
-      "distinctBillsWithHearings": 16,
-      "totalWitnessEntries": 160
+      "witnessListFilesCollected": 9,
+      "distinctBillsWithHearings": 7,
+      "totalWitnessEntries": 73
     },
     "witnessListsCatalog87Rto89R": {
       "manifestPath": "data/texas/witness-lists-catalog-manifest-87r-89r-20261225.json",

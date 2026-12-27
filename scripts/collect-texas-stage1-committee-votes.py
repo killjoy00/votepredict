@@ -74,12 +74,64 @@ EXPLICIT_HOUSE_ALIASES: dict[tuple[str, str], int] = {
 }
 
 
+REGULAR_SESSION_ENDS: dict[str, str] = {
+    "87R": "2021-05-31",
+    "88R": "2023-05-29",
+    "89R": "2025-06-02",
+}
+
+BIENNIUM_BOUNDS: dict[str, tuple[str, str]] = {
+    "87R": ("2021-01-12", "2023-01-09"),
+    "88R": ("2023-01-10", "2025-01-13"),
+    "89R": ("2025-01-14", "2027-01-11"),
+}
+
+# Exact Texas Legislature called special session windows.
+# Boundary day 2025-08-15 (891 Sine Die / 892 Day 1): official Senate Finance & State Affairs
+# minutes on 2025-08-15 heard 892 bills (e.g. SB 17, which only exists in 892), so 892 takes
+# precedence on 2025-08-15; similarly 884 takes precedence on 2023-11-07 if bills belong to 884.
+SPECIAL_SESSION_WINDOWS: list[tuple[str, str, str, str]] = [
+    ("871", "87R", "2021-07-08", "2021-08-06"),
+    ("872", "87R", "2021-08-07", "2021-09-02"),
+    ("873", "87R", "2021-09-20", "2021-10-18"),
+    ("881", "88R", "2023-05-30", "2023-06-27"),
+    ("882", "88R", "2023-06-28", "2023-07-13"),
+    ("884", "88R", "2023-11-07", "2023-12-05"),
+    ("883", "88R", "2023-10-09", "2023-11-07"),
+    ("892", "89R", "2025-08-15", "2025-09-04"),
+    ("891", "89R", "2025-07-21", "2025-08-15"),
+]
+
+
+def resolve_committee_session_and_bill(
+    parent_reg_session: str,
+    meeting_date: str | None,
+    bill_id: str | None,
+) -> tuple[str, str | None, bool, str | None]:
+    """
+    Resolve actual legislative session from official meeting date.
+    Returns (resolved_session, resolved_bill_id, is_interim_hearing, interim_bill_mention).
+    Post-Sine-Die hearings during called special sessions resolve to that special session (871..892);
+    interim hearings outside all session windows clear billId so they never attach to ended regular-session bills.
+    """
+    reg = parent_reg_session.strip().upper()
+    if not meeting_date or reg not in REGULAR_SESSION_ENDS:
+        return reg, bill_id, False, None
+    if meeting_date <= REGULAR_SESSION_ENDS[reg]:
+        return reg, bill_id, False, None
+    for sp_code, sp_parent, s_start, s_end in SPECIAL_SESSION_WINDOWS:
+        if sp_parent == reg and s_start <= meeting_date <= s_end:
+            return sp_code, bill_id, False, None
+    return reg, None, True, bill_id
+
+
 def load_crosswalk():
     cw = json.loads((DATA_TX / "identity-crosswalk-20261225.json").read_text(encoding="utf-8"))
     # Build lookup keyed by (session, chamber, normalized_label) -> set of lrlMemberId
     idx: dict[tuple[str, str, str], set[int]] = {}
     idx_any_sess: dict[tuple[str, str], set[int]] = {}
     by_full: dict[str, int] = {}
+    member_windows: dict[tuple[int, str], tuple[str, str]] = {}
 
     def add(sess: str, ch: str, key: str, lid: int):
         if not key:
@@ -95,12 +147,26 @@ def load_crosswalk():
         if len(p_all) >= 2:
             by_full.setdefault(f"{p_all[0]} {p_all[-1]}", lid)
         sessions = list((m.get("sessionSeats") or {}).keys()) or m.get("sessionsServed") or []
+        svc_windows = m.get("sessionServiceWindows") or {}
+        jp_raw = m.get("journalPrintedNames")
         for sess in sessions:
             seat = (m.get("sessionSeats") or {}).get(sess) or {}
             ch = seat.get("chamber") or m.get("latestChamber")
             if not ch:
                 continue
-            for jp in m.get("journalPrintedNames") or []:
+            default_start, default_end = BIENNIUM_BOUNDS.get(sess, ("2021-01-01", "2027-12-31"))
+            sw = svc_windows.get(sess) or {}
+            member_windows[(lid, sess)] = (
+                sw.get("startsOn") or default_start,
+                sw.get("endsOn") or default_end,
+            )
+            if isinstance(jp_raw, dict):
+                shard_names = jp_raw.get(f"{sess}:{ch}") or jp_raw.get(f"{sess}:{ch.lower()}") or []
+            elif isinstance(jp_raw, list):
+                shard_names = jp_raw
+            else:
+                shard_names = []
+            for jp in shard_names:
                 add(sess, ch, norm_key(jp), lid)
                 add(sess, ch, norm_key(jp.replace(",", "")), lid)
             fn = norm_key(m["fullName"])
@@ -151,13 +217,14 @@ def load_crosswalk():
                     mlist.append((lid, nk))
             cmte89_members[c["committeeCode"]] = mlist
 
-    return idx, idx_any_sess, cmte89_members
+    return idx, idx_any_sess, cmte89_members, member_windows
 
 
 def _member_served_on(member_windows: dict[tuple[int, str], tuple[str, str]], lid: int, session: str, roll_date: str | None) -> bool:
+    reg = f"{session[:2]}R" if len(session) == 3 and session[2].isdigit() else session
     if not roll_date:
-        return (lid, session) in member_windows
-    win = member_windows.get((lid, session))
+        return (lid, reg) in member_windows
+    win = member_windows.get((lid, reg))
     if not win:
         return False
     return win[0] <= roll_date <= win[1]
@@ -323,17 +390,18 @@ def parse_meeting_date(path: str) -> str | None:
     return None
 
 
-def process_minutes_file(job, idx, idx_any, cmte89_members):
-    session, chamber, cmte_code, cmte_name, rel_path = job
+def process_minutes_file(job, idx, idx_any, cmte89_members, member_windows=None):
+    parent_session, chamber, cmte_code, cmte_name, rel_path = job
     url = f"https://capitol.texas.gov/{rel_path}"
     try:
         raw = fetch_bytes(url)
     except Exception as exc:
-        return {"error": str(exc), "url": url, "session": session, "chamber": chamber}
+        return {"error": str(exc), "url": url, "session": parent_session, "chamber": chamber}
 
     sha = hashlib.sha256(raw).hexdigest()
     text = html_to_clean_text(raw)
     meeting_date = parse_meeting_date(rel_path)
+    resolved_file_session, _, file_is_interim, _ = resolve_committee_session_and_bill(parent_session, meeting_date, None)
     votes: list[dict[str, Any]] = []
 
     if chamber == "house":
@@ -354,14 +422,27 @@ def process_minutes_file(job, idx, idx_any, cmte89_members):
                 and len(abs_names) == abs_cnt
             )
 
-            bill_id, is_sub, mover, motion = extract_context_bill(text, m.start())
+            raw_bill_id, is_sub, mover, motion = extract_context_bill(text, m.start())
+            resolved_session, resolved_bill_id, is_interim, interim_mention = resolve_committee_session_and_bill(
+                parent_session, meeting_date, raw_bill_id
+            )
             pre_ctx = text[max(0, m.start() - 120) : m.start()].lower()
             outcome = "failed" if ("failed" in pre_ctx or "lost" in pre_ctx) else ("prevailed" if ("prevailed" in pre_ctx or "carried" in pre_ctx or "adopted" in pre_ctx) else None)
 
             ballots = []
             for choice, nlist in (("aye", ayes_names), ("nay", nays_names), ("pnv", pnv_names), ("absent", abs_names)):
                 for nm in nlist:
-                    lid = resolve_member(idx, idx_any, cmte89_members, session, "house", nm, cmte_code)
+                    lid = resolve_member(
+                        idx,
+                        idx_any,
+                        cmte89_members,
+                        parent_session,
+                        "house",
+                        nm,
+                        cmte_code,
+                        roll_date=meeting_date,
+                        member_windows=member_windows,
+                    )
                     ballots.append({"n": nm, "v": choice, "id": lid})
 
             resolved_ids = [b["id"] for b in ballots if b["id"] is not None]
@@ -372,63 +453,72 @@ def process_minutes_file(job, idx, idx_any, cmte89_members):
             if not unique_member_choices:
                 quarantine_reasons.append("duplicate_member_choice")
 
-            votes.append(
-                {
-                    "session": session,
-                    "chamber": "house",
-                    "committeeCode": cmte_code,
-                    "committeeName": cmte_name,
-                    "date": meeting_date,
-                    "seq": seq,
-                    "billId": bill_id,
-                    "isSubstitute": is_sub,
-                    "mover": mover,
-                    "outcome": outcome,
-                    "motion": motion[:240],
-                    "printedTally": {"ayes": ayes_cnt, "nays": nays_cnt, "pnv": pnv_cnt, "absent": abs_cnt},
-                    "tallyVerified": tally_ok,
-                    "uniqueMemberChoices": unique_member_choices,
-                    "quarantined": bool(quarantine_reasons),
-                    "quarantineReason": ",".join(quarantine_reasons) if quarantine_reasons else None,
-                    "hasNamedBallots": True,
-                    "ballots": ballots,
-                    "sourcePath": rel_path,
-                }
-            )
+            row_obj: dict[str, Any] = {
+                "session": resolved_session,
+                "chamber": "house",
+                "committeeCode": cmte_code,
+                "committeeName": cmte_name,
+                "date": meeting_date,
+                "seq": seq,
+                "billId": resolved_bill_id,
+                "isSubstitute": is_sub,
+                "mover": mover,
+                "outcome": outcome,
+                "motion": motion[:240],
+                "printedTally": {"ayes": ayes_cnt, "nays": nays_cnt, "pnv": pnv_cnt, "absent": abs_cnt},
+                "tallyVerified": tally_ok,
+                "uniqueMemberChoices": unique_member_choices,
+                "quarantined": bool(quarantine_reasons),
+                "quarantineReason": ",".join(quarantine_reasons) if quarantine_reasons else None,
+                "hasNamedBallots": True,
+                "ballots": ballots,
+                "sourcePath": rel_path,
+            }
+            if is_interim:
+                row_obj["interimHearing"] = True
+                if interim_mention:
+                    row_obj["interimBillMention"] = interim_mention
+            votes.append(row_obj)
     else:
         for seq, m in enumerate(SENATE_VOTE_RE.finditer(text), 1):
             ayes_cnt = int(m.group(1))
             nays_cnt = int(m.group(2))
             pnv_cnt = int(m.group(3))
             abs_cnt = int(m.group(4))
-            bill_id, is_sub, mover, motion = extract_context_bill(text, m.start())
+            raw_bill_id, is_sub, mover, motion = extract_context_bill(text, m.start())
+            resolved_session, resolved_bill_id, is_interim, interim_mention = resolve_committee_session_and_bill(
+                parent_session, meeting_date, raw_bill_id
+            )
             pre_ctx = text[max(0, m.start() - 100) : m.start()].lower()
             outcome = "failed" if ("failed" in pre_ctx or "lost" in pre_ctx) else ("carried" if ("carried" in pre_ctx or "prevailed" in pre_ctx) else None)
 
-            votes.append(
-                {
-                    "session": session,
-                    "chamber": "senate",
-                    "committeeCode": cmte_code,
-                    "committeeName": cmte_name,
-                    "date": meeting_date,
-                    "seq": seq,
-                    "billId": bill_id,
-                    "isSubstitute": is_sub,
-                    "mover": mover,
-                    "outcome": outcome,
-                    "motion": motion[:240],
-                    "printedTally": {"ayes": ayes_cnt, "nays": nays_cnt, "pnv": pnv_cnt, "absent": abs_cnt},
-                    "tallyVerified": True,
-                    "hasNamedBallots": False,
-                    "ballots": [],
-                    "sourcePath": rel_path,
-                }
-            )
+            row_obj = {
+                "session": resolved_session,
+                "chamber": "senate",
+                "committeeCode": cmte_code,
+                "committeeName": cmte_name,
+                "date": meeting_date,
+                "seq": seq,
+                "billId": resolved_bill_id,
+                "isSubstitute": is_sub,
+                "mover": mover,
+                "outcome": outcome,
+                "motion": motion[:240],
+                "printedTally": {"ayes": ayes_cnt, "nays": nays_cnt, "pnv": pnv_cnt, "absent": abs_cnt},
+                "tallyVerified": True,
+                "hasNamedBallots": False,
+                "ballots": [],
+                "sourcePath": rel_path,
+            }
+            if is_interim:
+                row_obj["interimHearing"] = True
+                if interim_mention:
+                    row_obj["interimBillMention"] = interim_mention
+            votes.append(row_obj)
 
     return {
         "file": {
-            "session": session,
+            "session": resolved_file_session,
             "chamber": chamber,
             "committeeCode": cmte_code,
             "committeeName": cmte_name,
@@ -437,6 +527,7 @@ def process_minutes_file(job, idx, idx_any, cmte89_members):
             "sha256": sha,
             "bytes": len(raw),
             "voteCount": len(votes),
+            **({"interimHearing": True} if file_is_interim else {}),
         },
         "votes": votes,
     }
@@ -445,7 +536,7 @@ def process_minutes_file(job, idx, idx_any, cmte89_members):
 def main() -> int:
     t0 = time.time()
     fetched_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    idx, idx_any, cmte89_members = load_crosswalk()
+    idx, idx_any, cmte89_members, member_windows = load_crosswalk()
 
     print("1) Enumerating 87R-89R House & Senate committees and minutes URLs...", flush=True)
     cmte_jobs = []
@@ -472,7 +563,7 @@ def main() -> int:
     errors = []
 
     with ThreadPoolExecutor(max_workers=20) as ex:
-        futs = [ex.submit(process_minutes_file, j, idx, idx_any, cmte89_members) for j in file_jobs]
+        futs = [ex.submit(process_minutes_file, j, idx, idx_any, cmte89_members, member_windows) for j in file_jobs]
         done = 0
         for fut in as_completed(futs):
             done += 1

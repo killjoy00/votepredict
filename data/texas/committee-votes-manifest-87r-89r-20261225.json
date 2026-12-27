@@ -2,8 +2,17 @@
   "schemaVersion": "texas-stage1-committee-votes-manifest-v1",
   "jurisdiction": "us-tx",
   "sessions": [
+    "871",
+    "872",
+    "873",
     "87R",
+    "881",
+    "882",
+    "883",
+    "884",
     "88R",
+    "891",
+    "892",
     "89R"
   ],
   "collectedAtUtc": "2026-12-25T04:38:11Z",
@@ -12,9 +21,9 @@
   "zeroFabricationNote": "House committee minutes contain printed named roll-call ballots (verified against printed tallies); Senate committee minutes record aggregate roll-call tallies only, so individual Senate committee ballots are intentionally left empty rather than fabricated.",
   "shard": {
     "path": "data/texas/committee-votes-87r-89r-20261225.json.gz",
-    "sha256": "46e74154a2df0285647dea15aea3ad07965e13eae52f986ab96de1324c2b9b63",
-    "compressedBytes": 541328,
-    "uncompressedBytes": 13439520
+    "sha256": "292ec41663c6d9e68b9f74e4a1f9eeafd98e2e3408d98505f31d30535083f7ba",
+    "compressedBytes": 542989,
+    "uncompressedBytes": 13446609
   },
   "summary": {
     "totalMinutesFilesAttempted": 3191,
@@ -28,30 +37,102 @@
     "totalHouseNamedBallots": 100413,
     "lrlLinkedHouseBallots": 100392,
     "lrlLinkRate": 0.999791,
-    "uniqueBillsVoted": 9115,
+    "uniqueBillsVoted": 9259,
     "bySessionChamber": {
+      "871_house": {
+        "rollCalls": 11,
+        "namedBallots": 171
+      },
+      "871_senate": {
+        "rollCalls": 25,
+        "namedBallots": 0
+      },
+      "872_house": {
+        "rollCalls": 36,
+        "namedBallots": 486
+      },
+      "872_senate": {
+        "rollCalls": 23,
+        "namedBallots": 0
+      },
+      "873_house": {
+        "rollCalls": 46,
+        "namedBallots": 639
+      },
+      "873_senate": {
+        "rollCalls": 18,
+        "namedBallots": 0
+      },
       "87R_house": {
-        "rollCalls": 2921,
-        "namedBallots": 30553
+        "rollCalls": 2828,
+        "namedBallots": 29257
       },
       "87R_senate": {
-        "rollCalls": 1667,
+        "rollCalls": 1601,
+        "namedBallots": 0
+      },
+      "881_house": {
+        "rollCalls": 3,
+        "namedBallots": 35
+      },
+      "881_senate": {
+        "rollCalls": 11,
+        "namedBallots": 0
+      },
+      "882_house": {
+        "rollCalls": 8,
+        "namedBallots": 88
+      },
+      "882_senate": {
+        "rollCalls": 4,
+        "namedBallots": 0
+      },
+      "883_house": {
+        "rollCalls": 5,
+        "namedBallots": 77
+      },
+      "883_senate": {
+        "rollCalls": 7,
+        "namedBallots": 0
+      },
+      "884_house": {
+        "rollCalls": 9,
+        "namedBallots": 131
+      },
+      "884_senate": {
+        "rollCalls": 6,
         "namedBallots": 0
       },
       "88R_house": {
-        "rollCalls": 3175,
-        "namedBallots": 32602
+        "rollCalls": 3150,
+        "namedBallots": 32271
       },
       "88R_senate": {
-        "rollCalls": 1883,
+        "rollCalls": 1855,
+        "namedBallots": 0
+      },
+      "891_house": {
+        "rollCalls": 11,
+        "namedBallots": 151
+      },
+      "891_senate": {
+        "rollCalls": 19,
+        "namedBallots": 0
+      },
+      "892_house": {
+        "rollCalls": 57,
+        "namedBallots": 641
+      },
+      "892_senate": {
+        "rollCalls": 36,
         "namedBallots": 0
       },
       "89R_house": {
-        "rollCalls": 3243,
-        "namedBallots": 37258
+        "rollCalls": 3175,
+        "namedBallots": 36466
       },
       "89R_senate": {
-        "rollCalls": 1945,
+        "rollCalls": 1890,
         "namedBallots": 0
       }
     },

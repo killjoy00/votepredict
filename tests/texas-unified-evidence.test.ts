@@ -65,9 +65,9 @@ test('readTexasStage2ReadinessSummary verifies 181/181 seats bridged, 178/178 TE
   assert.ok(readiness.prefiles90RTotal >= 2200);
   assert.ok(readiness.prefiles90RGambling >= 14);
   assert.ok(readiness.indexedBills86Rto89R >= 48_000);
-  assert.equal(readiness.gamblingFloorRolls87Rto89R, 60);
-  assert.equal(readiness.gamblingAnalysesAndFiscalNotes, 82);
-  assert.equal(readiness.gamblingWitnessHearings, 24);
+  assert.equal(readiness.gamblingFloorRolls87Rto89R, 86);
+  assert.equal(readiness.gamblingAnalysesAndFiscalNotes, 39);
+  assert.equal(readiness.gamblingWitnessHearings, 9);
   assert.ok(readiness.committeeVotes87Rto89R >= 14_000);
   assert.ok(readiness.specialSessionFloorVotes >= 1100);
   assert.ok(readiness.scorecardEntries >= 1800);
@@ -132,9 +132,9 @@ test('readTexas90RSeatDirectory, gambling corpus, bill index search, and fail-cl
 
   const gambling = readVerifiedTexasGamblingCorpus();
   assert.ok(gambling.prefiles90R.length >= 14);
-  assert.equal(gambling.floorRolls87Rto89R.length, 60);
-  assert.equal(gambling.analysesAndFiscalNotes.length, 82);
-  assert.equal(gambling.witnessHearings.length, 24);
+  assert.equal(gambling.floorRolls87Rto89R.length, 86);
+  assert.equal(gambling.analysesAndFiscalNotes.length, 39);
+  assert.equal(gambling.witnessHearings.length, 9);
   assert.ok(gambling.topGamblingRecipients.length > 0);
 
   const dossier = readVerifiedTexasMemberEvidence('house-82')!;
@@ -399,8 +399,15 @@ test('Independent technical audit regressions: fail-closed asOf, zero null SHA-2
   const sen1 = unified.readVerifiedTexasMemberEvidence('senate-1')!;
   const sen1Roster = sen1.records.find((r) => r.key.startsWith('tx:roster-2026:'));
   assert.ok(sen1Roster);
-  assert.match(sen1Roster.sourceUrl, /senate\.texas\.gov/);
+  assert.match(sen1Roster.sourceUrl, /electionresults\.sos\.state\.tx\.us/);
   assert.doesNotMatch(sen1Roster.sourceUrl, /wikipedia\.org|house\.texas\.gov/i);
+
+  // Senate holdover (not on 2026 ballot) still cites official senate.texas.gov roster source
+  const senHoldover = unified.readVerifiedTexasMemberEvidence('senate-6')!;
+  const senHoldoverRoster = senHoldover.records.find((r) => r.key.startsWith('tx:roster-2026:'));
+  assert.ok(senHoldoverRoster);
+  assert.match(senHoldoverRoster.sourceUrl, /senate\.texas\.gov/);
+  assert.doesNotMatch(senHoldoverRoster.sourceUrl, /wikipedia\.org|house\.texas\.gov/i);
 
   // L1: Compact bill search matches spaced bill IDs
   const compactHit = unified.searchTexasStage1BillIndex({ q: 'HB1942', session: '88R' });
@@ -698,6 +705,146 @@ test('Postgres integration: TX Stage 2 admission persists all 31/31 seat holds, 
     await pool.end();
   }
 });
+
+test('Fourth-audit TX regressions: C1 special-session committee bills, C2 caption-verified gambling corpus, H1 official SOS & HD-61 recount arithmetic, and H3 April 2025 nested leakage', async () => {
+  const unified = await import('../src/sources/texas/unified-evidence.js');
+  const fs = await import('node:fs');
+  const zlib = await import('node:zlib');
+
+  // C1: C0502021090110301.HTM SB 3 belongs to 872 (civics education), NOT 87R (weather emergencies),
+  // and 0 post-Sine-Die regular-session committee rolls retain a billId
+  const cmteDoc = JSON.parse(
+    zlib.gunzipSync(fs.readFileSync('data/texas/committee-votes-87r-89r-20261225.json.gz')).toString('utf8'),
+  ) as {
+    votes: Array<{ session: string; date: string; billId: string | null; sourcePath?: string | null; quarantined?: boolean }>;
+  };
+  const sep1Sb3 = cmteDoc.votes.find(
+    (v) => (v.sourcePath ?? '').toUpperCase().includes('C0502021090110301') && v.billId === 'SB 3',
+  );
+  assert.ok(sep1Sb3, 'C0502021090110301.HTM SB 3 roll must exist');
+  assert.equal(sep1Sb3.session, '872', 'Sep 1, 2021 C050 SB 3 must be assigned to special session 872, not 87R');
+
+  const regEnds: Record<string, string> = { '87R': '2021-05-31', '88R': '2023-05-29', '89R': '2025-06-02' };
+  const badPostSineDie = cmteDoc.votes.filter(
+    (v) => !v.quarantined && regEnds[v.session] && v.date > regEnds[v.session] && v.billId !== null,
+  );
+  assert.equal(badPostSineDie.length, 0, `Expected 0 post-Sine-Die regular-session committee rolls with billId, got ${badPostSineDie.length}`);
+
+  // C2: Gambling floor votes, analyses, and witness lists contain ZERO false positives and include 88R SB 643 (charitable bingo)
+  const normBill = (sess: string, ident: string) => `${sess.trim().toUpperCase()}:${ident.toUpperCase().replace(/[^A-Z0-9]/g, '')}`;
+  const forbiddenGambling = new Set([
+    '89R:HB4751',
+    '89R:HB1532',
+    '88R:HB2291',
+    '88R:HB3162',
+    '87R:HB1565',
+    '87R:HB3394',
+    '87R:SB1809',
+    '88R:HB1689',
+    '89R:HB4279',
+  ]);
+  const gambVotes = JSON.parse(fs.readFileSync('data/texas/gambling-87r-89r-votes-20261225.json', 'utf8')) as {
+    votes: Array<{ session: string; billIdentifier: string }>;
+  };
+  assert.ok(gambVotes.votes.length >= 80, `Expected >=80 caption-verified gambling floor rolls, got ${gambVotes.votes.length}`);
+  assert.equal(
+    gambVotes.votes.filter((v) => forbiddenGambling.has(normBill(v.session, v.billIdentifier))).length,
+    0,
+    'Gambling floor votes must not contain unrelated non-gambling bills',
+  );
+  assert.ok(
+    gambVotes.votes.some((v) => normBill(v.session, v.billIdentifier) === '88R:SB643'),
+    '88R SB 643 (charitable bingo) must be included in verified gambling floor votes',
+  );
+
+  const gambAnalyses = JSON.parse(fs.readFileSync('data/texas/gambling-analyses-fiscalnotes-87r-89r-20261225.json', 'utf8')) as {
+    documents: Array<{ session: string; billId: string }>;
+  };
+  assert.equal(
+    gambAnalyses.documents.filter((d) => forbiddenGambling.has(normBill(d.session, d.billId))).length,
+    0,
+  );
+  const gambWitness = JSON.parse(fs.readFileSync('data/texas/gambling-witness-lists-87r-89r-20261225.json', 'utf8')) as {
+    hearings: Array<{ session: string; billIdentifier: string }>;
+  };
+  assert.equal(
+    gambWitness.hearings.filter((h) => forbiddenGambling.has(normBill(h.session, h.billIdentifier))).length,
+    0,
+  );
+
+  // H1: Official TX SOS election results + Collin County HD-61 certified recount pass 166/166 arithmetic & SHA-256 provenance
+  const roster = JSON.parse(fs.readFileSync('data/texas/90r-elected-roster-20261225.json', 'utf8')) as {
+    sources: Array<{ url: string; sha256: string }>;
+    seats: Array<{
+      seatId: string;
+      vacant: boolean;
+      election2026: {
+        upIn2026?: boolean;
+        uncontested?: boolean;
+        winnerVotes?: number | null;
+        runnerUpVotes?: number | null;
+        totalVotes?: number | null;
+        sourceUrl?: string | null;
+        sourceSha256?: string | null;
+      } | null;
+    }>;
+  };
+  const SOS_SHA = '71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642';
+  const HD61_RECOUNT_SHA = 'b15e60322680960dbd35a66eabc40d1bcc874a61a0f4f833568d16f037400474';
+  const upSeats = roster.seats.filter((s) => s.election2026?.upIn2026 === true);
+  assert.equal(upSeats.length, 166);
+  for (const s of upSeats) {
+    const e = s.election2026!;
+    assert.ok(e.sourceUrl && /^[a-f0-9]{64}$/.test(e.sourceSha256 ?? ''), `${s.seatId} missing official election SHA-256`);
+    if (e.winnerVotes != null && e.runnerUpVotes != null && e.totalVotes != null) {
+      assert.ok(e.winnerVotes >= e.runnerUpVotes, `${s.seatId} winnerVotes < runnerUpVotes`);
+      assert.ok(e.winnerVotes + e.runnerUpVotes <= e.totalVotes, `${s.seatId} winner + runnerUp > totalVotes`);
+    }
+    if (!s.vacant) {
+      const d = unified.readVerifiedTexasMemberEvidence(s.seatId)!;
+      const rec = d.records.find((r) => r.key === `tx:roster-2026:${s.seatId}`);
+      assert.ok(rec, `${s.seatId} missing roster receipt`);
+      const expectedSha = s.seatId === 'TX-H-061' ? HD61_RECOUNT_SHA : SOS_SHA;
+      assert.equal(rec.sourceSha256, expectedSha, `${s.seatId} election receipt must cite official election/recount SHA-256`);
+    }
+  }
+  const hd61 = roster.seats.find((s) => s.seatId === 'TX-H-061')!;
+  assert.equal(hd61.election2026?.winnerVotes, 44_935);
+  assert.equal(hd61.election2026?.runnerUpVotes, 44_930);
+  assert.equal(hd61.election2026?.totalVotes, 91_570);
+
+  // H3: Zero nested future leakage across ALL 181 seats at April 1, 2025 (district2026Summary, externalLinks, supersededOnReceivedDt)
+  const apr2025 = '2025-04-01T23:59:59.999Z';
+  let leakedDistrictSummary = 0;
+  let leakedExternalLinks = 0;
+  let leakedFutureSupersededDt = 0;
+  for (const s of roster.seats) {
+    const d = unified.readVerifiedTexasMemberEvidence(s.seatId, { asOf: apr2025 })!;
+    const mp = d.mediaProfile as unknown as Record<string, unknown> | null;
+    if (mp) {
+      if ('district2026Summary' in mp && mp.district2026Summary != null) leakedDistrictSummary += 1;
+      if ('externalLinks' in mp && mp.externalLinks != null) leakedExternalLinks += 1;
+    }
+    if (d.tecFinance) {
+      for (const rep of [...(d.tecFinance.reports ?? []), ...(d.tecFinance.reportHistory ?? [])]) {
+        if (rep.supersededOnReceivedDt && rep.supersededOnReceivedDt > '20250401') {
+          leakedFutureSupersededDt += 1;
+        }
+      }
+    }
+  }
+  assert.equal(leakedDistrictSummary, 0, 'Zero dossiers may leak district2026Summary at 2025-04-01');
+  assert.equal(leakedExternalLinks, 0, 'Zero dossiers may leak externalLinks at 2025-04-01');
+  assert.equal(leakedFutureSupersededDt, 0, 'Zero TEC finance reports may leak post-2025-04-01 supersededOnReceivedDt');
+
+  const hd1Apr2025 = unified.readVerifiedTexasMemberEvidence('house-1', { asOf: apr2025 })!;
+  assert.equal(
+    JSON.stringify(hd1Apr2025).includes('October 11, 2025'),
+    false,
+    'HD-1 dossier at 2025-04-01 must not contain October 11, 2025 political narrative',
+  );
+});
+
 
 
 

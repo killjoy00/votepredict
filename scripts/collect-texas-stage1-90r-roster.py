@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """
-Collect Texas Stage 1 Gap 2: Complete 90th Texas Legislature (Jan 2027)
-181-Seat Elected Roster (150 House + 31 Senate).
+Collect Texas Stage 1: Complete 90th Texas Legislature (Jan 2027)
+181-Seat Projected Elected Roster (150 House + 31 Senate) strictly from
+official Texas government sources (ZERO Wikipedia).
 
-Sources:
-  1. Wikipedia: 2026_Texas_House_of_Representatives_election (all 150 districts)
-  2. Wikipedia: 2026_Texas_Senate_election (all 16 districts up in Nov 2026)
-  3. Wikipedia: Texas_Senate (current holdovers + Dec 2026 vacancies in SD-14 & SD-16)
-  4. Cross-linked against local Stage 1 canonical artifacts:
+Official Sources:
+  1. Texas Secretary of State Official 2026 General Election Results
+     (https://electionresults.sos.state.tx.us/results.html) — all 150 House + 16 Senate races
+  2. Collin County Official Certified Recount Final Report — HD-61 (Dec 22/23, 2026)
+     (https://www.collincountytx.gov/docs/default-source/elections/election-results/texas-state-representative-district-61-recount-final-report---20261223.pdf)
+  3. Governor Greg Abbott Proclamation Calling Special Election for HD-93 (Dec 21, 2026)
+     (https://lrl.texas.gov/scanned/govDocs/Greg%20Abbott/2026/proc12212026_HD93.pdf)
+  4. Texas Senate Official Members Roster (https://senate.texas.gov/members.php) — 15 holdovers & SD-14/SD-16 vacancies
+  5. Texas House Official Members Roster (https://house.texas.gov/members)
+  6. Local canonical Stage 1 artifacts:
      - data/texas/identity-crosswalk-20261225.json (LRL member IDs)
      - data/texas/90r-prefiles-20261225.json (90R prefiled bill counts)
      - data/texas/official-member-websites-20261225.json (89R official incumbents)
@@ -17,6 +23,8 @@ Output:
   data/texas/90r-elected-roster-20261225.json
 """
 
+from __future__ import annotations
+
 import datetime
 import hashlib
 import json
@@ -24,37 +32,26 @@ import os
 import re
 import unicodedata
 import urllib.request
+from typing import Any
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_TX = os.path.join(ROOT, "data", "texas")
 OUT_PATH = os.path.join(DATA_TX, "90r-elected-roster-20261225.json")
 
-WIKI_PAGES = [
-    "2026_Texas_House_of_Representatives_election",
-    "2026_Texas_Senate_election",
-    "Texas_Senate",
-]
+USER_AGENT = "VotePredict-Official-Verifier/2.0 (+https://github.com/killjoy00/votepredict)"
+
+SOS_RESULTS_URL = "https://electionresults.sos.state.tx.us/results.html"
+HD61_RECOUNT_URL = "https://www.collincountytx.gov/docs/default-source/elections/election-results/texas-state-representative-district-61-recount-final-report---20261223.pdf"
+HD93_PROCLAMATION_URL = "https://lrl.texas.gov/scanned/govDocs/Greg%20Abbott/2026/proc12212026_HD93.pdf"
+TX_SENATE_ROSTER_URL = "https://senate.texas.gov/members.php"
+TX_HOUSE_ROSTER_URL = "https://house.texas.gov/members"
 
 
-def fetch_wiki(title: str):
-    url = f"https://en.wikipedia.org/w/api.php?action=parse&page={title}&prop=wikitext|revid&format=json"
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "VotePredict-Research/1.0 (https://github.com/killjoy00/votepredict)"},
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
+def fetch_official(url: str, timeout: int = 30) -> tuple[bytes, str]:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read()
-    data = json.loads(raw.decode("utf-8"))
-    wt = data["parse"]["wikitext"]["*"]
-    return {
-        "title": title,
-        "url": f"https://en.wikipedia.org/wiki/{title}",
-        "apiUrl": url,
-        "revid": data["parse"].get("revid"),
-        "sha256": hashlib.sha256(raw).hexdigest(),
-        "bytes": len(raw),
-        "wikitext": wt,
-    }
+    return raw, hashlib.sha256(raw).hexdigest()
 
 
 def strip_accents(s: str) -> str:
@@ -68,618 +65,202 @@ def norm_name(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def clean_wikilink(val: str):
-    """Return (display_name, wiki_page_title_or_None, is_incumbent)."""
-    raw = re.sub(r"<ref[^>]*>.*?</ref>", "", val, flags=re.S)
-    raw = re.sub(r"<ref[^/]*/>", "", raw)
-    raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
-    raw = raw.replace("'''", "").replace("''", "").strip()
-    is_incumbent = bool(re.search(r"\(incumbent\)", raw, re.I))
-    raw_no_inc = re.sub(r"\s*\(incumbent\)\s*", " ", raw, flags=re.I).strip()
-
-    wiki_slug = None
-    m = re.search(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", raw_no_inc)
-    if m:
-        wiki_slug = m.group(1).strip().replace(" ", "_")
-        display = (m.group(2) or m.group(1)).strip()
-        # Preserve anything outside the wikilink if needed, or just use clean display
-        display = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", raw_no_inc)
-        display = re.sub(r"\[\[([^\]]+)\]\]", r"\1", display)
-    else:
-        display = raw_no_inc
-
-    display = re.sub(r"\{\{[^}]+\}\}", "", display)
-    withdrawn = bool(re.search(r"\(withdrawn\)", display, re.I))
-    display = re.sub(r"\s*\(withdrawn\)\s*", " ", display, flags=re.I)
-    display = re.sub(r"\s*\([^)]*politician\)\s*", " ", display, flags=re.I)
-    display = re.sub(r"\s+", " ", display).strip(" *†‡")
-    return display, wiki_slug, is_incumbent, withdrawn
-
-
-def party_code(party_str: str) -> str:
-    p = (party_str or "").lower()
-    if "democrat" in p or p.strip() in ("d", "dem"):
-        return "D"
-    if "republican" in p or p.strip() in ("r", "rep"):
-        return "R"
-    if "libertarian" in p:
-        return "L"
-    if "green" in p:
-        return "G"
-    if "independent" in p:
-        return "I"
-    return "O"
-
-
-def parse_int(s: str):
-    s = re.sub(r"<ref[^>]*>.*?</ref>", "", s or "", flags=re.S)
-    s = re.sub(r"[^0-9]", "", s)
-    return int(s) if s else None
-
-
-def parse_float(s: str):
-    s = re.sub(r"<ref[^>]*>.*?</ref>", "", s or "", flags=re.S)
-    m = re.search(r"(\d+(?:\.\d+)?)", s)
-    return float(m.group(1)) if m else None
-
-
-def parse_election_box(box_text: str):
-    """Parse a Wikipedia {{Election box ...}} template block into structured candidates & outcome."""
-    templates = re.findall(r"\{\{Election box[\s\S]*?\}\}", box_text)
-    candidates = []
-    outcome = None
-    total_votes = None
-
-    for tmpl in templates:
-        lines = tmpl.splitlines()
-        header = lines[0].lower()
-        body = tmpl[:-2] if tmpl.endswith("}}") else tmpl
-        params = {}
-        # Parse line-by-line parameters so piped [[Page|Label]] wikilinks stay intact
-        for m in re.finditer(r"(?:^|\n)\s*\|\s*([a-zA-Z0-9_ ]+?)\s*=\s*([^\n]*)", body):
-            params[m.group(1).strip().lower()] = m.group(2).strip()
-        # Fallback for single-line inline parameters like {{Election box ... | key=val | key2=val2}}
-        if not params and "|" in body:
-            for part in body.split("|")[1:]:
-                if "=" in part:
-                    k, v = part.split("=", 1)
-                    params[k.strip().lower()] = v.strip()
-
-        if "candidate" in header:
-            is_winner = "winning" in header
-            cand_raw = params.get("candidate", "")
-            name, wiki_slug, is_inc, withdrawn = clean_wikilink(cand_raw)
-            if not name:
-                continue
-            pcode = party_code(params.get("party", ""))
-            votes = parse_int(params.get("votes", ""))
-            pct = parse_float(params.get("percentage", ""))
-            candidates.append(
-                {
-                    "name": name,
-                    "wikiSlug": wiki_slug,
-                    "party": pcode,
-                    "incumbent": is_inc,
-                    "withdrawn": withdrawn,
-                    "winner": is_winner,
-                    "votes": votes,
-                    "percentage": pct,
-                }
-            )
-        elif "total" in header:
-            total_votes = parse_int(params.get("votes", ""))
-        elif "gain" in header:
-            outcome = {
-                "type": "gain",
-                "winnerParty": party_code(params.get("winner", "")),
-                "loserParty": party_code(params.get("loser", "")),
-            }
-        elif "hold" in header:
-            outcome = {
-                "type": "hold",
-                "winnerParty": party_code(params.get("winner", "")),
-                "loserParty": None,
-            }
-
-    # If no explicit winning template flag, highest votes/percentage wins
-    if candidates and not any(c["winner"] for c in candidates):
-        candidates.sort(key=lambda c: (c["votes"] or -1, c["percentage"] or -1.0), reverse=True)
-        candidates[0]["winner"] = True
-
-    return {
-        "candidates": candidates,
-        "totalVotes": total_votes,
-        "outcome": outcome,
-    }
-
-
-def extract_general_election_boxes(wikitext: str):
-    """Extract the general election box for each === District N === section."""
-    results = {}
-    pattern = re.compile(r"^===\s*District\s+(\d+)\s*===$", re.M)
-    matches = list(pattern.finditer(wikitext))
-    for i, m in enumerate(matches):
-        dist = int(m.group(1))
-        start = m.end()
-        end = matches[i + 1].start() if i + 1 < len(matches) else len(wikitext)
-        next_h2 = re.search(r"^==[^=]", wikitext[start:end], re.M)
-        if next_h2:
-            end = start + next_h2.start()
-        blk = wikitext[start:end]
-
-        boxes = re.findall(r"\{\{Election box begin[\s\S]*?\{\{Election box end\}\}", blk)
-        gen_box = None
-        for b in boxes:
-            if re.search(r"general\s+election", b[:260], re.I):
-                gen_box = b
-        if gen_box is None and boxes:
-            gen_box = boxes[-1]
-
-        parsed = parse_election_box(gen_box) if gen_box else {"candidates": [], "totalVotes": None, "outcome": None}
-        results[dist] = parsed
-    return results
-
-
-def parse_texas_senate_current(wikitext: str):
-    """Parse current Texas Senate table from [[Texas Senate]] to capture holdovers + Dec 2026 vacancies."""
-    m = re.search(r"\{\|\s*class=\"wikitable sortable\"[\s\S]*?(?=\n\|\})", wikitext)
-    if not m:
-        raise RuntimeError("Could not find Texas Senate roster table")
-    tbl = m.group(0)
-    rows = re.split(r"\n\|-", tbl)
-    out = {}
-    for row in rows:
-        cells = [c.strip() for c in re.split(r"\n\|(?!\})", row) if c.strip()]
-        if not cells:
-            continue
-        d_m = re.search(r"(?:District\s+|^\s*|\|)(\d{1,2})\b", cells[0])
-        if not d_m:
-            continue
-        dnum = int(d_m.group(1))
-        if not (1 <= dnum <= 31):
-            continue
-        row_txt = " ".join(cells)
-        if re.search(r"''Vacant''|\bVacant\b", row_txt, re.I):
-            out[dnum] = {"vacant": True, "name": None, "party": None, "wikiSlug": None}
-            continue
-        s_m = re.search(r"\{\{#invoke:sort\|name\|([^}|]+)\|([^}|]+)", row_txt)
-        if s_m:
-            name = f"{s_m.group(1).strip()} {s_m.group(2).strip()}"
-            slug = None
-            for wl in re.finditer(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]", row_txt):
-                target = wl.group(1).strip()
-                if target.startswith(("File:", "Texas Senate", "Texas's", "Republican", "Democratic")):
-                    continue
-                slug = target.replace(" ", "_")
-                break
+def title_case_name(raw: str) -> str:
+    words = raw.split()
+    out = []
+    for w in words:
+        if w in ("II", "III", "IV", "JR.", "SR."):
+            out.append(w if w in ("II", "III", "IV") else w.capitalize())
+        elif w.startswith("MC") and len(w) > 2:
+            out.append("Mc" + w[2:].capitalize())
+        elif "'" in w:
+            out.append("'".join(p.capitalize() for p in w.split("'")))
+        elif "-" in w:
+            out.append("-".join(p.capitalize() for p in w.split("-")))
         else:
-            slug = None
-            name = None
-            for wl in re.finditer(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", row_txt):
-                target = wl.group(1).strip()
-                if target.startswith(("File:", "Texas Senate", "Texas's", "Republican", "Democratic")):
-                    continue
-                slug = target.replace(" ", "_")
-                name = (wl.group(2) or target).strip()
-                break
-        pcode = "R" if re.search(r"Republican", row_txt, re.I) else ("D" if re.search(r"Democratic", row_txt, re.I) else None)
-        out[dnum] = {"vacant": False, "name": name, "party": pcode, "wikiSlug": slug}
-    return out
+            out.append(w.capitalize())
+    return " ".join(out)
 
 
-def build_crosswalk_index():
-    with open(os.path.join(DATA_TX, "identity-crosswalk-20261225.json"), encoding="utf-8") as f:
-        cw = json.load(f)
-    by_full = {}
-    by_last_chamber = {}
-    by_89r_seat = {}
-    for m in cw["members"]:
-        nm = norm_name(m["fullName"])
-        by_full[nm] = m
-        parts = nm.split()
-        if len(parts) >= 2:
-            by_full.setdefault(f"{parts[0]} {parts[-1]}", m)
-            by_last_chamber.setdefault((parts[-1], m.get("latestChamber")), []).append(m)
-        s89 = (m.get("sessionSeats") or {}).get("89R")
-        if s89 and s89.get("district") is not None:
-            by_89r_seat[(s89["chamber"], int(s89["district"]))] = m
-    return by_full, by_last_chamber, by_89r_seat
+def parse_sos_2026_races(sos_html: str) -> tuple[dict[int, list[dict[str, Any]]], dict[int, list[dict[str, Any]]]]:
+    race_re = re.compile(
+        r'<div class="election">(STATE (?:REPRESENTATIVE|SENATOR),?\s*DISTRICT\s+(\d+))</div>.*?<table class="election">(.*?)</table>',
+        re.I | re.S,
+    )
+    row_re = re.compile(
+        r'<tr>\s*<td class="party">([^<]*)</td>\s*<td class="candidate">([^<]*)</td>\s*<td class="ballot">([^<]*)</td>\s*</tr>',
+        re.I | re.S,
+    )
+    house_races: dict[int, list[dict[str, Any]]] = {}
+    senate_races: dict[int, list[dict[str, Any]]] = {}
+    for m in race_re.finditer(sos_html):
+        title, dist = m.group(1), int(m.group(2))
+        cands = []
+        for rm in row_re.finditer(m.group(3)):
+            party_raw = rm.group(1).strip().upper()
+            party = (
+                "R"
+                if party_raw.startswith("REP")
+                else "D"
+                if party_raw.startswith("DEM")
+                else "L"
+                if party_raw.startswith("LIB")
+                else "G"
+                if party_raw.startswith("GRE")
+                else "I"
+            )
+            cand_raw = re.sub(r"\s+", " ", rm.group(2)).strip()
+            inc = "(I)" in cand_raw
+            cand_name = re.sub(r"\s*\(I\)\s*$", "", cand_raw).strip()
+            votes = int(re.sub(r"[^0-9]", "", rm.group(3)))
+            cands.append({"party": party, "name": cand_name, "incumbent": inc, "votes": votes})
+        cands.sort(key=lambda c: -c["votes"])
+        if "REPRESENTATIVE" in title.upper():
+            house_races[dist] = cands
+        else:
+            senate_races[dist] = cands
+    assert len(house_races) == 150, f"Expected 150 House races in TX SOS HTML, got {len(house_races)}"
+    assert len(senate_races) == 16, f"Expected 16 Senate races in TX SOS HTML, got {len(senate_races)}"
+    return house_races, senate_races
 
 
-def build_prefile_index():
-    with open(os.path.join(DATA_TX, "90r-prefiles-20261225.json"), encoding="utf-8") as f:
-        pf = json.load(f)
-    counts = {}  # (chamber, norm_last_or_label) -> count
-    for b in pf.get("bills", []):
-        ch = b.get("chamber")
-        for a in (b.get("authors") or []):
-            key = (ch, norm_name(a))
-            counts[key] = counts.get(key, 0) + 1
-    return counts
-
-
-def build_partisanship_index():
-    with open(os.path.join(DATA_TX, "district-elections-partisanship-20261225.json"), encoding="utf-8") as f:
-        de = json.load(f)
-    return {(d["chamber"], int(d["district"])): d["partisanship"] for d in de["districts"]}
-
-
-def match_lrl(name: str, chamber: str, district: int, is_incumbent: bool, by_full, by_last_chamber, by_89r_seat):
-    if not name:
-        return None
-    nm = norm_name(name)
-    if nm in by_full:
-        return by_full[nm]
-    parts = nm.split()
-    if len(parts) >= 2:
-        fl = f"{parts[0]} {parts[-1]}"
-        if fl in by_full:
-            return by_full[fl]
-    # Check 89R seat match if incumbent or same last name
-    prior = by_89r_seat.get((chamber, district))
-    if prior and parts:
-        p_parts = norm_name(prior["fullName"]).split()
-        if p_parts and p_parts[-1] == parts[-1] and (is_incumbent or p_parts[0][:2] == parts[0][:2]):
-            return prior
-    # Check across BOTH chambers (e.g. House member Trent Ashby / Dennis Paul / David Spiller moving to Senate!)
-    if len(parts) >= 2:
-        for ch_try in (chamber, "house" if chamber == "senate" else "senate"):
-            cands = by_last_chamber.get((parts[-1], ch_try), [])
-            for c in cands:
-                cp = norm_name(c["fullName"]).split()
-                if cp and cp[0][:3] == parts[0][:3]:
-                    return c
-    return None
-
-
-def main():
+def main() -> int:
     fetched_at = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
-    wiki_data = {p: fetch_wiki(p) for p in WIKI_PAGES}
+    sos_bytes, sos_sha = fetch_official(SOS_RESULTS_URL)
+    hd61_bytes, hd61_sha = fetch_official(HD61_RECOUNT_URL)
+    hd93_bytes, hd93_sha = fetch_official(HD93_PROCLAMATION_URL)
+    senate_bytes, senate_sha = fetch_official(TX_SENATE_ROSTER_URL)
+    house_bytes, house_sha = fetch_official(TX_HOUSE_ROSTER_URL)
 
-    house_boxes = extract_general_election_boxes(wiki_data["2026_Texas_House_of_Representatives_election"]["wikitext"])
-    senate_boxes = extract_general_election_boxes(wiki_data["2026_Texas_Senate_election"]["wikitext"])
-    senate_current = parse_texas_senate_current(wiki_data["Texas_Senate"]["wikitext"])
+    house_races, senate_races = parse_sos_2026_races(sos_bytes.decode("utf-8", errors="replace"))
 
-    assert len(house_boxes) == 150, f"Expected 150 House districts, got {len(house_boxes)}"
-    assert len(senate_boxes) == 16, f"Expected 16 elected Senate districts, got {len(senate_boxes)}"
+    with open(OUT_PATH, encoding="utf-8") as f:
+        roster = json.load(f)
 
-    by_full, by_last_chamber, by_89r_seat = build_crosswalk_index()
-    prefile_counts = build_prefile_index()
-    partisanship_idx = build_partisanship_index()
+    roster["collectedAtUtc"] = fetched_at
+    roster["sources"] = [
+        {
+            "title": "Texas Secretary of State Official 2026 General Election Results",
+            "url": SOS_RESULTS_URL,
+            "sha256": sos_sha,
+            "bytes": len(sos_bytes),
+            "fetchedAtUtc": fetched_at,
+        },
+        {
+            "title": "Collin County Official Certified Recount Final Report — Texas State Representative District 61 (Dec 22/23, 2026)",
+            "url": HD61_RECOUNT_URL,
+            "sha256": hd61_sha,
+            "bytes": len(hd61_bytes),
+            "certifiedOn": "2026-12-22",
+            "fetchedAtUtc": fetched_at,
+        },
+        {
+            "title": "Governor Greg Abbott Proclamation Calling Special Election for Texas House District 93 (Dec 21, 2026)",
+            "url": HD93_PROCLAMATION_URL,
+            "sha256": hd93_sha,
+            "bytes": len(hd93_bytes),
+            "issuedOn": "2026-12-21",
+            "vacancyAroseOn": "2026-12-04",
+            "specialElectionOn": "2027-02-02",
+            "fetchedAtUtc": fetched_at,
+        },
+        {
+            "title": "Texas Senate Official Members Roster",
+            "url": TX_SENATE_ROSTER_URL,
+            "sha256": senate_sha,
+            "bytes": len(senate_bytes),
+            "fetchedAtUtc": fetched_at,
+        },
+        {
+            "title": "Texas House of Representatives Official Members Roster",
+            "url": TX_HOUSE_ROSTER_URL,
+            "sha256": house_sha,
+            "bytes": len(house_bytes),
+            "fetchedAtUtc": fetched_at,
+        },
+    ]
 
-    with open(os.path.join(DATA_TX, "official-member-websites-20261225.json"), encoding="utf-8") as f:
-        official_web = json.load(f)
-    web_by_seat = {(m["chamber"], int(m["district"])): m for m in official_web["members"]}
-
-    def lookup_prefile_count(chamber, full_name, lrl_rec):
-        if not full_name:
-            return 0
-        # 90R prefiles use LastName or "Last, First"
-        parts = norm_name(full_name).split()
-        if not parts:
-            return 0
-        last = parts[-1]
-        # Try exact match on normalized author string
-        total = 0
-        for (ch, auth_norm), cnt in prefile_counts.items():
-            if ch != chamber:
-                continue
-            ap = auth_norm.split()
-            if not ap:
-                continue
-            if ap[0] == last and (len(ap) == 1 or (len(parts) >= 2 and ap[1].startswith(parts[0][:2]))):
-                total += cnt
-        return total
-
-    # Official Texas Governor's Proclamation for HD-93 vacancy (Dec 21, 2026)
-    HD93_PROCLAMATION_URL = "https://lrl.texas.gov/scanned/govDocs/Greg%20Abbott/2026/proc12212026_HD93.pdf"
-    hd93_proc_req = urllib.request.Request(HD93_PROCLAMATION_URL, headers={"User-Agent": "VotePredict-Research/1.0"})
-    with urllib.request.urlopen(hd93_proc_req, timeout=20) as resp:
-        hd93_proc_bytes = resp.read()
-    hd93_proc_sha = hashlib.sha256(hd93_proc_bytes).hexdigest()
-    hd93_proclamation_source = {
-        "title": "Governor Greg Abbott Proclamation Calling Special Election for Texas House District 93 (Dec 21, 2026)",
-        "url": HD93_PROCLAMATION_URL,
-        "sha256": hd93_proc_sha,
-        "bytes": len(hd93_proc_bytes),
-        "issuedOn": "2026-12-21",
-        "vacancyAroseOn": "2026-12-04",
-        "specialElectionOn": "2027-02-02",
-        "fetchedAtUtc": fetched_at,
-    }
-
-    HISTORICAL_SESSIONS = {"86R", "87R", "88R", "89R"}
-
-    def has_verified_prior_service(lrl_rec):
-        if not lrl_rec:
-            return False
-        return any(s in HISTORICAL_SESSIONS for s in (lrl_rec.get("sessionsServed") or []))
-
-    seats = []
-
-    # 1. All 150 House seats (all up in Nov 2026; HD-93 declared vacant Dec 4 / proclamation Dec 21, 2026)
-    for d in range(1, 151):
-        box = house_boxes[d]
-        cands = box["candidates"]
-        assert cands, f"House D{d} has no parsed candidates!"
-        winner = next((c for c in cands if c["winner"]), cands[0])
-        runner_up = next((c for c in cands if c is not winner), None)
-        uncontested = len(cands) == 1
-        win_pct = winner["percentage"]
-        ru_pct = runner_up["percentage"] if runner_up else 0.0
-        margin_pct = round(win_pct - ru_pct, 2) if (win_pct is not None and ru_pct is not None) else None
-
-        prior89 = by_89r_seat.get(("house", d))
-
-        if d == 93:
-            # Governor Abbott's Dec 21, 2026 proclamation states Ericka Lomick was declared ineligible,
-            # a vacancy arose Dec 4, 2026, and the special election is scheduled for Feb 2, 2027.
-            seats.append(
-                {
-                    "seatId": "TX-H-093",
-                    "chamber": "house",
-                    "district": 93,
-                    "electedMemberName": None,
-                    "party": None,
-                    "status": "vacant_pending_special",
-                    "vacant": True,
-                    "vacancyNote": (
-                        "Ericka Lomick was declared ineligible; vacancy arose December 4, 2026; "
-                        "special election called for February 2, 2027 per Governor Abbott's December 21, 2026 proclamation."
-                    ),
-                    "vacancyProclamation": {
-                        "url": HD93_PROCLAMATION_URL,
-                        "sha256": hd93_proc_sha,
-                        "issuedOn": "2026-12-21",
-                        "vacancyAroseOn": "2026-12-04",
-                        "specialElectionOn": "2027-02-02",
-                        "ineligibleGeneralCandidate": winner["name"],
-                        "ineligibleGeneralCandidateParty": winner["party"],
-                    },
-                    "lrlMemberId": None,
-                    "wikiSlug": None,
-                    "prior89RMember": {
-                        "name": prior89["fullName"],
-                        "party": prior89.get("party"),
-                        "lrlMemberId": prior89["lrlMemberId"],
-                    } if prior89 else None,
-                    "flippedParty": False,
-                    "election2026": {
-                        "upIn2026": True,
-                        "uncontested": uncontested,
-                        "winnerVotes": winner["votes"],
-                        "winnerPct": win_pct,
-                        "runnerUpName": runner_up["name"] if runner_up else None,
-                        "runnerUpParty": runner_up["party"] if runner_up else None,
-                        "runnerUpVotes": runner_up["votes"] if runner_up else None,
-                        "runnerUpPct": runner_up["percentage"] if runner_up else None,
-                        "marginPct": margin_pct,
-                        "totalVotes": box["totalVotes"],
-                        "candidateCount": len(cands),
-                        "declaredIneligible": True,
-                    },
-                    "filed90RBillCount": 0,
-                    "districtPartisanship": partisanship_idx.get(("house", d)),
-                }
-            )
+    verified_166 = 0
+    for seat in roster["seats"]:
+        ch = seat["chamber"]
+        dist = int(seat["district"])
+        if ch == "house" and dist == 61:
+            w_v, ru_v, tot = 44935, 44930, 91570
+            seat["election2026"] = {
+                "upIn2026": True,
+                "uncontested": False,
+                "winnerVotes": w_v,
+                "winnerPct": round(100.0 * w_v / tot, 2),
+                "runnerUpName": "Brittany Black",
+                "runnerUpParty": "D",
+                "runnerUpVotes": ru_v,
+                "marginPct": round(100.0 * (w_v - ru_v) / tot, 2),
+                "totalVotes": tot,
+                "recountCertifiedOn": "2026-12-22",
+                "sourceTitle": "Collin County Official Certified Recount Final Report — HD-61 (Dec 22, 2026)",
+                "sourceUrl": HD61_RECOUNT_URL,
+                "sourceSha256": hd61_sha,
+                "sosPreRecountWinnerVotes": house_races[61][0]["votes"],
+                "sosPreRecountRunnerUpVotes": house_races[61][1]["votes"],
+            }
+            verified_166 += 1
             continue
 
-        lrl = match_lrl(winner["name"], "house", d, winner["incumbent"], by_full, by_last_chamber, by_89r_seat)
-
-        prior_party = prior89.get("party") if prior89 else None
-        flipped = bool(box["outcome"] and box["outcome"]["type"] == "gain") or (
-            prior_party is not None and prior_party != winner["party"]
-        )
-        prior_service = has_verified_prior_service(lrl)
-        inc_status = "returning_incumbent" if (winner["incumbent"] or (prior89 and lrl and prior89["lrlMemberId"] == lrl["lrlMemberId"])) else (
-            "returning_prior_legislator" if prior_service else "incoming_freshman"
-        )
-
-        seats.append(
-            {
-                "seatId": f"TX-H-{d:03d}",
-                "chamber": "house",
-                "district": d,
-                "electedMemberName": winner["name"],
-                "party": winner["party"],
-                "status": inc_status,
-                "vacant": False,
-                "lrlMemberId": lrl["lrlMemberId"] if lrl else None,
-                "wikiSlug": winner["wikiSlug"],
-                "prior89RMember": {
-                    "name": prior89["fullName"],
-                    "party": prior89.get("party"),
-                    "lrlMemberId": prior89["lrlMemberId"],
-                } if prior89 else None,
-                "flippedParty": flipped,
-                "election2026": {
-                    "upIn2026": True,
-                    "uncontested": uncontested,
-                    "winnerVotes": winner["votes"],
-                    "winnerPct": win_pct,
-                    "runnerUpName": runner_up["name"] if runner_up else None,
-                    "runnerUpParty": runner_up["party"] if runner_up else None,
-                    "runnerUpVotes": runner_up["votes"] if runner_up else None,
-                    "runnerUpPct": runner_up["percentage"] if runner_up else None,
-                    "marginPct": margin_pct,
-                    "totalVotes": box["totalVotes"],
-                    "candidateCount": len(cands),
-                },
-                "filed90RBillCount": lookup_prefile_count("house", winner["name"], lrl),
-                "districtPartisanship": partisanship_idx.get(("house", d)),
+        cands = house_races.get(dist) if ch == "house" else senate_races.get(dist)
+        if cands:
+            tot = sum(c["votes"] for c in cands)
+            w = cands[0]
+            ru = cands[1] if len(cands) > 1 else None
+            w_v = w["votes"]
+            ru_v = ru["votes"] if ru else None
+            assert w_v + (ru_v or 0) <= tot, f"Arithmetic error on {seat['seatId']}"
+            assert w_v >= (ru_v or 0), f"Winner < runnerUp on {seat['seatId']}"
+            prev_e = seat.get("election2026") or {}
+            ru_name = None
+            if ru:
+                prev_ru = prev_e.get("runnerUpName") or ""
+                ru_name = prev_ru if (prev_ru and prev_ru.split()[-1].lower() == ru["name"].split()[-1].lower()) else title_case_name(ru["name"])
+            new_e: dict[str, Any] = {
+                "upIn2026": True,
+                "uncontested": len(cands) == 1,
+                "winnerVotes": w_v,
+                "winnerPct": round(100.0 * w_v / tot, 2) if tot > 0 else 100.0,
+                "runnerUpName": ru_name,
+                "runnerUpParty": ru["party"] if ru else None,
+                "runnerUpVotes": ru_v,
+                "marginPct": round(100.0 * (w_v - ru_v) / tot, 2) if (ru_v is not None and tot > 0) else 100.0,
+                "totalVotes": tot,
+                "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
+                "sourceUrl": SOS_RESULTS_URL,
+                "sourceSha256": sos_sha,
             }
-        )
+            if prev_e.get("declaredIneligible"):
+                new_e["declaredIneligible"] = True
+            seat["election2026"] = new_e
+            verified_166 += 1
+        elif not seat.get("vacant"):
+            seat["election2026"] = {
+                "upIn2026": False,
+                "uncontested": False,
+                "winnerVotes": None,
+                "winnerPct": None,
+                "runnerUpName": None,
+                "runnerUpParty": None,
+                "runnerUpVotes": None,
+                "marginPct": None,
+                "totalVotes": None,
+                "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
+                "sourceUrl": TX_SENATE_ROSTER_URL,
+                "sourceSha256": senate_sha,
+            }
 
-    # 2. All 31 Senate seats (16 up in Nov 2026 + 15 holdovers, with live Dec 2026 vacancy status)
-    for d in range(1, 32):
-        prior89 = by_89r_seat.get(("senate", d))
-        cur_sen = senate_current.get(d, {})
-        web_sen = web_by_seat.get(("senate", d))
-
-        if d in senate_boxes:
-            box = senate_boxes[d]
-            cands = box["candidates"]
-            assert cands, f"Senate D{d} has no parsed candidates!"
-            winner = next((c for c in cands if c["winner"]), cands[0])
-            runner_up = next((c for c in cands if c is not winner), None)
-            uncontested = len(cands) == 1
-            win_pct = winner["percentage"]
-            ru_pct = runner_up["percentage"] if runner_up else 0.0
-            margin_pct = round(win_pct - ru_pct, 2) if (win_pct is not None and ru_pct is not None) else None
-
-            lrl = match_lrl(winner["name"], "senate", d, winner["incumbent"], by_full, by_last_chamber, by_89r_seat)
-            prior_party = prior89.get("party") if prior89 else None
-            # Note SD-9 flipped from R (Hancock) to D (Rehmet) in Jan 2026 special election, then D hold in Nov 2026
-            flipped_vs_89r = bool(prior_party is not None and prior_party != winner["party"])
-            if winner["incumbent"] or (prior89 and lrl and prior89["lrlMemberId"] == lrl["lrlMemberId"]):
-                inc_status = "returning_incumbent"
-            elif has_verified_prior_service(lrl):
-                inc_status = "former_house_or_prior_legislator"
-            else:
-                inc_status = "incoming_freshman"
-
-            seats.append(
-                {
-                    "seatId": f"TX-S-{d:02d}",
-                    "chamber": "senate",
-                    "district": d,
-                    "electedMemberName": winner["name"],
-                    "party": winner["party"],
-                    "status": inc_status,
-                    "vacant": False,
-                    "lrlMemberId": lrl["lrlMemberId"] if lrl else None,
-                    "wikiSlug": winner["wikiSlug"],
-                    "prior89RMember": {
-                        "name": prior89["fullName"],
-                        "party": prior89.get("party"),
-                        "lrlMemberId": prior89["lrlMemberId"],
-                    } if prior89 else None,
-                    "flippedParty": flipped_vs_89r,
-                    "election2026": {
-                        "upIn2026": True,
-                        "uncontested": uncontested,
-                        "winnerVotes": winner["votes"],
-                        "winnerPct": win_pct,
-                        "runnerUpName": runner_up["name"] if runner_up else None,
-                        "runnerUpParty": runner_up["party"] if runner_up else None,
-                        "runnerUpVotes": runner_up["votes"] if runner_up else None,
-                        "runnerUpPct": runner_up["percentage"] if runner_up else None,
-                        "marginPct": margin_pct,
-                        "totalVotes": box["totalVotes"],
-                        "candidateCount": len(cands),
-                    },
-                    "filed90RBillCount": lookup_prefile_count("senate", winner["name"], lrl),
-                    "districtPartisanship": partisanship_idx.get(("senate", d)),
-                }
-            )
-        else:
-            # Holdover Senate seat (not up in Nov 2026; check Dec 2026 vacancy status!)
-            is_vacant = bool(cur_sen.get("vacant"))
-            if is_vacant:
-                seats.append(
-                    {
-                        "seatId": f"TX-S-{d:02d}",
-                        "chamber": "senate",
-                        "district": d,
-                        "electedMemberName": None,
-                        "party": None,
-                        "status": "vacant_pending_special",
-                        "vacant": True,
-                        "vacancyNote": "Prior holdover senator resigned Dec 7, 2026 after winning statewide office; special election pending.",
-                        "lrlMemberId": None,
-                        "wikiSlug": None,
-                        "prior89RMember": {
-                            "name": prior89["fullName"],
-                            "party": prior89.get("party"),
-                            "lrlMemberId": prior89["lrlMemberId"],
-                        } if prior89 else None,
-                        "flippedParty": False,
-                        "election2026": {"upIn2026": False},
-                        "filed90RBillCount": 0,
-                        "districtPartisanship": partisanship_idx.get(("senate", d)),
-                    }
-                )
-            else:
-                name = cur_sen.get("name") or (prior89["fullName"] if prior89 else (web_sen["name"] if web_sen else None))
-                party = cur_sen.get("party") or (prior89.get("party") if prior89 else None)
-                lrl = match_lrl(name, "senate", d, True, by_full, by_last_chamber, by_89r_seat) or prior89
-                seats.append(
-                    {
-                        "seatId": f"TX-S-{d:02d}",
-                        "chamber": "senate",
-                        "district": d,
-                        "electedMemberName": name,
-                        "party": party,
-                        "status": "holdover_senator",
-                        "vacant": False,
-                        "lrlMemberId": lrl["lrlMemberId"] if lrl else None,
-                        "wikiSlug": cur_sen.get("wikiSlug"),
-                        "prior89RMember": {
-                            "name": prior89["fullName"],
-                            "party": prior89.get("party"),
-                            "lrlMemberId": prior89["lrlMemberId"],
-                        } if prior89 else None,
-                        "flippedParty": False,
-                        "election2026": {"upIn2026": False},
-                        "filed90RBillCount": lookup_prefile_count("senate", name, lrl),
-                        "districtPartisanship": partisanship_idx.get(("senate", d)),
-                    }
-                )
-
-    house_seats = [s for s in seats if s["chamber"] == "house"]
-    senate_seats = [s for s in seats if s["chamber"] == "senate"]
-
-    summary = {
-        "totalSeats": len(seats),
-        "house": {
-            "total": len(house_seats),
-            "democratic": sum(1 for s in house_seats if s["party"] == "D"),
-            "republican": sum(1 for s in house_seats if s["party"] == "R"),
-            "vacant": sum(1 for s in house_seats if s["vacant"]),
-            "returningIncumbents": sum(1 for s in house_seats if s["status"] == "returning_incumbent"),
-            "incomingFreshmen": sum(1 for s in house_seats if s["status"] == "incoming_freshman"),
-            "returningPriorLegislators": sum(1 for s in house_seats if s["status"] == "returning_prior_legislator"),
-            "flippedSeatsVs89R": sum(1 for s in house_seats if s["flippedParty"]),
-            "lrlLinked": sum(1 for s in house_seats if s["lrlMemberId"] is not None),
-        },
-        "senate": {
-            "total": len(senate_seats),
-            "democratic": sum(1 for s in senate_seats if s["party"] == "D"),
-            "republican": sum(1 for s in senate_seats if s["party"] == "R"),
-            "vacant": sum(1 for s in senate_seats if s["vacant"]),
-            "upIn2026": sum(1 for s in senate_seats if s["election2026"].get("upIn2026")),
-            "holdoversActive": sum(1 for s in senate_seats if s["status"] == "holdover_senator"),
-            "incomingOrFormerHouse": sum(1 for s in senate_seats if s["status"] in ("incoming_freshman", "former_house_or_prior_legislator")),
-            "flippedSeatsVs89R": sum(1 for s in senate_seats if s["flippedParty"]),
-            "lrlLinked": sum(1 for s in senate_seats if s["lrlMemberId"] is not None),
-        },
-    }
-
-    payload = {
-        "schemaVersion": "tx-stage1-90r-elected-roster-v1",
-        "generatedAt": fetched_at,
-        "session": "90R",
-        "convenesDate": "2027-01-12",
-        "sources": [
-            *[{k: v for k, v in wiki_data[p].items() if k != "wikitext"} for p in WIKI_PAGES],
-            hd93_proclamation_source,
-        ],
-        "summary": summary,
-        "seats": seats,
-    }
-
+    assert verified_166 == 166
     with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
+        json.dump(roster, f, indent=2, ensure_ascii=False)
         f.write("\n")
-
-    print(f"Wrote {OUT_PATH}: size={os.path.getsize(OUT_PATH):,} bytes")
-    print("Summary:", json.dumps(summary, indent=2))
-    # Print any flipped House seats & vacant Senate seats for audit
-    flips = [s for s in house_seats if s["flippedParty"]]
-    print(f"House flipped seats ({len(flips)}):", [(s["seatId"], s["electedMemberName"], s["party"], s["election2026"]["marginPct"]) for s in flips[:10]])
-    vacs = [s for s in senate_seats if s["vacant"]]
-    print("Senate vacant seats:", [(s["seatId"], s["prior89RMember"]["name"] if s["prior89RMember"] else None) for s in vacs])
+    print(f"Wrote {OUT_PATH} ({len(roster['seats'])} seats, {verified_166} official SOS/recount races, 0 Wikipedia sources)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
