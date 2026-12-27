@@ -143,6 +143,50 @@ function parentRegularSession(sessionCode: string): string {
   return up;
 }
 
+export const TEXAS_GAMBLING_CAPTION_RE =
+  /\b(?:gambl\w*|wager\w*|sports\s+bet\w*|casino\w*|destination\s+resort\w*|lottery|lotteries|bingo|raffle\w*|horse\s+rac\w*|greyhound|pari-?mutuel|eight-?liner\w*|gaming\s+commission|amusement\s+redemption\s+machine\w*|sweepstakes|slot\s+machine\w*)\b/i;
+
+export function isTexasGamblingCaption(caption: string | null | undefined): boolean {
+  return Boolean(caption && TEXAS_GAMBLING_CAPTION_RE.test(caption));
+}
+
+const TX_REGULAR_SESSION_ENDS: Record<string, string> = {
+  '87R': '2021-05-31',
+  '88R': '2023-05-29',
+  '89R': '2025-06-02',
+};
+
+const TX_SPECIAL_SESSION_WINDOWS: ReadonlyArray<[string, string, string, string]> = [
+  ['871', '87R', '2021-07-08', '2021-08-06'],
+  ['872', '87R', '2021-08-07', '2021-09-02'],
+  ['873', '87R', '2021-09-20', '2021-10-18'],
+  ['881', '88R', '2023-05-30', '2023-06-27'],
+  ['882', '88R', '2023-06-28', '2023-07-13'],
+  ['884', '88R', '2023-11-07', '2023-12-05'],
+  ['883', '88R', '2023-10-09', '2023-11-07'],
+  ['892', '89R', '2025-08-15', '2025-09-04'],
+  ['891', '89R', '2025-07-21', '2025-08-15'],
+];
+
+function resolveCommitteeSessionAndBill(
+  rawSession: string,
+  occurredOn: string,
+  billId: string | null,
+): { sessionCode: string; billIdentifier: string | null } {
+  const up = rawSession.trim().toUpperCase();
+  const regEnd = TX_REGULAR_SESSION_ENDS[up];
+  if (!regEnd || !occurredOn || occurredOn <= regEnd) {
+    return { sessionCode: up, billIdentifier: billId };
+  }
+  for (const [spCode, spParent, sStart, sEnd] of TX_SPECIAL_SESSION_WINDOWS) {
+    if (spParent === up && occurredOn >= sStart && occurredOn <= sEnd) {
+      return { sessionCode: spCode, billIdentifier: billId };
+    }
+  }
+  // Interim hearing outside any regular or called special session: never link to an ended regular-session bill
+  return { sessionCode: up, billIdentifier: null };
+}
+
 export function extractTexasCommitteeMeetingStem(
   sourcePath: string | null | undefined,
   committeeCode: string,
@@ -543,6 +587,7 @@ export async function admitTexasStage1Corpus(
           lastActionDate: b.lastActionDate ?? null,
           passedBothChambers: Boolean(b.passedBothChambers),
           disposition: b.disposition ?? null,
+          isGamblingRelated: isTexasGamblingCaption(b.caption),
         }),
       });
     }
@@ -628,7 +673,7 @@ export async function admitTexasStage1Corpus(
               admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
               session: '90R',
               authors: b.authors ?? [],
-              isGamblingRelated: Boolean(b.isGamblingRelated),
+              isGamblingRelated: Boolean(b.isGamblingRelated) || isTexasGamblingCaption(b.caption),
               wordCount: b.wordCount ?? null,
               charCount: b.charCount ?? null,
               rawSha256: b.rawSha256,
@@ -1048,11 +1093,12 @@ export async function admitTexasStage1Corpus(
 
     const cmteDocInputs: SourceDocInput[] = [];
     for (const v of selectedCmte) {
+      const resolved = resolveCommitteeSessionAndBill(v.session, v.date, v.billId);
       const rel = (v.sourcePath ?? '').replace(/^\/+/, '');
       const f = fileByPath.get(rel.toLowerCase());
       const sourceUrl = f?.url ?? (rel ? `https://capitol.texas.gov/${rel}` : 'https://capitol.texas.gov/');
       const sha = validSha256OrFallback(f?.sha256, `tx-cmte-doc:${sourceUrl}`);
-      const sessId = sessionIds.get(v.session.trim().toUpperCase()) ?? null;
+      const sessId = sessionIds.get(resolved.sessionCode) ?? null;
       const chId = v.chamber.toLowerCase() === 'senate' ? chambers.senate : chambers.house;
       cmteDocInputs.push({
         sessionId: sessId,
@@ -1063,7 +1109,7 @@ export async function admitTexasStage1Corpus(
         contentSha256: sha,
         metadata: {
           admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
-          session: v.session,
+          session: resolved.sessionCode,
           chamber: v.chamber,
           committeeCode: v.committeeCode,
           committeeName: v.committeeName,
@@ -1089,7 +1135,8 @@ export async function admitTexasStage1Corpus(
       vote: RawCmteVote;
     }>();
     for (const v of selectedCmte) {
-      const sessCode = v.session.trim().toUpperCase();
+      const resolved = resolveCommitteeSessionAndBill(v.session, v.date, v.billId);
+      const sessCode = resolved.sessionCode;
       const sessionId = sessionIds.get(sessCode);
       if (!sessionId) continue;
       const chamber: 'house' | 'senate' = v.chamber.toLowerCase() === 'senate' ? 'senate' : 'house';
@@ -1102,7 +1149,7 @@ export async function admitTexasStage1Corpus(
       if (!sourceDocId) continue;
       const meetingStem = extractTexasCommitteeMeetingStem(v.sourcePath, v.committeeCode, v.date);
       const externalKey = `cmte:${sessCode}:${meetingStem}:${v.seq}`;
-      const billKey = compactBillKey(sessCode, v.billId);
+      const billKey = compactBillKey(sessCode, resolved.billIdentifier);
       const billId = billKey ? billIdByCompactKey.get(billKey) ?? null : null;
       const yeas = Math.max(0, v.printedTally?.ayes ?? 0);
       const nays = Math.max(0, v.printedTally?.nays ?? 0);
@@ -1146,7 +1193,7 @@ export async function admitTexasStage1Corpus(
           committeeCode: v.committeeCode,
           committeeName: v.committeeName,
           meetingStem,
-          billIdentifier: v.billId,
+          billIdentifier: resolved.billIdentifier,
           outcome: v.outcome,
           hasNamedBallots: Boolean(v.hasNamedBallots),
           tallyVerified: Boolean(v.tallyVerified),
@@ -1182,7 +1229,7 @@ export async function admitTexasStage1Corpus(
              motion_text, occurred_on, yea_count, nay_count, other_count, passed, metadata
            )
          ON CONFLICT (session_id, chamber_id, external_key) DO UPDATE SET
-           bill_id = COALESCE(EXCLUDED.bill_id, vote_events.bill_id),
+           bill_id = EXCLUDED.bill_id,
            passed = EXCLUDED.passed,
            metadata = vote_events.metadata || EXCLUDED.metadata
          RETURNING id::text, session_id::text, chamber_id::text, external_key`,

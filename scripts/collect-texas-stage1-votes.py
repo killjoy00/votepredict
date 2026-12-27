@@ -36,27 +36,31 @@ CHAMBERS = [
     ("S", "senate", "https://journals.senate.texas.gov"),
 ]
 
-# Known 87R-89R Texas gambling / gaming / lottery / racing / bingo / sports-betting bills
-KNOWN_GAMBLING_BILLS = {
-    # 87R (2021)
-    ("87R", "HB2070"), ("87R", "HJR97"), ("87R", "HB1121"), ("87R", "HJR133"),
-    ("87R", "SB736"), ("87R", "SJR49"), ("87R", "HB1565"), ("87R", "HB2873"),
-    ("87R", "HB3394"), ("87R", "SB1809"), ("87R", "HB3470"),
-    # 88R (2023)
-    ("88R", "HB1942"), ("88R", "HJR102"), ("88R", "HB2843"), ("88R", "HJR155"),
-    ("88R", "SB643"), ("88R", "HB1689"), ("88R", "HB2291"), ("88R", "HB3162"),
-    ("88R", "SB715"), ("88R", "SJR17"), ("88R", "SJR39"), ("88R", "HB3828"),
-    # 89R (2025)
-    ("89R", "SB28"), ("89R", "SB3070"), ("89R", "HB1532"), ("89R", "HB1754"),
-    ("89R", "HB1920"), ("89R", "HJR134"), ("89R", "HJR137"), ("89R", "SJR16"),
-    ("89R", "SJR82"), ("89R", "HB4751"), ("89R", "SB1900"), ("89R", "HB2477"),
-    ("89R", "HB3186"), ("89R", "HB4135"),
-}
-
+# Caption-verified Texas gambling / sports wagering / casino / lottery / bingo / raffle / racing classifier
 GAMBLING_MOTION_RE = re.compile(
-    r"\b(?:gambl(?:ing|e)|sports\s+wager|sports\s+betting|casino|destination\s+resort|lottery|bingo|raffle|horse\s+rac|greyhound|pari-?mutuel|eight-?liner|gaming\s+commission)\b",
+    r"\b(?:gambl\w*|wager\w*|sports\s+bet\w*|casino\w*|destination\s+resort\w*|lottery|lotteries|bingo|raffle\w*|horse\s+rac\w*|greyhound|pari-?mutuel|eight-?liner\w*|gaming\s+commission|amusement\s+redemption\s+machine\w*|sweepstakes|slot\s+machine\w*)\b",
     re.I,
 )
+
+
+def _load_caption_verified_gambling_bills() -> set[tuple[str, str]]:
+    """Derive verified gambling bills strictly from official TLO bill captions."""
+    idx_path = REPO_ROOT / "data" / "texas" / "bill-histories-index-86r-89r-20261225.json.gz"
+    if not idx_path.exists():
+        return set()
+    doc = json.loads(gzip.decompress(idx_path.read_bytes()))
+    verified: set[tuple[str, str]] = set()
+    for b in doc.get("bills", []):
+        cap = b.get("caption") or ""
+        if GAMBLING_MOTION_RE.search(cap):
+            sess = (b.get("session") or "").strip().upper()
+            bid = re.sub(r"[^A-Z0-9]", "", (b.get("billId") or "").upper())
+            if sess and bid:
+                verified.add((sess, bid))
+    return verified
+
+
+KNOWN_GAMBLING_BILLS: set[tuple[str, str]] = _load_caption_verified_gambling_bills()
 
 BILL_TOKEN_RE = re.compile(
     r"\b(CS)?(HB|SB|HJR|SJR|HCR|SCR|HR|SR)\s*(?:No\.?\s*)?(\d+)\b",
