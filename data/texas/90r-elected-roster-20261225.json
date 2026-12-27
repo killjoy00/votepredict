@@ -5,29 +5,19 @@
   "convenesDate": "2027-01-12",
   "sources": [
     {
-      "title": "Texas Secretary of State Official Nov 3, 2026 General Election Results (All 150 State Representative + 16 State Senator Races)",
+      "title": "Texas Secretary of State Official 2026 General Election Results",
       "url": "https://electionresults.sos.state.tx.us/results.html",
-      "sha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642",
+      "sha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d",
       "bytes": 292163,
-      "fetchedAtUtc": "2026-12-27T14:41:17+00:00",
-      "chamberScope": "house_and_senate_2026_general",
-      "racesVerified": 166
+      "fetchedAtUtc": "2026-12-27T19:36:59+00:00"
     },
     {
-      "title": "Texas Senate Official Member Roster (Holdover Senators & District Vacancies)",
-      "url": "https://senate.texas.gov/members.php",
-      "sha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084",
-      "bytes": 19508,
-      "fetchedAtUtc": "2026-12-25T19:22:56Z",
-      "chamberScope": "senate_holdovers"
-    },
-    {
-      "title": "Texas House Official Member Roster (89R Incumbent Cross-Reference)",
-      "url": "https://house.texas.gov/members",
-      "sha256": "46a78dcbcedc4c61512debfc1fcc81e451625ad9aea8c192024d39b7fb0e7f42",
-      "bytes": 132511,
-      "fetchedAtUtc": "2026-12-25T19:22:55Z",
-      "chamberScope": "house_incumbents"
+      "title": "Collin County Official Certified Recount Final Report — Texas State Representative District 61 (Dec 22/23, 2026)",
+      "url": "https://www.collincountytx.gov/docs/default-source/elections/election-results/texas-state-representative-district-61-recount-final-report---20261223.pdf",
+      "sha256": "b15e60322680960dbd35a66eabc40d1bcc874a61a0f4f833568d16f037400474",
+      "bytes": 991330,
+      "certifiedOn": "2026-12-22",
+      "fetchedAtUtc": "2026-12-27T19:36:59+00:00"
     },
     {
       "title": "Governor Greg Abbott Proclamation Calling Special Election for Texas House District 93 (Dec 21, 2026)",
@@ -37,15 +27,21 @@
       "issuedOn": "2026-12-21",
       "vacancyAroseOn": "2026-12-04",
       "specialElectionOn": "2027-02-02",
-      "fetchedAtUtc": "2026-12-26T00:52:38+00:00"
+      "fetchedAtUtc": "2026-12-27T19:36:59+00:00"
     },
     {
-      "title": "Collin County Official Certified Recount Final Report — Texas State Representative District 61 (Dec 22/23, 2026)",
-      "url": "https://www.collincountytx.gov/docs/default-source/elections/election-results/texas-state-representative-district-61-recount-final-report---20261223.pdf",
-      "sha256": "b15e60322680960dbd35a66eabc40d1bcc874a61a0f4f833568d16f037400474",
-      "bytes": 991330,
-      "certifiedOn": "2026-12-22",
-      "fetchedAtUtc": "2026-12-27T14:41:17+00:00"
+      "title": "Texas Senate Official Members Roster",
+      "url": "https://senate.texas.gov/members.php",
+      "sha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93",
+      "bytes": 18394,
+      "fetchedAtUtc": "2026-12-27T19:36:59+00:00"
+    },
+    {
+      "title": "Texas House of Representatives Official Members Roster",
+      "url": "https://house.texas.gov/members",
+      "sha256": "f4228a386caaa51a18d5478da56e182626b267d795982bcaf279ce05b939d298",
+      "bytes": 131397,
+      "fetchedAtUtc": "2026-12-27T19:36:59+00:00"
     }
   ],
   "summary": {
@@ -102,7 +98,7 @@
         "totalVotes": 62713,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 6,
       "districtPartisanship": {
@@ -147,7 +143,7 @@
         "totalVotes": 71789,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 9,
       "districtPartisanship": {
@@ -192,7 +188,7 @@
         "totalVotes": 84878,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -237,7 +233,7 @@
         "totalVotes": 77309,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -282,7 +278,7 @@
         "totalVotes": 70421,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -327,7 +323,7 @@
         "totalVotes": 69186,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -372,7 +368,7 @@
         "totalVotes": 64994,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 6,
       "districtPartisanship": {
@@ -417,7 +413,7 @@
         "totalVotes": 61490,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -455,14 +451,14 @@
         "uncontested": false,
         "winnerVotes": 49899,
         "winnerPct": 73.95,
-        "runnerUpName": "Shelly Tatum",
+        "runnerUpName": "Shelley Tatum",
         "runnerUpParty": "D",
         "runnerUpVotes": 17582,
         "marginPct": 47.89,
         "totalVotes": 67481,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -507,7 +503,7 @@
         "totalVotes": 85497,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 45,
       "districtPartisanship": {
@@ -552,7 +548,7 @@
         "totalVotes": 62193,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 17,
       "districtPartisanship": {
@@ -597,7 +593,7 @@
         "totalVotes": 72690,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 8,
       "districtPartisanship": {
@@ -642,7 +638,7 @@
         "totalVotes": 59441,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -687,7 +683,7 @@
         "totalVotes": 62813,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -725,14 +721,14 @@
         "uncontested": false,
         "winnerVotes": 45484,
         "winnerPct": 56.87,
-        "runnerUpName": "Moniqua S. Scott",
+        "runnerUpName": "Moniqua' S. Scott",
         "runnerUpParty": "D",
         "runnerUpVotes": 31979,
         "marginPct": 16.89,
         "totalVotes": 79979,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -777,7 +773,7 @@
         "totalVotes": 78132,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 9,
       "districtPartisanship": {
@@ -822,7 +818,7 @@
         "totalVotes": 73530,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 5,
       "districtPartisanship": {
@@ -867,7 +863,7 @@
         "totalVotes": 67002,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 17,
       "districtPartisanship": {
@@ -912,7 +908,7 @@
         "totalVotes": 111037,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 5,
       "districtPartisanship": {
@@ -957,7 +953,7 @@
         "totalVotes": 99252,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 9,
       "districtPartisanship": {
@@ -995,14 +991,14 @@
         "uncontested": false,
         "winnerVotes": 45987,
         "winnerPct": 72.5,
-        "runnerUpName": "Jacqueline \"Jacky\" Hernandez",
+        "runnerUpName": "Jacqueline 'Jacky' Hernandez",
         "runnerUpParty": "D",
         "runnerUpVotes": 17441,
         "marginPct": 45.01,
         "totalVotes": 63428,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -1047,7 +1043,7 @@
         "totalVotes": 32238,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 5,
       "districtPartisanship": {
@@ -1092,7 +1088,7 @@
         "totalVotes": 67797,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 9,
       "districtPartisanship": {
@@ -1130,14 +1126,14 @@
         "uncontested": false,
         "winnerVotes": 51402,
         "winnerPct": 61.56,
-        "runnerUpName": "Frank N. Carr",
+        "runnerUpName": "Frank N Carr",
         "runnerUpParty": "D",
         "runnerUpVotes": 32098,
         "marginPct": 23.12,
         "totalVotes": 83500,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -1182,7 +1178,7 @@
         "totalVotes": 68180,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 31,
       "districtPartisanship": {
@@ -1220,14 +1216,14 @@
         "uncontested": false,
         "winnerVotes": 36717,
         "winnerPct": 50.09,
-        "runnerUpName": "Elizabeth \"Eliz\" Markowitz",
+        "runnerUpName": "Elizabeth 'Eliz' Markowitz",
         "runnerUpParty": "D",
         "runnerUpVotes": 36583,
         "marginPct": 0.18,
         "totalVotes": 73300,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 5,
       "districtPartisanship": {
@@ -1272,7 +1268,7 @@
         "totalVotes": 79279,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 27,
       "districtPartisanship": {
@@ -1317,7 +1313,7 @@
         "totalVotes": 89189,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -1362,7 +1358,7 @@
         "totalVotes": 71626,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 10,
       "districtPartisanship": {
@@ -1407,7 +1403,7 @@
         "totalVotes": 61342,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 8,
       "districtPartisanship": {
@@ -1445,14 +1441,14 @@
         "uncontested": false,
         "winnerVotes": 33740,
         "winnerPct": 62.03,
-        "runnerUpName": "Jennifer \"JJ\" Dominguez",
+        "runnerUpName": "Jennifer 'Jj' Dominguez",
         "runnerUpParty": "D",
         "runnerUpVotes": 20651,
         "marginPct": 24.06,
         "totalVotes": 54391,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 22,
       "districtPartisanship": {
@@ -1490,14 +1486,14 @@
         "uncontested": false,
         "winnerVotes": 39469,
         "winnerPct": 60.18,
-        "runnerUpName": "Gabriel Lazano Marroquin",
+        "runnerUpName": "Gabriel 'Gabe' Lozano Marroquin",
         "runnerUpParty": "D",
         "runnerUpVotes": 26116,
         "marginPct": 20.36,
         "totalVotes": 65585,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -1542,7 +1538,7 @@
         "totalVotes": 83974,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 9,
       "districtPartisanship": {
@@ -1587,7 +1583,7 @@
         "totalVotes": 42765,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -1632,7 +1628,7 @@
         "totalVotes": 34905,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -1677,7 +1673,7 @@
         "totalVotes": 33235,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -1722,7 +1718,7 @@
         "totalVotes": 48717,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 8,
       "districtPartisanship": {
@@ -1767,7 +1763,7 @@
         "totalVotes": 40597,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -1812,7 +1808,7 @@
         "totalVotes": 36211,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 26,
       "districtPartisanship": {
@@ -1857,7 +1853,7 @@
         "totalVotes": 43067,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 38,
       "districtPartisanship": {
@@ -1902,7 +1898,7 @@
         "totalVotes": 52970,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 12,
       "districtPartisanship": {
@@ -1947,7 +1943,7 @@
         "totalVotes": 42987,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 13,
       "districtPartisanship": {
@@ -1985,14 +1981,14 @@
         "uncontested": false,
         "winnerVotes": 31562,
         "winnerPct": 58.95,
-        "runnerUpName": "Jeffrey T. Jackson",
+        "runnerUpName": "Jeffrey T Jackson",
         "runnerUpParty": "D",
         "runnerUpVotes": 21977,
         "marginPct": 17.9,
         "totalVotes": 53539,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -2037,7 +2033,7 @@
         "totalVotes": 75247,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 4,
       "districtPartisanship": {
@@ -2082,7 +2078,7 @@
         "totalVotes": 91631,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 13,
       "districtPartisanship": {
@@ -2127,7 +2123,7 @@
         "totalVotes": 69136,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 20,
       "districtPartisanship": {
@@ -2172,7 +2168,7 @@
         "totalVotes": 90834,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 32,
       "districtPartisanship": {
@@ -2217,7 +2213,7 @@
         "totalVotes": 95255,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 33,
       "districtPartisanship": {
@@ -2262,7 +2258,7 @@
         "totalVotes": 87487,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 17,
       "districtPartisanship": {
@@ -2307,7 +2303,7 @@
         "totalVotes": 59336,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -2352,7 +2348,7 @@
         "totalVotes": 64131,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 17,
       "districtPartisanship": {
@@ -2397,7 +2393,7 @@
         "totalVotes": 104939,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 3,
       "districtPartisanship": {
@@ -2442,7 +2438,7 @@
         "totalVotes": 83305,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 10,
       "districtPartisanship": {
@@ -2487,7 +2483,7 @@
         "totalVotes": 48518,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 8,
       "districtPartisanship": {
@@ -2532,7 +2528,7 @@
         "totalVotes": 60337,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -2577,7 +2573,7 @@
         "totalVotes": 69024,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 29,
       "districtPartisanship": {
@@ -2622,7 +2618,7 @@
         "totalVotes": 79489,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 11,
       "districtPartisanship": {
@@ -2667,7 +2663,7 @@
         "totalVotes": 72491,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 12,
       "districtPartisanship": {
@@ -2712,7 +2708,7 @@
         "totalVotes": 65618,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 7,
       "districtPartisanship": {
@@ -2757,7 +2753,7 @@
         "totalVotes": 88108,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 7,
       "districtPartisanship": {
@@ -2800,10 +2796,10 @@
         "runnerUpVotes": 44930,
         "marginPct": 0.01,
         "totalVotes": 91570,
-        "recountCertifiedOn": "2026-12-22",
-        "sourceTitle": "Collin County Official Certified Recount Final Report — HD-61 (Dec 22, 2026)",
+        "sourceTitle": "Collin County Official Certified Recount Final Report — Texas State Representative District 61 (Dec 22/23, 2026)",
         "sourceUrl": "https://www.collincountytx.gov/docs/default-source/elections/election-results/texas-state-representative-district-61-recount-final-report---20261223.pdf",
         "sourceSha256": "b15e60322680960dbd35a66eabc40d1bcc874a61a0f4f833568d16f037400474",
+        "recountCertifiedOn": "2026-12-22",
         "sosPreRecountWinnerVotes": 44760,
         "sosPreRecountRunnerUpVotes": 44626
       },
@@ -2850,7 +2846,7 @@
         "totalVotes": 71660,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -2895,7 +2891,7 @@
         "totalVotes": 73030,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 10,
       "districtPartisanship": {
@@ -2940,7 +2936,7 @@
         "totalVotes": 83542,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -2978,14 +2974,14 @@
         "uncontested": false,
         "winnerVotes": 47256,
         "winnerPct": 52.99,
-        "runnerUpName": "Detrick DeBurr",
+        "runnerUpName": "Detrick Deburr",
         "runnerUpParty": "D",
         "runnerUpVotes": 41926,
         "marginPct": 5.98,
         "totalVotes": 89182,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 9,
       "districtPartisanship": {
@@ -3030,7 +3026,7 @@
         "totalVotes": 85432,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 23,
       "districtPartisanship": {
@@ -3075,7 +3071,7 @@
         "totalVotes": 84929,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 11,
       "districtPartisanship": {
@@ -3120,7 +3116,7 @@
         "totalVotes": 74606,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 3,
       "districtPartisanship": {
@@ -3165,7 +3161,7 @@
         "totalVotes": 53994,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 1,
       "districtPartisanship": {
@@ -3210,7 +3206,7 @@
         "totalVotes": 65068,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 28,
       "districtPartisanship": {
@@ -3255,7 +3251,7 @@
         "totalVotes": 56455,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -3300,7 +3296,7 @@
         "totalVotes": 53273,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 11,
       "districtPartisanship": {
@@ -3345,7 +3341,7 @@
         "totalVotes": 112730,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 18,
       "districtPartisanship": {
@@ -3390,7 +3386,7 @@
         "totalVotes": 48271,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 16,
       "districtPartisanship": {
@@ -3435,7 +3431,7 @@
         "totalVotes": 36534,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -3480,7 +3476,7 @@
         "totalVotes": 66823,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 79,
       "districtPartisanship": {
@@ -3525,7 +3521,7 @@
         "totalVotes": 42358,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 16,
       "districtPartisanship": {
@@ -3570,7 +3566,7 @@
         "totalVotes": 42758,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 46,
       "districtPartisanship": {
@@ -3608,14 +3604,14 @@
         "uncontested": false,
         "winnerVotes": 37999,
         "winnerPct": 71.73,
-        "runnerUpName": "Jesus Romero",
+        "runnerUpName": "Jesse Romero",
         "runnerUpParty": "R",
         "runnerUpVotes": 14977,
         "marginPct": 43.46,
         "totalVotes": 52976,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 10,
       "districtPartisanship": {
@@ -3660,7 +3656,7 @@
         "totalVotes": 45547,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 3,
       "districtPartisanship": {
@@ -3705,7 +3701,7 @@
         "totalVotes": 33014,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 36,
       "districtPartisanship": {
@@ -3750,7 +3746,7 @@
         "totalVotes": 46858,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 10,
       "districtPartisanship": {
@@ -3795,7 +3791,7 @@
         "totalVotes": 68453,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -3833,14 +3829,14 @@
         "uncontested": false,
         "winnerVotes": 26023,
         "winnerPct": 53.22,
-        "runnerUpName": "Maggie Durham",
+        "runnerUpName": "Margaret Durham",
         "runnerUpParty": "D",
         "runnerUpVotes": 22870,
         "marginPct": 6.45,
         "totalVotes": 48893,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 17,
       "districtPartisanship": {
@@ -3885,7 +3881,7 @@
         "totalVotes": 79728,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -3930,7 +3926,7 @@
         "totalVotes": 62258,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -3975,7 +3971,7 @@
         "totalVotes": 43149,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -4020,7 +4016,7 @@
         "totalVotes": 46747,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 3,
       "districtPartisanship": {
@@ -4065,7 +4061,7 @@
         "totalVotes": 86920,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 3,
       "districtPartisanship": {
@@ -4110,7 +4106,7 @@
         "totalVotes": 37460,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -4155,7 +4151,7 @@
         "totalVotes": 62678,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 1,
       "districtPartisanship": {
@@ -4193,14 +4189,14 @@
         "uncontested": false,
         "winnerVotes": 30501,
         "winnerPct": 66.94,
-        "runnerUpName": "J.P. Woodruff",
+        "runnerUpName": "Jp Woodruff",
         "runnerUpParty": "R",
         "runnerUpVotes": 15064,
         "marginPct": 33.88,
         "totalVotes": 45565,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 50,
       "districtPartisanship": {
@@ -4255,7 +4251,7 @@
         "totalVotes": 77134,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642",
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d",
         "declaredIneligible": true
       },
       "filed90RBillCount": 0,
@@ -4301,7 +4297,7 @@
         "totalVotes": 69972,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -4346,7 +4342,7 @@
         "totalVotes": 43460,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 16,
       "districtPartisanship": {
@@ -4391,7 +4387,7 @@
         "totalVotes": 74944,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 1,
       "districtPartisanship": {
@@ -4412,7 +4408,7 @@
       "seatId": "TX-H-097",
       "chamber": "house",
       "district": 97,
-      "electedMemberName": "Beth Llwellyn McLaughlin",
+      "electedMemberName": "Beth Llewellyn McLaughlin",
       "party": "D",
       "status": "incoming_freshman",
       "vacant": false,
@@ -4429,14 +4425,14 @@
         "uncontested": false,
         "winnerVotes": 40985,
         "winnerPct": 50.89,
-        "runnerUpName": "John McQueeney",
+        "runnerUpName": "John W. McQueeney",
         "runnerUpParty": "R",
         "runnerUpVotes": 39546,
         "marginPct": 1.79,
         "totalVotes": 80531,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -4481,7 +4477,7 @@
         "totalVotes": 86439,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 15,
       "districtPartisanship": {
@@ -4526,7 +4522,7 @@
         "totalVotes": 66332,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 3,
       "districtPartisanship": {
@@ -4571,7 +4567,7 @@
         "totalVotes": 38788,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 16,
       "districtPartisanship": {
@@ -4616,7 +4612,7 @@
         "totalVotes": 46763,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 5,
       "districtPartisanship": {
@@ -4661,7 +4657,7 @@
         "totalVotes": 45696,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -4706,7 +4702,7 @@
         "totalVotes": 48657,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -4751,7 +4747,7 @@
         "totalVotes": 35203,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -4796,7 +4792,7 @@
         "totalVotes": 30270,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -4841,7 +4837,7 @@
         "totalVotes": 91349,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 10,
       "districtPartisanship": {
@@ -4886,7 +4882,7 @@
         "totalVotes": 31529,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 7,
       "districtPartisanship": {
@@ -4931,7 +4927,7 @@
         "totalVotes": 92306,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -4976,7 +4972,7 @@
         "totalVotes": 64487,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 4,
       "districtPartisanship": {
@@ -5021,7 +5017,7 @@
         "totalVotes": 32329,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 10,
       "districtPartisanship": {
@@ -5066,7 +5062,7 @@
         "totalVotes": 51954,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -5111,7 +5107,7 @@
         "totalVotes": 80750,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 7,
       "districtPartisanship": {
@@ -5156,7 +5152,7 @@
         "totalVotes": 55865,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 16,
       "districtPartisanship": {
@@ -5201,7 +5197,7 @@
         "totalVotes": 62503,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 13,
       "districtPartisanship": {
@@ -5246,7 +5242,7 @@
         "totalVotes": 62479,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 16,
       "districtPartisanship": {
@@ -5291,7 +5287,7 @@
         "totalVotes": 51754,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -5336,7 +5332,7 @@
         "totalVotes": 64198,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 15,
       "districtPartisanship": {
@@ -5381,7 +5377,7 @@
         "totalVotes": 69048,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -5426,7 +5422,7 @@
         "totalVotes": 54142,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 25,
       "districtPartisanship": {
@@ -5471,7 +5467,7 @@
         "totalVotes": 37296,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -5509,14 +5505,14 @@
         "uncontested": false,
         "winnerVotes": 45990,
         "winnerPct": 54.06,
-        "runnerUpName": "Marc LaHood",
+        "runnerUpName": "Marc Lahood",
         "runnerUpParty": "R",
         "runnerUpVotes": 39076,
         "marginPct": 8.13,
         "totalVotes": 85066,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -5561,7 +5557,7 @@
         "totalVotes": 98534,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 5,
       "districtPartisanship": {
@@ -5606,7 +5602,7 @@
         "totalVotes": 44129,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 22,
       "districtPartisanship": {
@@ -5651,7 +5647,7 @@
         "totalVotes": 43949,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 20,
       "districtPartisanship": {
@@ -5689,14 +5685,14 @@
         "uncontested": false,
         "winnerVotes": 45046,
         "winnerPct": 67.53,
-        "runnerUpName": "Ricardo Martinez",
+        "runnerUpName": "Ricardo 'Rick' Martinez",
         "runnerUpParty": "R",
         "runnerUpVotes": 21656,
         "marginPct": 35.07,
         "totalVotes": 66702,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -5717,7 +5713,7 @@
       "seatId": "TX-H-126",
       "chamber": "house",
       "district": 126,
-      "electedMemberName": "Stephanie Bord",
+      "electedMemberName": "Stefanie Bord",
       "party": "D",
       "status": "incoming_freshman",
       "vacant": false,
@@ -5741,7 +5737,7 @@
         "totalVotes": 67687,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -5786,7 +5782,7 @@
         "totalVotes": 79474,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -5831,7 +5827,7 @@
         "totalVotes": 54634,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -5876,7 +5872,7 @@
         "totalVotes": 74150,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -5921,7 +5917,7 @@
         "totalVotes": 79720,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 12,
       "districtPartisanship": {
@@ -5966,7 +5962,7 @@
         "totalVotes": 42438,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 8,
       "districtPartisanship": {
@@ -6011,7 +6007,7 @@
         "totalVotes": 84563,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 5,
       "districtPartisanship": {
@@ -6056,7 +6052,7 @@
         "totalVotes": 66937,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 3,
       "districtPartisanship": {
@@ -6101,7 +6097,7 @@
         "totalVotes": 89522,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 8,
       "districtPartisanship": {
@@ -6146,7 +6142,7 @@
         "totalVotes": 55994,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -6191,7 +6187,7 @@
         "totalVotes": 67323,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 61,
       "districtPartisanship": {
@@ -6236,7 +6232,7 @@
         "totalVotes": 25907,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -6281,7 +6277,7 @@
         "totalVotes": 65955,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -6326,7 +6322,7 @@
         "totalVotes": 55986,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 8,
       "districtPartisanship": {
@@ -6364,14 +6360,14 @@
         "uncontested": false,
         "winnerVotes": 24239,
         "winnerPct": 81.23,
-        "runnerUpName": "Laura Garcia DeLeon",
+        "runnerUpName": "Laura Garcia Deleon",
         "runnerUpParty": "R",
         "runnerUpVotes": 5602,
         "marginPct": 62.45,
         "totalVotes": 29841,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 18,
       "districtPartisanship": {
@@ -6416,7 +6412,7 @@
         "totalVotes": 36179,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -6461,7 +6457,7 @@
         "totalVotes": 49089,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -6506,7 +6502,7 @@
         "totalVotes": 34844,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 16,
       "districtPartisanship": {
@@ -6551,7 +6547,7 @@
         "totalVotes": 37291,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -6596,7 +6592,7 @@
         "totalVotes": 55877,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -6641,7 +6637,7 @@
         "totalVotes": 51496,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 15,
       "districtPartisanship": {
@@ -6686,7 +6682,7 @@
         "totalVotes": 60033,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 6,
       "districtPartisanship": {
@@ -6724,14 +6720,14 @@
         "uncontested": false,
         "winnerVotes": 32202,
         "winnerPct": 67.71,
-        "runnerUpName": "Amanda LaBrie",
+        "runnerUpName": "Amanda Labrie",
         "runnerUpParty": "R",
         "runnerUpVotes": 15360,
         "marginPct": 35.41,
         "totalVotes": 47562,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -6776,7 +6772,7 @@
         "totalVotes": 42031,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 5,
       "districtPartisanship": {
@@ -6821,7 +6817,7 @@
         "totalVotes": 68701,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -6866,7 +6862,7 @@
         "totalVotes": 320567,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -6911,7 +6907,7 @@
         "totalVotes": 351187,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 72,
       "districtPartisanship": {
@@ -6956,7 +6952,7 @@
         "totalVotes": 304904,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 1,
       "districtPartisanship": {
@@ -6994,14 +6990,14 @@
         "uncontested": false,
         "winnerVotes": 205530,
         "winnerPct": 58.3,
-        "runnerUpName": "Ron Angeletti",
+        "runnerUpName": "Ron C. Angeletti",
         "runnerUpParty": "D",
         "runnerUpVotes": 147017,
         "marginPct": 16.6,
         "totalVotes": 352547,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -7046,7 +7042,7 @@
         "totalVotes": 371292,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -7091,7 +7087,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 25,
       "districtPartisanship": {
@@ -7136,7 +7132,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -7181,7 +7177,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 15,
       "districtPartisanship": {
@@ -7226,7 +7222,7 @@
         "totalVotes": 341999,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 46,
       "districtPartisanship": {
@@ -7271,7 +7267,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 1,
       "districtPartisanship": {
@@ -7316,7 +7312,7 @@
         "totalVotes": 339712,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -7361,7 +7357,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -7406,7 +7402,7 @@
         "totalVotes": 202234,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 102,
       "districtPartisanship": {
@@ -7486,7 +7482,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 55,
       "districtPartisanship": {
@@ -7566,7 +7562,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 2,
       "districtPartisanship": {
@@ -7611,7 +7607,7 @@
         "totalVotes": 361218,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -7656,7 +7652,7 @@
         "totalVotes": 279369,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 33,
       "districtPartisanship": {
@@ -7677,7 +7673,7 @@
       "seatId": "TX-S-20",
       "chamber": "senate",
       "district": 20,
-      "electedMemberName": "Juan Hinojosa",
+      "electedMemberName": "Juan \"Chuy\" Hinojosa",
       "party": "D",
       "status": "holdover_senator",
       "vacant": false,
@@ -7701,7 +7697,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 25,
       "districtPartisanship": {
@@ -7746,7 +7742,7 @@
         "totalVotes": 272243,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 84,
       "districtPartisanship": {
@@ -7791,7 +7787,7 @@
         "totalVotes": 333044,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 12,
       "districtPartisanship": {
@@ -7836,7 +7832,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 35,
       "districtPartisanship": {
@@ -7874,14 +7870,14 @@
         "uncontested": false,
         "winnerVotes": 192054,
         "winnerPct": 56.64,
-        "runnerUpName": "Joe Herrera",
+        "runnerUpName": "Joe Paz Herrera",
         "runnerUpParty": "D",
         "runnerUpVotes": 147026,
         "marginPct": 13.28,
         "totalVotes": 339080,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 13,
       "districtPartisanship": {
@@ -7926,7 +7922,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 6,
       "districtPartisanship": {
@@ -7971,7 +7967,7 @@
         "totalVotes": 213318,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 0,
       "districtPartisanship": {
@@ -8016,7 +8012,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 1,
       "districtPartisanship": {
@@ -8061,7 +8057,7 @@
         "totalVotes": 277121,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 23,
       "districtPartisanship": {
@@ -8082,7 +8078,7 @@
       "seatId": "TX-S-29",
       "chamber": "senate",
       "district": 29,
-      "electedMemberName": "Cesar Blanco",
+      "electedMemberName": "César Blanco",
       "party": "D",
       "status": "holdover_senator",
       "vacant": false,
@@ -8106,7 +8102,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 26,
       "districtPartisanship": {
@@ -8151,7 +8147,7 @@
         "totalVotes": null,
         "sourceTitle": "Texas Senate Official Members Roster (Holdover — Not on 2026 Ballot)",
         "sourceUrl": "https://senate.texas.gov/members.php",
-        "sourceSha256": "c8ca23dfbca6309cb52d26879c27e511749b8bd2a4d1226523d4eb3f56d53084"
+        "sourceSha256": "c88fa0e3eb64534dec2f1552a43365327879ed1bf5b7be96c16049561f4a4a93"
       },
       "filed90RBillCount": 35,
       "districtPartisanship": {
@@ -8196,7 +8192,7 @@
         "totalVotes": 223511,
         "sourceTitle": "Texas Secretary of State Official 2026 General Election Results",
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
-        "sourceSha256": "71e4053db3c5123d1147da2a79f3b678715890c4b4413983ad38a853fda98642"
+        "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
       "filed90RBillCount": 1,
       "districtPartisanship": {
@@ -8215,5 +8211,5 @@
     }
   ],
   "reconciledAgainstOfficialSosAtUtc": "2026-12-27T04:55:41Z",
-  "collectedAtUtc": "2026-12-27T14:41:17+00:00"
+  "collectedAtUtc": "2026-12-27T19:36:59+00:00"
 }

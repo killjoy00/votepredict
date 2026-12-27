@@ -1882,6 +1882,13 @@ export async function admitTexasStage1Corpus(
     const witRecords = options.maxWitnessLists !== undefined
       ? witDoc.records.slice(0, Math.max(0, options.maxWitnessLists))
       : witDoc.records;
+    // Published testimony and registration are bill context, never inferred legislator positions.
+    const verifiedHearings = readJsonFile<{ hearings: Array<{
+      sourceUrl: string; sourceSha256: string; fetchedAtUtc: string; session: string;
+      billIdentifier: string; chamber: string; totalWitnesses: number; witnesses: unknown[];
+      hearingDate: string; counts: Record<string, number>; committee: string;
+    }> }>('gambling-witness-lists-87r-89r-20261225.json');
+    const byWitnessUrl = new Map(verifiedHearings.hearings.map((h) => [h.sourceUrl, h]));
     const witDocBySession = new Map<string, SourceDocInput>();
     for (const r of witRecords) {
       const sessCode = r.session.trim().toUpperCase();
@@ -1905,6 +1912,16 @@ export async function admitTexasStage1Corpus(
         };
         witDocBySession.set(sessCode, sd);
       }
+      const hearing = byWitnessUrl.get(r.tloUrl);
+      if (hearing) {
+        if (hearing.session !== sessCode || hearing.billIdentifier !== r.billId.replace(/\s/g, '') ||
+            hearing.chamber !== r.hearingChamber || !/^[a-f0-9]{64}$/.test(hearing.sourceSha256) ||
+            !hearing.totalWitnesses || hearing.totalWitnesses !== hearing.witnesses.length) {
+          throw new Error(`Invalid witness list for ${r.fileName}`);
+        }
+        sd = { ...sd, sourceUrl: hearing.sourceUrl, contentSha256: hearing.sourceSha256,
+          fetchedAt: hearing.fetchedAtUtc };
+      }
       enqueue({
         texasEvidenceKey: `tx:witness-list:${sessCode}:${r.fileName}`,
         bucket: 'witness',
@@ -1914,12 +1931,14 @@ export async function admitTexasStage1Corpus(
         evidenceKind: 'context',
         stance: null,
         claim: `${sessCode} ${r.billId} official ${r.hearingChamber ?? 'committee'} hearing witness list (${r.fileName})`,
-        excerpt: r.tloUrl,
+        excerpt: hearing
+          ? `${hearing.committee} · ${hearing.hearingDate} · ${hearing.totalWitnesses} entries, including ${hearing.counts.registeredNotTestifying} registrations without testimony`
+          : r.tloUrl,
         publishedAt: null,
         sourceQuality: 'official',
         relevance: 'medium',
         freshness: 'recent',
-        extractionMethod: 'texas_tlo_witness_list_catalog_v1',
+        extractionMethod: hearing ? 'texas_tlo_witness_list_v2' : 'texas_tlo_witness_list_catalog_v1',
         metadata: {
           texasEvidenceKey: `tx:witness-list:${sessCode}:${r.fileName}`,
           session: sessCode,
@@ -1928,6 +1947,8 @@ export async function admitTexasStage1Corpus(
           fileName: r.fileName,
           tloUrl: r.tloUrl,
           ftpPath: r.ftpPath,
+          ...(hearing ? { hearingDate: hearing.hearingDate, committee: hearing.committee,
+            counts: hearing.counts, witnesses: hearing.witnesses } : {}),
         },
       });
     }

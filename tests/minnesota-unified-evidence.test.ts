@@ -1119,7 +1119,7 @@ test('Audit-5 MN regressions: all 11 multi-bill House rolls fixed bidirectionall
     { rollKey: 'mn-house-cmte:2025-2026:82e7231ec637:p1', expectedBill: 'HF3507', forbiddenBills: ['HF250'] },
     { rollKey: 'mn-house-cmte:2025-2026:d02fdf94da0e:p1', expectedBill: 'HF3548', expectedAmendment: 'A21', forbiddenBills: ['HF354'] },
     { rollKey: 'mn-house-cmte:2025-2026:d298e50f62db:p1', expectedBill: 'HF3513', expectedAmendment: 'A6', forbiddenBills: ['SF444'] },
-    { rollKey: 'mn-house-cmte:2025-2026:5e1977c76f5c:p1', expectedBill: null, forbiddenBills: ['HF4449', 'HF4492'] },
+    { rollKey: 'mn-house-cmte:2025-2026:5e1977c76f5c:p1', expectedBill: 'HF4449', expectedAmendment: 'H4449A2', forbiddenBills: ['HF4492'] },
     { rollKey: 'mn-house-cmte:2025-2026:d633713ded64:p1', expectedBill: 'HF3429', forbiddenBills: ['HF44'] },
   ];
 
@@ -1236,9 +1236,11 @@ test(
           WHERE bill_id IN ($1::uuid, $2::uuid) OR membership_id IN ($3::uuid, $4::uuid)`,
         [mnBill, txBill, mnMem, txMem],
       );
+      // Other bills may already have shared context in a non-empty database.
       const scopedMnRes = await client.query<{ c: number }>(
-        `SELECT count(*)::int AS c FROM public.senate_evidence_asof('2026-01-01'::date, $1::uuid)`,
-        [mnMem],
+        `SELECT count(*)::int AS c FROM public.senate_evidence_asof('2026-01-01'::date, $1::uuid)
+          WHERE bill_id IN ($2::uuid, $3::uuid) OR membership_id IN ($1::uuid, $4::uuid)`,
+        [mnMem, mnBill, txBill, txMem],
       );
       const txBillLeakRes = await client.query<{ c: number }>(
         `SELECT count(*)::int AS c FROM public.senate_evidence_v WHERE bill_id = $1::uuid`,
@@ -1254,6 +1256,27 @@ test(
       assert.equal(scopedMnRes.rows[0].c, 2, 'Only the 2 MN-bill + MN-member control rows may appear in MN-scoped senate_evidence_asof');
       assert.equal(txBillLeakRes.rows[0].c, 0, 'Zero rows pointing to a TX bill may appear in senate_evidence_v');
       assert.equal(txMemLeakRes.rows[0].c, 0, 'Zero rows pointing to a TX membership may appear in senate_evidence_v');
+
+      // Unassigned testimony is visible to valid Minnesota members only. A Minnesota
+      // chamber alone cannot make a foreign legislator or session eligible.
+      await client.query(
+        `INSERT INTO senate_committee_testimony_raw(session_id,hearing_id,record_key,source_type,source_url,fetched_at,hearing_date,source_content_type,raw_content,bill_id)
+         VALUES($1,2,$2,'hearing',$3,'2025-03-02T00:00:00Z','2025-03-02','text/plain','Shared context',$4)`,
+        [mnSess, `xl-shared-${tag}`, `https://senate.mn/xl-shared/${tag}`, mnBill],
+      );
+      const shared = async (target: string) => (await q1<{ n: number }>(
+        `SELECT count(*)::int AS n FROM public.senate_evidence_asof('2026-01-01'::date, $1::uuid)
+          WHERE bill_id = $2::uuid AND membership_id IS NULL`, [target, mnBill])).n;
+      assert.equal(await shared(mnMem), 1);
+      assert.equal(await shared(txMem), 0);
+      for (const [leg, session] of [[txLeg, mnSess], [mnLeg, txSess]]) {
+        const mixed = await q1<{ id: string }>(
+          `INSERT INTO memberships(legislator_id,session_id,chamber_id,district,party,title,starts_on,ends_on)
+           VALUES($1,$2,$3,'2','R','Senator','2025-01-01','2026-12-31') RETURNING id::text`,
+          [leg, session, mnCh],
+        );
+        assert.equal(await shared(mixed.id), 0);
+      }
 
       // Truncation disclosure check: insert 3 canonical evidence items, query with limit=2 -> truncated=true, canonicalTotalCount >= 3
       for (let i = 0; i < 3; i += 1) {
@@ -1290,3 +1313,74 @@ test(
 
 
 
+
+test('94th House archive binds each roll to its source, meeting and posting date after adjudication', async () => {
+  const { readFileSync } = await import('node:fs');
+  const prefix = 'data/evidence/mn-house-committee-rollcalls-';
+  const index = JSON.parse(readFileSync(prefix + 'index.json', 'utf8')) as {
+    archivePages: Array<{ page: number; url: string; sha256: string }>;
+    items: Array<{ url: string; sourceSha256: string; sourceBytes: number; meetingOn: string;
+      postedOn: string; committeeName: string; archivePage: number }>;
+  };
+  type Roll = {
+    rollKey: string; sourceUrl: string; sourceSha256: string; pdfPage: number;
+    committeeName: string; meetingOn: string; postedOn: string; ballotExtractionVerified: boolean;
+    sheetDate?: string; corroboratingSources?: Array<{ kind: string; url: string; sha256: string }>;
+    ballots: Array<{ lrlId: string; choice: string }>; tallyVerified: boolean;
+    printedTally: { ayes: number; nays: number }; billIdentifiers: string[];
+  };
+  const data = JSON.parse(readFileSync(prefix + '2025-2026-20261225.json', 'utf8')) as {
+    verifiedRolls: Roll[]; quarantinedRolls: Roll[];
+    scannedImagePdfsHeld: Array<{ sourceUrl: string; sourceSha256: string }>;
+    summary: { verifiedRollsWithBillIds: number; verifiedMemberBallots: number; totalArchiveRollCallPdfs: number };
+  };
+  const docs = new Map(index.items.map(r => [r.url, r]));
+  assert.equal(index.archivePages.length, 43);
+  assert.equal(docs.size, 286);
+  assert.equal(index.items.length, docs.size);
+  assert.equal(data.summary.totalArchiveRollCallPdfs, docs.size);
+  const hashes = new Set(index.items.map(r => r.sourceSha256));
+  assert.equal(hashes.size, 283);
+  for (const item of docs.values()) {
+    assert.match(item.sourceSha256, /^[a-f0-9]{64}$/);
+    assert.ok(item.sourceBytes > 0);
+    assert.ok(item.meetingOn <= item.postedOn);
+    assert.equal(index.archivePages[item.archivePage - 1].page, item.archivePage);
+  }
+  const rolls = [...data.verifiedRolls, ...data.quarantinedRolls];
+  assert.equal(data.quarantinedRolls.length, 94);
+  assert.equal(new Set(rolls.map(r => r.rollKey)).size, rolls.length);
+  assert.deepEqual(new Set([...rolls, ...data.scannedImagePdfsHeld].map(r => r.sourceSha256)), hashes);
+  for (const r of rolls) {
+    const source = docs.get(r.sourceUrl);
+    assert.ok(source);
+    assert.equal(r.sourceSha256, source.sourceSha256);
+    assert.equal(r.meetingOn, source.meetingOn);
+    assert.equal(r.postedOn, source.postedOn);
+    assert.equal(r.committeeName, source.committeeName);
+    assert.equal(r.rollKey, `mn-house-cmte:2025-2026:${r.sourceSha256.slice(0,12)}:p${r.pdfPage}`);
+  }
+  assert.ok(data.quarantinedRolls.every(r => !r.ballotExtractionVerified));
+  assert.equal(data.summary.verifiedRollsWithBillIds, 165);
+  assert.equal(data.summary.verifiedMemberBallots, 2791);
+  assert.equal(data.verifiedRolls.reduce((n,r) => n + r.ballots.length, 0), 2791);
+  for (const r of data.verifiedRolls) {
+    assert.ok(r.ballotExtractionVerified);
+    assert.equal(new Set(r.ballots.map(b => b.lrlId)).size, r.ballots.length);
+    if (r.tallyVerified) {
+      assert.equal(r.printedTally.ayes, r.ballots.filter(b => b.choice === 'yea').length);
+      assert.equal(r.printedTally.nays, r.ballots.filter(b => b.choice === 'nay').length);
+    }
+  }
+  const hf6 = rolls.find(r => r.rollKey.endsWith('fc180226505e:p1'))!;
+  assert.equal(hf6.sheetDate, '2025-02-21');
+  assert.equal(hf6.meetingOn, '2025-02-18');
+  assert.equal(hf6.postedOn, '2025-12-01');
+  assert.equal(hf6.corroboratingSources?.[0].kind, 'minutes');
+  const amendment = rolls.find(r => r.rollKey.endsWith('5e1977c76f5c:p1'))!;
+  assert.deepEqual(amendment.corroboratingSources?.map(s => s.kind), ['agenda', 'amendment']);
+  for (const src of [...hf6.corroboratingSources!, ...amendment.corroboratingSources!]) {
+    assert.ok(src.url.startsWith('https://www.house.mn.gov/comm/docs/'));
+    assert.match(src.sha256, /^[a-f0-9]{64}$/);
+  }
+});

@@ -6,26 +6,1178 @@
     "88R",
     "89R"
   ],
-  "collectedAtUtc": "2026-12-25T03:51:06Z",
+  "collectedAtUtc": "2026-12-27T19:34:29+00:00",
   "stage": "stage_1_evidence_collection",
   "summary": {
-    "witnessListFilesCollected": 9,
-    "distinctBillsWithHearings": 7,
-    "totalWitnessEntries": 73,
-    "totalFor": 45,
-    "totalAgainst": 12,
-    "totalOn": 16
+    "witnessListFilesCollected": 43,
+    "distinctBillsWithHearings": 34,
+    "totalWitnessEntries": 450,
+    "totalFor": 277,
+    "totalAgainst": 124,
+    "totalOn": 49
   },
   "distinctBills": [
+    "87R:HB2168",
+    "87R:HB2204",
+    "87R:HB2570",
+    "87R:HB2757",
+    "87R:HB3012",
+    "87R:HB393",
+    "87R:HB394",
+    "87R:HB817",
+    "87R:HJR143",
+    "88R:HB1024",
+    "88R:HB1620",
+    "88R:HB1759",
     "88R:HB1942",
     "88R:HB2138",
+    "88R:HB2142",
+    "88R:HB2345",
     "88R:HB2843",
+    "88R:HB4115",
+    "88R:HB639",
+    "88R:HJR102",
+    "88R:HJR155",
+    "88R:SB1820",
+    "88R:SB500",
     "88R:SB643",
+    "89R:HB1842",
+    "89R:HB2820",
+    "89R:HB2996",
+    "89R:HB3308",
+    "89R:HB4172",
     "89R:SB1346",
+    "89R:SB1721",
     "89R:SB28",
-    "89R:SB3070"
+    "89R:SB3070",
+    "89R:SB517"
   ],
   "hearings": [
+    {
+      "key": "87R:HB2168:house",
+      "session": "87R",
+      "billIdentifier": "HB2168",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "March 24, 2021 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 1,
+        "AGAINST": 2,
+        "ON": 0,
+        "testified": 2,
+        "registeredNotTestifying": 1,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 3,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB02168H.htm",
+      "sourceSha256": "e8e585d8ed5a41baff1cb67771c368574d1f29b3c8fe60382d2d68d1f08ffebd",
+      "sourceBytes": 4907,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Morris, Karin (Texas rangers baseball foundation)",
+          "organizations": [
+            "Texas rangers baseball foundation"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "McWilliams, Dean (Kickapoo Traditional Tribe of Texas)",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "87R:HB2168:senate",
+      "session": "87R",
+      "billIdentifier": "HB2168",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "May 20, 2021 - 9:00 AM",
+      "counts": {
+        "FOR": 0,
+        "AGAINST": 0,
+        "ON": 1,
+        "testified": 1,
+        "registeredNotTestifying": 0,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 1,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB02168S.HTM",
+      "sourceSha256": "47653d508db2809fcf05291729b7a448ee4c446cb2ef6f60de1b54df4d034bef",
+      "sourceBytes": 3606,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas), Austin, TX",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "87R:HB2204:house",
+      "session": "87R",
+      "billIdentifier": "HB2204",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "March 24, 2021 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 5,
+        "AGAINST": 1,
+        "ON": 4,
+        "testified": 4,
+        "registeredNotTestifying": 6,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 10,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB02204H.htm",
+      "sourceSha256": "4f9c1ef318996431a47470634aca91a78f22f0daebafb551052dc4da554ec0aa",
+      "sourceBytes": 7836,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Fenoglio, Stephen (Self; Bingo Interest Group, Texas Charity Advocates)",
+          "organizations": [
+            "Self; Bingo Interest Group, Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Fuller, Mitch (Self; Veterans of Foreign Wars (VFW) Department of Texas aka Texas VFW)",
+          "organizations": [
+            "VFW"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Vance, Tyler (Texas Lottery Commission Charitable Bingo Operations Division)",
+          "organizations": [
+            "Texas Lottery Commission Charitable Bingo Operations Division"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Bresnen, Steve (Bingo Interest Group)",
+          "organizations": [
+            "Bingo Interest Group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hale, Angela (Conservative Texans for Charitable Bingo)",
+          "organizations": [
+            "Conservative Texans for Charitable Bingo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Stewart, Tom (Texas Charity Advocates)",
+          "organizations": [
+            "Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Wheeler, Julie (Travis County Commissioners Court)",
+          "organizations": [
+            "Travis County Commissioners Court"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "McWilliams, Dean (Kickapoo Traditional Tribe of Texas)",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Schaffner, Russell (Tarrant County)",
+          "organizations": [
+            "Tarrant County"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "87R:HB2204:senate",
+      "session": "87R",
+      "billIdentifier": "HB2204",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "May 17, 2021 - 9:00 AM",
+      "counts": {
+        "FOR": 11,
+        "AGAINST": 1,
+        "ON": 2,
+        "testified": 3,
+        "registeredNotTestifying": 10,
+        "writtenTestimony": 1
+      },
+      "totalWitnesses": 14,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB02204S.HTM",
+      "sourceSha256": "6bb67cd5dd4da1c99886427a1f2be58f61ed8120e2d3a6967f1e8992a2859a81",
+      "sourceBytes": 10395,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Bresnen, Steve (Bingo Interest Group), Austin, TX",
+          "organizations": [
+            "Bingo Interest Group"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Fuller, Mitch (Self; Depaerment of Texas; Veterans of Foreign Wars (VFW) aka Texas VFW), Austin, TX",
+          "organizations": [
+            "VFW"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas), Austin, TX",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Broaddus, Kirk (Self) , Austin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Carranza, Susana (Self) , Austin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Compton, Dorothy ann (Self) , Austin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Edwards, Carol (Self) , Austin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Fenoglio, Stephen (Self; River City Bingo, Texas Charity Advocates), Austin, TX",
+          "organizations": [
+            "Self; River City Bingo, Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Haden, Lorri (Self) , Austin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "MacDougal, Vanessa Ms (Self) , Austin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Vaughn, Jason Policy Director (Self; Texas Young Republicans, Republican Liberty Caucus), Houston, TX",
+          "organizations": [
+            "Self; Texas Young Republicans, Republican Liberty Caucus"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Wheeler, Julie Intergovernmental Relations (Travis County Commissioners Court), Austin, TX",
+          "organizations": [
+            "Travis County Commissioners Court"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "McWilliams, Dean (Kickapoo Traditional Tribe of Texas), Austin, TX",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        },
+        {
+          "mode": "written_testimony",
+          "position": "FOR",
+          "entry": "Stewart, Tom (Texas Charity Advocates), Austin, TX",
+          "organizations": [
+            "Texas Charity Advocates"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "87R:HB2570:house",
+      "session": "87R",
+      "billIdentifier": "HB2570",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "April 7, 2021 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 5,
+        "AGAINST": 0,
+        "ON": 1,
+        "testified": 1,
+        "registeredNotTestifying": 5,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 6,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB02570H.htm",
+      "sourceSha256": "12762da953a3ed8ca8cd01ab25272ec9f0464a0eb7697cc4dfd594a4ca2ac82c",
+      "sourceBytes": 5780,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Martin, Will (Self; American Legion)",
+          "organizations": [
+            "Self; American Legion"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Bresnen, Steve (Bingo Interest Group)",
+          "organizations": [
+            "Bingo Interest Group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hale, Angela (Conservative Texans for Charitable Bingo)",
+          "organizations": [
+            "Conservative Texans for Charitable Bingo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Silver, Earl (Self; Tejas Bingi / Palace Bingo)",
+          "organizations": [
+            "Self; Tejas Bingi / Palace Bingo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Stewart, Tom (Texas Charity Advocates)",
+          "organizations": [
+            "Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Vance, Tyler (Texas Lottery Commission, Charitable Bingo Operations Division)",
+          "organizations": [
+            "Texas Lottery Commission, Charitable Bingo Operations Division"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "87R:HB2757:house",
+      "session": "87R",
+      "billIdentifier": "HB2757",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "March 31, 2021 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 6,
+        "AGAINST": 0,
+        "ON": 0,
+        "testified": 1,
+        "registeredNotTestifying": 5,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 6,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB02757H.htm",
+      "sourceSha256": "2615715fc79e75cb0759ab8b3b8eb700c77b9633e14832a73b0d56693522a39f",
+      "sourceBytes": 5748,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Shepperd, John (Self; Texas Foundation for Conservation)",
+          "organizations": [
+            "Self; Texas Foundation for Conservation"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Brown, Kirby (Ducks Unlimited)",
+          "organizations": [
+            "Ducks Unlimited"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Fenoglio, Stephen (Self; Amusement & Music Operators recHB 810. Rocky Mountain Elk Foundation re HB 2757)",
+          "organizations": [
+            "Self; Amusement & Music Operators recHB 810. Rocky Mountain Elk Foundation re HB 2757"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Park, Joey (Coastal Conservation Association Texas)",
+          "organizations": [
+            "Coastal Conservation Association Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Park, Joey (Texas Wildlife Assocition)",
+          "organizations": [
+            "Texas Wildlife Assocition"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Tillman, Calvin (Self)",
+          "organizations": []
+        }
+      ]
+    },
+    {
+      "key": "87R:HB2757:senate",
+      "session": "87R",
+      "billIdentifier": "HB2757",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "May 17, 2021 - 9:00 AM",
+      "counts": {
+        "FOR": 9,
+        "AGAINST": 0,
+        "ON": 0,
+        "testified": 2,
+        "registeredNotTestifying": 7,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 9,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB02757S.HTM",
+      "sourceSha256": "0f1be041ac27763fb398c7ed1c51bea9bd201fb0201cfd8113292c17fbe0ee73",
+      "sourceBytes": 7333,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Allmon, Jennifer Executive Director (The Texas Catholic Conference of Bishops), Austin, TX",
+          "organizations": [
+            "The Texas Catholic Conference of Bishops"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Shepperd, John (Texas Foundation for Conservation), Austin, TX",
+          "organizations": [
+            "Texas Foundation for Conservation"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Borskey, Mark Mr. (Texas State Rifle Association), Austin, TX",
+          "organizations": [
+            "Texas State Rifle Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Brown, Kirby Outreach Biologist (Self; Ducks Unlimited), Austin, TX",
+          "organizations": [
+            "Self; Ducks Unlimited"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Fenoglio, Stephen (Self; Rocky Mountain Elk Foundation), Austin, TX",
+          "organizations": [
+            "Self; Rocky Mountain Elk Foundation"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Mica, Tara State Director (National Rifle Association), Austin, TX",
+          "organizations": [
+            "National Rifle Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Park, Joey (Coastal Conservation Association Texas), Austin, TX",
+          "organizations": [
+            "Coastal Conservation Association Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Sinclair, David Legislative Consultant (Game Warden Peace Officers Association), Pflugerville, TX",
+          "organizations": [
+            "Game Warden Peace Officers Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Vaughn, Jason Policy Director (Self; Texas Young Republicans, Republican Liberty Caucus), Houston, TX",
+          "organizations": [
+            "Self; Texas Young Republicans, Republican Liberty Caucus"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "87R:HB3012:senate",
+      "session": "87R",
+      "billIdentifier": "HB3012",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "May 17, 2021 - 9:00 AM",
+      "counts": {
+        "FOR": 1,
+        "AGAINST": 0,
+        "ON": 0,
+        "testified": 0,
+        "registeredNotTestifying": 1,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 1,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB03012S.HTM",
+      "sourceSha256": "a666135873611150954397e40c0cabe4bdb53c0af189d8588893465a5aaa4996",
+      "sourceBytes": 3646,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Brown, Crystal (Houston Livestock Show and Rodeo), Austin, TX",
+          "organizations": [
+            "Houston Livestock Show and Rodeo"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "87R:HB393:house",
+      "session": "87R",
+      "billIdentifier": "HB393",
+      "chamber": "house",
+      "committee": "State Affairs Committee",
+      "hearingDate": "March 25, 2021 - 8:00 AM",
+      "counts": {
+        "FOR": 8,
+        "AGAINST": 2,
+        "ON": 0,
+        "testified": 2,
+        "registeredNotTestifying": 8,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 10,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB00393H.htm",
+      "sourceSha256": "18470a5393b4b6ed2e9b6e0f14e008ff4365c41533fb2da7a772c7b8693c79a8",
+      "sourceBytes": 7115,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Ward, Scott (DraftKings, FanDuel)",
+          "organizations": [
+            "DraftKings, FanDuel"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Bates, Tray (Texas REALTORS)",
+          "organizations": [
+            "Texas REALTORS"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Franklin, Shelia (Self; True Texas Project)",
+          "organizations": [
+            "Self; True Texas Project"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howard, Jay (Texas Rangers Baseball Club)",
+          "organizations": [
+            "Texas Rangers Baseball Club"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howard, Jay (Houston Astros Baseball Club)",
+          "organizations": [
+            "Houston Astros Baseball Club"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Jones, Neal t. Buddy (Dallas Cowboys)",
+          "organizations": [
+            "Dallas Cowboys"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Parenteau, Julia (Texas Realtors)",
+          "organizations": [
+            "Texas Realtors"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Rodriguez, Oscar (Texas Association of Broadcasters)",
+          "organizations": [
+            "Texas Association of Broadcasters"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Saenz, Jonathan (Self; Texas Values)",
+          "organizations": [
+            "Self; Texas Values"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "87R:HB394:house",
+      "session": "87R",
+      "billIdentifier": "HB394",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "March 10, 2021 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 2,
+        "AGAINST": 1,
+        "ON": 1,
+        "testified": 2,
+        "registeredNotTestifying": 2,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 4,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB00394H.htm",
+      "sourceSha256": "e29032d7ef5da2f265d26f2593c680e7c290dfad834d7d2a9fd9ced2399ab3dc",
+      "sourceBytes": 5417,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Shamsie, Syed (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howden, Robert (Texans for a Strong Economy)",
+          "organizations": [
+            "Texans for a Strong Economy"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Mindell, Ryan (Texas Lottery Commission)",
+          "organizations": [
+            "Texas Lottery Commission"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "87R:HB817:house",
+      "session": "87R",
+      "billIdentifier": "HB817",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "March 10, 2021 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 2,
+        "AGAINST": 1,
+        "ON": 2,
+        "testified": 3,
+        "registeredNotTestifying": 2,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 5,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HB00817H.htm",
+      "sourceSha256": "38a51ede5c612dfe3b5e5062f59bb82011529f5b7d2a949a6ca3586fe3bc21bf",
+      "sourceBytes": 5968,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Hallers, Jim (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Bresnen, Steve (Bingo Interest Group)",
+          "organizations": [
+            "Bingo Interest Group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howden, Robert (Texans for a Strong Economy)",
+          "organizations": [
+            "Texans for a Strong Economy"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Mindell, Ryan (Texas Lottery Commission)",
+          "organizations": [
+            "Texas Lottery Commission"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "87R:HJR143:house",
+      "session": "87R",
+      "billIdentifier": "HJR143",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "March 31, 2021 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 1,
+        "AGAINST": 0,
+        "ON": 0,
+        "testified": 0,
+        "registeredNotTestifying": 1,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 1,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HJ00143H.htm",
+      "sourceSha256": "89a567ab392cfa7d6cae154ee747dfa3e8b400b297c3a4814f8a14ad0d574411",
+      "sourceBytes": 3708,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Tillman, Calvin (Self)",
+          "organizations": []
+        }
+      ]
+    },
+    {
+      "key": "87R:HJR143:senate",
+      "session": "87R",
+      "billIdentifier": "HJR143",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "May 17, 2021 - 9:00 AM",
+      "counts": {
+        "FOR": 1,
+        "AGAINST": 0,
+        "ON": 1,
+        "testified": 0,
+        "registeredNotTestifying": 2,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 2,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/87R/witlistbill/html/HJ00143S.HTM",
+      "sourceSha256": "bc50de1adc2af37e1a2be9f17dda12780f20a1f7d1e0214bd92eb4cbb273e3b8",
+      "sourceBytes": 4481,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Brown, Crystal (Houston Livestock Show and Rodeo), Austin, TX",
+          "organizations": [
+            "Houston Livestock Show and Rodeo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Godbey, Josh Financial Litigation Division Chief (Office of the Attorney General), Austin, TX",
+          "organizations": [
+            "Office of the Attorney General"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88R:HB1024:house",
+      "session": "88R",
+      "billIdentifier": "HB1024",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "March 15, 2023 - 8:00 AM",
+      "counts": {
+        "FOR": 6,
+        "AGAINST": 0,
+        "ON": 0,
+        "testified": 3,
+        "registeredNotTestifying": 3,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 6,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB01024H.htm",
+      "sourceSha256": "352167e07ae3a31aba382a51ca984ee0bfa69ca0d616b5cf3dd88cb14e586713",
+      "sourceBytes": 5093,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Fairbanks, Kathy (Self; ALSAC, St. Jude Children’s Research Hospital)",
+          "organizations": [
+            "Self; ALSAC, St. Jude Children’s Research Hospital"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Lee, Randy (Self; St. Jude Childrens &Research Hospital)",
+          "organizations": [
+            "Self; St. Jude Childrens &Research Hospital"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Stadler, Deron (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Bunker, Phil (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hale, J.D. (Texas Association of Builders)",
+          "organizations": [
+            "Texas Association of Builders"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Harris, Ashley (United Ways of Texas)",
+          "organizations": [
+            "United Ways of Texas"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88R:HB1620:senate",
+      "session": "88R",
+      "billIdentifier": "HB1620",
+      "chamber": "senate",
+      "committee": "Business & Commerce",
+      "hearingDate": "May 19, 2023 - 8:00 AM",
+      "counts": {
+        "FOR": 0,
+        "AGAINST": 0,
+        "ON": 1,
+        "testified": 0,
+        "registeredNotTestifying": 1,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 1,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB01620S.HTM",
+      "sourceSha256": "a09602343bbc5b9f5d9eb3679f83035fb50a24c6f63574c9c4196d047e7dea1e",
+      "sourceBytes": 3492,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Gleeson, Thomas Executive Director (Public Utility Commission of Texas), Austin, TX",
+          "organizations": [
+            "Public Utility Commission of Texas"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88R:HB1759:house",
+      "session": "88R",
+      "billIdentifier": "HB1759",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "March 22, 2023 - 8:00 AM",
+      "counts": {
+        "FOR": 3,
+        "AGAINST": 5,
+        "ON": 0,
+        "testified": 2,
+        "registeredNotTestifying": 6,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 8,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB01759H.htm",
+      "sourceSha256": "b5c3cb12123843d130ac182be3990555e0b242d54256b220f37db3f3e56b4765",
+      "sourceBytes": 5923,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Mauro, Kaitlin (Austin FC)",
+          "organizations": [
+            "Austin FC"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Morris, Karin (Texas Rangers Baseball Foundation)",
+          "organizations": [
+            "Texas Rangers Baseball Foundation"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Perez, Bobby (San Antonio Spurs)",
+          "organizations": [
+            "San Antonio Spurs"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Crow, Tisha (Self; RPT)",
+          "organizations": [
+            "Self; RPT"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Glover, Jill (Self; Republican Party of Texas)",
+          "organizations": [
+            "Self; Republican Party of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Hughes, Jennifer (Kickapoo Traditional Tribe of Texas)",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian life commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian life commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Litzler, John (Texas Baptists Christian Life Commission)",
+          "organizations": [
+            "Texas Baptists Christian Life Commission"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88R:HB1759:senate",
+      "session": "88R",
+      "billIdentifier": "HB1759",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "May 11, 2023 - 9:00 AM",
+      "counts": {
+        "FOR": 3,
+        "AGAINST": 4,
+        "ON": 1,
+        "testified": 5,
+        "registeredNotTestifying": 3,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 8,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB01759S.HTM",
+      "sourceSha256": "0baa3d66e51fbd0663f4f7881755bee4e8ef245c67842aad481e6d40943af1c4",
+      "sourceBytes": 6815,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Marden, Jordan Senior Director of Programs (4ATX Foundation), Austin, TX",
+          "organizations": [
+            "4ATX Foundation"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Morris, Karin Executive Director (Texas Rangers Baseball Foundation), Arlington, TX",
+          "organizations": [
+            "Texas Rangers Baseball Foundation"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Castilla, Cindi (Self; Texas Eagle Forum), Dallas, TX",
+          "organizations": [
+            "Self; Texas Eagle Forum"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Castilla, Cindi (Self; Texas Eagle Forum), Dallas, TX",
+          "organizations": [
+            "Self; Texas Eagle Forum"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (also providing written testimony) (Christian Life Commission of the Baptist General Convention of Texas), Austin, TX",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Stewart, Susan (Self) , Pflugerville, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Nelson, Jason (Kickapoo Traditional Tribe of Texas), Eagle Pass, TX",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Hall Lecuona, Shawn (Word of God), Austin, TX",
+          "organizations": [
+            "Word of God"
+          ]
+        }
+      ]
+    },
     {
       "key": "88R:HB1942:house",
       "session": "88R",
@@ -34,18 +1186,370 @@
       "committee": "State Affairs Committee",
       "hearingDate": "March 22, 2023 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
       "counts": {
-        "FOR": 0,
-        "AGAINST": 0,
-        "ON": 0,
-        "testified": 0,
-        "registeredNotTestifying": 0
+        "FOR": 29,
+        "AGAINST": 17,
+        "ON": 1,
+        "testified": 15,
+        "registeredNotTestifying": 32,
+        "writtenTestimony": 0
       },
-      "totalWitnesses": 0,
-      "sourceUrl": "ftp://ftp.legis.state.tx.us/bills/88R/witlistbill/html/house_bills/HB01900_HB01999/HB01942H.htm",
+      "totalWitnesses": 47,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB01942H.htm",
       "sourceSha256": "7b7f5af3ddf5aff08ae4132aaa47b8189144534352dba4711f1f4f512c5dbad0",
       "sourceBytes": 18648,
-      "fetchedAtUtc": "2026-12-25T03:50:53Z",
-      "witnesses": []
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Cohen, Jason (Dallas Cowboys)",
+          "organizations": [
+            "Dallas Cowboys"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Grove, Christopher (Eilers & Krejcik Gaming)",
+          "organizations": [
+            "Eilers & Krejcik Gaming"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Kibbe, Giles (Houston Astros and PGA Tour)",
+          "organizations": [
+            "Houston Astros and PGA Tour"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Kirkham, Evan (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "McDowell, Arthuro (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Perez, Bobby (San Antonio Spurs)",
+          "organizations": [
+            "San Antonio Spurs"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "SCHIPPERS, ERIC (PENN ENTERTAINMENT)",
+          "organizations": [
+            "PENN ENTERTAINMENT"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Ward, Scott (Sports Betting Alliance)",
+          "organizations": [
+            "Sports Betting Alliance"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Asmussen, Cindy (Self; Southern Baptists of Texas Convention)",
+          "organizations": [
+            "Self; Southern Baptists of Texas Convention"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Castilla, Cindi (Self; Texas Eagle Forum)",
+          "organizations": [
+            "Self; Texas Eagle Forum"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Coleman, Russ (Texans Against Gambling)",
+          "organizations": [
+            "Texans Against Gambling"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Covey, Jonathan (Texs Values)",
+          "organizations": [
+            "Texs Values"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Hughes, Jennifer (Kickapoo Traditional Tribe of Texas)",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Reynolds, Brad (TX Comptroller of Public Accounts)",
+          "organizations": [
+            "TX Comptroller of Public Accounts"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Barnes, Kelly (Austin FC)",
+          "organizations": [
+            "Austin FC"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Barnes, Kelly (Houston Dynamo)",
+          "organizations": [
+            "Houston Dynamo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Bresnen, Steve (Bingo Interest Group)",
+          "organizations": [
+            "Bingo Interest Group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Cochrane, Jim (Texas Rangers Baseball Club)",
+          "organizations": [
+            "Texas Rangers Baseball Club"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Del Prete, Gerry (Fertitta Entertainment)",
+          "organizations": [
+            "Fertitta Entertainment"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Granado, Art (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hodge, Daniel (The Chickasaw Nation)",
+          "organizations": [
+            "The Chickasaw Nation"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howard, Jay (National Football League)",
+          "organizations": [
+            "National Football League"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howard, Jay (Texas Motor Speedway)",
+          "organizations": [
+            "Texas Motor Speedway"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howard, Jay (PGA Tour)",
+          "organizations": [
+            "PGA Tour"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howard, Jay (Dallas Stars)",
+          "organizations": [
+            "Dallas Stars"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Jones, Neal buddy (FC Dallas)",
+          "organizations": [
+            "FC Dallas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Jones, Neal buddy (Houston texans)",
+          "organizations": [
+            "Houston texans"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Martinez, Jorge (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Meroney, Mike (The Dallas Wings)",
+          "organizations": [
+            "The Dallas Wings"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Schlueter, Brad (Caesars Entertainment)",
+          "organizations": [
+            "Caesars Entertainment"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Schneider, Michael (Texas Association of Broadcasters)",
+          "organizations": [
+            "Texas Association of Broadcasters"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Sheetz, Samuel (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Smith, Mark (Self; Mountain Star Sports Group)",
+          "organizations": [
+            "Self; Mountain Star Sports Group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Weinberg, David (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Yancy, Justin (Texas Business Leadership Council)",
+          "organizations": [
+            "Texas Business Leadership Council"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Billingsley, Vera (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Borden, Brendan (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Cahn, Adam (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Crow, Tisha (Self; RPT)",
+          "organizations": [
+            "Self; RPT"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "DeHaan, Judi (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Finger, Jack (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Glover, Jill (Self; Republican Party of Texas)",
+          "organizations": [
+            "Self; Republican Party of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Litzler, John (Texas Baptists Christian Life Commission)",
+          "organizations": [
+            "Texas Baptists Christian Life Commission"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Rhodes, Fran (Self; True texas project)",
+          "organizations": [
+            "Self; True texas project"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Thomas, Teresa (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Trainor, Lucy (Self)",
+          "organizations": []
+        }
+      ]
     },
     {
       "key": "88R:HB2138:house",
@@ -55,18 +1559,84 @@
       "committee": "Licensing & Administrative Procedures Committee",
       "hearingDate": "March 15, 2023 - 8:00 AM",
       "counts": {
-        "FOR": 0,
-        "AGAINST": 0,
+        "FOR": 6,
+        "AGAINST": 2,
         "ON": 0,
-        "testified": 0,
-        "registeredNotTestifying": 0
+        "testified": 5,
+        "registeredNotTestifying": 3,
+        "writtenTestimony": 0
       },
-      "totalWitnesses": 0,
-      "sourceUrl": "ftp://ftp.legis.state.tx.us/bills/88R/witlistbill/html/house_bills/HB02100_HB02199/HB02138H.htm",
+      "totalWitnesses": 8,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB02138H.htm",
       "sourceSha256": "4a1a7d3230a8028634fa3a378a73fcc99e3f3a56a7613ae54d76014090b613b7",
       "sourceBytes": 6172,
-      "fetchedAtUtc": "2026-12-25T03:50:58Z",
-      "witnesses": []
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Betar, Joe (Self; Houston Safari Club Foundation)",
+          "organizations": [
+            "Self; Houston Safari Club Foundation"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Bonnot, Shane (Coastal Conservation Association)",
+          "organizations": [
+            "Coastal Conservation Association"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Brown, Kirby (Ducks unlimited)",
+          "organizations": [
+            "Ducks unlimited"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Grant, Scott (Ducks Unlimited)",
+          "organizations": [
+            "Ducks Unlimited"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Park, Joey (Texas Wildlife Association)",
+          "organizations": [
+            "Texas Wildlife Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Simmons, Carrie (Texas Chapter of the Wildlife Society)",
+          "organizations": [
+            "Texas Chapter of the Wildlife Society"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Mays, Dan (Kickapoo Traditional Tribe of Texas)",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        }
+      ]
     },
     {
       "key": "88R:HB2138:senate",
@@ -76,107 +1646,344 @@
       "committee": "State Affairs",
       "hearingDate": "May 11, 2023 - 9:00 AM",
       "counts": {
-        "FOR": 5,
+        "FOR": 4,
         "AGAINST": 3,
-        "ON": 4,
-        "testified": 5,
-        "registeredNotTestifying": 7
+        "ON": 2,
+        "testified": 3,
+        "registeredNotTestifying": 6,
+        "writtenTestimony": 0
       },
-      "totalWitnesses": 12,
-      "sourceUrl": "ftp://ftp.legis.state.tx.us/bills/88R/witlistbill/html/house_bills/HB02100_HB02199/HB02138S.HTM",
+      "totalWitnesses": 9,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB02138S.HTM",
       "sourceSha256": "e82b885aa7be8547fa333234ff7c5586b0b49adb1943d302c04f82e6c057cfcc",
       "sourceBytes": 7261,
-      "fetchedAtUtc": "2026-12-25T03:50:59Z",
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
       "witnesses": [
         {
-          "position": "FOR",
           "mode": "testified",
+          "position": "FOR",
           "entry": "Bonnot, Shane (Self; Coastal Conservation Assc.), Houston, TX",
           "organizations": [
             "Self; Coastal Conservation Assc."
           ]
         },
         {
-          "position": "FOR",
           "mode": "testified",
-          "entry": "Wilson, Mike Director of Fundraising and Volunteer Relations (Ducks Unlimited, Inc.),",
+          "position": "FOR",
+          "entry": "Wilson, Mike Director of Fundraising and Volunteer Relations (Ducks Unlimited, Inc.), Cibolo, TX",
           "organizations": [
             "Ducks Unlimited, Inc."
           ]
         },
         {
-          "position": "FOR",
           "mode": "testified",
-          "entry": "Cibolo, TX",
-          "organizations": []
-        },
-        {
           "position": "ON",
-          "mode": "testified",
-          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas),",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas), Austin, TX",
           "organizations": [
             "Christian Life Commission of the Baptist General Convention of Texas"
           ]
         },
         {
-          "position": "ON",
-          "mode": "testified",
-          "entry": "Austin, TX",
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Lee, Randy (Self) , Austin, TX",
           "organizations": []
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
-          "entry": "Lee, Randy (Self) , Austin, TX",
-          "organizations": [
-            "Self"
-          ]
-        },
-        {
           "position": "FOR",
-          "mode": "registered_not_testifying",
           "entry": "Park, Joey (Texas Wildlife Association), Austin, TX",
           "organizations": [
             "Texas Wildlife Association"
           ]
         },
         {
-          "position": "AGAINST",
           "mode": "registered_not_testifying",
+          "position": "AGAINST",
           "entry": "Castilla, Cindi (Self; Texas Eagle Forum), Dallas, TX",
           "organizations": [
             "Self; Texas Eagle Forum"
           ]
         },
         {
-          "position": "AGAINST",
           "mode": "registered_not_testifying",
+          "position": "AGAINST",
           "entry": "Castilla, Cindi (Self; Texas Eagle Forum), Dallas, TX",
           "organizations": [
             "Self; Texas Eagle Forum"
           ]
         },
         {
-          "position": "AGAINST",
           "mode": "registered_not_testifying",
+          "position": "AGAINST",
           "entry": "Nelson, Jason (Kickapoo Traditional Tribe of Texas), Eagle Pass, TX",
           "organizations": [
             "Kickapoo Traditional Tribe of Texas"
           ]
         },
         {
-          "position": "ON",
           "mode": "registered_not_testifying",
+          "position": "ON",
           "entry": "Hall Lecuona, Shawn (Word of God), Austin, TX",
           "organizations": [
             "Word of God"
           ]
+        }
+      ]
+    },
+    {
+      "key": "88R:HB2142:house",
+      "session": "88R",
+      "billIdentifier": "HB2142",
+      "chamber": "house",
+      "committee": "State Affairs Committee",
+      "hearingDate": "March 22, 2023 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 3,
+        "AGAINST": 10,
+        "ON": 0,
+        "testified": 2,
+        "registeredNotTestifying": 11,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 13,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB02142H.htm",
+      "sourceSha256": "7b8c06081933f769d308c38d9a61caf266aa85fa5a37c78d6bd3ff129cc1d104",
+      "sourceBytes": 7511,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Stern, Stacie (Underdog Fantasy)",
+          "organizations": [
+            "Underdog Fantasy"
+          ]
         },
         {
-          "position": "ON",
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Hughes, Jennifer (Kickapoo Traditional Tribe of Texas)",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        },
+        {
           "mode": "registered_not_testifying",
-          "entry": "1",
+          "position": "FOR",
+          "entry": "Granado, Art (Self)",
           "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Lott, Kayla (Fantasy Sports Coalition)",
+          "organizations": [
+            "Fantasy Sports Coalition"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Asmussen, Cindy (Self; Southern Baptists of Texas Convention)",
+          "organizations": [
+            "Self; Southern Baptists of Texas Convention"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Billingsley, Vera (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Crow, Tisha (Self; RPT)",
+          "organizations": [
+            "Self; RPT"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "DeHaan, Judi (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Finger, Jack (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Glover, Jill (Self; Republican Party of Texas)",
+          "organizations": [
+            "Self; Republican Party of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Litzler, John (Texas Baptists Christian Life Commission)",
+          "organizations": [
+            "Texas Baptists Christian Life Commission"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Thomas, Teresa (Self)",
+          "organizations": []
+        }
+      ]
+    },
+    {
+      "key": "88R:HB2345:house",
+      "session": "88R",
+      "billIdentifier": "HB2345",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "April 5, 2023 - 8:00 AM",
+      "counts": {
+        "FOR": 12,
+        "AGAINST": 3,
+        "ON": 0,
+        "testified": 5,
+        "registeredNotTestifying": 10,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 15,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB02345H.htm",
+      "sourceSha256": "a11b4fd78804dd110e068d989c2e8866e092eabcc55279c5c51bee588bc0ba6e",
+      "sourceBytes": 8018,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Growcock, Jennifer (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Rentea, Bogdan (Texas card house)",
+          "organizations": [
+            "Texas card house"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Touchstone, Trent (Champions Club)",
+          "organizations": [
+            "Champions Club"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kebort, Daniel (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Bruce, Bonnie (Texans for Texas Hold Em)",
+          "organizations": [
+            "Texans for Texas Hold Em"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Chick, Craig (Texas Card House)",
+          "organizations": [
+            "Texas Card House"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Crow, Ryan (Texas Card House)",
+          "organizations": [
+            "Texas Card House"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hearn, Foster (Self; SA Card House)",
+          "organizations": [
+            "Self; SA Card House"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Louderback, AJ (Texas Sheriffs Regional Alliance)",
+          "organizations": [
+            "Texas Sheriffs Regional Alliance"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Nooner, Sammy (SA Card House)",
+          "organizations": [
+            "SA Card House"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Polk, Douglas (Lodge card club)",
+          "organizations": [
+            "Lodge card club"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Trumbo, Isaac (Self; Champions Club Texas)",
+          "organizations": [
+            "Self; Champions Club Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Von Kennel, Sam (Texans For Texas Holdem)",
+          "organizations": [
+            "Texans For Texas Holdem"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Nelson, Jason (Kickapoo Traditional Tribe of Texas)",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
         }
       ]
     },
@@ -188,18 +1995,1351 @@
       "committee": "State Affairs Committee",
       "hearingDate": "March 22, 2023 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
       "counts": {
-        "FOR": 0,
-        "AGAINST": 0,
-        "ON": 0,
-        "testified": 0,
-        "registeredNotTestifying": 0
+        "FOR": 19,
+        "AGAINST": 17,
+        "ON": 4,
+        "testified": 12,
+        "registeredNotTestifying": 28,
+        "writtenTestimony": 0
       },
-      "totalWitnesses": 0,
-      "sourceUrl": "ftp://ftp.legis.state.tx.us/bills/88R/witlistbill/html/house_bills/HB02800_HB02899/HB02843H.htm",
+      "totalWitnesses": 40,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB02843H.htm",
       "sourceSha256": "d05c442985cde4b3ab0177aeab11707ed694378d18bd59e77e69e5a25c74ae00",
       "sourceBytes": 15513,
-      "fetchedAtUtc": "2026-12-25T03:50:53Z",
-      "witnesses": []
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Blair, Harrison (Dallas Black Chamber of Commerce)",
+          "organizations": [
+            "Dallas Black Chamber of Commerce"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Bryant, Randall (Dallas Black Chamber of Commerce)",
+          "organizations": [
+            "Dallas Black Chamber of Commerce"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Gibson, Brin (Las Vegas Sands)",
+          "organizations": [
+            "Las Vegas Sands"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Hamer, Glenn (Texas Association of Business)",
+          "organizations": [
+            "Texas Association of Business"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Hughes, Chris (Las Vegas Sands)",
+          "organizations": [
+            "Las Vegas Sands"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Cheng, Zhengang (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Giovanetti, Tom (Institute for Policy Innovation)",
+          "organizations": [
+            "Institute for Policy Innovation"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Hughes, Jennifer (Kickapoo Traditional Tribe of Texas)",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Litzler, John (Texas Baptists Christian Life Commission)",
+          "organizations": [
+            "Texas Baptists Christian Life Commission"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Battise, Nita (Alabama-Coushatta Tribe of Texas)",
+          "organizations": [
+            "Alabama-Coushatta Tribe of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Werstler, Rob (Self; Texas Quarter Horse Association)",
+          "organizations": [
+            "Self; Texas Quarter Horse Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Coppedge, Garrett (Texas Hotel and Lodging Association)",
+          "organizations": [
+            "Texas Hotel and Lodging Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Del Prete, Gerry (Fertitta Entertainment)",
+          "organizations": [
+            "Fertitta Entertainment"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Foley, J.T. (Las Vegas Sanda)",
+          "organizations": [
+            "Las Vegas Sanda"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Gordon, Chris (Self; Wynn Resorts Development)",
+          "organizations": [
+            "Self; Wynn Resorts Development"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Granado, Art (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hodge, Daniel (The Chickasaw Nation)",
+          "organizations": [
+            "The Chickasaw Nation"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Lively, Lance (Texas Package Stores Association)",
+          "organizations": [
+            "Texas Package Stores Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Martinez, Jorge (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Propes, Jay (Self; Circuit of the Americas)",
+          "organizations": [
+            "Self; Circuit of the Americas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Schippers, Eric (Penn Entertainment)",
+          "organizations": [
+            "Penn Entertainment"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Schneider, Michael (Texas Association of Broadcasters)",
+          "organizations": [
+            "Texas Association of Broadcasters"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Tredway, CJ (Independent Electrical Contractors of Texas)",
+          "organizations": [
+            "Independent Electrical Contractors of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Yancy, Justin (Texas Business Leadership Council)",
+          "organizations": [
+            "Texas Business Leadership Council"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Zodrow, George (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Asmussen, Cindy (Self; Southern Baptists of Texas Convention)",
+          "organizations": [
+            "Self; Southern Baptists of Texas Convention"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Billingsley, Vera (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Bresnen, Steve (Bingo Interest Group)",
+          "organizations": [
+            "Bingo Interest Group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Cahn, Adam (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Castilla, Cindi (Self; Texas Eagle Forum)",
+          "organizations": [
+            "Self; Texas Eagle Forum"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Covey, Jonathan (Texs Values)",
+          "organizations": [
+            "Texs Values"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Crow, Tisha (Self; RPT)",
+          "organizations": [
+            "Self; RPT"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Fenoglio, Stephen (Self; Texas Charity Advocates)",
+          "organizations": [
+            "Self; Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Fenoglio, Stephen (Self; Texas Charity Advocates)",
+          "organizations": [
+            "Self; Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Finger, Jack (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Glover, Jill (Self; Republican Party of Texas)",
+          "organizations": [
+            "Self; Republican Party of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Rhodes, Fran (Self; True texas project)",
+          "organizations": [
+            "Self; True texas project"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Ruyle, Mary (Texas Thoroughbred Association)",
+          "organizations": [
+            "Texas Thoroughbred Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Sparks, Clifford (City of Dallas)",
+          "organizations": [
+            "City of Dallas"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88R:HB4115:house",
+      "session": "88R",
+      "billIdentifier": "HB4115",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "March 29, 2023 - 8:00 AM",
+      "counts": {
+        "FOR": 1,
+        "AGAINST": 0,
+        "ON": 1,
+        "testified": 2,
+        "registeredNotTestifying": 0,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 2,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB04115H.htm",
+      "sourceSha256": "380ff341b1fa8e2146a19b4db75f931cc8d02c75f5ae4e58657d72c669861b4e",
+      "sourceBytes": 3706,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Azopardi, Tommy (Self; Gulf Coast Racing)",
+          "organizations": [
+            "Self; Gulf Coast Racing"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Cook, Amy (Texas Racing Commission)",
+          "organizations": [
+            "Texas Racing Commission"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88R:HB639:house",
+      "session": "88R",
+      "billIdentifier": "HB639",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "March 15, 2023 - 8:00 AM",
+      "counts": {
+        "FOR": 2,
+        "AGAINST": 0,
+        "ON": 1,
+        "testified": 0,
+        "registeredNotTestifying": 3,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 3,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB00639H.htm",
+      "sourceSha256": "fac3e24fb1702e93fef18a9e29a265819a0c694343fbaf51da115b1908eb8d05",
+      "sourceBytes": 4312,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Harris, Ashley (United Ways of Texas)",
+          "organizations": [
+            "United Ways of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Laney, J Pete (State Firefighters’ & Fire Marshals’ Association)",
+          "organizations": [
+            "State Firefighters’ & Fire Marshals’ Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Castanuela, LaDonna (Texas Lottery Commission - Charitable Bingo Operations)",
+          "organizations": [
+            "Texas Lottery Commission - Charitable Bingo Operations"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88R:HB639:senate",
+      "session": "88R",
+      "billIdentifier": "HB639",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "May 15, 2023 - 12:30 PM or upon adjournment",
+      "counts": {
+        "FOR": 1,
+        "AGAINST": 0,
+        "ON": 1,
+        "testified": 0,
+        "registeredNotTestifying": 2,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 2,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HB00639S.HTM",
+      "sourceSha256": "72c6b1ea52bb0a9f18c1a475490de061ddc2b210ecc1526382b95d915055b335",
+      "sourceBytes": 4298,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Laney, J Pete (State Firefighters' & Fire Marshals' Association), Austin, TX",
+          "organizations": [
+            "State Firefighters' & Fire Marshals' Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Castanuela, LaDonna Director, Charitable Bingo Operations (Texas Lottery Commission- charitable Bingo Operations), Austin, TX",
+          "organizations": [
+            "Texas Lottery Commission- charitable Bingo Operations"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88R:HJR102:house",
+      "session": "88R",
+      "billIdentifier": "HJR102",
+      "chamber": "house",
+      "committee": "State Affairs Committee",
+      "hearingDate": "March 22, 2023 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 23,
+        "AGAINST": 17,
+        "ON": 1,
+        "testified": 10,
+        "registeredNotTestifying": 31,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 41,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HJ00102H.htm",
+      "sourceSha256": "3c161b3ead320d21bba356d358f3e495f292afc2e4c7a5f42235505237bad9f7",
+      "sourceBytes": 15312,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Del Prete, Gerry (Fertitta Entertainment)",
+          "organizations": [
+            "Fertitta Entertainment"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Schippers, Eric (PENN ENTERTAINMENT)",
+          "organizations": [
+            "PENN ENTERTAINMENT"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Ward, Scott (Sports Betting Alliance)",
+          "organizations": [
+            "Sports Betting Alliance"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Asmussen, Cindy (Self; Southern Baptists of Texas Convention)",
+          "organizations": [
+            "Self; Southern Baptists of Texas Convention"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Castilla, Cindi (Self; Texas Eagle Forum)",
+          "organizations": [
+            "Self; Texas Eagle Forum"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Cheng, Zhengang (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Covey, Jonathan (Texs Values)",
+          "organizations": [
+            "Texs Values"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Hughes, Jennifer (Kickapoo Traditional Tribe of Texas)",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Smith, Mary (Concerned women for america)",
+          "organizations": [
+            "Concerned women for america"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Barnes, Kelly (Austin FC)",
+          "organizations": [
+            "Austin FC"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Barnes, Kelly (Houston Dynamo)",
+          "organizations": [
+            "Houston Dynamo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Berry, Justin (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Bresnen, Steve (Bingo Interest Group)",
+          "organizations": [
+            "Bingo Interest Group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Cochrane, Jim (Texas Rangers Baseball Club)",
+          "organizations": [
+            "Texas Rangers Baseball Club"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Cohen, Jason (Dallas Cowboys)",
+          "organizations": [
+            "Dallas Cowboys"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Granado, Art (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hodge, Daniel (The Chickasaw Nation)",
+          "organizations": [
+            "The Chickasaw Nation"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howard, Jay (PGA Tour)",
+          "organizations": [
+            "PGA Tour"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howard, Jay (National Football League)",
+          "organizations": [
+            "National Football League"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howard, Jay (Texas Motor Speedway)",
+          "organizations": [
+            "Texas Motor Speedway"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Howard, Jay (Dallas Stars)",
+          "organizations": [
+            "Dallas Stars"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Jones, Neal buddy (FC Dallas)",
+          "organizations": [
+            "FC Dallas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Jones, Neal buddy (Houston texans)",
+          "organizations": [
+            "Houston texans"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Kibbe, Giles (Houston Astros and PGA Tour)",
+          "organizations": [
+            "Houston Astros and PGA Tour"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Martinez, Jorge (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Meroney, Mike (The Dallas Wings)",
+          "organizations": [
+            "The Dallas Wings"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Schlueter, Brad (Caesars Entertainment)",
+          "organizations": [
+            "Caesars Entertainment"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Schneider, Michael (Texas Association of Broadcasters)",
+          "organizations": [
+            "Texas Association of Broadcasters"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Sheetz, Samuel (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Billingsley, Vera (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Cahn, Adam (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Coleman, Russ (Texans Against Gambling)",
+          "organizations": [
+            "Texans Against Gambling"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Crow, Tisha (Self; RPT)",
+          "organizations": [
+            "Self; RPT"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Finger, Jack (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Glover, Jill (Self; Republican Party of Texas)",
+          "organizations": [
+            "Self; Republican Party of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Green, Becky (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Litzler, John (Texas Baptists Christian Life Commission)",
+          "organizations": [
+            "Texas Baptists Christian Life Commission"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Rhodes, Fran (Self; True texas project)",
+          "organizations": [
+            "Self; True texas project"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Thomas, Teresa (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Fenoglio, Stephen (Self; Texas Charity Advocates)",
+          "organizations": [
+            "Self; Texas Charity Advocates"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88R:HJR155:house",
+      "session": "88R",
+      "billIdentifier": "HJR155",
+      "chamber": "house",
+      "committee": "State Affairs Committee",
+      "hearingDate": "March 22, 2023 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 22,
+        "AGAINST": 20,
+        "ON": 2,
+        "testified": 19,
+        "registeredNotTestifying": 25,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 44,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/HJ00155H.htm",
+      "sourceSha256": "01cb4cebaf8e54ae4cc18323e921e2032e6fe950d5fe471ea5be1d80cb42da8f",
+      "sourceBytes": 16241,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Coppedge, Garrett (Texas Hotel and Lodging Association)",
+          "organizations": [
+            "Texas Hotel and Lodging Association"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Del Prete, Gerry (Fertitta Entertainment)",
+          "organizations": [
+            "Fertitta Entertainment"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Foley, J.T. (Las Vegas Sanda)",
+          "organizations": [
+            "Las Vegas Sanda"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Hughes, Chris (Las Vegas Sands)",
+          "organizations": [
+            "Las Vegas Sands"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "James, Paul (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "McDowell, Arthuro (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "SCHIPPERS, ERIC (Penn Entertainment)",
+          "organizations": [
+            "Penn Entertainment"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Schwab, Carlton (Texas Economic Development Council)",
+          "organizations": [
+            "Texas Economic Development Council"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Zodrow, George (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Asmussen, Cindy (Self; Southern Baptists of Texas Convention)",
+          "organizations": [
+            "Self; Southern Baptists of Texas Convention"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Castilla, Cindi (Self; Texas Eagle Forum)",
+          "organizations": [
+            "Self; Texas Eagle Forum"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Covey, Jonathan (Texs Values)",
+          "organizations": [
+            "Texs Values"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Giovanetti, Tom (Institute for Policy Innovation)",
+          "organizations": [
+            "Institute for Policy Innovation"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Glover, Jill (Self; Republican Party of Texas)",
+          "organizations": [
+            "Self; Republican Party of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Hughes, Jennifer (Kickapoo Traditional Tribe of Texas)",
+          "organizations": [
+            "Kickapoo Traditional Tribe of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Smith, Mary (Concerned women for america)",
+          "organizations": [
+            "Concerned women for america"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Battise, Nita (Alabama-Coushatta Tribe of Texas)",
+          "organizations": [
+            "Alabama-Coushatta Tribe of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Werstler, Rob (Self; Texas Quarter Horse Association)",
+          "organizations": [
+            "Self; Texas Quarter Horse Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Berry, Justin (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Busby, William (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Gordon, Chris (Self; Wynn Resorts Development)",
+          "organizations": [
+            "Self; Wynn Resorts Development"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Granado, Art (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hamer, Glenn (Texas Association of Business)",
+          "organizations": [
+            "Texas Association of Business"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hodge, Daniel (The Chickasaw Nation)",
+          "organizations": [
+            "The Chickasaw Nation"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hunt, Ray (Self; HPOU)",
+          "organizations": [
+            "Self; HPOU"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Kirkham, Evan (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Lively, Lance (Texas Package Stores Association)",
+          "organizations": [
+            "Texas Package Stores Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Parnell, James (Self; Dallas Police Association)",
+          "organizations": [
+            "Self; Dallas Police Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Propes, Jay (Self; Circuit of the Americas)",
+          "organizations": [
+            "Self; Circuit of the Americas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Sheetz, Samuel (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Tredway, CJ (Independent Electrical Contractors of Texas)",
+          "organizations": [
+            "Independent Electrical Contractors of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Billingsley, Vera (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Bresnen, Steve (Bingo Interest Group)",
+          "organizations": [
+            "Bingo Interest Group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Cahn, Adam (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Coleman, Russ (Texans Against Gambling)",
+          "organizations": [
+            "Texans Against Gambling"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Crow, Tisha (Self; RPT)",
+          "organizations": [
+            "Self; RPT"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Fenoglio, Stephen (Self; Texas Charity Advocates)",
+          "organizations": [
+            "Self; Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Finger, Jack (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Green, Becky (Self)",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Litzler, John (Texas Baptists Christian Life Commission)",
+          "organizations": [
+            "Texas Baptists Christian Life Commission"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Rhodes, Fran (Self; True texas project)",
+          "organizations": [
+            "Self; True texas project"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Rinaldi, Matt (Self; Republican Party of Texas)",
+          "organizations": [
+            "Self; Republican Party of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Thomas, Teresa (Self)",
+          "organizations": []
+        }
+      ]
+    },
+    {
+      "key": "88R:SB1820:senate",
+      "session": "88R",
+      "billIdentifier": "SB1820",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "March 27, 2023 - 9:00 AM",
+      "counts": {
+        "FOR": 9,
+        "AGAINST": 4,
+        "ON": 0,
+        "testified": 3,
+        "registeredNotTestifying": 10,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 13,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/SB01820S.HTM",
+      "sourceSha256": "010d77e7aa82a5575376a632d8a08032f62118b4a51398f01830a10ba742585d",
+      "sourceBytes": 8551,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Kohler, Rob (also providing written testimony) (Christian Life Commission of the Baptist General Convention of Texas), Austin, TX",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Stewart, Jay Attorney (JackPocket), Austin/Texas, TX",
+          "organizations": [
+            "JackPocket"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Woosley, Bishop Senior Advisor (Jackpocket), Conway, AR",
+          "organizations": [
+            "Jackpocket"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Asmussen, Cindy Public Policy Advisor (Self; Southern Baptists of Texas Convention), Austin, TX",
+          "organizations": [
+            "Self; Southern Baptists of Texas Convention"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Beckmeyer, John ED (Self; Republican Party of Texas), Loraine, TX",
+          "organizations": [
+            "Self; Republican Party of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Brown, Rayford Lt Col ret (Self) , Temple, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Carter, David Colonel, USAF (retired) (Self) , Temple, TX",
+          "organizations": [
+            "retired"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Castilla, Cindi (Self; Texas Eagle Forum), Dallas, TX",
+          "organizations": [
+            "Self; Texas Eagle Forum"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Duke, Devvie Rpt Srec 22. Election integrity chair (Self) , Mcgregor, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Najera, Cindy Exec Director CCDF Travis County (Self; CCDF USA Travis County and approx 150 others in group), Lakeway, TX",
+          "organizations": [
+            "Self; CCDF USA Travis County and approx 150 others in group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Trainor, Lucy (Self; RPT for most bills), Driftwood, TX",
+          "organizations": [
+            "Self; RPT for most bills"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Barnes, Kelly (Jackpot), Austin, TX",
+          "organizations": [
+            "Jackpot"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Kincaid, Jeannette (Self) , Austin, TX",
+          "organizations": []
+        }
+      ]
+    },
+    {
+      "key": "88R:SB500:senate",
+      "session": "88R",
+      "billIdentifier": "SB500",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "March 16, 2023 - 9:30 AM",
+      "counts": {
+        "FOR": 9,
+        "AGAINST": 2,
+        "ON": 0,
+        "testified": 3,
+        "registeredNotTestifying": 8,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 11,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/SB00500S.HTM",
+      "sourceSha256": "065792c585de557c139d888dc0b3eb9037ae20cd16fa6eb8304d3194a221b515",
+      "sourceBytes": 7335,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Fairbanks, Kathy Area Executive Dir (ALSAC - St Jude Childrens Research Hospital), Mansfield, TX",
+          "organizations": [
+            "ALSAC - St Jude Childrens Research Hospital"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Stadlar, Deron Builder (Evolutionary Homes), San Antonio, TX",
+          "organizations": [
+            "Evolutionary Homes"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Stadler, Deron (Self) , San Antonio, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Allmon, Jennifer Executive Director (The Texas Catholic Conference of Bishops), Austin, TX",
+          "organizations": [
+            "The Texas Catholic Conference of Bishops"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Allsup, Ashlea (Self) , New Braunfels, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Brown, Sabrina (Texas Association of Builders), Austin, TX",
+          "organizations": [
+            "Texas Association of Builders"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Griffith, Idona (Self) , Austin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Lee, Randy (St Jude Children's and Research Hospital), Austin, TX",
+          "organizations": [
+            "St Jude Children's and Research Hospital"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Meyer, Richard (Self) , Austin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Jarmon, Heather (Self) , Austin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Vaughan, Chelsea (Self) , Austin, TX",
+          "organizations": []
+        }
+      ]
     },
     {
       "key": "88R:SB643:senate",
@@ -209,73 +3349,502 @@
       "committee": "State Affairs",
       "hearingDate": "March 9, 2023 - 9:00 AM",
       "counts": {
-        "FOR": 5,
+        "FOR": 4,
         "AGAINST": 0,
-        "ON": 3,
-        "testified": 3,
-        "registeredNotTestifying": 5
+        "ON": 1,
+        "testified": 2,
+        "registeredNotTestifying": 3,
+        "writtenTestimony": 0
       },
-      "totalWitnesses": 8,
-      "sourceUrl": "ftp://ftp.legis.state.tx.us/bills/88R/witlistbill/html/senate_bills/SB00600_SB00699/SB00643S.HTM",
+      "totalWitnesses": 5,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/88R/witlistbill/html/SB00643S.HTM",
       "sourceSha256": "60bab430bac2043fc4029259b163a6335d7308ed1ca7cb264588b483f880f71a",
       "sourceBytes": 5591,
-      "fetchedAtUtc": "2026-12-25T03:50:54Z",
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
       "witnesses": [
         {
-          "position": "FOR",
           "mode": "testified",
+          "position": "FOR",
           "entry": "Bresnen, Steve (Bingo Interest Group), Austin, TX",
           "organizations": [
             "Bingo Interest Group"
           ]
         },
         {
-          "position": "FOR",
           "mode": "testified",
-          "entry": "Smith III, William T. Texas Charity Advocates President (Texas Charity Advocates),",
+          "position": "FOR",
+          "entry": "Smith III, William T. Texas Charity Advocates President (Texas Charity Advocates), Texarkana, TX",
           "organizations": [
             "Texas Charity Advocates"
           ]
         },
         {
-          "position": "FOR",
-          "mode": "testified",
-          "entry": "Texarkana, TX",
-          "organizations": []
-        },
-        {
-          "position": "FOR",
           "mode": "registered_not_testifying",
+          "position": "FOR",
           "entry": "Mazuca, Anne (Texans for Charitable Bingo), Austin, TX",
           "organizations": [
             "Texans for Charitable Bingo"
           ]
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
+          "position": "FOR",
           "entry": "Stewart, Susan (Self) , Pflugerville, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Castanuela, LaDonna Director, Charitable Bingo (Texas Lottery Commission - Charitable Bingo), Austin, TX",
           "organizations": [
-            "Self"
+            "Texas Lottery Commission - Charitable Bingo"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "89R:HB1842:house",
+      "session": "89R",
+      "billIdentifier": "HB1842",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "April 1, 2025 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 10,
+        "AGAINST": 1,
+        "ON": 0,
+        "testified": 2,
+        "registeredNotTestifying": 9,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 11,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/HB01842H.htm",
+      "sourceSha256": "2890b15f2216ccf6871f5ce6b5344eedbfdd899fa358d261b21b4494886db0ce",
+      "sourceBytes": 6952,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Bonnot, Shane (Coastal Conservation Association)",
+          "organizations": [
+            "Coastal Conservation Association"
           ]
         },
         {
-          "position": "ON",
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Wilson, Mike (Self; Ducks Unlimited)",
+          "organizations": [
+            "Self; Ducks Unlimited"
+          ]
+        },
+        {
           "mode": "registered_not_testifying",
-          "entry": "Castanuela, LaDonna Director, Charitable Bingo (Texas Lottery Commission -",
+          "position": "FOR",
+          "entry": "Borskey, Mark (Texas State Rifle Association)",
+          "organizations": [
+            "Texas State Rifle Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Dreibelbis, Justin (Texas Wildlife Association)",
+          "organizations": [
+            "Texas Wildlife Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Flatt, Bryan (TMPA)",
+          "organizations": [
+            "TMPA"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hayes, Richard (Self; Gun Owners of America)",
+          "organizations": [
+            "Self; Gun Owners of America"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Magdalena, Jason (Self)",
           "organizations": []
         },
         {
-          "position": "ON",
           "mode": "registered_not_testifying",
-          "entry": "Charitable Bingo), Austin, TX",
+          "position": "FOR",
+          "entry": "Morris, Joe (Texas Forestry Association)",
+          "organizations": [
+            "Texas Forestry Association"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Shepperd, John (Self; Texas Foundation for Conservation)",
+          "organizations": [
+            "Self; Texas Foundation for Conservation"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Stallman, Bo (Self; Sheriffs Association of Texas)",
+          "organizations": [
+            "Self; Sheriffs Association of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "AGAINST",
+          "entry": "Brown, Kirby (Ducks Unlimited)",
+          "organizations": [
+            "Ducks Unlimited"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "89R:HB2820:house",
+      "session": "89R",
+      "billIdentifier": "HB2820",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "April 15, 2025 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 7,
+        "AGAINST": 0,
+        "ON": 1,
+        "testified": 1,
+        "registeredNotTestifying": 7,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 8,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/HB02820H.htm",
+      "sourceSha256": "654ea6c91b348e83e26656c44f879aabac4a37158097ab367e2d75e37ed3a49b",
+      "sourceBytes": 6076,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Westerman, Mark (Self; Texans for Charitable Bingo)",
+          "organizations": [
+            "Self; Texans for Charitable Bingo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Bresnen, Steve (Bingo interest Group)",
+          "organizations": [
+            "Bingo interest Group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Fenoglio, Stephen (Texas Charity Advocates)",
+          "organizations": [
+            "Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Fuller, Mitch (Self; VFW Dept of Texas)",
+          "organizations": [
+            "Self; VFW Dept of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Mazuca, Anne (Texans for Charitable Bingo)",
+          "organizations": [
+            "Texans for Charitable Bingo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Smith, William (Self; Texas Charity Advocates, Bingo Intrest Group)",
+          "organizations": [
+            "Self; Texas Charity Advocates, Bingo Intrest Group"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Stewart, Tom (Texas Charity Advocates)",
+          "organizations": [
+            "Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Castanuela, LaDonna (Tex Lottery Commission, Charitable Operations Division)",
+          "organizations": [
+            "Tex Lottery Commission, Charitable Operations Division"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "89R:HB2820:senate",
+      "session": "89R",
+      "billIdentifier": "HB2820",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "May 19, 2025 - 9:00 AM",
+      "counts": {
+        "FOR": 3,
+        "AGAINST": 0,
+        "ON": 1,
+        "testified": 1,
+        "registeredNotTestifying": 3,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 4,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/HB02820S.HTM",
+      "sourceSha256": "648551b6e81bd41946201944e340de1b7629b77bba76e1b140f12a25d5d9b9a7",
+      "sourceBytes": 5364,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Westerman, Mark CPA (Self; Texans for Charitabble Bingo), Victoria, TX",
+          "organizations": [
+            "Self; Texans for Charitabble Bingo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Mazuca, Anne (Texans for Charitable Bingo), Austin, TX",
+          "organizations": [
+            "Texans for Charitable Bingo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Stewart, Tom (Self; Texas Charity Advocates), Austin, TX",
+          "organizations": [
+            "Self; Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Castanuela, LaDonna Director (Tx Lotty Commission, Charitable Bingo Division), Austin, TX",
+          "organizations": [
+            "Tx Lotty Commission, Charitable Bingo Division"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "89R:HB2996:house",
+      "session": "89R",
+      "billIdentifier": "HB2996",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "April 8, 2025 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 4,
+        "AGAINST": 2,
+        "ON": 0,
+        "testified": 4,
+        "registeredNotTestifying": 2,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 6,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/HB02996H.htm",
+      "sourceSha256": "c48eb94ab35fee1b2ddc9dca23ad9d2d480e723b93cee58a66a4d9a890baddd1",
+      "sourceBytes": 5697,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Orsak, Brian (Self; Spades Poker House)",
+          "organizations": [
+            "Self; Spades Poker House"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Touchstone, Trent (Self; Champions Club)",
+          "organizations": [
+            "Self; Champions Club"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "VonKennel, Samuel (Self; Texans For Texas Holdem)",
+          "organizations": [
+            "Self; Texans For Texas Holdem"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas)",
+          "organizations": [
+            "Christian Life Commission of the Baptist General Convention of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Deline, Steven (Self)",
           "organizations": []
         },
         {
-          "position": "ON",
           "mode": "registered_not_testifying",
-          "entry": "1",
-          "organizations": []
+          "position": "AGAINST",
+          "entry": "Benton, Megan (Self; Texas Values Action)",
+          "organizations": [
+            "Self; Texas Values Action"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "89R:HB3308:house",
+      "session": "89R",
+      "billIdentifier": "HB3308",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "April 1, 2025 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 2,
+        "AGAINST": 0,
+        "ON": 0,
+        "testified": 0,
+        "registeredNotTestifying": 2,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 2,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/HB03308H.htm",
+      "sourceSha256": "2708dd3e2753792c97623036f599db1ead84ec553b0b7156fb4283c72bc2f110",
+      "sourceBytes": 3558,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Kroll, John (State Fair of Texad)",
+          "organizations": [
+            "State Fair of Texad"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Lively, Lance (Texas Package Stores Association)",
+          "organizations": [
+            "Texas Package Stores Association"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "89R:HB4172:house",
+      "session": "89R",
+      "billIdentifier": "HB4172",
+      "chamber": "house",
+      "committee": "Licensing & Administrative Procedures Committee",
+      "hearingDate": "April 15, 2025 - 10:30 AM or upon final adjourn./recess or bill referral if permission granted",
+      "counts": {
+        "FOR": 7,
+        "AGAINST": 0,
+        "ON": 1,
+        "testified": 4,
+        "registeredNotTestifying": 4,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 8,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/HB04172H.htm",
+      "sourceSha256": "23bee806884923822efd8b0bf276560935675b0452db561991a9e080f1ef721c",
+      "sourceBytes": 6076,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Bresnen, Steve (Bingo Interest Group)",
+          "organizations": [
+            "Bingo Interest Group"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Fuller, Mitch (Self; VFW Dept of Texas)",
+          "organizations": [
+            "Self; VFW Dept of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Smith, William (Self; Texas Charity Advocates, Bingo Intrest Group)",
+          "organizations": [
+            "Self; Texas Charity Advocates, Bingo Intrest Group"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Stewart, Tom (Texas Charity Advocates)",
+          "organizations": [
+            "Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Fenoglio, Stephen (Texas Charity Advocates)",
+          "organizations": [
+            "Texas Charity Advocates"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Mazuca, Anne (Texans for Charitable Bingo)",
+          "organizations": [
+            "Texans for Charitable Bingo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Westerman, Mark (Self; Texans for Charitable Bingo)",
+          "organizations": [
+            "Self; Texans for Charitable Bingo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Castanuela, LaDonna (Tex Lottery Commission, Charitable Operations Division)",
+          "organizations": [
+            "Tex Lottery Commission, Charitable Operations Division"
+          ]
         }
       ]
     },
@@ -289,16 +3858,26 @@
       "counts": {
         "FOR": 0,
         "AGAINST": 0,
-        "ON": 0,
+        "ON": 1,
         "testified": 0,
-        "registeredNotTestifying": 0
+        "registeredNotTestifying": 1,
+        "writtenTestimony": 0
       },
-      "totalWitnesses": 0,
-      "sourceUrl": "ftp://ftp.legis.state.tx.us/bills/89R/witlistbill/html/senate_bills/SB01300_SB01399/SB01346H.htm",
+      "totalWitnesses": 1,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/SB01346H.htm",
       "sourceSha256": "c2714201546c6030b370505d45f00e353099cf8fb05a612d0f2d8c905c77ff8d",
       "sourceBytes": 3171,
-      "fetchedAtUtc": "2026-12-25T03:51:01Z",
-      "witnesses": []
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Rey, Sergio (Texas Lottery Commission)",
+          "organizations": [
+            "Texas Lottery Commission"
+          ]
+        }
+      ]
     },
     {
       "key": "89R:SB1346:senate",
@@ -308,121 +3887,193 @@
       "committee": "State Affairs",
       "hearingDate": "March 10, 2025 - 9:00 AM",
       "counts": {
-        "FOR": 13,
+        "FOR": 9,
         "AGAINST": 0,
         "ON": 1,
-        "testified": 4,
-        "registeredNotTestifying": 10
+        "testified": 3,
+        "registeredNotTestifying": 7,
+        "writtenTestimony": 0
       },
-      "totalWitnesses": 14,
-      "sourceUrl": "ftp://ftp.legis.state.tx.us/bills/89R/witlistbill/html/senate_bills/SB01300_SB01399/SB01346S.HTM",
+      "totalWitnesses": 10,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/SB01346S.HTM",
       "sourceSha256": "2c49115163e0205de12bbe82e10ff592c57366a5e49e978520071f5d0116739f",
       "sourceBytes": 7751,
-      "fetchedAtUtc": "2026-12-25T03:51:02Z",
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
       "witnesses": [
         {
-          "position": "FOR",
           "mode": "testified",
-          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas),",
+          "position": "FOR",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas), Austin, TX",
           "organizations": [
             "Christian Life Commission of the Baptist General Convention of Texas"
           ]
         },
         {
-          "position": "FOR",
           "mode": "testified",
-          "entry": "Austin, TX",
+          "position": "FOR",
+          "entry": "Seibert, Denise Self (Self) , Belton, TX",
           "organizations": []
         },
         {
-          "position": "FOR",
           "mode": "testified",
-          "entry": "Seibert, Denise Self (Self) , Belton, TX",
-          "organizations": [
-            "Self"
-          ]
-        },
-        {
           "position": "ON",
-          "mode": "testified",
           "entry": "Mindell, Ryan (Texas Lottery Commission), Austin, TX",
           "organizations": [
             "Texas Lottery Commission"
           ]
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
-          "entry": "Castro, Desiree Director of Government Relations (Texas Food & Fuel Association),",
+          "position": "FOR",
+          "entry": "Castro, Desiree Director of Government Relations (Texas Food & Fuel Association), Austin, TX",
           "organizations": [
             "Texas Food & Fuel Association"
           ]
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
-          "entry": "Austin, TX",
+          "position": "FOR",
+          "entry": "Evans, Michelle (Self) , Round Rock, TX",
           "organizations": []
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
-          "entry": "Evans, Michelle (Self) , Round Rock, TX",
-          "organizations": [
-            "Self"
-          ]
-        },
-        {
           "position": "FOR",
-          "mode": "registered_not_testifying",
           "entry": "Herman, Guy Judge (Self) , Austin, TX",
-          "organizations": [
-            "Self"
-          ]
+          "organizations": []
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
+          "position": "FOR",
           "entry": "Johnson, Ed (Self; Harris county ballot security), Houston, TX",
           "organizations": [
             "Self; Harris county ballot security"
           ]
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
+          "position": "FOR",
           "entry": "Johnson, Michael (Lotto.com), Austin, TX",
           "organizations": [
             "Lotto.com"
           ]
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
-          "entry": "Litzler, John (Baptist General Convention of Texas Christian Life Commission), Dallas,",
+          "position": "FOR",
+          "entry": "Litzler, John (Baptist General Convention of Texas Christian Life Commission), Dallas, TX",
           "organizations": [
             "Baptist General Convention of Texas Christian Life Commission"
           ]
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
-          "entry": "TX",
-          "organizations": []
-        },
-        {
           "position": "FOR",
-          "mode": "registered_not_testifying",
           "entry": "Rhodes, Fran President, True Texas Project (Self; True texas projeect), Fort Worth, TX",
           "organizations": [
             "Self; True texas projeect"
           ]
+        }
+      ]
+    },
+    {
+      "key": "89R:SB1721:senate",
+      "session": "89R",
+      "billIdentifier": "SB1721",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "March 17, 2025 - 9:00 AM",
+      "counts": {
+        "FOR": 3,
+        "AGAINST": 0,
+        "ON": 7,
+        "testified": 5,
+        "registeredNotTestifying": 5,
+        "writtenTestimony": 0
+      },
+      "totalWitnesses": 10,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/SB01721S.HTM",
+      "sourceSha256": "7dc37e3f829b9f3555d23ee3f391e313321c52f9e7bd80d02a595c69a2e777c6",
+      "sourceBytes": 7796,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Arbour, Courtney Executive Director (TDLR), Austin, TX",
+          "organizations": [
+            "TDLR"
+          ]
         },
         {
-          "position": "FOR",
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Bresnen, Steve (Bingo Interest Group), Austin, TX",
+          "organizations": [
+            "Bingo Interest Group"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Fuller, Mitch Legislative Director (Self; VFW Department of Texas), Austin, TX",
+          "organizations": [
+            "Self; VFW Department of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Myers, Brandy Deputy Director (TDLR), Austin, TX",
+          "organizations": [
+            "TDLR"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "ON",
+          "entry": "Stewart, Tom (also providing written testimony) (Self; Texas Charity Advocates), Austin, TX",
+          "organizations": [
+            "Self; Texas Charity Advocates"
+          ]
+        },
+        {
           "mode": "registered_not_testifying",
-          "entry": "1",
+          "position": "FOR",
+          "entry": "Allmon, Jennifer Executive Director (The Texas Catholic Conference of Bishops), Austin, TX",
+          "organizations": [
+            "The Texas Catholic Conference of Bishops"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hayter, Russell (Self) , Mountain City, TX",
           "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Mazuca, Anne (Texans for Charitable Bingo), Austin, TX",
+          "organizations": [
+            "Texans for Charitable Bingo"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Castanuela, LaDonna Director,Charitable Bingo Operations (Tx Lottery Commission, Charitable Bingo Operations), Austin, TX",
+          "organizations": [
+            "Tx Lottery Commission, Charitable Bingo Operations"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Fenoglio, Stephen (Texas Charity Advocates), Austin, TX",
+          "organizations": [
+            "Texas Charity Advocates"
+          ]
         }
       ]
     },
@@ -434,283 +4085,232 @@
       "committee": "State Affairs",
       "hearingDate": "February 24, 2025 - 2:00 PM",
       "counts": {
-        "FOR": 20,
-        "AGAINST": 7,
+        "FOR": 15,
+        "AGAINST": 5,
         "ON": 8,
-        "testified": 24,
-        "registeredNotTestifying": 11
+        "testified": 20,
+        "registeredNotTestifying": 7,
+        "writtenTestimony": 1
       },
-      "totalWitnesses": 35,
-      "sourceUrl": "ftp://ftp.legis.state.tx.us/bills/89R/witlistbill/html/senate_bills/SB00001_SB00099/SB00028S.HTM",
+      "totalWitnesses": 28,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/SB00028S.HTM",
       "sourceSha256": "eb11c29a763e8aaae52d587d9226a7c63705897ab262938a8c9a2fbec0f1ccd4",
       "sourceBytes": 14063,
-      "fetchedAtUtc": "2026-12-25T03:51:00Z",
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
       "witnesses": [
         {
-          "position": "FOR",
           "mode": "testified",
+          "position": "FOR",
           "entry": "Benton, Megan Strategic Policy Associate (Self; Texas Values Action), Austin, TX",
           "organizations": [
             "Self; Texas Values Action"
           ]
         },
         {
-          "position": "FOR",
           "mode": "testified",
+          "position": "FOR",
           "entry": "Castilla, Cindi (Self; Texas Eagle Forum), Dallas, TX",
           "organizations": [
             "Self; Texas Eagle Forum"
           ]
         },
         {
-          "position": "FOR",
           "mode": "testified",
+          "position": "FOR",
           "entry": "Hardin, Paul President/CEO (Texas Food & Fuel Association), Austin, TX",
           "organizations": [
             "Texas Food & Fuel Association"
           ]
         },
         {
-          "position": "FOR",
           "mode": "testified",
-          "entry": "Kohler, Rob (Christian Life Commission of Baptist General Convention of Texas),",
+          "position": "FOR",
+          "entry": "Kohler, Rob (Christian Life Commission of Baptist General Convention of Texas), Austin, TX",
           "organizations": [
             "Christian Life Commission of Baptist General Convention of Texas"
           ]
         },
         {
-          "position": "FOR",
           "mode": "testified",
-          "entry": "Austin, TX",
-          "organizations": []
-        },
-        {
           "position": "FOR",
-          "mode": "testified",
-          "entry": "Litzler, John (Baptist General Convention of Texas Christian Life Commission), Dallas",
+          "entry": "Litzler, John (Baptist General Convention of Texas Christian Life Commission), Dallas Texas, TX",
           "organizations": [
             "Baptist General Convention of Texas Christian Life Commission"
           ]
         },
         {
-          "position": "FOR",
           "mode": "testified",
-          "entry": "Texas, TX",
-          "organizations": []
-        },
-        {
           "position": "FOR",
-          "mode": "testified",
           "entry": "McVeigh, Andrew (Self; Texans for Fiscal Responsibility), The Hills, TX",
           "organizations": [
             "Self; Texans for Fiscal Responsibility"
           ]
         },
         {
-          "position": "FOR",
           "mode": "testified",
+          "position": "FOR",
           "entry": "Nettles, Dawn Lotto report (Self) , Garland, TX",
-          "organizations": [
-            "Self"
-          ]
+          "organizations": []
         },
         {
-          "position": "AGAINST",
           "mode": "testified",
+          "position": "AGAINST",
           "entry": "Fries, Andrew VP Government Affairs (Jackpocket), Boston, MA",
           "organizations": [
             "Jackpocket"
           ]
         },
         {
-          "position": "AGAINST",
           "mode": "testified",
-          "entry": "Porter, Robert Chief Legal Officer, Lotto.com (also providing written testimony)",
-          "organizations": []
-        },
-        {
           "position": "AGAINST",
-          "mode": "testified",
-          "entry": "(Lotto.com), Ankeny, IA",
+          "entry": "Porter, Robert Chief Legal Officer, Lotto.com (also providing written testimony) (Lotto.com), Ankeny, IA",
           "organizations": [
             "Lotto.com"
           ]
         },
         {
-          "position": "AGAINST",
           "mode": "testified",
+          "position": "AGAINST",
           "entry": "Potts, Greg COO, Lottery.com (Lottery.com), Ft Worth, TX",
           "organizations": [
             "Lottery.com"
           ]
         },
         {
-          "position": "AGAINST",
           "mode": "testified",
-          "entry": "Prezioso, Paul VP of Legal, Compliance & Regulatory Affairs (also providing written",
-          "organizations": []
-        },
-        {
           "position": "AGAINST",
-          "mode": "testified",
-          "entry": "testimony) (Jackpot.com), Dover, DE",
+          "entry": "Prezioso, Paul VP of Legal, Compliance & Regulatory Affairs (also providing written testimony) (Jackpot.com), Dover, DE",
           "organizations": [
             "Jackpot.com"
           ]
         },
         {
-          "position": "AGAINST",
           "mode": "testified",
+          "position": "AGAINST",
           "entry": "Sullivan, Peter (Jackpocket), Santa barbara, CA",
           "organizations": [
             "Jackpocket"
           ]
         },
         {
-          "position": "ON",
           "mode": "testified",
+          "position": "ON",
           "entry": "Biard, Bob (Texas Lottery Commission), Austin TX, TX",
           "organizations": [
             "Texas Lottery Commission"
           ]
         },
         {
-          "position": "ON",
           "mode": "testified",
+          "position": "ON",
           "entry": "Broughton, Kenneth (IGT), Dallas, TX",
           "organizations": [
             "IGT"
           ]
         },
         {
-          "position": "ON",
           "mode": "testified",
+          "position": "ON",
           "entry": "Fields, Cindy (Texas lottery commission), Austin texas, TX",
           "organizations": [
             "Texas lottery commission"
           ]
         },
         {
-          "position": "ON",
           "mode": "testified",
+          "position": "ON",
           "entry": "Franz, Mark Commissioner (Texas Lottery Commission), Austin, TX",
           "organizations": [
             "Texas Lottery Commission"
           ]
         },
         {
-          "position": "ON",
           "mode": "testified",
+          "position": "ON",
           "entry": "Lapinski, Joseph (IGT), Austin, TX",
           "organizations": [
             "IGT"
           ]
         },
         {
-          "position": "ON",
           "mode": "testified",
+          "position": "ON",
           "entry": "Mindell, Ryan (Texas Lottery Commission), Austin, TX",
           "organizations": [
             "Texas Lottery Commission"
           ]
         },
         {
-          "position": "ON",
           "mode": "testified",
+          "position": "ON",
           "entry": "Rivera, Robert (Texas Lottery Commission), Austin, TX",
           "organizations": [
             "Texas Lottery Commission"
           ]
         },
         {
-          "position": "ON",
           "mode": "testified",
+          "position": "ON",
           "entry": "Sternberg, Manfred (also providing written testimony) (Self; Client), Houston, TX",
           "organizations": [
             "Self; Client"
           ]
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
-          "entry": "Castle, Mary Elizabeth Director of Government Relations (Texas Values Action), Austin,",
+          "position": "FOR",
+          "entry": "Castle, Mary Elizabeth Director of Government Relations (Texas Values Action), Austin, TX",
           "organizations": [
             "Texas Values Action"
           ]
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
-          "entry": "TX",
-          "organizations": []
-        },
-        {
           "position": "FOR",
-          "mode": "registered_not_testifying",
           "entry": "Castro, Desiree Director of Govt Relations (Texas Food & Fuel Association), Austin, TX",
           "organizations": [
             "Texas Food & Fuel Association"
           ]
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
+          "position": "FOR",
           "entry": "DeAngelo, David (RaceTrac, Inc.), Austin, TX",
           "organizations": [
             "RaceTrac, Inc."
           ]
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
+          "position": "FOR",
           "entry": "Herman, Guy Judge (Self) , Austin, TX",
-          "organizations": [
-            "Self"
-          ]
-        },
-        {
-          "position": "FOR",
-          "mode": "registered_not_testifying",
-          "entry": "Ransdell, Debra Mrs (Self) , Seguin, TX",
-          "organizations": [
-            "Self"
-          ]
-        },
-        {
-          "position": "FOR",
-          "mode": "registered_not_testifying",
-          "entry": "Ransdell, James B Mr (Self) , Seguin, TX",
-          "organizations": [
-            "Self"
-          ]
-        },
-        {
-          "position": "FOR",
-          "mode": "registered_not_testifying",
-          "entry": "Trainor, Lucy (Self) , Driftwood, TX",
-          "organizations": [
-            "Self"
-          ]
-        },
-        {
-          "position": "FOR",
-          "mode": "registered_not_testifying",
-          "entry": "Providing written testimony:",
           "organizations": []
         },
         {
-          "position": "FOR",
           "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Ransdell, Debra Mrs (Self) , Seguin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Ransdell, James B Mr (Self) , Seguin, TX",
+          "organizations": []
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Trainor, Lucy (Self) , Driftwood, TX",
+          "organizations": []
+        },
+        {
+          "mode": "written_testimony",
+          "position": "FOR",
           "entry": "Nelson, Jason (Kickapoo Traditional Tribe of Texas), Eagle Pass, TX",
           "organizations": [
             "Kickapoo Traditional Tribe of Texas"
           ]
-        },
-        {
-          "position": "FOR",
-          "mode": "registered_not_testifying",
-          "entry": "1",
-          "organizations": []
         }
       ]
     },
@@ -722,45 +4322,151 @@
       "committee": "State Affairs",
       "hearingDate": "May 12, 2025 - 11:00 AM or upon adjournment",
       "counts": {
-        "FOR": 2,
-        "AGAINST": 2,
+        "FOR": 1,
+        "AGAINST": 1,
         "ON": 0,
-        "testified": 2,
-        "registeredNotTestifying": 2
+        "testified": 1,
+        "registeredNotTestifying": 1,
+        "writtenTestimony": 0
       },
-      "totalWitnesses": 4,
-      "sourceUrl": "ftp://ftp.legis.state.tx.us/bills/89R/witlistbill/html/senate_bills/SB03000_SB03099/SB03070S.HTM",
+      "totalWitnesses": 2,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/SB03070S.HTM",
       "sourceSha256": "48c09f628a7b6d3dff690831be024e96d29241fd6c777bcc63e90bdac088eb67",
       "sourceBytes": 4466,
-      "fetchedAtUtc": "2026-12-25T03:51:00Z",
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
       "witnesses": [
         {
-          "position": "FOR",
           "mode": "testified",
-          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas),",
+          "position": "FOR",
+          "entry": "Kohler, Rob (Christian Life Commission of the Baptist General Convention of Texas), Austin, TX",
           "organizations": [
             "Christian Life Commission of the Baptist General Convention of Texas"
           ]
         },
         {
-          "position": "FOR",
-          "mode": "testified",
-          "entry": "Austin, TX",
-          "organizations": []
-        },
-        {
-          "position": "AGAINST",
           "mode": "registered_not_testifying",
+          "position": "AGAINST",
           "entry": "Deline, Steven (Self) , Austin, TX",
+          "organizations": []
+        }
+      ]
+    },
+    {
+      "key": "89R:SB517:senate",
+      "session": "89R",
+      "billIdentifier": "SB517",
+      "chamber": "senate",
+      "committee": "State Affairs",
+      "hearingDate": "March 31, 2025 - 9:00 AM",
+      "counts": {
+        "FOR": 8,
+        "AGAINST": 3,
+        "ON": 1,
+        "testified": 4,
+        "registeredNotTestifying": 7,
+        "writtenTestimony": 1
+      },
+      "totalWitnesses": 12,
+      "sourceUrl": "https://capitol.texas.gov/tlodocs/89R/witlistbill/html/SB00517S.HTM",
+      "sourceSha256": "28f2ae190b1f57424957281e410bcf53c5ca77e0665c1e0709c0df77d7e5953f",
+      "sourceBytes": 9125,
+      "fetchedAtUtc": "2026-12-27T19:34:29+00:00",
+      "witnesses": [
+        {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Hill, Smitty Lietenant, Galveston County Sheriff’s Office (Self; Galveston County Sheriff’s Office), Galveston, TX",
           "organizations": [
-            "Self"
+            "Self; Galveston County Sheriff’s Office"
           ]
         },
         {
+          "mode": "testified",
+          "position": "FOR",
+          "entry": "Stallman, Bo Sheriff (Self; Sheriffs’ Association of Texas), Angleton, TX",
+          "organizations": [
+            "Self; Sheriffs’ Association of Texas"
+          ]
+        },
+        {
+          "mode": "testified",
           "position": "AGAINST",
+          "entry": "Barthen, Mark Deputy Chief (City of fort worth), Fort worth, TX",
+          "organizations": [
+            "City of fort worth"
+          ]
+        },
+        {
+          "mode": "testified",
+          "position": "AGAINST",
+          "entry": "Mosley, Christopher Asst. City attorney (City of Fort Worth), Fort Worth, TX",
+          "organizations": [
+            "City of Fort Worth"
+          ]
+        },
+        {
           "mode": "registered_not_testifying",
-          "entry": "1",
-          "organizations": []
+          "position": "FOR",
+          "entry": "Benton, Megan Strategic Policy Associate (Self; Texas Values Action), Austin, TX",
+          "organizations": [
+            "Self; Texas Values Action"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Carcerano, Eric (Self; Chambers County District Attorney), Anahuac, TX",
+          "organizations": [
+            "Self; Chambers County District Attorney"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hale, Paul Mr (Self; SREC SD-1), Queen City, Texas, TX",
+          "organizations": [
+            "Self; SREC SD-1"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hawthorne, Brian Sheriff (Self; Sheriffs Association of Texas), Mont Belvieu, TX",
+          "organizations": [
+            "Self; Sheriffs Association of Texas"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Hunt, Ray Executive Director (Self; Houston Police Officers’ Union), Houston, TX",
+          "organizations": [
+            "Self; Houston Police Officers’ Union"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "FOR",
+          "entry": "Sierega, John (TMPA), Austin, TX",
+          "organizations": [
+            "TMPA"
+          ]
+        },
+        {
+          "mode": "registered_not_testifying",
+          "position": "ON",
+          "entry": "Thigpen, Josh Supervisor, Account Maintenance (Texas Comptroller of Public Accounts), Austin, TX",
+          "organizations": [
+            "Texas Comptroller of Public Accounts"
+          ]
+        },
+        {
+          "mode": "written_testimony",
+          "position": "AGAINST",
+          "entry": "Hale, Kevin Legislative coordinator (Self; The Libertarian Party of Texas), Dallas, TX",
+          "organizations": [
+            "Self; The Libertarian Party of Texas"
+          ]
         }
       ]
     }

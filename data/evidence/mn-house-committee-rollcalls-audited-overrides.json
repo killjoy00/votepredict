@@ -36,7 +36,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed"
     },
     "mn-house-cmte:2025-2026:051a9ec605b4:p1": {
       "meetingOn": "2025-02-13",
@@ -214,7 +215,9 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed",
+      "billIdOmittedOnOriginalSheet": true
     },
     "mn-house-cmte:2025-2026:1de0ad8199e5:p1": {
       "meetingOn": "2026-03-05",
@@ -232,7 +235,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed"
     },
     "mn-house-cmte:2025-2026:1e6581743667:p1": {
       "meetingOn": "2025-03-17",
@@ -248,7 +252,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "motionKind": "procedural_non_bill"
     },
     "mn-house-cmte:2025-2026:1e6581743667:p2": {
       "meetingOn": "2025-03-17",
@@ -264,7 +269,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "motionKind": "procedural_non_bill"
     },
     "mn-house-cmte:2025-2026:20eb90d5022e:p1": {
       "meetingOn": "2026-04-16",
@@ -437,7 +443,8 @@
       "tallyVerified": false,
       "ballotExtractionVerified": true,
       "verificationMode": "digital_bbox_exact_no_totals_row",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "motionKind": "procedural_non_bill"
     },
     "mn-house-cmte:2025-2026:34e6cf9241c8:p1": {
       "meetingOn": null,
@@ -565,7 +572,9 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "passed",
+      "billIdOmittedOnOriginalSheet": true
     },
     "mn-house-cmte:2025-2026:430a2427afc6:p1": {
       "meetingOn": "2026-03-05",
@@ -583,7 +592,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed"
     },
     "mn-house-cmte:2025-2026:45a86253b2cf:p1": {
       "meetingOn": null,
@@ -745,7 +755,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "passed"
     },
     "mn-house-cmte:2025-2026:5ad198ea142b:p1": {
       "meetingOn": null,
@@ -781,17 +792,32 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "passed"
     },
     "mn-house-cmte:2025-2026:5e1977c76f5c:p1": {
-      "billIdentifiers": [],
+      "billIdentifiers": [
+        "HF4449"
+      ],
       "amendment": "H4449A2",
       "uncertainBillCandidates": [
-        "HF4449",
         "HF4492"
       ],
-      "billAssociationHeldReason": "sheet_hf4449_vs_filename_hf4492_disagreement",
-      "committeeName": "TRANSPORTATION FINANCE AND POLICY COMMITTEE"
+      "committeeName": "TRANSPORTATION FINANCE AND POLICY COMMITTEE",
+      "motion": "Amend HF4449 with H4449A2",
+      "resolution": "The roll sheet and agenda item IV identify HF4449. H4449A2 explicitly amends HF4449. Only the filename says 4492.",
+      "corroboratingSources": [
+        {
+          "kind": "agenda",
+          "url": "https://www.house.mn.gov/comm/docs/wj8nUlxrX0W-Kbg-B9jHTA.pdf",
+          "sha256": "6245b4c6f675d0c22cfb5feac742e2d8c69a9b15386525761d21e5c8f339e6df"
+        },
+        {
+          "kind": "amendment",
+          "url": "https://www.house.mn.gov/comm/docs/ABBdHcTGGUSHRtRXyr-iUw.pdf",
+          "sha256": "abbdf4b2e7239b0b892b9ebc672ede92f6d1c5cf07b2cd377a684c86ba251a17"
+        }
+      ]
     },
     "mn-house-cmte:2025-2026:5ea8f040d72a:p1": {
       "meetingOn": "2025-03-11",
@@ -825,7 +851,9 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "passed",
+      "motionKind": "procedural_non_bill"
     },
     "mn-house-cmte:2025-2026:6369c1ba2268:p1": {
       "meetingOn": "2026-04-16",
@@ -861,7 +889,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed"
     },
     "mn-house-cmte:2025-2026:676a7372bbdc:p1": {
       "meetingOn": null,
@@ -915,7 +944,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed"
     },
     "mn-house-cmte:2025-2026:7236241b2a87:p1": {
       "meetingOn": "2026-03-26",
@@ -933,7 +963,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed"
     },
     "mn-house-cmte:2025-2026:73b155d32c92:p1": {
       "meetingOn": null,
@@ -1227,7 +1258,9 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed",
+      "billIdOmittedOnOriginalSheet": true
     },
     "mn-house-cmte:2025-2026:974ff07b290d:p4": {
       "meetingOn": "2026-03-17",
@@ -1279,7 +1312,9 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed",
+      "billIdOmittedOnOriginalSheet": true
     },
     "mn-house-cmte:2025-2026:9e63adbe70ef:p1": {
       "meetingOn": null,
@@ -1372,7 +1407,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "passed"
     },
     "mn-house-cmte:2025-2026:bda74d18ec0d:p1": {
       "meetingOn": "2026-02-24",
@@ -1832,7 +1868,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "digital_printed_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "motionKind": "procedural_non_bill"
     },
     "mn-house-cmte:2025-2026:f2feb289640c:p1": {
       "meetingOn": null,
@@ -1866,7 +1903,9 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed",
+      "billIdOmittedOnOriginalSheet": true
     },
     "mn-house-cmte:2025-2026:f66b884e3d2b:p1": {
       "meetingOn": "2026-02-19",
@@ -1884,7 +1923,8 @@
       "tallyVerified": true,
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
-      "visuallyAudited": true
+      "visuallyAudited": true,
+      "outcome": "failed"
     },
     "mn-house-cmte:2025-2026:f6fbb427c022:p1": {
       "meetingOn": null,
@@ -1961,6 +2001,18 @@
       "ballotExtractionVerified": true,
       "verificationMode": "scanned_grid_ink_visual_tally_verified",
       "visuallyAudited": true
+    },
+    "mn-house-cmte:2025-2026:fc180226505e:p1": {
+      "meetingOn": "2025-02-18",
+      "sheetDate": "2025-02-21",
+      "resolution": "The archive, filename and February 18 minutes agree on the HF6 General Register motion. The minutes match the named votes and 12 to 11 tally. The date printed on the roll sheet differs.",
+      "corroboratingSources": [
+        {
+          "kind": "minutes",
+          "url": "https://www.house.mn.gov/comm/docs/sNuxYIYE80uszVZyv9maJg.pdf",
+          "sha256": "004672c59aa90ca73dceffb402954957501eda1982053cc1db7b59d7b13ba6f5"
+        }
+      ]
     }
   }
 }

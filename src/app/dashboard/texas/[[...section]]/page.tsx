@@ -439,7 +439,7 @@ export default async function TexasWorkspacePage({
               <h2 id="texas-gambling-prefiles">90R Texas gambling prefiles ({gamblingCorpus.prefiles90R.length})</h2>
             </div>
             <p className={styles.note}>
-              {gamblingCorpus.floorRolls87Rto89R.length} verified 87R–89R gambling floor rolls · {gamblingCorpus.analysesAndFiscalNotes.length} official bill analyses &amp; fiscal notes · {gamblingCorpus.witnessHearings.length} committee witness lists ({gamblingCorpus.totalWitnessEntries} witnesses) · {usd(gamblingCorpus.tecGamblingContribs2021To2026)} TEC gambling-industry contributions (non-inferential context).
+              {gamblingCorpus.floorRolls87Rto89R.length} verified 87R–89R gambling floor rolls · {gamblingCorpus.analysesAndFiscalNotes.length} official bill analyses &amp; fiscal notes · {gamblingCorpus.witnessHearings.length} committee witness lists ({gamblingCorpus.totalWitnessEntries} testimony and registration entries) · {usd(gamblingCorpus.tecGamblingContribs2021To2026)} TEC gambling-industry contributions (non-inferential context).
             </p>
             <table>
               <thead>
@@ -536,7 +536,17 @@ export default async function TexasWorkspacePage({
                     </td>
                     <td>{h.committee}</td>
                     <td>
-                      {h.counts.for ?? 0} For · {h.counts.against ?? 0} Against · {h.counts.on ?? 0} On ({h.totalWitnesses})
+                      {h.counts.FOR} For · {h.counts.AGAINST} Against · {h.counts.ON} On
+                      <details>
+                        <summary>{h.totalWitnesses} entries · {h.counts.registeredNotTestifying} registered without testifying</summary>
+                        <ul>
+                          {h.witnesses.map((w, i) => (
+                            <li key={i}>
+                              {w.position} · {w.entry} ({w.mode === 'registered_not_testifying' ? 'registered only' : w.mode === 'written_testimony' ? 'written testimony' : 'testified'})
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
                     </td>
                     <td>
                       {safeSource(h.sourceUrl) ? (

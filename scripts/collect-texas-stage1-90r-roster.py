@@ -25,6 +25,10 @@ Output:
 
 from __future__ import annotations
 
+import argparse
+import html
+import subprocess
+from pathlib import Path
 import datetime
 import hashlib
 import json
@@ -124,7 +128,65 @@ def parse_sos_2026_races(sos_html: str) -> tuple[dict[int, list[dict[str, Any]]]
     return house_races, senate_races
 
 
+# Reviewed short forms for full SOS ballot names. Never use an existing winner as a fallback.
+DISPLAY_ALIASES = {   'AJ LOUDERBACK': 'AJ Louderback',
+    'ANA-MARIA RODRIGUEZ RAMOS': 'Ana-Maria Ramos',
+    'ARMANDO LUCIO WALLE': 'Armando Walle',
+    'ARMANDO MANDO MARTINEZ': 'Armando Martinez',
+    'BARBARA GERVIN HAWKINS': 'Barbara Gervin-Hawkins',
+    'BORRIS L. MILES': 'Borris Miles',
+    'BRENT A. MONEY': 'Brent Money',
+    'BRETT W. LIGON': 'Brett Ligon',
+    'CODY THANE VASUT': 'Cody Vasut',
+    "DENNIS 'GOOSE' GEESAMAN": 'Dennis "Goose" Geesaman',
+    'EDDIE MORALES, JR': 'Eddie Morales',
+    "ELIZABETH 'LIZ' CAMPOS": 'Elizabeth Campos',
+    'ERIN ELIZABETH GAMEZ': 'Erin Gamez',
+    'HAROLD V. DUTTON, JR': 'Harold Dutton Jr.',
+    'J.M. LOZANO': 'José Manuel Lozano',
+    'JAMES B. FRANK': 'James Frank',
+    'JANET TYCELIA DUDDING': 'Janet Dudding',
+    'JESSICA GONZALEZ': 'Jessica González',
+    'JOHN H. BUCY, III': 'John Bucy III',
+    'JOSE MENENDEZ': 'José Menéndez',
+    'LOIS W. KOLKHORST': 'Lois Kolkhorst',
+    'MANO DEAYALA': 'Mano DeAyala',
+    "MARIA LUISA 'LULU' FLORES": 'Lulu Flores',
+    'MARY E GONZALEZ': 'Mary González',
+    'MIHAELA ELIZABETH PLESA': 'Mihaela Plesa',
+    'ODUS E. EVBAGHARU': 'Odus Evbagharu',
+    "OZIEL 'OZZIE' OCHOA, JR": 'Oziel Ochoa',
+    'RAFAEL ANCHIA': 'Rafael Anchía',
+    'RAMON ROMERO, JR': 'Ramon Romero Jr.',
+    'RHETTA ANDREWS BOWERS': 'Rhetta Bowers',
+    'RICHARD PENA RAYMOND': 'Richard Raymond',
+    'SAMANTHA LOPEZ-RESENDEZ': 'Samantha Lopez Resendez',
+    'SANDY IBANEZ': 'Sandy Ibáñez',
+    'SERGIO MUÑOZ, JR': 'Sergio Muñoz',
+    'STEPHANIE GUERRERO SAENZ': 'Stephanie Guerrero Sáenz',
+    'TERRI LEO WILSON': 'Terri Leo-Wilson',
+    'TERRY M. WILSON': 'Terry Wilson',
+    "VINCENT 'VINCE' PEREZ": 'Vincent Perez'}
+
+
+def recount_candidates(raw: bytes) -> list[dict[str, Any]]:
+    if hashlib.sha256(raw).hexdigest() != "b15e60322680960dbd35a66eabc40d1bcc874a61a0f4f833568d16f037400474":
+        raise ValueError("Review changed certified HD-61 report before updating the roster")
+    text = subprocess.check_output(["pdftotext", "-layout", "-f", "1", "-l", "1", "-", "-"], input=raw).decode()
+    rows = re.findall(r"^\s*(REP|DEM|GRN|LIB) +(.+?) +([0-9,]+) +", text, re.M)
+    total = re.search(r"Votes Cast +([0-9,]+)", text)
+    out = sorted([dict(party=party[0], name=name.strip().upper(), votes=int(votes.replace(",", "")))
+                  for party, name, votes in rows], key=lambda x: -x["votes"])
+    if len(out) != 3 or not total or sum(c["votes"] for c in out) != int(total[1].replace(",", "")):
+        raise ValueError("HD-61 recount totals did not reconcile")
+    return out
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", type=Path, default=Path(OUT_PATH), help="Seat, service and district metadata")
+    parser.add_argument("--output", type=Path, default=Path(OUT_PATH))
+    args = parser.parse_args()
     fetched_at = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
     sos_bytes, sos_sha = fetch_official(SOS_RESULTS_URL)
     hd61_bytes, hd61_sha = fetch_official(HD61_RECOUNT_URL)
@@ -134,7 +196,7 @@ def main() -> int:
 
     house_races, senate_races = parse_sos_2026_races(sos_bytes.decode("utf-8", errors="replace"))
 
-    with open(OUT_PATH, encoding="utf-8") as f:
+    with open(args.input, encoding="utf-8") as f:
         roster = json.load(f)
 
     roster["collectedAtUtc"] = fetched_at
@@ -180,33 +242,40 @@ def main() -> int:
         },
     ]
 
+    if hd93_sha != "4134a30f3eeda380d6b131dfe1e40d8172a8f967321ae3178cc263319fc1d895":
+        raise ValueError("Review changed HD-93 vacancy proclamation")
+    recount = recount_candidates(hd61_bytes)
+    senators = {int(d): html.unescape(name) for d, name in
+                re.findall(r'member\.php\?d=(\d+)">([^<]+)</a>', senate_bytes.decode("utf-8"))}
+    members = json.loads((Path(DATA_TX) / "identity-crosswalk-20261225.json").read_text())["members"]
+    by_id = {m["lrlMemberId"]: m for m in members}
     verified_166 = 0
+    seen = set()
     for seat in roster["seats"]:
-        ch = seat["chamber"]
-        dist = int(seat["district"])
-        if ch == "house" and dist == 61:
-            w_v, ru_v, tot = 44935, 44930, 91570
-            seat["election2026"] = {
-                "upIn2026": True,
-                "uncontested": False,
-                "winnerVotes": w_v,
-                "winnerPct": round(100.0 * w_v / tot, 2),
-                "runnerUpName": "Brittany Black",
-                "runnerUpParty": "D",
-                "runnerUpVotes": ru_v,
-                "marginPct": round(100.0 * (w_v - ru_v) / tot, 2),
-                "totalVotes": tot,
-                "recountCertifiedOn": "2026-12-22",
-                "sourceTitle": "Collin County Official Certified Recount Final Report — HD-61 (Dec 22, 2026)",
-                "sourceUrl": HD61_RECOUNT_URL,
-                "sourceSha256": hd61_sha,
-                "sosPreRecountWinnerVotes": house_races[61][0]["votes"],
-                "sosPreRecountRunnerUpVotes": house_races[61][1]["votes"],
-            }
-            verified_166 += 1
-            continue
-
+        ch, dist = seat["chamber"], int(seat["district"])
+        sid = seat["seatId"]
+        if ch not in ("house", "senate") or sid != (f"TX-H-{dist:03}" if ch == "house" else f"TX-S-{dist:02}") or sid in seen:
+            raise ValueError(f"Invalid seat {sid}")
+        seen.add(sid)
+        vacant = sid in {"TX-H-093", "TX-S-14", "TX-S-16"}
+        if vacant != seat["vacant"] or vacant != (seat["status"] == "vacant_pending_special"):
+            raise ValueError(f"Review vacancy and service metadata for {sid}")
         cands = house_races.get(dist) if ch == "house" else senate_races.get(dist)
+        if sid == "TX-H-061":
+            cands = recount
+        if vacant:
+            seat.update(electedMemberName=None, party=None)
+        elif cands:
+            name = cands[0]["name"]
+            seat.update(electedMemberName=DISPLAY_ALIASES.get(name, title_case_name(name)), party=cands[0]["party"])
+        else:
+            # Holdovers have no 2026 race. Check the senator against the district and the LRL record.
+            member = by_id[seat["lrlMemberId"]]
+            name = senators[dist]
+            if (ch != "senate" or member["sessionSeats"]["89R"] != {"district": dist, "chamber": "senate"}
+                    or norm_name(name) != norm_name(member["fullName"])):
+                raise ValueError(f"Unverified Senate holdover {sid}")
+            seat.update(electedMemberName=name, party=member["party"])
         if cands:
             tot = sum(c["votes"] for c in cands)
             w = cands[0]
@@ -215,11 +284,7 @@ def main() -> int:
             ru_v = ru["votes"] if ru else None
             assert w_v + (ru_v or 0) <= tot, f"Arithmetic error on {seat['seatId']}"
             assert w_v >= (ru_v or 0), f"Winner < runnerUp on {seat['seatId']}"
-            prev_e = seat.get("election2026") or {}
-            ru_name = None
-            if ru:
-                prev_ru = prev_e.get("runnerUpName") or ""
-                ru_name = prev_ru if (prev_ru and prev_ru.split()[-1].lower() == ru["name"].split()[-1].lower()) else title_case_name(ru["name"])
+            ru_name = title_case_name(ru["name"]) if ru else None
             new_e: dict[str, Any] = {
                 "upIn2026": True,
                 "uncontested": len(cands) == 1,
@@ -234,8 +299,13 @@ def main() -> int:
                 "sourceUrl": SOS_RESULTS_URL,
                 "sourceSha256": sos_sha,
             }
-            if prev_e.get("declaredIneligible"):
+            if sid == "TX-H-093":
                 new_e["declaredIneligible"] = True
+            if sid == "TX-H-061":
+                new_e.update(sourceTitle=roster["sources"][1]["title"], sourceUrl=HD61_RECOUNT_URL,
+                             sourceSha256=hd61_sha, recountCertifiedOn="2026-12-22",
+                             sosPreRecountWinnerVotes=house_races[61][0]["votes"],
+                             sosPreRecountRunnerUpVotes=house_races[61][1]["votes"])
             seat["election2026"] = new_e
             verified_166 += 1
         elif not seat.get("vacant"):
@@ -254,11 +324,18 @@ def main() -> int:
                 "sourceSha256": senate_sha,
             }
 
-    assert verified_166 == 166
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
+    if verified_166 != 166 or len(seen) != 181:
+        raise ValueError("Missing official races or districts")
+    # Fail closed if a new identity would invalidate the independently reviewed LRL/seat joins.
+    bindings = [(x["seatId"], x["electedMemberName"], x["party"], x["status"], x["lrlMemberId"])
+                for x in sorted(roster["seats"], key=lambda x: x["seatId"])]
+    fingerprint = hashlib.sha256(json.dumps(bindings).encode()).hexdigest()
+    if fingerprint != "147bcce1affeb9b56f62a47fe84859a4668b08d945dc1c9e9183396df31191dc":
+        raise ValueError(f"Review changed election-to-LRL bindings: {fingerprint}")
+    with open(args.output, "w", encoding="utf-8") as f:
         json.dump(roster, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print(f"Wrote {OUT_PATH} ({len(roster['seats'])} seats, {verified_166} official SOS/recount races, 0 Wikipedia sources)")
+    print(f"Wrote {args.output} ({len(roster['seats'])} seats, {verified_166} official SOS/recount races, 0 Wikipedia sources)")
     return 0
 
 

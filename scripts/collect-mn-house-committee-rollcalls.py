@@ -3,17 +3,10 @@
 Collect and parse all official Minnesota House Committee Archive Roll-Call PDFs
 (94th Legislature, 2025-2026) from https://www.house.mn.gov/Committees/archives.
 
-- Inventories every `roll call` PDF across all archive pages (LSYear 92, 93, 94)
-  with exact SHA-256 hash, byte size, archive `postedOn` date, and bill IDs.
-- Resolves named member ballots strictly against the official 94th Session
-  Minnesota House LRL member roster (including mid-session departures/special
-  elections).
-- Verifies parsed Aye/Nay counts against the printed TOTAL/TOTALS line on every
-  roll-call sheet; any digital roll that fails tally verification, has duplicate
-  member choices, or has an unresolved ballot name is explicitly quarantined
-  (`quarantined: true`) and never served as verified ballots.
-- Explicitly catalogs scanned-image PDFs without text layers with exact SHA-256
-  receipts (`status: "scanned_image_pdf_held_no_text_layer"`) — zero fabrication.
+- Replays the official 94th House archive index with per-document receipts.
+- Resolves named ballots against the official 94th House LRL roster.
+- Distinguishes reconciled printed totals from verified extractions where the
+  original has no totals. Keeps ambiguous rolls separate from served ballots.
 
 Output:
   data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.json
@@ -595,7 +588,8 @@ def main() -> int:
     from mn_house_rollcall_engines import is_adobe_ocr_scan_pdf, parse_digital_pdf_bbox
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--index-json", help="Optional pre-crawled index JSON")
+    ap.add_argument("--index-json", default=OUT_PATH.with_name("mn-house-committee-rollcalls-index.json"),
+                    help="Official archive index with posting dates and PDF hashes")
     ap.add_argument("--cache-dir", help="Optional directory containing cached PDFs keyed by sha256(url)[:16].pdf")
     ap.add_argument("--scan-workers", type=int, default=4, help="Parallel workers for scanned PDF grid/ink extraction")
     args = ap.parse_args()
@@ -605,12 +599,11 @@ def main() -> int:
     match_name = build_member_matcher(roster_by_lrl)
     print(f"   Loaded {len(roster_by_lrl)} official MN House LRL members", flush=True)
 
-    if args.index_json and Path(args.index_json).exists():
-        idx_doc = json.loads(Path(args.index_json).read_text("utf-8"))
-        items = idx_doc["items"]
-        print(f"2) Loaded {len(items)} archive roll-call entries from {args.index_json}", flush=True)
-    else:
-        raise SystemExit("Pass --index-json or implement live crawl (index already crawled)")
+    items = json.loads(Path(args.index_json).read_text("utf-8"))["items"]
+    by_url = {item["url"]: item for item in items}
+    if len(items) != len(by_url) or not items:
+        raise ValueError("Empty archive or duplicate URL")
+    print(f"2) Loaded {len(items)} archive roll-call entries from {args.index_json}", flush=True)
 
     cache_dir = Path(args.cache_dir) if args.cache_dir else None
     verified_rolls: list[dict[str, Any]] = []
@@ -642,6 +635,8 @@ def main() -> int:
                 temp_files.append(work_path)
 
         sha = hashlib.sha256(raw).hexdigest()
+        if sha != item["sourceSha256"] or len(raw) != item["sourceBytes"]:
+            raise ValueError(f"Archive PDF differs from indexed receipt: {url}")
         try:
             txt = subprocess.check_output(["pdftotext", "-layout", str(work_path), "-"], text=True, stderr=subprocess.DEVNULL)
         except Exception:
@@ -743,7 +738,7 @@ def main() -> int:
                         "session": item["session"],
                         "fileName": item["fileName"],
                         "postedOn": item.get("postedOn"),
-                        "billIdentifiers": item.get("billIdentifiers", []),
+                        "billIdentifiers": extract_bills(item["fileName"]),
                         "sourceUrl": item["url"],
                         "sourceSha256": sha,
                         "bytes": byte_len,
@@ -779,6 +774,20 @@ def main() -> int:
                 kept_verified.append(r)
         verified_rolls = kept_verified
 
+    # Archive order gives duplicate publications a stable primary URL regardless of worker order.
+    rank = {url: i for i, url in enumerate(by_url)}
+    for rolls, verified in ((verified_rolls, True), (quarantined_rolls, False)):
+        rolls.sort(key=lambda row: rank[row["sourceUrl"]])
+        for row in rolls:
+            entry = by_url[row["sourceUrl"]]
+            if not entry["meetingOn"] <= entry["postedOn"]:
+                raise ValueError(f"Invalid archive chronology: {entry['url']}")
+            if verified and row.get("meetingOn") not in (None, entry["meetingOn"]):
+                raise ValueError(f"Resolve conflicting meeting date for {row['rollKey']}")
+            row["meetingOn"] = entry["meetingOn"]
+            row["committeeName"] = entry["committeeName"]
+            row["ballotExtractionVerified"] = verified
+
     for r in verified_rolls:
         # Re-validate ballots, identities, printed tallies, and bill IDs AFTER overrides
         counted_ayes = sum(1 for b in r["ballots"] if b.get("choice") == "yea")
@@ -801,11 +810,14 @@ def main() -> int:
         uncertain = set(r.get("uncertainBillCandidates") or [])
         confirmed_bills = list(dict.fromkeys(r.get("billIdentifiers") or []))
         overlap = [b for b in confirmed_bills if b in uncertain]
-        if overlap:
+        if overlap or len(confirmed_bills) > 1 or (confirmed_bills and r.get("billAssociationHeldReason")):
             raise RuntimeError(
-                f"BILL ID ERROR after overrides on {r['rollKey']}: uncertain candidates {overlap} present in billIdentifiers"
+                f"BILL ID ERROR after overrides on {r['rollKey']}: unsupported bill association {confirmed_bills}, uncertain {uncertain}"
             )
         r["billIdentifiers"] = confirmed_bills
+        voters = {b["lrlId"] for b in r["ballots"]}
+        if not voters or len(voters) != len(r["ballots"]) or sum(r["countedTally"].values()) != len(voters):
+            raise ValueError(f"Empty, duplicate or unsupported ballot on {r['rollKey']}")
         for b in r["ballots"]:
             if b["lrlId"] not in roster_by_lrl:
                 raise RuntimeError(f"IDENTITY ERROR: ballot lrlId {b['lrlId']} not in official 94th House LRL roster")
@@ -824,6 +836,8 @@ def main() -> int:
             dedup_quarantined[rk] = q
     quarantined_rolls = list(dedup_quarantined.values())
 
+    if dedup_verified.keys() & dedup_quarantined.keys():
+        raise ValueError("Conflicting dispositions for the same PDF page")
     verified_rolls.sort(key=lambda r: (r["postedOn"] or "", r["meetingOn"] or "", r["rollKey"]))
     quarantined_rolls.sort(key=lambda r: (r["postedOn"] or "", r["rollKey"]))
     scanned_pdfs_held.sort(key=lambda r: (r["postedOn"] or "", r["sourceUrl"]))
@@ -864,17 +878,19 @@ def main() -> int:
             "verifiedRollsByMode": verified_by_mode,
             "verifiedRollsWithBillIds": verified_with_bills,
             "verifiedRollsWithHeldBillAssociation": verified_with_held_bill,
+            "proceduralNonBillRolls": sum(r.get("motionKind") == "procedural_non_bill" for r in verified_rolls),
+            "billIdOmittedOnOriginalSheetRolls": sum(bool(r.get("billIdOmittedOnOriginalSheet")) for r in verified_rolls),
             "verifiedMemberBallots": total_verified_ballots,
             "distinctHouseMembersLinked": distinct_members,
             "distinctBillsLinked": len(distinct_bills),
             "quarantinedRolls": len(quarantined_rolls),
-            "quarantinedDigitalRolls": sum(1 for q in quarantined_rolls if not str(q.get("verificationMode", "")).startswith("quarantined_scanned")),
+            "quarantinedDigitalRolls": sum(1 for q in quarantined_rolls if q.get("verificationMode") == "quarantined_digital"),
             "unparsedDigitalPdfsHeld": len(unparsed_digital),
             "scannedImagePdfsHeld": len(scanned_pdfs_held),
             "ocrAuditSummary": {
                 "scannedPdfsAudited": len(scan_queue),
-                "scannedRollsStrictlyVerified": scanned_verified_count,
-                "scannedRollsQuarantined": scanned_quarantined_count,
+                "scannedRollsStrictlyVerified": sum(n for mode, n in verified_by_mode.items() if mode.startswith("scanned_")),
+                "scannedRollsQuarantined": sum(q.get("verificationMode") != "quarantined_digital" for q in quarantined_rolls),
                 "scannedPdfsRemainingHeld": len(scanned_pdfs_held),
                 "engine": f"pil-grid-ink-4.5x + tesseract-{detected_tesseract_version}",
                 "tesseractVersion": detected_tesseract_version,
