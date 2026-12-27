@@ -10,6 +10,7 @@ import {
   type TexasAdmissionSummary,
 } from './profile-finance-admission';
 import { TEXAS_JURISDICTION_SLUG } from './sessions';
+import { toIsoDateFloor } from './unified-evidence';
 
 export const TEXAS_CORPUS_ADMISSION_VERSION = 'tx-stage1-full-corpus-admission-v1' as const;
 
@@ -213,20 +214,7 @@ function compactBillKey(sessionCode: string, identifier: string | null | undefin
 }
 
 function parseIsoTimestampOrNull(raw: string | null | undefined): string | null {
-  if (!raw) return null;
-  const s = raw.trim();
-  if (!s) return null;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
-    const ms = Date.parse(`${s}T00:00:00.000Z`);
-    return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
-  }
-  const mmddyyyy = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
-  if (mmddyyyy) {
-    const iso = `${mmddyyyy[3]}-${mmddyyyy[1]}-${mmddyyyy[2]}T00:00:00.000Z`;
-    return Number.isFinite(Date.parse(iso)) ? iso : null;
-  }
-  const ms = Date.parse(s);
-  return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
+  return toIsoDateFloor(raw);
 }
 
 function mapFloorVoteKind(questionKind: string | null | undefined, isPassage: boolean): 'passage' | 'amendment' | 'motion' | 'procedural' | 'other' {
