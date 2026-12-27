@@ -150,6 +150,44 @@ def verify(p):
                                  previouslyRecordedRoles=8, newHistoricalAuthorRoles=4, campaignSourcesRecovered=0)
     assert {r['identityLrlId'] for r in gap['campaignSourceRecheck']} == {5882, 179}
     assert all(r['disposition'] == 'campaign_pages_not_verified' for r in gap['campaignSourceRecheck'])
+    # Targeted follow-up is a bounded research conclusion, not a claim that missing sites were recovered.
+    final_review = candidates['campaignSourceFinalReview20261226']
+    assert final_review['reviewedOn'] == '2026-12-26'
+    assert final_review['reviewStatus'] == 'complete_with_unavailable_source_exceptions'
+    assert unique(final_review['seats'], lambda r:r['identityLrlId']) == {5882, 5691, 116, 123, 179}
+    for seat in final_review['seats']:
+        assert seat['campaignDisposition'] in {'original_policy_pages_unavailable', 'no_usable_original_policy_page'}
+        assert seat['reviewedSources'] and seat['priorEvidenceKeys']
+        for source in seat['reviewedSources']:
+            url(source['url'])
+    statements = final_review['reportedPositionEvidence']
+    assert unique(statements, lambda r:r['key']) == {
+        'tx:2022:hd22:5882:reported-casino-education-funding',
+        'tx:2002:hd40:179:tribal-casino-reopening',
+    }
+    assert {r['identityLrlId'] for r in statements} == {5882, 179}
+    for statement in statements:
+        url(statement['sourceUrl'])
+        assert date.fromisoformat(statement['publishedOn']) <= date.fromisoformat(final_review['reviewedOn'])
+        assert statement['limitation'] and statement['locator']
+    older_authorship = final_review['historicalTargetedAuthorship']
+    assert len(older_authorship) == 1
+    assert (older_authorship[0]['identityLrlId'], older_authorship[0]['historicalDistrict'],
+            older_authorship[0]['measureKey'], older_authorship[0]['role']) == (179, 40, 'tx:77r:HB514', 'primary_author')
+    url(older_authorship[0]['sourceUrl'], CAPITOL)
+    url(older_authorship[0]['corroborationUrl'], LRL)
+    older_votes = final_review['historicalTargetedVoteEvidence']
+    assert unique(older_votes, lambda r:r['eventKey']) == {
+        'tx:77r:house:journal-record:199', 'tx:77r:house:journal-record:209'}
+    expected = [(116, 111, 'Davis, Y.', 'yea'), (123, 142, 'Dutton', 'yea'), (179, 40, 'Hinojosa', 'yea')]
+    for vote in older_votes:
+        assert vote['measureKey'] == 'tx:77r:HB514'
+        assert [tuple(row) for row in vote['namedVotes']] == expected
+        url(vote['sourceUrl'], JOURNALS)
+        assert not any(e['key'] == vote['eventKey'] for e in p['historicalEvents'])
+    assert final_review['counts'] == dict(reviewedSeats=5, originalCampaignPolicyPagesRecovered=0,
+        boundedScreensConcludedWithSourceExceptions=5, newAttributedPolicyReports=2,
+        newHistoricalAuthorRoles=1, newHistoricalTargetedVoteEvents=2, newHistoricalTargetedNamedVotes=6)
     evt = unique(p['historicalEvents'], lambda r:r['key'])
     assert len(evt) == 31
     historical = Counter()
