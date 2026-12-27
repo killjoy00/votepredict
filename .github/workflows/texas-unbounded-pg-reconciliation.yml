@@ -1,0 +1,54 @@
+name: Texas Unbounded PostgreSQL Reconciliation
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly Sunday 07:17 UTC release-gate reconciliation on disposable PostgreSQL 18
+    - cron: '17 7 * * 0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tx-unbounded-pg-reconciliation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unbounded-reconciliation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: votepredict
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d votepredict"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@localhost:5432/votepredict
+      VOTEPREDICT_INTEGRATION_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/votepredict
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --no-fund --no-audit
+      - name: Apply all migrations to clean disposable PostgreSQL 18
+        run: npm run db:migrate
+      - name: Run full unbounded Texas 5-family corpus admission and runtime reconciliation
+        run: npm run test:tx-unbounded-audit
+      - name: Verify cross-state SQL isolation and timezone portability under America/Chicago
+        env:
+          TZ: America/Chicago
+        run: node --import tsx --test tests/minnesota-unified-evidence.test.ts tests/texas-unified-evidence.test.ts tests/release-readiness.test.ts
