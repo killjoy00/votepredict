@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { texasBillRoles } from '@/sources/texas/bill-roles';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import {
@@ -696,7 +697,18 @@ export default async function TexasWorkspacePage({
                     {b.billIdentifier} · {b.session} ({b.chamber})
                   </strong>
                   <span>{b.caption}</span>
-                  {b.authors.length > 0 && <small>Authors: {b.authors.join('; ')}</small>}
+                  <details>
+                    <summary>Authors and sponsors</summary>
+                    <ul>
+                      {texasBillRoles(b.billIdentifier, b.session).map((r, i) => (
+                        <li key={i}>
+                          <Link href={`${routes.legislators}/${r.seatId ?? 'tx-lrl:' + r.lrlId}?family=authorship&q=${r.billIdentifier}`}>
+                            {r.printedName}
+                          </Link> · {r.role.replace('_', ' ')}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
                   <small>
                     {b.disposition ? `Disposition: ${b.disposition.replaceAll('_', ' ')} · ` : ''}
                     {b.lastAction || 'Last action recorded on TLO'}

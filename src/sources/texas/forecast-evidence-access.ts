@@ -225,7 +225,7 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
         WHERE m.id = ANY($1::uuid[])
      )
      SELECT t.membership_id::text,
-            sd.source_kind,
+            COALESCE(ei.metadata->>'sourceKind', sd.source_kind) AS source_kind,
             count(*)::int AS row_count
        FROM targets t
        JOIN memberships pm ON pm.legislator_id = t.legislator_id
@@ -236,7 +236,7 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
        JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx' AND term.jurisdiction_id = j.id
        LEFT JOIN bills b ON b.id = ei.bill_id
       WHERE ${TX_EVIDENCE_VISIBLE}
-      GROUP BY t.membership_id, sd.source_kind`,
+      GROUP BY t.membership_id, COALESCE(ei.metadata->>'sourceKind', sd.source_kind)`,
     [membershipIds, isoAsOf],
   );
 
@@ -299,7 +299,7 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
        SELECT t.membership_id::text AS membership_id,
               'tx:db:evidence:' || ei.id::text AS row_key,
               'evidence'::text AS row_kind,
-              sd.source_kind,
+              COALESCE(ei.metadata->>'sourceKind', sd.source_kind) AS source_kind,
               b.identifier AS bill_identifier,
               b.title AS bill_title,
               COALESCE((b.metadata->>'isGamblingRelated')::boolean, false) AS bill_is_gambling,

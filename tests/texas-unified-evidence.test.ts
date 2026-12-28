@@ -94,14 +94,17 @@ test('readVerifiedTexasMemberEvidence resolves veteran, incoming freshman, and v
   assert.equal(craddickEarly.records.some((r) => r.key.startsWith('tx:90r-prefile:')), false);
   assert.equal(craddickEarly.records.some((r) => r.key.startsWith('tx:roster-2026:')), false);
 
-  // Incoming 90R freshman Chris Spencer (HD-1) has TEC finance, 90R prefiles, ATPE questionnaire, captures, and context
+  // Incoming 90R freshman Chris Spencer (HD-1) has TEC finance, 90R prefiles and a site. An unanswered ATPE form is held.
   const spencer = readVerifiedTexasMemberEvidence('house-1');
   assert.ok(spencer);
   assert.equal(spencer.target.status90R, 'incoming_freshman');
   assert.ok((spencer.tecFinance?.totals2021To2026.raised ?? 0) > 0);
   assert.ok(spencer.summary.countsByFamily.authorship > 0);
   assert.ok(spencer.summary.countsByFamily.website > 0);
-  assert.ok(spencer.summary.countsByFamily.scorecard_questionnaire > 0);
+  assert.equal(spencer.summary.countsByFamily.scorecard_questionnaire, 0);
+  assert.equal(spencer.provisionalIdentity?.lrlId, 5944);
+  assert.equal(spencer.target.lrlId, null);
+  assert.ok(readVerifiedTexasMemberEvidence('house-3')?.records.some(r => r.family === 'scorecard_questionnaire'));
 
   // Vacant hold SD-14 preserves district partisanship and vacant seat hold
   const vacant = readVerifiedTexasMemberEvidence('senate-14');
@@ -297,6 +300,9 @@ test('TX Stage 2 audit regressions: zero prefile collisions, Latin-1 recovery, z
   // TX-4: Zero null usableAfter timestamps across all 181 90R seats
   for (const row of unified.readTexas90RSeatDirectory({}, 181).rows) {
     const dossier = unified.readVerifiedTexasMemberEvidence(row.seatId)!;
+    assert.equal(dossier.target.seat?.filed90RBillCount, dossier.prefiles90R.length, row.seatId);
+    assert.equal(dossier.target.crosswalk?.officialPageUrl ?? null,
+      dossier.officialWebsite?.officialPageUrl ?? null, row.seatId);
     const missing = dossier.records.filter((r) => !r.usableAfter);
     assert.equal(missing.length, 0, `${row.seatId} had ${missing.length} records with null usableAfter`);
   }
@@ -314,7 +320,7 @@ test('TX Stage 2 audit regressions: zero prefile collisions, Latin-1 recovery, z
   assert.match(prefileDetail.prefile90RText.sourceSha256, /^[a-f0-9]{64}$/);
 });
 
-test('Independent technical audit regressions: fail-closed asOf, zero null SHA-256, 575 committee roles, compare symmetry, quarantined committee rolls, dissent-only separation, HD-93/M7, compact search, and C3 admission reconciliation', async () => {
+test('Independent technical audit regressions: fail-closed asOf, zero null SHA-256, 577 committee roles, compare symmetry, quarantined committee rolls, dissent-only separation, HD-93/M7, compact search, and C3 admission reconciliation', async () => {
   const fs = await import('node:fs');
   const unified = await import('../src/sources/texas/unified-evidence.js');
   const access = await import('../src/sources/texas/forecast-evidence-access.js');
@@ -353,7 +359,7 @@ test('Independent technical audit regressions: fail-closed asOf, zero null SHA-2
   const cmteBad = unified.readVerifiedTexasMemberCommitteeVotes('house-82', { asOf: 'bad' })!;
   assert.equal(cmteBad.totalAllVotes, 0);
 
-  // H7 + H2: Zero null sourceSha256 and zero undefined committee codes across all 181 seats; all 575 89R committee roles restored
+  // H7 + H2: Zero null sourceSha256 and zero undefined committee codes across all 181 seats; all 577 89R committee roles restored
   let totalCommitteeRoles = 0;
   for (const row of allSeats) {
     const dossier = unified.readVerifiedTexasMemberEvidence(row.seatId)!;
@@ -363,7 +369,7 @@ test('Independent technical audit regressions: fail-closed asOf, zero null SHA-2
       if (r.key.startsWith('tx:committee-role-89r:')) totalCommitteeRoles += 1;
     }
   }
-  assert.equal(totalCommitteeRoles, 575);
+  assert.equal(totalCommitteeRoles, 577);
 
   // H3: compareTexasLegislators is strictly symmetric when arguments are reversed
   const cmp129 = unified.compareTexasLegislators('senate-1', 'senate-29')!;

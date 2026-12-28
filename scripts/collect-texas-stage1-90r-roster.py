@@ -332,6 +332,16 @@ def main() -> int:
     fingerprint = hashlib.sha256(json.dumps(bindings).encode()).hexdigest()
     if fingerprint != "147bcce1affeb9b56f62a47fe84859a4668b08d945dc1c9e9183396df31191dc":
         raise ValueError(f"Review changed election-to-LRL bindings: {fingerprint}")
+    with open(os.path.join(DATA_TX, "bill-role-bindings.json"), encoding="utf-8") as f:
+        aliases = json.load(f)["aliases"]
+    with open(os.path.join(DATA_TX, "90r-prefiles-20261225.json"), encoding="utf-8") as f:
+        bills = json.load(f)["bills"]
+    counts = {seat["seatId"]: 0 for seat in roster["seats"]}
+    for bill in bills:
+        for sid in {aliases[f"90R:{bill['chamber']}:{n}"] for n in bill["authors"] if n != "et al."}:
+            counts[sid] += 1
+    for seat in roster["seats"]:
+        seat["filed90RBillCount"] = counts[seat["seatId"]]
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(roster, f, indent=2, ensure_ascii=False)
         f.write("\n")

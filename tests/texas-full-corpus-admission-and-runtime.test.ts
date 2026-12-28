@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Pool } from 'pg';
+import { ownedTexasSources } from '../src/sources/texas/source-ownership';
+import { texasBillRoles } from '../src/sources/texas/bill-roles';
 import {
   admitTexasStage1Corpus,
   TEXAS_ALL_SESSION_SPECS,
@@ -124,15 +126,62 @@ test(
 
       // All non-finance evidence families admitted
       assert.ok(first.evidence.tecLobbyingInserted > 100);
-      assert.ok(first.evidence.scorecardsInserted > 1_000);
-      assert.ok(first.evidence.committeeAssignmentsInserted > 400);
-      assert.ok(first.evidence.officialWebsitesInserted > 100);
-      assert.ok(first.evidence.memberMediaInserted >= 250, `expected >=250 official press/media items, got ${first.evidence.memberMediaInserted}`);
+      assert.equal(first.evidence.scorecardsInserted, 1811);
+      assert.equal(first.evidence.committeeAssignmentsInserted, 705);
+      const expected = ownedTexasSources().filter(row => row.lrlId !== null);
+      const verifyOwners = async () => {
+        const actual = await client.query(
+          `SELECT ei.metadata->>'texasEvidenceKey' k, sd.source_url url, sd.content_sha256 sha,
+                  l.external_key person, s.slug session, c.slug chamber, m.district
+           FROM evidence_items ei JOIN source_documents sd ON sd.id=ei.source_document_id
+           JOIN memberships m ON m.id=ei.membership_id JOIN legislators l ON l.id=m.legislator_id
+           JOIN legislative_sessions s ON s.id=m.session_id JOIN chambers c ON c.id=m.chamber_id
+           JOIN jurisdictions j ON l.jurisdiction_id=j.id AND j.slug='us-tx'
+           WHERE ei.metadata ? 'ownerLrlId'`);
+        const index = new Map(actual.rows.map(r => [r.k, r]));
+        assert.equal(index.size, expected.length);
+        assert.equal(actual.rowCount, expected.length);
+        for (const source of expected) {
+          const row = index.get(source.key);
+          assert.ok(row, source.key);
+          assert.equal(row.person, 'tx-lrl:' + source.lrlId);
+          assert.equal(row.session, source.session.toLowerCase());
+          assert.equal(row.chamber, source.chamber);
+          assert.equal(Number(row.district), source.district);
+          assert.equal(row.url, source.sourceUrl);
+          assert.equal(row.sha, source.sourceSha256);
+          assert.notEqual(row.sha, source.discoverySha256);
+        }
+      };
+      await verifyOwners();
+      const leach = await loadTexasUnifiedMemberEvidence(client, { identifier: 'tx-lrl:5722', asOf: '2025-04-01' });
+      assert.ok(leach?.records.some(r => r.key === 'tx:history-role:88R:HB1942:author:5722'
+        && r.gamblingRelated && /sports wagering/i.test(r.excerpt ?? '')));
+      const stored = await client.query(
+        `SELECT b.metadata->'authorRelationships' roles FROM bills b
+          JOIN legislative_sessions s ON s.id=b.session_id
+          JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-tx'
+          WHERE s.slug='88r' AND b.identifier='HB 1942'`);
+      assert.deepEqual(stored.rows[0].roles, texasBillRoles('HB1942','88R'));
       assert.ok(first.evidence.witnessListsInserted > 100);
 
       // 2. Verify idempotency: re-running must not duplicate bills, vote events, or evidence items
       if (!runUnboundedTxAudit) {
+        // Deliberately attach Nichols's article to the incoming senator. Same key,
+        // wrong member. Skipping existing keys would preserve the contamination.
+        const contaminated = await client.query(
+          `UPDATE evidence_items ei SET membership_id = (
+             SELECT m.id FROM memberships m JOIN legislators l ON l.id=m.legislator_id
+             JOIN legislative_sessions s ON s.id=m.session_id
+             WHERE l.external_key='tx-lrl:5737' AND s.slug='90r')
+           FROM source_documents sd
+           WHERE sd.id=ei.source_document_id AND sd.source_kind='texas_member_media'
+             AND ei.metadata->>'ownerLrlId'=$1`, [
+            '5631',
+          ]);
+        assert.ok(contaminated.rowCount);
         const second = await admitTexasStage1Corpus(client, admissionOpts);
+        await verifyOwners();
         assert.equal(second.reconciliation.persistedBills, first.reconciliation.persistedBills);
         assert.equal(second.reconciliation.persistedBillVersions, first.reconciliation.persistedBillVersions);
         assert.equal(second.reconciliation.persistedVoteEvents, first.reconciliation.persistedVoteEvents);

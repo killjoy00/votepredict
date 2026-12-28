@@ -1090,7 +1090,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 9,
+      "filed90RBillCount": 23,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": 29.74,
         "sen2024RepMinusDemPct": 24.98,
@@ -1675,7 +1675,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 5,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": 5.76,
         "sen2024RepMinusDemPct": -3.51,
@@ -1765,7 +1765,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 13,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -0.7,
         "sen2024RepMinusDemPct": -12.57,
@@ -2305,7 +2305,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 18,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -48.85,
         "sen2024RepMinusDemPct": -53.74,
@@ -3433,7 +3433,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 47,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -4.74,
         "sen2024RepMinusDemPct": -13.7,
@@ -4299,7 +4299,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 1,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": 9.74,
         "sen2024RepMinusDemPct": 4.92,
@@ -4659,7 +4659,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 7,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -20.37,
         "sen2024RepMinusDemPct": -27.78,
@@ -4704,7 +4704,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 17,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -34.98,
         "sen2024RepMinusDemPct": -42.19,
@@ -4749,7 +4749,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 12,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -25.49,
         "sen2024RepMinusDemPct": -35.03,
@@ -5244,7 +5244,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 16,
+      "filed90RBillCount": 19,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -12.23,
         "sen2024RepMinusDemPct": -19.06,
@@ -5289,7 +5289,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 10,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -27.93,
         "sen2024RepMinusDemPct": -35.24,
@@ -5469,7 +5469,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 47,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -26.12,
         "sen2024RepMinusDemPct": -32.87,
@@ -6324,7 +6324,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 8,
+      "filed90RBillCount": 37,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -38.7,
         "sen2024RepMinusDemPct": -44.79,
@@ -6729,7 +6729,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 2,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -8.8,
         "sen2024RepMinusDemPct": -16.76,
@@ -7969,7 +7969,7 @@
         "sourceUrl": "https://electionresults.sos.state.tx.us/results.html",
         "sourceSha256": "0f52aca93fdd810a8bf83ac943f35de64c9303b733f6922707d3d041e382dd9d"
       },
-      "filed90RBillCount": 0,
+      "filed90RBillCount": 101,
       "districtPartisanship": {
         "pres2024RepMinusDemPct": -22.84,
         "sen2024RepMinusDemPct": -30.11,

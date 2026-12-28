@@ -44,16 +44,19 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
   // Fail closed on Minnesota keys
   if (/^lrl:/i.test(decoded)) notFound();
 
-  const dbProfile = UUID_RE.test(decoded)
+  const resolvedProfile = UUID_RE.test(decoded)
     ? await loadTexasLegislatorProfile(decoded).catch(() => undefined)
     : undefined;
-  if (UUID_RE.test(decoded) && !dbProfile) notFound();
-
-  const unifiedIdentifier = dbProfile ? dbProfile.externalKey : decoded;
-  const dossier = await loadTexasUnifiedMemberEvidence(pool, { identifier: unifiedIdentifier });
-  if (!dbProfile && !dossier) notFound();
+  if (UUID_RE.test(decoded) && !resolvedProfile) notFound();
 
   const query = await searchParams;
+  const asOf = scalar(query.asOf).trim() || undefined;
+  const unifiedIdentifier = resolvedProfile?.externalKey ?? decoded;
+  // Ungated current profile panels must never fill an empty historical view.
+  const dbProfile = asOf ? undefined : resolvedProfile;
+  const dossier = await loadTexasUnifiedMemberEvidence(pool, { identifier: unifiedIdentifier, asOf });
+  if (!dbProfile && !dossier) notFound();
+
   const filterFamily = scalar(query.family);
   const filterGamblingOnly = scalar(query.gambling) === '1' || scalar(query.gambling) === 'true';
   const filterQ = scalar(query.q);
@@ -91,6 +94,7 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
 
   const ledgerHref = (page: number) => {
     const p = new URLSearchParams();
+    if (asOf) p.set('asOf', asOf);
     if (filteredEvidence?.family && filteredEvidence.family !== 'all') p.set('family', filteredEvidence.family);
     if (filteredEvidence?.gamblingOnly) p.set('gambling', '1');
     if (filteredEvidence?.query) p.set('q', filteredEvidence.query);
@@ -155,6 +159,19 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
                   {dossier.target.seat.flippedParty ? ' (party flip vs 89R)' : ''}
                 </dd>
               </div>
+              {dossier.provisionalIdentity && (
+                <div>
+                  <dt>Incoming member identity</dt>
+                  <dd>
+                    {dossier.provisionalIdentity.status === 'provisional' ? (
+                      <a href={dossier.provisionalIdentity.sourceUrl} target="_blank" rel="noreferrer">
+                        Provisional LRL match {dossier.provisionalIdentity.lrlId}
+                      </a>
+                    ) : `Unresolved LRL profiles ${dossier.provisionalIdentity.candidateLrlIds.join(' and ')}`}
+                    {' · '}Sworn service unconfirmed
+                  </dd>
+                </div>
+              )}
               {dossier.target.seat.districtPartisanship && (
                 <div>
                   <dt>TLC district partisanship</dt>
@@ -545,6 +562,7 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
             <form className={catalogStyles.form} action={`${baseHref}#tx-unified-ledger`} method="get">
               <label>
                 Search evidence
+                {asOf && <input type="hidden" name="asOf" value={asOf} />}
                 <input name="q" type="search" maxLength={120} defaultValue={filteredEvidence.query} placeholder="TEC, gambling, bill, committee…" />
               </label>
               <label>
@@ -591,6 +609,21 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
                           <a href={safeSource(rec.sourceUrl)} target="_blank" rel="noreferrer">
                             Source ↗
                           </a>
+                        ) : rec.family === 'authorship' && rec.billIdentifier && rec.sessionSlug &&
+                            rec.sourceUrl?.startsWith('ftp://ftp.legis.state.tx.us/bills/') ? (
+                          <>
+                            <a href={`https://capitol.texas.gov/BillLookup/History.aspx?Bill=${encodeURIComponent(rec.billIdentifier)}&LegSess=${encodeURIComponent(rec.sessionSlug.toUpperCase())}`}
+                              target="_blank" rel="noreferrer">
+                              Bill history ↗
+                            </a>
+                            <details>
+                              <summary>Original file</summary>
+                              <div style={{ overflowWrap: 'anywhere' }}>
+                                <code>{rec.sourceUrl}</code>
+                                <br />SHA-256 <code>{rec.sourceSha256}</code>
+                              </div>
+                            </details>
+                          </>
                         ) : (
                           '—'
                         )}
