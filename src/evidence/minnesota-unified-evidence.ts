@@ -9,7 +9,7 @@ import { readMinnesotaMunicipalOriginalInput } from '@/forecasting/minnesota-mun
 import type { MinnesotaInputObservation } from '@/forecasting/minnesota-input-preview';
 import { reconciledHouseRolls } from '@/evidence/minnesota-house-reconciliation';
 import { MN_SENATE_MEDIA_ARCHIVE_SOURCE_VERSION } from '@/evidence/minnesota-senate-media-archive';
-import { previewRoster } from '@/legislators/preseason-preview';
+import { PREVIEW_DATE, previewRoster } from '@/legislators/preseason-preview';
 import correctedSenateRolls from '@/forecasting/data/minnesota-gambling-corrected-senate-rolls.json';
 import gamblingCommitteeRolls from '@/forecasting/data/minnesota-hf2000-hf5274-committee-rolls.json';
 import hf1938A35Roll from '@/forecasting/data/minnesota-hf1938-a35-floor-roll.json';
@@ -427,6 +427,20 @@ const AUTHORSHIP_RECEIPT_SETS = [
 const PREVIEW_MEMBER_BY_LRL = new Map<string, { name: string; chamber: string }>(
   previewRoster().map((m) => [m.lrlId, { name: m.name, chamber: m.seat.startsWith('senate:') ? 'senate' : 'house' }]),
 );
+
+/** Projected seat evidence stays separate from service and canonical history. */
+export function projectedMinnesotaReceipts(projectedKey: string, asOf?: string) {
+  const cutoff = parseCutoffInstant(asOf);
+  // PREVIEW_DATE is date-only in Minnesota (CST). Do not infer an intraday observation.
+  const observedBy = Date.parse(PREVIEW_DATE + 'T00:00:00-06:00') + 86_400_000;
+  if (!cutoff.valid || !Number.isFinite(observedBy) ||
+      (cutoff.ms !== null && cutoff.ms <= observedBy) || !/^lrl:[1-9]\d*$/.test(projectedKey)) return null;
+  const lrlId = projectedKey.slice(4);
+  const member = PREVIEW_MEMBER_BY_LRL.get(lrlId);
+  if (!member) return null;
+  const rows = readVerifiedMinnesotaReceiptBridge(lrlId, { asOf, memberName: member.name });
+  return { lrlId, name: member.name, summary: summarizeUnifiedMinnesotaEvidence(rows, rows.length) };
+}
 
 function normalizeMnPersonName(value: string | null | undefined): string {
   if (!value) return '';
@@ -2240,6 +2254,7 @@ export function filterUnifiedMinnesotaEvidence(
   const gamblingOnly = Boolean(options.gamblingOnly);
   const query = (options.query ?? '').trim().slice(0, 120);
   const qLower = query.toLowerCase();
+  const billQuery = normalizeMinnesotaBillIdentifier(qLower);
 
   const filtered = records.filter((r) => {
     if (family !== 'all' && r.family !== family) return false;
@@ -2247,7 +2262,8 @@ export function filterUnifiedMinnesotaEvidence(
     if (gamblingOnly && !r.gamblingRelated) return false;
     if (qLower) {
       const haystack = `${r.label} ${r.excerpt ?? ''} ${r.billIdentifier ?? ''} ${r.sessionSlug ?? ''} ${r.family}`.toLowerCase();
-      if (!haystack.includes(qLower)) return false;
+      const bill = r.billIdentifier && normalizeMinnesotaBillIdentifier(r.billIdentifier);
+      if (!haystack.includes(qLower) && !(bill && billQuery && bill.includes(billQuery))) return false;
     }
     return true;
   });
@@ -2272,7 +2288,7 @@ export function filterUnifiedMinnesotaEvidence(
   };
 }
 
-function normalizeMinnesotaBillIdentifier(value: string): string {
+export function normalizeMinnesotaBillIdentifier(value: string): string {
   return value.toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
 
@@ -2608,6 +2624,9 @@ export async function loadMinnesotaUnifiedMemberEvidence(
     asOf?: string;
     limit?: number;
     maxRecent?: number;
+    // A single member's searchable ledger must be filtered before it is paged.
+    // Bounded profile previews remain the default.
+    completeLedger?: boolean;
   },
 ): Promise<UnifiedMinnesotaEvidenceSummary> {
   const cutoff = parseCutoffInstant(input.asOf);
@@ -2637,7 +2656,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
     ? CANONICAL_MN_SENATE_EVIDENCE_V_WITH_SHA_SQL
     : CANONICAL_MN_SENATE_EVIDENCE_V_SQL;
 
-  const fetchLimit = limit + 1;
+  const fetchLimit = input.completeLedger ? null : limit + 1;
   const [evidenceRes, votesRes, senateViewRes] = await Promise.all([
     db.query<CanonicalEvidenceDbRow>(CANONICAL_MN_EVIDENCE_SQL, [input.legislatorId, asOf, fetchLimit]),
     db.query<CanonicalVoteDbRow>(CANONICAL_MN_VOTES_SQL, [input.legislatorId, asOf, fetchLimit, MN_JOURNAL_PROOFS]),
@@ -2646,15 +2665,15 @@ export async function loadMinnesotaUnifiedMemberEvidence(
       : Promise.resolve({ rows: [] as SenateEvidenceViewRow[] }),
   ]);
 
-  const evTruncated = evidenceRes.rows.length > limit;
-  const votesTruncated = votesRes.rows.length > limit;
-  const senateTruncated = senateViewRes.rows.length > limit;
+  const evTruncated = !input.completeLedger && evidenceRes.rows.length > limit;
+  const votesTruncated = !input.completeLedger && votesRes.rows.length > limit;
+  const senateTruncated = !input.completeLedger && senateViewRes.rows.length > limit;
   const evRows = evTruncated ? evidenceRes.rows.slice(0, limit) : evidenceRes.rows;
   const voteRows = votesTruncated ? votesRes.rows.slice(0, limit) : votesRes.rows;
   const senateRows = senateTruncated ? senateViewRes.rows.slice(0, limit) : senateViewRes.rows;
 
   const records = collectMemberRecords(input, asOf, evRows, voteRows, senateRows);
-  const summary = summarizeUnifiedMinnesotaEvidence(records, input.maxRecent ?? 16);
+  const summary = summarizeUnifiedMinnesotaEvidence(records, input.completeLedger ? records.length : input.maxRecent ?? 16);
   const canonicalFetchedCount = summary.canonicalDbCount;
   const truncated = evTruncated || votesTruncated || senateTruncated;
 
@@ -2683,7 +2702,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
     truncated,
     canonicalTotalCount,
     canonicalFetchedCount,
-    maxReturnedCanonicalRows: limit,
+    maxReturnedCanonicalRows: input.completeLedger ? canonicalFetchedCount : limit,
   };
 }
 
@@ -2848,8 +2867,7 @@ export async function queryMinnesotaUnifiedForecastEvidence(
     lrlId,
     memberName: identity.member_name,
     asOf: new Date(cutoff.ms).toISOString(),
-    limit: 25000,
-    maxRecent: 25000,
+    completeLedger: true,
   });
 
   const billNorm = input.billIdentifier ? normalizeMinnesotaBillIdentifier(input.billIdentifier) : null;

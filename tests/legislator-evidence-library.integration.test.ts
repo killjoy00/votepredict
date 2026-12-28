@@ -32,6 +32,12 @@ test('library SQL is member-scoped and distinguishes old records, literal search
     await evidence(other.membership,'Another member 100%_ claim',null);
     await evidence(null,'Unlinked 100%_ claim',null);
     await client.query("INSERT INTO evidence_relationships (from_evidence_id,to_evidence_id,relation_kind) VALUES ($1,$2,'supersedes')",[current,old]);
+    // A mismatched source must neither appear nor mark a real record as superseded.
+    const foreign = await id("INSERT INTO jurisdictions(slug,name,country_code) VALUES ($1,'Foreign','US') RETURNING id", ['other-'+jurisdiction]);
+    const invalid = await id("INSERT INTO source_documents (jurisdiction_id,source_kind,source_url,content_sha256,fetched_at) VALUES ($1,'campaign_website',$2,'foreign',now()) RETURNING id",[foreign,'https://example.org/'+foreign]);
+    const bad = await evidence(subject.membership,'Foreign 100%_ claim',null);
+    await client.query('UPDATE evidence_items SET source_document_id=$1 WHERE id=$2',[invalid,bad]);
+    await client.query("INSERT INTO evidence_relationships (from_evidence_id,to_evidence_id,relation_kind) VALUES ($1,$2,'supersedes')",[bad,current]);
     const facets = (await client.query<EvidenceFacet>(EVIDENCE_FACETS_SQL,[subject.legislator])).rows;
     const summary = summarizeEvidenceFacets(facets);
     assert.equal(summary.current,1);

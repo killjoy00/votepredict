@@ -48,7 +48,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
     legislatorId,
     lrlId,
     memberName: profile.name,
-    maxRecent: 200,
+    completeLedger: true,
   });
   const unifiedGambling = filterUnifiedMinnesotaEvidence(unifiedSummary.recentRecords, {
     gamblingOnly: true,
@@ -66,7 +66,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
       <nav className={styles.topLinks} aria-label="Gambling profile navigation">
         <Link prefetch={false} href="/dashboard/gambling">Gambling intelligence</Link>
         <Link prefetch={false} href={`/dashboard/legislators/${legislatorId}`}>Legislator profile</Link>
-        <Link prefetch={false} href={`/dashboard/legislators/${legislatorId}/evidence?gambling=1`}>Unified evidence ({unifiedSummary.total})</Link>
+        <Link prefetch={false} href={`/dashboard/legislators/${legislatorId}/evidence?ugambling=1#unified-stage2`}>Unified evidence ({unifiedGambling.total})</Link>
       </nav>
 
       <section className={styles.hero}>
@@ -146,7 +146,7 @@ export default async function LegislatorGamblingPage({ params }: PageProps) {
           <section className={styles.panel}>
             <header className={styles.panelHeader}>
               <div><span className={styles.kicker}>Stage 2 unified evidence · {unifiedSummary.contractVersion}</span><h2>Verified gambling receipts</h2></div>
-              <Link prefetch={false} href={`/dashboard/legislators/${legislatorId}/evidence?gambling=1`}>Explore all ({unifiedGambling.total}) →</Link>
+              <Link prefetch={false} href={`/dashboard/legislators/${legislatorId}/evidence?ugambling=1#unified-stage2`}>Explore all ({unifiedGambling.total}) →</Link>
             </header>
             {unifiedGambling.rows.length > 0 ? (
               <div className={styles.recordList}>

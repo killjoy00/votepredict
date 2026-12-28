@@ -48,10 +48,14 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
   const finance = dossier.profile.campaignFinance;
   const summary = dossier.summary;
   const unified = dossier.profile.unifiedEvidence;
+  const gamblingOnly = dossier.area.toLowerCase().includes('gambl');
+  const query = gamblingOnly ? '' : dossier.label.split(/\s+/)[0];
+  const evidenceHref = '/dashboard/legislators/' + legislatorId + '/evidence?' +
+    (gamblingOnly ? 'ugambling=1' : 'uq=' + encodeURIComponent(query)) + '#unified-stage2';
   const unifiedMatches = unified
     ? filterUnifiedMinnesotaEvidence(unified.recentRecords, {
-        gamblingOnly: dossier.area.toLowerCase().includes('gambl'),
-        query: dossier.area.toLowerCase().includes('gambl') ? '' : dossier.label.split(/\s+/)[0],
+        gamblingOnly,
+        query,
         pageSize: 10,
       })
     : null;
@@ -65,7 +69,7 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
         </Link>
         <nav className={styles.topLinks} aria-label="Workspace navigation">
           <Link href={`/dashboard/legislators/${legislatorId}`}>Legislator profile</Link>
-          <Link href={`/dashboard/legislators/${legislatorId}/evidence?q=${encodeURIComponent(dossier.label)}`}>Unified evidence{unified ? ` (${unified.total})` : ''}</Link>
+          <Link href={evidenceHref}>Unified evidence{unifiedMatches ? ` (${unifiedMatches.total})` : ''}</Link>
           <Link href="/dashboard/legislators">All legislators</Link>
         </nav>
       </header>
@@ -329,7 +333,7 @@ export default async function LegislatorIssueDossierPage({ params }: PageProps) 
                 <span className={styles.kicker}>Stage 2 unified evidence</span>
                 <h3>{dossier.label} receipts</h3>
               </div>
-              <Link href={`/dashboard/legislators/${legislatorId}/evidence?q=${encodeURIComponent(dossier.label)}`}>Explorer →</Link>
+              <Link href={evidenceHref}>Explorer →</Link>
             </header>
             {unifiedMatches && unifiedMatches.rows.length > 0 ? (
               <div className={styles.compactVotes}>

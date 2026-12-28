@@ -1,3 +1,6 @@
+import { projectedMinnesotaReceipts, parseCutoffInstant } from '@/evidence/minnesota-unified-evidence';
+import { TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION } from '@/sources/texas/forecast-evidence-access';
+import { loadTexasMemberRecords, parseTexasCutoffInstant, readVerifiedTexasMemberEvidence, summarizeUnifiedTexasEvidence } from '@/sources/texas/unified-evidence';
 import type { PoolClient } from 'pg';
 import {
   loadMinnesotaUnifiedEvidenceCoverageForMemberships,
@@ -126,7 +129,38 @@ export async function loadForecastRuntimeUnifiedEvidenceCoverage(
   };
 }
 
+interface EvidenceFilters {
+  asOf: string;
+  family?: UnifiedMinnesotaEvidenceFamily | UnifiedTexasEvidenceFamily | 'all';
+  billIdentifier?: string | null;
+  limit?: number;
+  offset?: number;
+}
+
+type ProjectedRequest = EvidenceFilters & {
+  jurisdiction: SupportedForecastEvidenceJurisdiction;
+  projectedKey: string;
+  membershipId?: never;
+};
+
+export type RuntimeEvidenceRequest = ProjectedRequest | (EvidenceFilters & {
+  jurisdiction?: SupportedForecastEvidenceJurisdiction;
+  membershipId: string;
+  projectedKey?: never;
+});
+
+type ProjectedPage<T> = Omit<T, 'membershipId'> & {
+  projectedKey: string;
+  isProjection: true;
+  membershipId: null;
+  stage3ForecastingStatus: 'held';
+  runtimeBridgeVersion: typeof FORECAST_RUNTIME_UNIFIED_EVIDENCE_VERSION;
+  servesProbabilityWeights: false;
+};
+
 export type ForecastRuntimeUnifiedEvidencePage =
+  | ProjectedPage<PaginatedMinnesotaForecastEvidencePage>
+  | ProjectedPage<PaginatedTexasForecastEvidencePage>
   | (PaginatedMinnesotaForecastEvidencePage & {
       runtimeBridgeVersion: typeof FORECAST_RUNTIME_UNIFIED_EVIDENCE_VERSION;
       jurisdiction: 'us-mn';
@@ -137,22 +171,68 @@ export type ForecastRuntimeUnifiedEvidencePage =
       servesProbabilityWeights: false;
     });
 
+// Explicit projection lookup only. Never replace a failed term lookup with a projected identity.
+async function projectedPage(
+  client: Pick<PoolClient, 'query'>, input: ProjectedRequest,
+): Promise<ForecastRuntimeUnifiedEvidencePage> {
+  const { projectedKey, asOf } = input;
+  const cutoff = input.jurisdiction === 'us-mn' ? parseCutoffInstant(asOf) : parseTexasCutoffInstant(asOf);
+  if (!cutoff.valid || cutoff.ms === null || typeof projectedKey !== 'string' || input.membershipId !== undefined) {
+    throw new RangeError('Expected a single projected key with a valid evidence cutoff');
+  }
+  const limit = Number.isFinite(input.limit) ? Math.min(500, Math.max(1, Math.trunc(input.limit!))) : 100;
+  const offset = Number.isFinite(input.offset) ? Math.max(0, Math.trunc(input.offset!)) : 0;
+  const family = input.family ?? 'all';
+  const compact = (value: string) => value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const bill = input.billIdentifier ? compact(input.billIdentifier) : null;
+  function page<T extends { family: string; billIdentifier: string | null }>(records: T[]) {
+    const matches = records.filter(r => (family === 'all' || r.family === family) &&
+      (bill === null || (bill && r.billIdentifier && compact(r.billIdentifier) === bill)));
+    return {
+      projectedKey, asOf, membershipId: null, limit, offset, total: matches.length,
+      runtimeBridgeVersion: FORECAST_RUNTIME_UNIFIED_EVIDENCE_VERSION,
+      stage3ForecastingStatus: 'held' as const, servesProbabilityWeights: false as const, isProjection: true as const,
+      hasMore: offset + limit < matches.length, items: matches.slice(offset, offset + limit),
+    };
+  }
+  if (input.jurisdiction === 'us-mn') {
+    const preview = projectedMinnesotaReceipts(projectedKey, asOf);
+    if (!preview) throw new RangeError('Minnesota projection unavailable at cutoff');
+    const { summary, lrlId } = preview;
+    return {
+      ...page(summary.recentRecords), jurisdiction: 'us-mn', legislatorId: null, lrlId,
+      contractVersion: summary.contractVersion, countsByFamily: summary.countsByFamily,
+      family: family as PaginatedMinnesotaForecastEvidencePage['family'],
+    };
+  }
+  if (!/^TX-(?:H-[0-9]{3}|S-[0-9]{2})$/.test(projectedKey)) throw new RangeError('Invalid Texas seat');
+  const dossier = readVerifiedTexasMemberEvidence(projectedKey, { asOf });
+  if (!dossier || dossier.target.seatId !== projectedKey || dossier.target.vacant ||
+      dossier.target.status90R === 'withheld_before_asof' || !dossier.target.seat?.electedMemberName) {
+    throw new RangeError('Texas projection unavailable at cutoff');
+  }
+  const records = dossier.target.lrlId
+    ? await loadTexasMemberRecords(client, dossier.target.lrlId, new Date(cutoff.ms).toISOString(), dossier)
+    : dossier.records;
+  const summary = summarizeUnifiedTexasEvidence(records, 0);
+  return {
+    ...page(records), jurisdiction: 'us-tx', lrlId: dossier.target.lrlId,
+    accessVersion: TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION, contractVersion: summary.contractVersion,
+    countsByFamily: summary.countsByFamily, family: family as PaginatedTexasForecastEvidencePage['family'],
+  };
+}
+
 /**
  * Paginated, queryable, strictly as-of-filtered Stage 2 evidence reader for
  * Quick, Shadow, and Deep forecasting runtime callers across `us-mn` and `us-tx`.
  */
 export async function queryForecastRuntimeUnifiedEvidencePage(
   client: Pick<PoolClient, 'query'>,
-  input: {
-    jurisdiction: SupportedForecastEvidenceJurisdiction;
-    membershipId: string;
-    asOf: string;
-    family?: UnifiedMinnesotaEvidenceFamily | UnifiedTexasEvidenceFamily | 'all';
-    billIdentifier?: string | null;
-    limit?: number;
-    offset?: number;
-  },
+  input: RuntimeEvidenceRequest & { jurisdiction: SupportedForecastEvidenceJurisdiction },
 ): Promise<ForecastRuntimeUnifiedEvidencePage> {
+  if (input.jurisdiction !== 'us-tx' && input.jurisdiction !== 'us-mn') throw new RangeError('Invalid jurisdiction');
+  if (input.projectedKey !== undefined) return projectedPage(client, input);
+  if (!input.membershipId) throw new RangeError('Missing membership ID');
   if (input.jurisdiction === 'us-tx') {
     const page = await queryTexasUnifiedForecastEvidence(client, {
       membershipId: input.membershipId,

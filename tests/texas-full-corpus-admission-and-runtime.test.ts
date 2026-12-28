@@ -223,6 +223,16 @@ test(
       assert.equal(hughesDossier.records.filter((r) => r.key.startsWith('tx:official-site:')).length, 0);
       assert.equal(hughesDossier.records.filter((r) => r.key.startsWith('tx:senate-press:')).length, 0);
 
+      // Projected seat lookup returns the same canonical originals after admission.
+      const documents = canonicalRecords.filter(r => r.documentTerms?.length);
+      assert.ok(documents.length > 0);
+      assert.ok(documents.every(r => r.stance === null));
+      assert.equal(hughesDossier.records.filter(r => r.key.startsWith('tx:original:')).length, 0);
+      for (const read of [loadQuickRuntimeUnifiedEvidencePage,loadQuickShadowUnifiedEvidencePage,loadDeepRuntimeUnifiedEvidencePage]) {
+        const statements = await read({ jurisdiction:'us-tx',projectedKey:'TX-S-01',asOf, family:'statement',limit:500 },client);
+        assert.deepEqual(statements.items,hughesDossier.records.filter(r => r.family === 'statement'));
+      }
+
       // 4. Verify shared Quick / Shadow / Deep read-only forecasting runtime bridge
       const hughesMemRes = await client.query<{ id: string }>(
         `SELECT m.id::text

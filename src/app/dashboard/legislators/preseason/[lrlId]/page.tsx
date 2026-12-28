@@ -21,14 +21,14 @@ import MinnesotaVoteBrowser from '../minnesota-vote-browser';
 import MinnesotaPairedBrowser from '../minnesota-paired-browser';
 import {isMinnesotaPairedMember,readMinnesotaPairedVotes,withoutPairedLegacy} from '@/legislators/preseason-minnesota-paired-reader';
 import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay,sampledEmptyMessage,hasDisputedTally} from '@/legislators/preseason-minnesota-display';
-import {readVerifiedMinnesotaReceiptBridge,summarizeUnifiedMinnesotaEvidence} from '@/evidence/minnesota-unified-evidence';
+import {filterUnifiedMinnesotaEvidence,projectedMinnesotaReceipts} from '@/evidence/minnesota-unified-evidence';
 
 export const dynamic='force-dynamic';
 const money=(v:number|undefined)=>v===undefined?'Not verified':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v/100);
 const pct=(v:number|null|undefined)=>typeof v==='number'?(v*100).toFixed(1)+'%':'Not available';
 const label=(s:string)=>s.replaceAll('_',' ');
 
-export default async function PreseasonDossier({params}:{params:Promise<{lrlId:string}>}) {
+export default async function PreseasonDossier({params,searchParams}:{params:Promise<{lrlId:string}>,searchParams:Promise<{uq?:string,upage?:string}>}) {
   await requireOwner();
   const {lrlId}=await params;
   const member=previewRoster().find(m=>m.lrlId===lrlId);
@@ -97,8 +97,15 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
   }
   const educationSource=archive?.policies.find(p=>p.sourceKind==='published_candidate_questionnaire'&&educationOriginalHref(member.lrlId,p.source))?.source;
   const educationHref=educationSource?educationOriginalHref(member.lrlId,educationSource):undefined;
-  const allUnifiedReceipts=readVerifiedMinnesotaReceiptBridge(member.lrlId,{memberName:member.name});
-  const unifiedReceipts=summarizeUnifiedMinnesotaEvidence(allUnifiedReceipts,Math.max(allUnifiedReceipts.length,20));
+  const projected=projectedMinnesotaReceipts('lrl:'+member.lrlId);
+  if(!projected)notFound();
+  const unifiedReceipts=projected.summary;
+  const search=await searchParams;
+  const matches=filterUnifiedMinnesotaEvidence(unifiedReceipts.recentRecords,{
+    query:typeof search.uq==='string'?search.uq:'',page:Number(search.upage)||1,pageSize:25,
+  });
+  const dossierPath='/dashboard/legislators/preseason/'+member.lrlId;
+  const pageHref=(page:number)=>dossierPath+'?'+new URLSearchParams({uq:matches.query,upage:String(page)})+'#unified-stage2';
   return (
     <main className={styles.shell}>
       <nav className={preview.nav} aria-label="Workspace navigation">
@@ -283,7 +290,16 @@ export default async function PreseasonDossier({params}:{params:Promise<{lrlId:s
               <div><span>Authorship, statements &amp; web</span><strong>{unifiedReceipts.countsByFamily.authorship+unifiedReceipts.countsByFamily.statement+unifiedReceipts.countsByFamily.website}</strong><small>Direct &amp; archived records</small></div>
               <div><span>Finance, questionnaires &amp; local</span><strong>{unifiedReceipts.countsByFamily.campaign_finance+unifiedReceipts.countsByFamily.questionnaire_scorecard+unifiedReceipts.countsByFamily.municipal}</strong><small>CFB, questionnaires &amp; municipal</small></div>
             </div>
-            {unifiedReceipts.recentRecords.map(item=>(
+            <form method="get" action={dossierPath+'#unified-stage2'}>
+              <label>Search verified receipts <input name="uq" type="search" maxLength={120} defaultValue={matches.query} /></label>{' '}
+              <button type="submit">Search</button>{' '}<Link prefetch={false} href={dossierPath+'#unified-stage2'}>Reset</Link>
+            </form>
+            <p>{matches.total} matching receipts · Page {matches.page} of {matches.pageCount}</p>
+            {matches.pageCount>1 && <nav aria-label="Verified receipt pages">
+              {matches.page>1 && <Link prefetch={false} href={pageHref(matches.page-1)}>← Previous</Link>}{' '}
+              {matches.page<matches.pageCount && <Link prefetch={false} href={pageHref(matches.page+1)}>Next →</Link>}
+            </nav>}
+            {matches.rows.map(item=>(
               <details className={preview.record} key={item.key}>
                 <summary><strong>{item.label}</strong> · {label(item.family)}{item.choice?' · '+item.choice.toUpperCase():''}</summary>
                 {item.excerpt?<p>{item.excerpt}</p>:null}

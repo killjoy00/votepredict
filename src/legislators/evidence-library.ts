@@ -45,16 +45,27 @@ const MEMBER_ITEMS = `
          COALESCE(ei.published_at, ei.created_at) AS sort_at,
          EXISTS (
            SELECT 1 FROM evidence_relationships er
+             JOIN evidence_items newer ON newer.id=er.from_evidence_id AND newer.membership_id=m.id
+             JOIN source_documents ns ON ns.id=newer.source_document_id AND ns.jurisdiction_id=s.jurisdiction_id
+               AND (ns.session_id IS NULL OR ns.session_id=s.id)
+               AND (ns.chamber_id IS NULL OR ns.chamber_id=c.id)
             WHERE er.to_evidence_id = ei.id AND er.relation_kind = 'supersedes'
          ) AS superseded
     FROM evidence_items ei
     JOIN memberships m ON m.id = ei.membership_id
     JOIN legislative_sessions s ON s.id = m.session_id
-    JOIN chambers c ON c.id = m.chamber_id
-    JOIN source_documents sd ON sd.id = ei.source_document_id
+    JOIN legislators actor ON actor.id = m.legislator_id AND actor.jurisdiction_id = s.jurisdiction_id
+    JOIN chambers c ON c.id = m.chamber_id AND c.jurisdiction_id = s.jurisdiction_id
+    JOIN source_documents sd ON sd.id = ei.source_document_id AND sd.jurisdiction_id = s.jurisdiction_id
+      AND (sd.session_id IS NULL OR sd.session_id = s.id)
+      AND (sd.chamber_id IS NULL OR sd.chamber_id = c.id)
     LEFT JOIN bills b ON b.id = ei.bill_id
     LEFT JOIN legislative_sessions bs ON bs.id = b.session_id
    WHERE m.legislator_id = $1
+     AND (b.id IS NULL OR (b.session_id = s.id AND EXISTS (
+       SELECT 1 FROM chambers origin
+        WHERE origin.id = b.originating_chamber_id AND origin.jurisdiction_id = s.jurisdiction_id
+     )))
 `;
 
 export const EVIDENCE_FACETS_SQL = `

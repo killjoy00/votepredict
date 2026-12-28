@@ -1,3 +1,4 @@
+import documentTerms from '../../../data/texas/document-terms.json';
 import { texasBillRoles, texasHistoricalRoles, texasRoleCaption, texasPrefileSeat, members86R } from './bill-roles';
 import { ownedTexasSources, verifiedTexasCommittees, verifiedTexasScorecard } from './source-ownership';
 import { texasProvisionalIdentity, type TexasProvisionalIdentity } from './original-receipts';
@@ -77,6 +78,8 @@ export interface UnifiedTexasEvidenceRecord {
   billIdentifier: string | null;
   sessionSlug: string | null;
   label: string;
+  // Literal document-level matches, never an attributed quotation or stance.
+  documentTerms?: readonly string[];
   excerpt: string | null;
   choice: 'yea' | 'nay' | 'other' | null;
   stance: string | null;
@@ -478,6 +481,14 @@ const GAMBLING_TEXT = /\b(gambl(?:ing|e)|sports?\s+(?:betting|wager(?:ing)?)|cas
 
 export const TEXAS_GAMBLING_CAPTION_RE =
   /\b(?:gambl\w*|wager\w*|sports\s+bet\w*|casino\w*|destination\s+resort\w*|lottery|lotteries|bingo|raffle\w*|horse\s+rac\w*|greyhound|pari-?mutuel|eight-?liner\w*|gaming\s+commission|amusement\s+redemption\s+machine\w*|sweepstakes|slot\s+machine\w*)\b/i;
+
+const termsByDigest: Readonly<Record<string, readonly string[]>> = documentTerms;
+const originalKinds = new Set(['texas_member_media', 'texas_campaign_website', 'texas_directory', 'texas_questionnaire', 'texas_press']);
+export function texasDocumentTerms(kind: string, sha: string | null) {
+  if (!sha || !originalKinds.has(kind) || !Object.hasOwn(termsByDigest, sha)) return undefined;
+  const terms = termsByDigest[sha];
+  return terms.length ? terms : undefined;
+}
 
 export function isTexasGamblingCaption(caption: string | null | undefined): boolean {
   return Boolean(caption && TEXAS_GAMBLING_CAPTION_RE.test(caption));
@@ -1872,10 +1883,12 @@ export function readVerifiedTexasMemberEvidence(
     (row.seatId ? current && row.seatId === seatId : !!lrlId && row.lrlId === lrlId) &&
     isAvailableAsOf(row.usableAfter, asOfMs));
   for (const row of owned) {
+    const terms = texasDocumentTerms(row.sourceKind, row.sourceSha256);
     pushIfAvailable({ key: row.key, family: row.family, origin: 'stage1_corpus', seatId, lrlId,
+      documentTerms: terms,
       billIdentifier: null, sessionSlug: row.session.toLowerCase(), label: row.title, excerpt: null,
       choice: null, stance: null, sourceUrl: row.sourceUrl, sourceSha256: row.sourceSha256,
-      usableAfter: row.usableAfter, gamblingRelated: GAMBLING_TEXT.test(row.title) });
+      usableAfter: row.usableAfter, gamblingRelated: GAMBLING_TEXT.test(row.title) || isTexasGamblingCaption(terms?.join(' ')) });
   }
   const site = owned.find(row => row.kind === 'official');
   const page = site && idx.officialWebsiteByChamberDist.get(`${site.chamber}:${site.district}`);
@@ -2425,13 +2438,15 @@ export function filterUnifiedTexasEvidence(
   const gamblingOnly = Boolean(options.gamblingOnly);
   const query = (options.query ?? '').trim().slice(0, 120);
   const qLower = query.toLowerCase();
+  const compact = normalizeTexasBillIdentifier(qLower);
 
   const filtered = records.filter((r) => {
     if (family !== 'all' && r.family !== family) return false;
     if (gamblingOnly && !r.gamblingRelated) return false;
     if (qLower) {
       const hay = `${r.label} ${r.excerpt ?? ''} ${r.billIdentifier ?? ''} ${r.sessionSlug ?? ''} ${r.family}`.toLowerCase();
-      if (!hay.includes(qLower)) return false;
+      if (!hay.includes(qLower) && !r.documentTerms?.some(term => term.includes(qLower)) &&
+          !(compact && r.billIdentifier && normalizeTexasBillIdentifier(r.billIdentifier).includes(compact))) return false;
     }
     return true;
   });
@@ -2480,15 +2495,15 @@ export function classifyCanonicalTexasEvidenceSourceKind(sourceKind: string): Un
 export function isOfflineTexasRecordSupersededByCanonicalFamily(
   recordKey: string,
   canonicalFamiliesPresent: ReadonlySet<UnifiedTexasEvidenceFamily>,
+  canonicalOriginalKeys?: ReadonlySet<string>,
 ): boolean {
-  if (recordKey.startsWith('tx:original:')) {
-    return canonicalFamiliesPresent.has(recordKey.split(':')[2] as UnifiedTexasEvidenceFamily);
+  if (recordKey.startsWith('tx:original:') || recordKey.startsWith('tx:official-site:')) {
+    return canonicalOriginalKeys?.has(recordKey) ?? false;
   }
   if (canonicalFamiliesPresent.has('campaign_finance') && recordKey.startsWith('tx:tec-finance:')) return true;
   if (canonicalFamiliesPresent.has('lobbying') && recordKey.startsWith('tx:tec-lobby:')) return true;
   if (canonicalFamiliesPresent.has('scorecard_questionnaire') && recordKey.startsWith('tx:scorecard:')) return true;
   if (canonicalFamiliesPresent.has('testimony_role') && recordKey.startsWith('tx:committee-role-89r:')) return true;
-  if (canonicalFamiliesPresent.has('website') && recordKey.startsWith('tx:official-site:')) return true;
   if (
     canonicalFamiliesPresent.has('statement') &&
     (recordKey.startsWith('tx:capture:') || recordKey.startsWith('tx:senate-press:') || recordKey.startsWith('tx:house-media:'))
@@ -2503,8 +2518,9 @@ export function isOfflineTexasRecordSupersededByCanonicalFamily(
 export function filterOfflineTexasRecordsForCanonicalFamilies<T extends { key: string }>(
   records: readonly T[],
   canonicalFamiliesPresent: ReadonlySet<UnifiedTexasEvidenceFamily>,
+  canonicalOriginalKeys?: ReadonlySet<string>,
 ): T[] {
-  return records.filter((r) => !isOfflineTexasRecordSupersededByCanonicalFamily(r.key, canonicalFamiliesPresent));
+  return records.filter((r) => !isOfflineTexasRecordSupersededByCanonicalFamily(r.key, canonicalFamiliesPresent, canonicalOriginalKeys));
 }
 
 // Static predicates shared by full member pages and batch forecast counts/samples.
@@ -2534,6 +2550,33 @@ export const TX_VOTE_VISIBLE = `
   AND (b.id IS NULL OR b.session_id = ve.session_id)
   AND ve.occurred_on BETWEEN pm.starts_on AND pm.ends_on
   AND ve.occurred_on < ($2::timestamptz AT TIME ZONE 'UTC')::date`;
+
+// A partial import of one article must not suppress a member's other articles.
+// Include held and superseded keys in the exclusion set, so none can reappear
+// through the offline reader. This query returns identities only, never content.
+export async function texasCanonicalOriginalKeys(db: Queryable, keys: string[], asOf: string) {
+  const found = new Map<string, Set<string>>();
+  if (!keys.length) return found;
+  const { rows } = await db.query<{ external_key: string; original_key: string }>(`
+    SELECT actor.external_key, ei.metadata->>'texasEvidenceKey' AS original_key
+      FROM legislators actor
+      JOIN jurisdictions j ON j.id=actor.jurisdiction_id AND j.slug='us-tx'
+      JOIN memberships m ON m.legislator_id=actor.id
+      JOIN legislative_sessions s ON s.id=m.session_id AND s.jurisdiction_id=j.id
+      JOIN chambers c ON c.id=m.chamber_id AND c.jurisdiction_id=j.id
+      JOIN evidence_items ei ON ei.membership_id=m.id
+      JOIN source_documents sd ON sd.id=ei.source_document_id AND sd.jurisdiction_id=j.id
+     WHERE actor.external_key=ANY($1::text[])
+       AND (ei.metadata->>'texasEvidenceKey') ~ '^tx:(original|official-site):'
+       AND COALESCE(ei.published_at,GREATEST(sd.fetched_at,ei.created_at)) < $2::timestamptz
+  `, [keys, asOf]);
+  for (const row of rows) {
+    const seen = found.get(row.external_key) ?? new Set<string>();
+    seen.add(row.original_key);
+    found.set(row.external_key, seen);
+  }
+  return found;
+}
 
 // Single unpaginated union for the member profile, API and read-only forecast bridge.
 // Apply family, bill, topic and search filters before slicing any pages.
@@ -2635,6 +2678,7 @@ export async function loadTexasMemberRecords(
   for (const row of evRes.rows) {
     const fam = classifyCanonicalTexasEvidenceSourceKind(row.source_kind);
     canonicalFamilies.add(fam);
+    const terms = texasDocumentTerms(row.source_kind, row.source_sha256);
     const sortMs = row.usable_after ? Date.parse(row.usable_after) || 0 : 0;
     canonicalRecords.push({
       sortMs,
@@ -2647,6 +2691,7 @@ export async function loadTexasMemberRecords(
         billIdentifier: row.bill_identifier,
         sessionSlug: row.session_slug,
         label: row.claim,
+        documentTerms: terms,
         excerpt: row.excerpt,
         choice: null,
         stance: row.stance,
@@ -2656,6 +2701,7 @@ export async function loadTexasMemberRecords(
         gamblingRelated:
           Boolean(row.bill_is_gambling) ||
           isTexasGamblingCaption(row.bill_title) ||
+          isTexasGamblingCaption(terms?.join(' ')) ||
           isTexasGamblingCaption(`${row.claim} ${row.excerpt ?? ''}`),
       },
     });
@@ -2692,8 +2738,10 @@ export async function loadTexasMemberRecords(
     });
   }
 
+  const owner = `tx-lrl:${lrlId}`;
+  const originals = offlineDossier ? (await texasCanonicalOriginalKeys(client, [owner], isoAsOf)).get(owner) : undefined;
   const nonOverlappingOffline = offlineDossier
-    ? offlineTexasRecords(offlineDossier, canonicalFamilies, Date.parse(isoAsOf))
+    ? offlineTexasRecords(offlineDossier, canonicalFamilies, Date.parse(isoAsOf), originals)
     : [];
 
   const mergedWithSort: Array<{ rec: UnifiedTexasEvidenceRecord; sortMs: number }> = [
@@ -2742,9 +2790,10 @@ export function offlineTexasRecords(
   dossier: VerifiedTexasMemberDossier,
   canonicalFamilies: ReadonlySet<UnifiedTexasEvidenceFamily>,
   cutoff: number | null,
+  canonicalOriginalKeys?: ReadonlySet<string>,
 ) {
   const { seatId, lrlId } = dossier.target;
-  const input = filterOfflineTexasRecordsForCanonicalFamilies(dossier.records, canonicalFamilies);
+  const input = filterOfflineTexasRecordsForCanonicalFamilies(dossier.records, canonicalFamilies, canonicalOriginalKeys);
   if (!lrlId || canonicalFamilies.has('floor_vote')) return input;
   const topics = new Set(dossier.gamblingVotes.map(v => v.eventKey));
   const records = input.filter(r => !r.key.startsWith('tx:gambling-vote:'));

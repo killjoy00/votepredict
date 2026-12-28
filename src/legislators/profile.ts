@@ -556,7 +556,7 @@ async function loadMemberPrimaryEvidence(legislatorId: string): Promise<Legislat
   }));
 }
 
-export async function loadLegislatorProfile(legislatorId: string): Promise<LegislatorProfile | undefined> {
+export async function loadLegislatorProfile(legislatorId: string, options: { completeEvidence?: boolean } = {}): Promise<LegislatorProfile | undefined> {
   const identityResult = await pool.query<{ id: string; name: string; external_key: string | null }>(
     "SELECT l.id,l.name,l.external_key FROM legislators l JOIN jurisdictions j ON j.id=l.jurisdiction_id AND j.slug='us-mn' WHERE l.id=$1 LIMIT 1",
     [legislatorId],
@@ -573,7 +573,7 @@ export async function loadLegislatorProfile(legislatorId: string): Promise<Legis
     loadNotableVotes(legislatorId),
     loadEvidence(legislatorId),
     loadMemberPrimaryEvidence(legislatorId),
-    loadMinnesotaUnifiedMemberEvidence(pool, { legislatorId, lrlId, memberName: identity.name, limit: 5000, maxRecent: 12 }).catch(() => undefined),
+    loadMinnesotaUnifiedMemberEvidence(pool, { legislatorId, lrlId, memberName: identity.name, limit: 5000, maxRecent: 12, completeLedger: options.completeEvidence }).catch(() => undefined),
   ]);
   const alignments = currentMembership ? await loadAlignmentRows(currentMembership) : [];
   const closestAlignments = alignments.slice(0, 8);
