@@ -563,7 +563,7 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
               <label>
                 Search evidence
                 {asOf && <input type="hidden" name="asOf" value={asOf} />}
-              <input name="q" type="search" maxLength={120} defaultValue={filteredEvidence.query} placeholder="TEC, gambling, bill, committee…" />
+                <input name="q" type="search" maxLength={120} defaultValue={filteredEvidence.query} placeholder="TEC, gambling, bill, committee…" />
               </label>
               <label>
                 Family
@@ -609,6 +609,21 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
                           <a href={safeSource(rec.sourceUrl)} target="_blank" rel="noreferrer">
                             Source ↗
                           </a>
+                        ) : rec.family === 'authorship' && rec.billIdentifier && rec.sessionSlug &&
+                            rec.sourceUrl?.startsWith('ftp://ftp.legis.state.tx.us/bills/') ? (
+                          <>
+                            <a href={`https://capitol.texas.gov/BillLookup/History.aspx?Bill=${encodeURIComponent(rec.billIdentifier)}&LegSess=${encodeURIComponent(rec.sessionSlug.toUpperCase())}`}
+                              target="_blank" rel="noreferrer">
+                              Bill history ↗
+                            </a>
+                            <details>
+                              <summary>Original file</summary>
+                              <div style={{ overflowWrap: 'anywhere' }}>
+                                <code>{rec.sourceUrl}</code>
+                                <br />SHA-256 <code>{rec.sourceSha256}</code>
+                              </div>
+                            </details>
+                          </>
                         ) : (
                           '—'
                         )}

@@ -1,4 +1,4 @@
-import { texasBillRoles, texasHistoricalRoles, texasPrefileSeat, members86R } from './bill-roles';
+import { texasBillRoles, texasHistoricalRoles, texasRoleCaption, texasPrefileSeat, members86R } from './bill-roles';
 import { ownedTexasSources, verifiedTexasCommittees, verifiedTexasScorecard } from './source-ownership';
 import { texasProvisionalIdentity, type TexasProvisionalIdentity } from './original-receipts';
 import { createHash } from 'node:crypto';
@@ -1898,13 +1898,14 @@ export function readVerifiedTexasMemberEvidence(
 
   // Linked by person across sessions, never by the present holder of a historical seat.
   if (lrlId) for (const row of texasHistoricalRoles(lrlId)) {
+    const caption = texasRoleCaption(row);
     pushIfAvailable({
       key: `tx:history-role:${row.session}:${row.billIdentifier}:${row.role}:${lrlId}`,
       family: 'authorship', origin: 'stage1_corpus', seatId, lrlId,
       billIdentifier: row.billIdentifier, sessionSlug: row.session.toLowerCase(),
       label: `${row.session} ${row.billIdentifier} · ${row.role.replace('_', ' ')} · ${row.printedName}`,
-      excerpt: null, choice: null, stance: null, sourceUrl: row.sourceUrl,
-      sourceSha256: row.sourceSha256, usableAfter: row.usableAfter, gamblingRelated: false,
+      excerpt: caption, choice: null, stance: null, sourceUrl: row.sourceUrl,
+      sourceSha256: row.sourceSha256, usableAfter: row.usableAfter, gamblingRelated: isTexasGamblingCaption(caption),
     });
   }
   // 90R roles remain provisional seat associations.

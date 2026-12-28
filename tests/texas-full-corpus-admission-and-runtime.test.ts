@@ -155,7 +155,8 @@ test(
       };
       await verifyOwners();
       const leach = await loadTexasUnifiedMemberEvidence(client, { identifier: 'tx-lrl:5722', asOf: '2025-04-01' });
-      assert.ok(leach?.records.some(r => r.key === 'tx:history-role:88R:HB1942:author:5722'));
+      assert.ok(leach?.records.some(r => r.key === 'tx:history-role:88R:HB1942:author:5722'
+        && r.gamblingRelated && /sports wagering/i.test(r.excerpt ?? '')));
       const stored = await client.query(
         `SELECT b.metadata->'authorRelationships' roles FROM bills b
           JOIN legislative_sessions s ON s.id=b.session_id

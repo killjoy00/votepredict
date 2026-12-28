@@ -46,6 +46,11 @@ for path in sorted(Path(sys.argv[1]).rglob('*.zip')):
             after = datetime.combine(updated.date() + timedelta(days=1), datetime.min.time(),
                                      ZoneInfo('America/Chicago'))
             item = {'usableAfter': after.astimezone(ZoneInfo('UTC')).isoformat()}
+            # A later filed report can have a different caption. Use only the
+            # version present in these exact bytes when filtering by topic.
+            caption = ' '.join((root.findtext('caption') or '').split())
+            if caption != ' '.join((b.get('caption') or '').split()):
+                item['caption'] = caption
             for role, names in roles.items():
                 if role in ('authors', 'sponsors') and ids(b, role, names) == ids(b, role, b[role]):
                     continue

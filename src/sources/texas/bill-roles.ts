@@ -20,8 +20,8 @@ export function texasPrefileSeat(chamber: string, token: string) {
 }
 
 type Lists = Partial<Record<'authors' | 'coauthors' | 'sponsors' | 'cosponsors', string[]>>;
-type Bill = Lists & { session: string; chamber: Chamber; billCode: string; xmlSha256?: string };
-type Recovery = Lists & { session: string; bill: string; sourceUrl: string; sourceSha256: string; fetchedAtUtc: string };
+type Bill = Lists & { caption?: string; session: string; chamber: Chamber; billCode: string; xmlSha256?: string };
+type Recovery = Lists & { caption?: string; session: string; bill: string; sourceUrl: string; sourceSha256: string; fetchedAtUtc: string };
 type Source = { url: string; sha256: string; fetchedAtUtc: string };
 export type TexasBillRole = {
   session: string; billIdentifier: string; chamber: Chamber; printedName: string;
@@ -41,9 +41,10 @@ function xmlUrl(session: string, bill: string, chamber: Chamber) {
 
 function indexRoles() {
   const byBill = new Map<string, TexasBillRole[]>();
+  const captions = new Map<string, string>();
   const byPerson = new Map<number, TexasBillRole[]>();
   const index = read<{ bills: Bill[] }>('bill-histories-index-86r-89r-20261225.json.gz');
-  const supplement = read<Record<string, Lists & { usableAfter: string }>>('bill-role-supplement.json.gz');
+  const supplement = read<Record<string, Lists & { usableAfter: string; caption?: string }>>('bill-role-supplement.json.gz');
   const recovery = read<{ bills: Recovery[] }>('bill-histories-recovery-20261225.json.gz');
   const recovered = new Map(recovery.bills.map(r => [r.session + r.bill, r]));
   const reports = read<{ collectedAtUtc: string; sourceFiles: (Source & { session: string; report: string })[] }>(
@@ -86,6 +87,9 @@ function indexRoles() {
     const key = b.session + b.billCode;
     const extra = supplement[key];
     const restored = recovered.get(key);
+    // Classify each relationship using only the caption in the cited version.
+    const caption = extra && b.xmlSha256 ? extra.caption ?? b.caption : restored ? restored.caption : b.caption;
+    if (caption) captions.set(key, caption);
     if (extra && b.xmlSha256) {
       register(b, { ...b, ...extra }, xmlUrl(b.session, b.billCode, b.chamber), b.xmlSha256, extra.usableAfter);
     } else if (restored) {
@@ -100,7 +104,7 @@ function indexRoles() {
     register({ ...b, session: '90R', billCode: b.billIdentifier }, b, report.url, report.sha256,
       b.filedDate ? b.filedDate + 'T23:59:59.999Z' : report.fetchedAtUtc);
   }
-  return { byBill, byPerson };
+  return { byBill, byPerson, captions };
 }
 
 let cache: ReturnType<typeof indexRoles> | undefined;
@@ -110,4 +114,8 @@ export function texasBillRoles(identifier: string, session?: string | null) {
 }
 export function texasHistoricalRoles(lrlId: number) {
   return (cache ??= indexRoles()).byPerson.get(lrlId) ?? [];
+}
+
+export function texasRoleCaption(role: TexasBillRole): string | null {
+  return (cache ??= indexRoles()).captions.get(role.session + role.billIdentifier) ?? null;
 }
