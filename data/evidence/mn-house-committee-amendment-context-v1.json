@@ -261,9 +261,9 @@
       "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15618"
     },
     {
-      "lrlId": "15301",
-      "rosterName": "Anderson, Paul H.",
-      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15301"
+      "lrlId": "15610",
+      "rosterName": "Anderson, Patricia",
+      "lrlUrl": "https://www.lrl.mn.gov/legdb/fulldetail?ID=15610"
     },
     {
       "lrlId": "15604",
@@ -1116,7 +1116,7 @@
           "minutesPrintedName": "Myers"
         },
         {
-          "lrlId": "15301",
+          "lrlId": "15610",
           "choice": "yea",
           "minutesPrintedName": "Anderson"
         },
@@ -1237,7 +1237,7 @@
           "minutesPrintedName": "Myers"
         },
         {
-          "lrlId": "15301",
+          "lrlId": "15610",
           "choice": "yea",
           "minutesPrintedName": "Anderson"
         },

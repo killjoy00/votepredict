@@ -559,43 +559,20 @@ test('M2/M3/H8/L2: floor amendments stay floor_vote, canonical coverage classifi
           }],
         };
       }
-      if (sql.includes('floor_vote_count')) {
-        return {
-          rows: [{
-            membership_id: '00000000-0000-0000-0000-000000000001',
-            floor_vote_count: 10,
-            committee_vote_count: 4,
-          }],
-        };
+      const actor_id = '00000000-0000-0000-0000-000000000002';
+      const usable_after = '2025-05-01T00:00:00Z';
+      if (sql.includes('FROM member_votes mv')) {
+        return { rows: Array.from({ length: 14 }, (_, i) => ({
+          actor_id, row_id: String(i + 1), usable_after, choice: 'yea',
+          source_kind: i < 10 ? 'mn_house_journal' : 'house_committee',
+          bill_identifier: 'HF1', motion_text: 'Final passage', source_sha256: 'c'.repeat(64),
+        })) };
       }
-      if (sql.includes("ei.metadata->>'subtype' AS subtype") && sql.includes('GROUP BY')) {
-        return {
-          rows: [{
-            membership_id: '00000000-0000-0000-0000-000000000001',
-            source_kind: 'member_primary_article',
-            subtype: null,
-            evidence_kind: 'direct_statement',
-            row_count: 3,
-          }],
-        };
-      }
-      if (sql.includes('ranked_votes')) {
-        return {
-          rows: [{
-            membership_id: '00000000-0000-0000-0000-000000000001',
-            row_key: 'db:vote:1',
-            row_kind: 'vote',
-            source_kind: 'mn_house_journal',
-            subtype: null,
-            evidence_kind: null,
-            bill_identifier: 'HF1',
-            choice: 'yea',
-            stance: null,
-            label_text: 'Final passage',
-            source_sha256: 'c'.repeat(64),
-            usable_after: '2025-05-01T00:00:00Z',
-          }],
-        };
+      if (sql.includes("ei.metadata->>'subtype' AS subtype")) {
+        return { rows: Array.from({ length: 3 }, (_, i) => ({
+          actor_id, row_id: String(i + 1), usable_after, claim: 'Statement',
+          source_kind: 'member_primary_article', subtype: null, evidence_kind: 'direct_statement',
+        })) };
       }
       return { rows: [] };
     },
@@ -735,7 +712,7 @@ test('Minnesota Stage 1 collection gaps closed: 286 House archive roll calls (39
       if (r.key.startsWith('receipt:mn-house-cmte-rollcall:')) {
         assert.ok(r.usableAfter, `House committee roll call ${r.key} must have archive postedOn usableAfter`);
         for (const qk of quarantinedKeys) {
-          assert.equal(r.key.includes(qk), false, `Quarantined House committee roll ${qk} was served!`);
+          assert.equal(r.key.includes(`:${qk}:`), false, `Quarantined House committee roll ${qk} was served!`);
         }
       }
       if (r.key.startsWith('receipt:mn:scorecard:') || r.key.startsWith('receipt:mn:questionnaire:')) {
