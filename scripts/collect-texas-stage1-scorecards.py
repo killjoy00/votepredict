@@ -278,7 +278,11 @@ def collect_texas_alliance_for_life_89r(
     for m in pat.finditer(text):
         raw_name = re.sub(r"\b(?:Rep\.?|Sen\.?)\s*$", "", m.group(1)).strip()
         chamber = "house" if m.group(2).upper() == "HD" else "senate"
-        district = int(m.group(3))
+        printed_district = int(m.group(3))
+        # The publisher interchanges seats, including Campos and Buckley at HD54.
+        # Preserve the original district, correct only an exact name + printed seat.
+        district = {("Angie Chen Button", 119): 112, ("Liz Campos", 54): 119,
+                    ("Dade Phelan", 214): 21}.get((raw_name, printed_district), printed_district)
         if (chamber, district) in seen:
             continue
         seen.add((chamber, district))
@@ -292,6 +296,7 @@ def collect_texas_alliance_for_life_89r(
                 "session": "89R",
                 "chamber": chamber,
                 "district": district,
+                **({"printedDistrict": printed_district} if printed_district != district else {}),
                 "memberName": raw_name,
                 "party": None,
                 "lrlMemberId": lrl_id,

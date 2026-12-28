@@ -10,7 +10,7 @@
     "stage3Active": false,
     "remainingOptionalStage1Enrichments": [
       "Refresh SD-14, SD-16, and HD-93 special election winners once Texas holds special elections to fill the Dec 2026 vacancies",
-      "Refresh 90R committee rosters, fresh member pages, and 28 incoming freshmen LRL member IDs once the 90th Legislature convenes on January 12, 2027"
+      "Refresh 90R committee rosters, fresh member pages, and 28 pending service decisions once the 90th Legislature convenes on January 12, 2027"
     ]
   },
   "artifacts": {
@@ -78,7 +78,7 @@
       "totalBills": 2243,
       "houseBills": 1630,
       "senateBills": 613,
-      "uniqueAuthors": 138,
+      "uniqueAuthors": 139,
       "gamblingPrefileCount": 14
     },
     "billTexts90R": {
@@ -238,14 +238,14 @@
         "Young Conservatives of Texas",
         "Environment Texas"
       ],
-      "totalScoreEntries": 1810,
+      "totalScoreEntries": 1811,
       "riceMarkJones89RCount": 180,
       "riceMarkJones88RCount": 179,
-      "texasAllianceForLife89RCount": 179,
+      "texasAllianceForLife89RCount": 180,
       "texansForFiscalResponsibilityCount": 545,
       "youngConservativesOfTexasCount": 547,
       "environmentTexas89RCount": 180,
-      "lrlLinkedEntries": 1810,
+      "lrlLinkedEntries": 1811,
       "lrlLinkRate": 1.0,
       "uniqueLrlMembersScored": 248
     },

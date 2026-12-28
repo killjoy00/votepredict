@@ -1,4 +1,5 @@
-import { createHash } from 'node:crypto';
+import { texasBillRoles } from './bill-roles';
+import { ownedTexasSources, verifiedTexasCommittees, verifiedTexasScorecard } from './source-ownership';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import path from 'node:path';
@@ -125,15 +126,9 @@ function readJsonFile<T>(rel: string): T {
   return JSON.parse(text) as T;
 }
 
-function sha256Hex(value: string): string {
-  return createHash('sha256').update(value).digest('hex');
-}
-
-function validSha256OrFallback(candidate: string | null | undefined, fallbackSeed: string): string {
-  if (candidate && /^[a-f0-9]{64}$/i.test(candidate.trim())) {
-    return candidate.trim().toLowerCase();
-  }
-  return sha256Hex(fallbackSeed);
+function originalHash(candidate: string | null | undefined): string {
+  if (!candidate || !/^[a-f0-9]{64}$/i.test(candidate)) throw new Error('Texas original digest missing');
+  return candidate.toLowerCase();
 }
 
 function parentRegularSession(sessionCode: string): string {
@@ -365,7 +360,6 @@ interface TexasMembershipWindow {
 async function loadTexasMembershipIndex(client: PoolClient, jurisdictionId: string): Promise<{
   byLrlSessionChamber: Map<string, string>;
   byLrlSession: Map<string, string>;
-  latestByLrl: Map<number, string>;
   windowsByLrl: Map<number, TexasMembershipWindow[]>;
 }> {
   const res = await client.query<{
@@ -386,13 +380,12 @@ async function loadTexasMembershipIndex(client: PoolClient, jurisdictionId: stri
        JOIN legislators l ON l.id = m.legislator_id
        JOIN legislative_sessions s ON s.id = m.session_id
        JOIN chambers c ON c.id = m.chamber_id
-      WHERE l.jurisdiction_id = $1
+      WHERE l.jurisdiction_id = $1 AND s.jurisdiction_id = $1 AND c.jurisdiction_id = $1
       ORDER BY s.starts_on DESC NULLS LAST, m.id DESC`,
     [jurisdictionId],
   );
   const byLrlSessionChamber = new Map<string, string>();
   const byLrlSession = new Map<string, string>();
-  const latestByLrl = new Map<number, string>();
   const windowsByLrl = new Map<number, TexasMembershipWindow[]>();
   for (const row of res.rows) {
     const m = /^tx-lrl:(\d+)$/.exec(row.external_key);
@@ -404,9 +397,6 @@ async function loadTexasMembershipIndex(client: PoolClient, jurisdictionId: stri
     if (!byLrlSession.has(`${lrlId}:${sessCode}`)) {
       byLrlSession.set(`${lrlId}:${sessCode}`, row.membership_id);
     }
-    if (!latestByLrl.has(lrlId)) {
-      latestByLrl.set(lrlId, row.membership_id);
-    }
     const list = windowsByLrl.get(lrlId) ?? [];
     list.push({
       membershipId: row.membership_id,
@@ -417,7 +407,7 @@ async function loadTexasMembershipIndex(client: PoolClient, jurisdictionId: stri
     });
     windowsByLrl.set(lrlId, list);
   }
-  return { byLrlSessionChamber, byLrlSession, latestByLrl, windowsByLrl };
+  return { byLrlSessionChamber, byLrlSession, windowsByLrl };
 }
 
 async function loadTexasBillIndex(client: PoolClient, jurisdictionId: string): Promise<Map<string, string>> {
@@ -486,11 +476,8 @@ export async function admitTexasStage1Corpus(
   const memberships = await loadTexasMembershipIndex(client, jurisdictionId);
   const resolveMembership = (lrlId: number, sessionCode: string, chamber?: 'house' | 'senate' | null): string | null => {
     const reg = parentRegularSession(sessionCode);
-    if (chamber) {
-      const exact = memberships.byLrlSessionChamber.get(`${lrlId}:${reg}:${chamber}`);
-      if (exact) return exact;
-    }
-    return memberships.byLrlSession.get(`${lrlId}:${reg}`) ?? memberships.latestByLrl.get(lrlId) ?? null;
+    return chamber ? memberships.byLrlSessionChamber.get(`${lrlId}:${reg}:${chamber}`) ?? null
+      : memberships.byLrlSession.get(`${lrlId}:${reg}`) ?? null;
   };
   const resolveMembershipForVoteDate = (
     lrlId: number,
@@ -506,13 +493,7 @@ export async function admitTexasStage1Corpus(
       return occurredOn >= w.startsOn && occurredOn <= w.endsOn;
     };
     const exactSessionChamber = windows.find((w) => w.sessionCode === reg && w.chamber === chamber && inWindow(w));
-    if (exactSessionChamber) return exactSessionChamber.membershipId;
-    const exactSession = windows.find((w) => w.sessionCode === reg && inWindow(w));
-    if (exactSession) return exactSession.membershipId;
-    const chamberWindow = windows.find((w) => w.chamber === chamber && inWindow(w));
-    if (chamberWindow) return chamberWindow.membershipId;
-    const anyWindow = windows.find((w) => inWindow(w));
-    return anyWindow ? anyWindow.membershipId : null;
+    return exactSessionChamber?.membershipId ?? null;
   };
 
   // -------------------------------------------------------------------------
@@ -571,6 +552,7 @@ export async function admitTexasStage1Corpus(
           session: sessCode,
           authors: b.authors ?? [],
           sponsors: b.sponsors ?? [],
+          authorRelationships: texasBillRoles(ident, sessCode),
           lastAction: b.lastAction ?? null,
           lastActionDate: b.lastActionDate ?? null,
           passedBothChambers: Boolean(b.passedBothChambers),
@@ -661,6 +643,7 @@ export async function admitTexasStage1Corpus(
               admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
               session: '90R',
               authors: b.authors ?? [],
+              authorRelationships: texasBillRoles(b.billIdentifier, '90R'),
               isGamblingRelated: Boolean(b.isGamblingRelated) || isTexasGamblingCaption(b.caption),
               wordCount: b.wordCount ?? null,
               charCount: b.charCount ?? null,
@@ -782,7 +765,7 @@ export async function admitTexasStage1Corpus(
         sourceKind: 'texas_floor_journal',
         sourceUrl: vote.sourceUrl,
         fetchedAt,
-        contentSha256: validSha256OrFallback(vote.sourceSha256, `tx-floor:${vote.sourceUrl}`),
+        contentSha256: originalHash(vote.sourceSha256),
         metadata: {
           admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
           session: vote.session,
@@ -816,7 +799,7 @@ export async function admitTexasStage1Corpus(
       const sessionId = sessionIds.get(sessCode);
       if (!sessionId) continue;
       const chamberId = vote.chamber === 'house' ? chambers.house : chambers.senate;
-      const sha = validSha256OrFallback(vote.sourceSha256, `tx-floor:${vote.sourceUrl}`);
+      const sha = originalHash(vote.sourceSha256);
       const sourceDocId = sourceDocMap.get(`${vote.sourceUrl}\0${sha}`);
       if (!sourceDocId) continue;
       const billKey = compactBillKey(sessCode, vote.billIdentifier);
@@ -1085,7 +1068,7 @@ export async function admitTexasStage1Corpus(
       const rel = (v.sourcePath ?? '').replace(/^\/+/, '');
       const f = fileByPath.get(rel.toLowerCase());
       const sourceUrl = f?.url ?? (rel ? `https://capitol.texas.gov/${rel}` : 'https://capitol.texas.gov/');
-      const sha = validSha256OrFallback(f?.sha256, `tx-cmte-doc:${sourceUrl}`);
+      const sha = originalHash(f?.sha256);
       const sessId = sessionIds.get(resolved.sessionCode) ?? null;
       const chId = v.chamber.toLowerCase() === 'senate' ? chambers.senate : chambers.house;
       cmteDocInputs.push({
@@ -1132,7 +1115,7 @@ export async function admitTexasStage1Corpus(
       const rel = (v.sourcePath ?? '').replace(/^\/+/, '');
       const f = fileByPath.get(rel.toLowerCase());
       const sourceUrl = f?.url ?? (rel ? `https://capitol.texas.gov/${rel}` : 'https://capitol.texas.gov/');
-      const sha = validSha256OrFallback(f?.sha256, `tx-cmte-doc:${sourceUrl}`);
+      const sha = originalHash(f?.sha256);
       const sourceDocId = cmteSourceDocMap.get(`${sourceUrl}\0${sha}`);
       if (!sourceDocId) continue;
       const meetingStem = extractTexasCommitteeMeetingStem(v.sourcePath, v.committeeCode, v.date);
@@ -1335,15 +1318,15 @@ export async function admitTexasStage1Corpus(
 
   if (familySet.has('evidence')) {
     // Load existing texasEvidenceKey set for exact idempotency
-    const existingRes = await client.query<{ k: string }>(
-      `SELECT ei.metadata->>'texasEvidenceKey' AS k
+    const existingRes = await client.query<{ k: string; id: string }>(
+      `SELECT ei.id::text, ei.metadata->>'texasEvidenceKey' AS k
          FROM evidence_items ei
          JOIN source_documents sd ON sd.id = ei.source_document_id
         WHERE sd.jurisdiction_id = $1
           AND ei.metadata ? 'texasEvidenceKey'`,
       [jurisdictionId],
     );
-    const existingKeys = new Set(existingRes.rows.map((r) => r.k));
+    const existingKeys = new Map(existingRes.rows.map(r => [r.k, r.id]));
 
     interface PendingEvidenceRow {
       texasEvidenceKey: string;
@@ -1365,7 +1348,7 @@ export async function admitTexasStage1Corpus(
     const pending: PendingEvidenceRow[] = [];
     const seenPendingKeys = new Set<string>();
     const enqueue = (row: PendingEvidenceRow) => {
-      if (existingKeys.has(row.texasEvidenceKey) || seenPendingKeys.has(row.texasEvidenceKey)) {
+      if (seenPendingKeys.has(row.texasEvidenceKey)) {
         skippedAlreadyPresent += 1;
         return;
       }
@@ -1397,12 +1380,13 @@ export async function admitTexasStage1Corpus(
       sourceKind: 'texas_tec_lobbying',
       sourceUrl: lobbyDoc.source.url,
       fetchedAt: lobbyFetchedAt,
-      contentSha256: validSha256OrFallback(lobbyDoc.source.archiveSha256, 'tx-tec-lobbying'),
+      contentSha256: originalHash(lobbyDoc.source.archiveSha256),
       metadata: { admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION, years: '2021-2026' },
     };
     for (const m of lobbyDoc.members) {
       if (!m.lrlMemberId || m.totalLobbyRecipientItems <= 0) continue;
-      const membershipId = resolveMembership(m.lrlMemberId, '89R', null);
+      // This aggregate spans 2021–26. Attach only to verified service within that period.
+      const membershipId = ['89R', '88R', '87R'].map(code => resolveMembership(m.lrlMemberId!, code)).find(Boolean);
       if (!membershipId) continue;
       const topClientList = (m.topClients ?? []).slice(0, 5).map((c) => c.client).join(', ');
       enqueue({
@@ -1453,6 +1437,8 @@ export async function admitTexasStage1Corpus(
         session: string;
         chamber: string;
         memberName: string;
+        district: number | null;
+        datasetUrl: string;
         lrlMemberId: number | null;
         metric: string;
         scoreNumeric: number | null;
@@ -1461,18 +1447,19 @@ export async function admitTexasStage1Corpus(
       }>;
     }
     const scDoc = readJsonFile<RawScorecardsDoc>('scorecards-88r-89r-20261225.json');
-    const scSourceByKey = new Map(scDoc.sources.map((s) => [s.key, s]));
+    const scSourceByKey = new Map(scDoc.sources.map(s => [s.datasetUrl, s]));
     for (const entry of scDoc.entries) {
-      if (!entry.lrlMemberId) continue;
-      const src = scSourceByKey.get(entry.scorecardKey);
+      if (!entry.lrlMemberId || !verifiedTexasScorecard(entry)) continue;
+      const src = scSourceByKey.get(entry.datasetUrl);
+      if (!src || src.session !== entry.session || !src.sha256) continue;
       const chamber: 'house' | 'senate' | null =
         entry.chamber === 'house' ? 'house' : entry.chamber === 'senate' ? 'senate' : null;
       const membershipId = resolveMembership(entry.lrlMemberId, entry.session, chamber);
       if (!membershipId) continue;
       const fetchedAt = parseIsoTimestampOrNull(src?.fetchedAtUtc ?? scDoc.collectedAtUtc) ?? '2026-12-25T04:36:26.000Z';
       const publishedAt = parseIsoTimestampOrNull(src?.publishedOn);
-      const sourceUrl = src?.datasetUrl || entry.sourceUrl || src?.articleUrl || 'https://capitol.texas.gov/';
-      const sha = validSha256OrFallback(src?.sha256, `tx-scorecard:${entry.scorecardKey}:${sourceUrl}`);
+      const sourceUrl = src.datasetUrl;
+      const sha = originalHash(src?.sha256);
       const sessId = sessionIds.get(entry.session.trim().toUpperCase()) ?? null;
       enqueue({
         texasEvidenceKey: `tx:scorecard:${entry.scorecardKey}:${entry.lrlMemberId}`,
@@ -1541,18 +1528,19 @@ export async function admitTexasStage1Corpus(
       }>;
     }>('identity-crosswalk-20261225.json');
     for (const m of crosswalkDoc.members) {
-      for (const c of m.committees89R ?? []) {
-        const code = c.code ?? c.committeeCode ?? '';
-        const name = c.name ?? c.committeeName ?? '';
+      for (const c of verifiedTexasCommittees.get(m.lrlMemberId) ?? []) {
+        const code = c.code;
+        const name = c.name;
         if (!code || !name) continue;
         const meta = cmteMetaByCode.get(code);
+        if (!meta?.sourceSha256 || !meta.sourceUrl) continue;
         const chamber: 'house' | 'senate' | null = meta?.chamber ?? null;
         const membershipId = resolveMembership(m.lrlMemberId, '89R', chamber);
         if (!membershipId) continue;
         const fetchedAt = parseIsoTimestampOrNull(meta?.fetchedAtUtc ?? cmteRosterDoc.collectedAtUtc) ?? '2026-12-25T02:36:37.000Z';
         const publishedAt = parseIsoTimestampOrNull(meta?.appointmentDate);
-        const sourceUrl = meta?.sourceUrl ?? `https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=${code}`;
-        const sha = validSha256OrFallback(meta?.sourceSha256, `tx-cmte-roster:${code}`);
+        const sourceUrl = meta.sourceUrl;
+        const sha = originalHash(meta?.sourceSha256);
         enqueue({
           texasEvidenceKey: `tx:committee-role-89r:${code}:${m.lrlMemberId}`,
           bucket: 'committee',
@@ -1594,274 +1582,43 @@ export async function admitTexasStage1Corpus(
       }
     }
 
-    // 5d. Official Member Websites
-    interface RawWebsitesDoc {
-      collectedAtUtc: string;
-      members: Array<{
-        chamber: 'house' | 'senate';
-        district: number;
-        name: string;
-        officialPageUrl: string;
-        officialPageSha256: string;
-        biographyExcerpt?: string | null;
-        fetchedAtUtc?: string;
-      }>;
-    }
-    const webDoc = readJsonFile<RawWebsitesDoc>('official-member-websites-20261225.json');
-    const rosterDoc = readJsonFile<{
-      seats: Array<{ seatId: string; chamber: 'house' | 'senate'; district: number; lrlMemberId: number | null; vacant?: boolean }>;
-    }>('90r-elected-roster-20261225.json');
-    const lrlBySeatKey = new Map<string, number>();
-    for (const s of rosterDoc.seats) {
-      if (!s.vacant && typeof s.lrlMemberId === 'number') {
-        lrlBySeatKey.set(`${s.chamber}:${s.district}`, s.lrlMemberId);
-      }
-    }
-    // Also map 89R crosswalk seats for retiring 89R members whose official page was captured
-    const crosswalkSeatsDoc = readJsonFile<{
-      members: Array<{ lrlMemberId: number; sessionSeats?: Record<string, string> }>;
-    }>('identity-crosswalk-20261225.json');
-    for (const m of crosswalkSeatsDoc.members) {
-      const seat89 = m.sessionSeats?.['89R'];
-      if (seat89 && !lrlBySeatKey.has(seat89)) {
-        lrlBySeatKey.set(seat89, m.lrlMemberId);
-      }
-    }
-    for (const w of webDoc.members) {
-      const lrlId = lrlBySeatKey.get(`${w.chamber}:${w.district}`);
-      if (!lrlId || !w.officialPageUrl) continue;
-      const membershipId = resolveMembership(lrlId, '89R', w.chamber);
+    // 5d–e. Historical ownership is independent of the incoming district winner.
+    for (const row of ownedTexasSources()) {
+      if (!row.lrlId) continue; // A candidate dossier does not establish service.
+      const membershipId = resolveMembership(row.lrlId, row.session, row.chamber);
       if (!membershipId) continue;
-      const fetchedAt = parseIsoTimestampOrNull(w.fetchedAtUtc ?? webDoc.collectedAtUtc) ?? '2026-12-25T19:23:43.000Z';
+      const official = row.session !== '90R';
       enqueue({
-        texasEvidenceKey: `tx:official-site:${w.chamber}:${w.district}:${lrlId}`,
-        bucket: 'website',
+        texasEvidenceKey: row.key, membershipId, billId: null,
+        bucket: row.family === 'website' ? 'website' : 'media',
         sourceDoc: {
-          sessionId: sessionIds.get('89R')!,
-          chamberId: chambers[w.chamber],
-          sourceKind: 'texas_official_website',
-          sourceUrl: w.officialPageUrl,
-          fetchedAt,
-          contentSha256: validSha256OrFallback(w.officialPageSha256, `tx-official-site:${w.officialPageUrl}`),
-          metadata: {
-            admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
-            chamber: w.chamber,
-            district: w.district,
-            lrlMemberId: lrlId,
-          },
+          sessionId: sessionIds.get(row.session)!, chamberId: chambers[row.chamber],
+          sourceKind: row.sourceKind, sourceUrl: row.sourceUrl,
+          fetchedAt: row.fetchedAtUtc, contentSha256: originalHash(row.sourceSha256),
+          metadata: { admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION, session: row.session },
         },
-        billId: null,
-        membershipId,
-        evidenceKind: 'context',
-        stance: null,
-        claim: `Official Texas Legislature member page for ${w.name} (${w.chamber === 'house' ? 'HD' : 'SD'}-${w.district})`,
-        excerpt: w.biographyExcerpt ? w.biographyExcerpt.slice(0, 600) : null,
-        publishedAt: null, // Official member pages are live mutable pages; use fetchedAt conservatively
-        sourceQuality: 'official',
-        relevance: 'medium',
-        freshness: 'current',
-        extractionMethod: 'texas_official_website_capture_v1',
-        metadata: {
-          texasEvidenceKey: `tx:official-site:${w.chamber}:${w.district}:${lrlId}`,
-          chamber: w.chamber,
-          district: w.district,
-          lrlMemberId: lrlId,
-        },
+        evidenceKind: 'context', stance: null, claim: row.title, excerpt: null,
+        publishedAt: row.usableAfter, sourceQuality: official ? 'official' :
+          row.family === 'website' ? 'member_primary' : 'reputable_secondary',
+        relevance: 'medium', freshness: 'recent', extractionMethod: 'texas_owned_original_v2',
+        metadata: { texasEvidenceKey: row.key, sourceKind: row.sourceKind, ownerLrlId: row.lrlId,
+          session: row.session, district: row.district, publishedOn: row.publishedOn ?? null,
+          discoveryUrl: row.discoveryUrl ?? null, discoverySha256: row.discoverySha256 ?? null },
       });
     }
 
-    // 5e. Verified Campaign Page Captures, Official Senate Press Releases (274), & House Official Media/Newsletters
-    interface RawMediaDoc {
-      collectedAtUtc: string;
-      houseOfficialMediaAndNewsletters?: Array<{
-        district: number;
-        name: string;
-        mediaUrl?: string;
-        newslettersUrl?: string;
-        mediaItems?: Array<{ url: string; title?: string; date?: string | null }>;
-        newsletterItems?: Array<{ url: string; title?: string; date?: string | null }>;
-        mediaSha256?: string;
-        newslettersSha256?: string;
-      }>;
-      seatProfiles90R: Array<{
-        seatId: string;
-        chamber: 'house' | 'senate';
-        district: number;
-        electedMemberName: string | null;
-        vacant?: boolean;
-        lrlMemberId: number | null;
-        verifiedCampaignPageCaptures?: Array<{
-          url: string;
-          sha256: string;
-          title?: string | null;
-          excerpt?: string | null;
-          fetchedAtUtc?: string;
-        }>;
-      }>;
-    }
-    const mediaDoc = readJsonFile<RawMediaDoc>('member-media-and-campaigns-20261225.json');
-    const mediaFetchedAt = parseIsoTimestampOrNull(mediaDoc.collectedAtUtc) ?? '2026-12-25T04:40:08.000Z';
-
-    // Official Senate press releases from official-member-websites-20261225.json
-    const webDocWithPress = readJsonFile<{
-      collectedAtUtc: string;
-      members: Array<{
-        chamber: 'house' | 'senate';
-        district: number;
-        name: string;
-        officialPageUrl: string;
-        officialPageSha256: string;
-        fetchedAtUtc?: string;
-        pressReleases?: Array<{ date?: string | null; title?: string; url?: string }>;
-      }>;
-    }>('official-member-websites-20261225.json');
-    for (const w of webDocWithPress.members) {
-      if (!w.pressReleases || w.pressReleases.length === 0) continue;
-      const lrlId = lrlBySeatKey.get(`${w.chamber}:${w.district}`);
-      if (!lrlId) continue;
-      const membershipId = resolveMembership(lrlId, '89R', w.chamber);
-      if (!membershipId) continue;
-      const fetchedAt = parseIsoTimestampOrNull(w.fetchedAtUtc ?? webDocWithPress.collectedAtUtc) ?? '2026-12-25T19:23:43.000Z';
-      for (const pr of w.pressReleases) {
-        if (!pr.url) continue;
-        enqueue({
-          texasEvidenceKey: `tx:senate-press:${w.district}:${pr.url}`,
-          bucket: 'media',
-          sourceDoc: {
-            sessionId: sessionIds.get('89R')!,
-            chamberId: chambers[w.chamber],
-            sourceKind: 'texas_member_media',
-            sourceUrl: pr.url,
-            fetchedAt,
-            contentSha256: validSha256OrFallback(w.officialPageSha256, `tx-senate-press:${pr.url}`),
-            metadata: {
-              admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
-              chamber: w.chamber,
-              district: w.district,
-              lrlMemberId: lrlId,
-              subtype: 'official_senate_press_release',
-              listedOnOfficialPageUrl: w.officialPageUrl,
-            },
-          },
-          billId: null,
-          membershipId,
-          evidenceKind: 'related_statement',
-          stance: null,
-          claim: `${w.name} official press release${pr.date ? ` (${pr.date})` : ''}: ${(pr.title ?? pr.url).slice(0, 220)}`,
-          excerpt: pr.url,
-          publishedAt: parseIsoTimestampOrNull(pr.date),
-          sourceQuality: 'official',
-          relevance: 'medium',
-          freshness: 'current',
-          extractionMethod: 'texas_official_senate_press_v1',
-          metadata: {
-            texasEvidenceKey: `tx:senate-press:${w.district}:${pr.url}`,
-            lrlMemberId: lrlId,
-            pressReleaseUrl: pr.url,
-            pressReleaseDate: pr.date ?? null,
-          },
-        });
-      }
-    }
-
-    // Official House media & newsletter items
-    for (const hm of mediaDoc.houseOfficialMediaAndNewsletters ?? []) {
-      const lrlId = lrlBySeatKey.get(`house:${hm.district}`);
-      if (!lrlId) continue;
-      const membershipId = resolveMembership(lrlId, '89R', 'house');
-      if (!membershipId) continue;
-      const groups: Array<[Array<{ url: string; title?: string; date?: string | null }> | undefined, string | undefined, string | undefined, string]> = [
-        [hm.mediaItems, hm.mediaUrl, hm.mediaSha256, 'house_media'],
-        [hm.newsletterItems, hm.newslettersUrl, hm.newslettersSha256, 'house_newsletter'],
-      ];
-      for (const [items, pageUrl, pageSha, kind] of groups) {
-        if (!Array.isArray(items) || items.length === 0 || !pageUrl) continue;
-        for (const item of items) {
-          if (!item.url) continue;
-          enqueue({
-            texasEvidenceKey: `tx:house-media:${hm.district}:${item.url}`,
-            bucket: 'media',
-            sourceDoc: {
-              sessionId: sessionIds.get('89R')!,
-              chamberId: chambers.house,
-              sourceKind: 'texas_member_media',
-              sourceUrl: item.url,
-              fetchedAt: mediaFetchedAt,
-              contentSha256: validSha256OrFallback(pageSha, `tx-house-media:${item.url}`),
-              metadata: {
-                admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
-                chamber: 'house',
-                district: hm.district,
-                lrlMemberId: lrlId,
-                subtype: kind,
-                listedOnPageUrl: pageUrl,
-              },
-            },
-            billId: null,
-            membershipId,
-            evidenceKind: 'related_statement',
-            stance: null,
-            claim: `${hm.name} official House ${kind === 'house_newsletter' ? 'newsletter' : 'media'}: ${(item.title ?? item.url).slice(0, 220)}`,
-            excerpt: item.url,
-            publishedAt: parseIsoTimestampOrNull(item.date),
-            sourceQuality: 'official',
-            relevance: 'medium',
-            freshness: 'current',
-            extractionMethod: 'texas_official_house_media_v1',
-            metadata: {
-              texasEvidenceKey: `tx:house-media:${hm.district}:${item.url}`,
-              lrlMemberId: lrlId,
-              itemUrl: item.url,
-              itemDate: item.date ?? null,
-              subtype: kind,
-            },
-          });
-        }
-      }
-    }
-
-    for (const sp of mediaDoc.seatProfiles90R) {
-      if (sp.vacant || !sp.lrlMemberId) continue;
-      const membershipId = resolveMembership(sp.lrlMemberId, '90R', sp.chamber);
-      if (!membershipId) continue;
-      for (const cap of sp.verifiedCampaignPageCaptures ?? []) {
-        if (!cap.url || !cap.sha256) continue;
-        const fetchedAt = parseIsoTimestampOrNull(cap.fetchedAtUtc ?? mediaDoc.collectedAtUtc) ?? '2026-12-25T15:15:26.000Z';
-        enqueue({
-          texasEvidenceKey: `tx:capture:${cap.sha256.slice(0, 16)}:${sp.seatId}`,
-          bucket: 'media',
-          sourceDoc: {
-            sessionId: sessionIds.get('90R')!,
-            chamberId: chambers[sp.chamber],
-            sourceKind: 'texas_member_media',
-            sourceUrl: cap.url,
-            fetchedAt,
-            contentSha256: validSha256OrFallback(cap.sha256, `tx-capture:${cap.url}`),
-            metadata: {
-              admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
-              seatId: sp.seatId,
-              lrlMemberId: sp.lrlMemberId,
-            },
-          },
-          billId: null,
-          membershipId,
-          evidenceKind: 'context',
-          stance: null,
-          claim: `Campaign/public website capture for ${sp.electedMemberName ?? sp.seatId}: ${(cap.title ?? cap.url).slice(0, 180)}`,
-          excerpt: cap.excerpt ? cap.excerpt.slice(0, 600) : null,
-          publishedAt: null, // Conservative: website capture available as of fetchedAt
-          sourceQuality: 'member_primary',
-          relevance: 'medium',
-          freshness: 'current',
-          extractionMethod: 'texas_campaign_capture_v1',
-          metadata: {
-            texasEvidenceKey: `tx:capture:${cap.sha256.slice(0, 16)}:${sp.seatId}`,
-            seatId: sp.seatId,
-            lrlMemberId: sp.lrlMemberId,
-          },
-        });
-      }
-    }
+    // Quarantine superseded legacy imports without deleting evidence or touching other jurisdictions.
+    // The stable key upsert below also repairs stale assignments on still-current receipts.
+    await client.query(
+      `UPDATE evidence_items ei SET membership_id = NULL,
+         metadata = ei.metadata || '{"ownershipHold":true}'::jsonb
+       FROM source_documents sd
+       WHERE ei.source_document_id = sd.id AND sd.jurisdiction_id = $1
+         AND ei.membership_id IS NOT NULL
+         AND (ei.metadata->>'texasEvidenceKey') ~ '^tx:(official-site|house-media|senate-press|capture|original|scorecard|committee-role-89r):'
+         AND NOT ((ei.metadata->>'texasEvidenceKey') = ANY($2::text[]))`,
+      [jurisdictionId, [...seenPendingKeys]],
+    );
 
     // 5f. Witness Lists Catalog (bill-linked)
     interface RawWitnessCatalogDoc {
@@ -1901,9 +1658,9 @@ export async function admitTexasStage1Corpus(
           sessionId: sessionIds.get(sessCode) ?? null,
           chamberId: null,
           sourceKind: 'texas_witness_list',
-          sourceUrl: `https://capitol.texas.gov/tlodocs/${sessCode}/witlistbill/`,
+          sourceUrl: `https://raw.githubusercontent.com/killjoy00/votepredict/0277cb3cd785b8bec1be98b1e9a8f7012a8e4c7f/data/texas/witness-lists-catalog-87r-89r-20261225.json.gz#${sessCode}`,
           fetchedAt: witFetchedAt,
-          contentSha256: validSha256OrFallback(witManifest.shard.sha256, `tx-witlist:${sessCode}`),
+          contentSha256: originalHash(witManifest.shard.sha256),
           metadata: {
             admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
             session: sessCode,
@@ -1964,22 +1721,33 @@ export async function admitTexasStage1Corpus(
       const chunk = pending.slice(i, i + EI_BATCH);
       await client.query(
         `INSERT INTO evidence_items(
-           source_document_id, bill_id, membership_id, evidence_kind, stance,
+           id, source_document_id, bill_id, membership_id, evidence_kind, stance,
            claim, excerpt, published_at, source_quality, relevance, freshness,
            extraction_method, extraction_version, metadata
          )
-         SELECT u.source_doc_id, u.bill_id, u.membership_id, u.evidence_kind, u.stance,
+         SELECT COALESCE(u.existing_id, gen_random_uuid()), u.source_doc_id, u.bill_id, u.membership_id, u.evidence_kind, u.stance,
                 u.claim, u.excerpt, u.published_at::timestamptz, u.source_quality, u.relevance, u.freshness,
                 u.extraction_method, $14::text, u.metadata::jsonb
            FROM UNNEST(
              $1::uuid[], $2::uuid[], $3::uuid[], $4::text[], $5::text[],
              $6::text[], $7::text[], $8::text[], $9::text[], $10::text[], $11::text[],
-             $12::text[], $13::text[]
+             $12::text[], $13::text[], $15::uuid[]
            ) AS u(
              source_doc_id, bill_id, membership_id, evidence_kind, stance,
              claim, excerpt, published_at, source_quality, relevance, freshness,
-             extraction_method, metadata
-           )`,
+             extraction_method, metadata, existing_id
+           )
+         ON CONFLICT (id) DO UPDATE SET
+           membership_id = EXCLUDED.membership_id, source_document_id = EXCLUDED.source_document_id,
+           bill_id = EXCLUDED.bill_id, evidence_kind = EXCLUDED.evidence_kind, stance = EXCLUDED.stance,
+           claim = EXCLUDED.claim, excerpt = EXCLUDED.excerpt, published_at = EXCLUDED.published_at,
+           source_quality = EXCLUDED.source_quality, relevance = EXCLUDED.relevance,
+           freshness = EXCLUDED.freshness, extraction_method = EXCLUDED.extraction_method,
+           extraction_version = EXCLUDED.extraction_version, metadata = EXCLUDED.metadata
+         WHERE (evidence_items.membership_id, evidence_items.source_document_id, evidence_items.metadata,
+                evidence_items.published_at, evidence_items.claim, evidence_items.excerpt)
+           IS DISTINCT FROM (EXCLUDED.membership_id, EXCLUDED.source_document_id, EXCLUDED.metadata,
+                EXCLUDED.published_at, EXCLUDED.claim, EXCLUDED.excerpt)`,
         [
           chunk.map((p) => evSourceMap.get(`${p.sourceDoc.sourceUrl}\0${p.sourceDoc.contentSha256}`)!),
           chunk.map((p) => p.billId),
@@ -1995,9 +1763,11 @@ export async function admitTexasStage1Corpus(
           chunk.map((p) => p.extractionMethod),
           chunk.map((p) => JSON.stringify(p.metadata)),
           TEXAS_CORPUS_ADMISSION_VERSION,
+          chunk.map(p => existingKeys.get(p.texasEvidenceKey) ?? null),
         ],
       );
       for (const p of chunk) {
+        if (existingKeys.has(p.texasEvidenceKey)) { skippedAlreadyPresent++; continue; }
         if (p.bucket === 'lobbying') tecLobbyingInserted += 1;
         else if (p.bucket === 'scorecard') scorecardsInserted += 1;
         else if (p.bucket === 'committee') committeeAssignmentsInserted += 1;

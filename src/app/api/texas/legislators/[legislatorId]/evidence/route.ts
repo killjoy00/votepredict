@@ -86,6 +86,7 @@ export async function GET(
       chamber: dossier.target.chamber,
       district: dossier.target.district,
       status90R: dossier.target.status90R,
+      provisionalIdentity: dossier.provisionalIdentity ?? null,
       vacant: dossier.target.vacant,
     },
     summary: {
