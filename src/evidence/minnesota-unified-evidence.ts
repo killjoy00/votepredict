@@ -1,5 +1,6 @@
 import { storedProjection } from './stored-projection';
 import cfbPublicSnapshots from '../../data/evidence/mn-cfb-public-snapshots.json';
+import reviewedRolls from '../../data/evidence/mn-roll-publication-20261229.json';
 import journalAvailability from '../../data/evidence/mn-daily-journal-availability.json';
 import { createHash } from 'node:crypto';
 import type { Pool, PoolClient } from 'pg';
@@ -1890,7 +1891,11 @@ export const CANONICAL_MN_EVIDENCE_SQL = `
 // duplicate PDF must carry the verified digest under the SAME URL and scope.
 export const MN_JOURNAL_PROOFS = JSON.stringify(journalAvailability.documents);
 const EMPTY_DOCUMENT_SHA = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
-const MN_VOTE_CLOCK = `COALESCE(proof."publicBy", GREATEST(sd.fetched_at, mv.created_at, ve.created_at))`;
+// A separate proof must match the exact original event and the reviewed database entry.
+// It never changes the voting date, original page, membership, choice or motion.
+export const MN_REVIEWED_ROLLS = JSON.stringify(reviewedRolls);
+const MN_VOTE_CLOCK = `COALESCE((extra.proof->>'publicBy')::timestamptz, proof."publicBy",
+  GREATEST(sd.fetched_at, mv.created_at, ve.created_at))`;
 
 export const CANONICAL_MN_VOTES_SQL = `
   SELECT mv.id::text AS row_id,
@@ -1900,8 +1905,8 @@ export const CANONICAL_MN_VOTES_SQL = `
          ve.occurred_on::text AS occurred_on,
          mv.choice,
          sd.source_kind,
-         COALESCE(proof.url, sd.source_url) AS source_url,
-         COALESCE(proof.sha, NULLIF(sd.content_sha256, '${EMPTY_DOCUMENT_SHA}')) AS source_sha256,
+         COALESCE(extra.proof->>'url', proof.url, sd.source_url) AS source_url,
+         COALESCE(extra.proof->>'sha', proof.sha, NULLIF(sd.content_sha256, '${EMPTY_DOCUMENT_SHA}')) AS source_sha256,
          ${MN_VOTE_CLOCK}::text AS usable_after,
          b.identifier AS bill_identifier,
          s.slug AS session_slug
@@ -1937,6 +1942,26 @@ export const CANONICAL_MN_VOTES_SQL = `
               = upper(regexp_replace(b.identifier, '[^a-zA-Z0-9]', '', 'g'))
           AND proof.rolls ? (ve.journal_page || ':' || ve.yea_count || ':' || ve.nay_count))
        )
+    LEFT JOIN jsonb_to_recordset($5::jsonb) AS extra(
+      key text, day date, page text, y int, n int, kind text, passage boolean,
+      motion text, system text, docsystem text, url text, source text, sha text,
+      session text, chamber text, bill text, roster text, proof jsonb
+    ) ON ve.external_key=extra.key AND ve.occurred_on=extra.day
+      AND s.slug=extra.session AND seat.slug=extra.chamber
+      AND sd.session_id=s.id AND sd.chamber_id=seat.id
+      AND sd.source_kind=extra.source AND sd.content_sha256=extra.sha AND sd.source_url=extra.url
+      AND (sd.metadata->>'sourceSystem') IS NOT DISTINCT FROM extra.docsystem
+      AND (ve.metadata->>'sourceSystem') IS NOT DISTINCT FROM extra.system
+      AND b.identifier IS NOT DISTINCT FROM extra.bill
+      AND ve.journal_page IS NOT DISTINCT FROM extra.page
+      AND ve.yea_count=extra.y AND ve.nay_count=extra.n
+      AND ve.vote_kind=extra.kind AND ve.is_passage=extra.passage
+      AND encode(sha256(convert_to(ve.motion_text,'UTF8')),'hex')=extra.motion
+      AND ve.metadata->'mnPublicationV1'=jsonb_build_object('proof',extra.proof,'roster',extra.roster)
+      AND (extra.proof->>'type'<>'archived_journal' OR (
+        proof.url = extra.proof->>'originalUrl' AND proof.sha=extra.proof->>'currentSha'
+        AND (extra.proof->>'publicBy')::timestamptz < proof."publicBy"
+      ))
    WHERE m.legislator_id = $1::uuid
      ${MN_BILL_SCOPE}
      AND (sd.session_id IS NULL OR sd.session_id = ve.session_id)
@@ -2667,7 +2692,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
   const fetchLimit = input.completeLedger ? null : limit + 1;
   const [evidenceRes, votesRes, senateViewRes] = await Promise.all([
     db.query<CanonicalEvidenceDbRow>(CANONICAL_MN_EVIDENCE_SQL, [input.legislatorId, asOf, fetchLimit]),
-    db.query<CanonicalVoteDbRow>(CANONICAL_MN_VOTES_SQL, [input.legislatorId, asOf, fetchLimit, MN_JOURNAL_PROOFS]),
+    db.query<CanonicalVoteDbRow>(CANONICAL_MN_VOTES_SQL, [input.legislatorId, asOf, fetchLimit, MN_JOURNAL_PROOFS, MN_REVIEWED_ROLLS]),
     hasSenateView
       ? db.query<SenateEvidenceViewRow>(senateViewSql, [input.legislatorId, asOf, fetchLimit])
       : Promise.resolve({ rows: [] as SenateEvidenceViewRow[] }),
@@ -2690,7 +2715,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
     // Count the identical admitted set when a per-source page is truncated.
     const exact = (sql: string, needed: boolean, observed: number) => needed
       ? db.query<{ c: number }>(`SELECT count(*)::int AS c FROM (${sql}) admitted`,
-          sql === CANONICAL_MN_VOTES_SQL ? [input.legislatorId, asOf, null, MN_JOURNAL_PROOFS] :
+          sql === CANONICAL_MN_VOTES_SQL ? [input.legislatorId, asOf, null, MN_JOURNAL_PROOFS, MN_REVIEWED_ROLLS] :
             [input.legislatorId, asOf, null])
       : Promise.resolve({ rows: [{ c: observed }] });
     const evExact = await exact(CANONICAL_MN_EVIDENCE_SQL, evTruncated, evRows.length);
@@ -2769,7 +2794,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
       const sql = memberSql.replace('SELECT ', 'SELECT m.legislator_id::text AS actor_id, ')
         .replace('m.legislator_id = $1::uuid', 'm.legislator_id = ANY($1::uuid[])');
       const params = memberSql === CANONICAL_MN_VOTES_SQL
-        ? [ids, asOf, null, MN_JOURNAL_PROOFS] : [ids, asOf, null];
+        ? [ids, asOf, null, MN_JOURNAL_PROOFS, MN_REVIEWED_ROLLS] : [ids, asOf, null];
       const { rows } = await client.query<T & { actor_id: string }>(sql, params);
       for (const row of rows) {
         const list = grouped.get(row.actor_id) ?? [];

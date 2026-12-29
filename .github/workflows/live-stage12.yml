@@ -5,6 +5,9 @@ on:
       - .github/workflows/live-stage12.yml
       - scripts/deploy-stage12.ts
       - scripts/stage12-projections.ts
+      - scripts/review-stage12.ts
+      - data/texas/source-review-20261229.json
+      - data/evidence/mn-roll-publication-20261229.json
       - scripts/recover-texas-publications.ts
       - data/texas/verified-publications-20261229.json
       - migrations/0045_projected_member_evidence.sql
@@ -47,9 +50,9 @@ jobs:
           cache: npm
       - run: npm ci --no-fund --no-audit
       - run: npm run db:migrate
-      - name: Check exact Texas originals, replay and reader parity, then prove rollback
+      - name: Check both states’ proofs, replay and reader parity, then prove rollback
         if: matrix.target == 'rehearsal'
-        run: node --import tsx scripts/deploy-stage12.ts --rehearse-publications
+        run: node --import tsx scripts/deploy-stage12.ts --rehearse-review
       - run: npm run check
         if: matrix.target == 'checks'
       - run: npm audit --omit=dev --audit-level=high
@@ -61,8 +64,8 @@ jobs:
       github.run_attempt == 1 && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced != true &&
       github.event.deleted != true &&
-      github.event.before == '3537d9497a65bcc1b57a277aec22c30a9655fff4' &&
-      contains(github.event.head_commit.message, 'VERIFY_TX_PUBLICATIONS_20261229')
+      github.event.before == 'ea38f377a40f28d549a85d25ce4917fd29d128fd' &&
+      contains(github.event.head_commit.message, 'ADMIT_REVIEW_20261229')
     environment: evidence-readonly-sandbox
     runs-on: ubuntu-latest
     timeout-minutes: 55
@@ -76,9 +79,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts --no-fund --no-audit
-      - name: Verify primary and ledger, append reviewed publications and read back
+      - name: Verify primary and ledger, append verified publications and roll evidence and read back
         env:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
           VOTEPREDICT_NEON_PROJECT_ID: ${{ vars.VOTEPREDICT_NEON_PROJECT_ID }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: node --import tsx scripts/deploy-stage12.ts --commit-publications
+        run: node --import tsx scripts/deploy-stage12.ts --commit-review
