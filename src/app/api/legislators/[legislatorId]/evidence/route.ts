@@ -7,7 +7,7 @@ import {
   filterUnifiedMinnesotaEvidence,
   loadMinnesotaUnifiedMemberEvidence,
   parseCutoffInstant,
-  projectedMinnesotaReceipts,
+  loadProjectedMinnesotaReceipts,
 } from '@/evidence/minnesota-unified-evidence';
 
 export const dynamic = 'force-dynamic';
@@ -43,7 +43,7 @@ export async function GET(
   const page = Number(url.searchParams.get('page') ?? '1');
   const pageSize = Number(url.searchParams.get('pageSize') ?? '25');
 
-  const preview = projected ? projectedMinnesotaReceipts(legislatorId, asOf) : null;
+  const preview = projected ? await loadProjectedMinnesotaReceipts(pool, legislatorId, asOf) : null;
   if (projected && !preview) {
     return NextResponse.json({ error: 'Projection unavailable at cutoff' }, { status: 404 });
   }

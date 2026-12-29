@@ -1,3 +1,4 @@
+import { storedProjection } from './stored-projection';
 import cfbPublicSnapshots from '../../data/evidence/mn-cfb-public-snapshots.json';
 import journalAvailability from '../../data/evidence/mn-daily-journal-availability.json';
 import { createHash } from 'node:crypto';
@@ -440,6 +441,13 @@ export function projectedMinnesotaReceipts(projectedKey: string, asOf?: string) 
   if (!member) return null;
   const rows = readVerifiedMinnesotaReceiptBridge(lrlId, { asOf, memberName: member.name });
   return { lrlId, name: member.name, summary: summarizeUnifiedMinnesotaEvidence(rows, rows.length) };
+}
+
+export async function loadProjectedMinnesotaReceipts(db: Queryable, key: string, asOf?: string) {
+  const preview = projectedMinnesotaReceipts(key, asOf);
+  if (!preview) return null;
+  const recentRecords = await storedProjection(db,'us-mn',key,parseCutoffInstant(asOf).ms,preview.summary.recentRecords);
+  return { ...preview, summary:{...preview.summary,recentRecords} };
 }
 
 function normalizeMnPersonName(value: string | null | undefined): string {

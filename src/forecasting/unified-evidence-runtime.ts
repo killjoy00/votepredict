@@ -1,6 +1,6 @@
-import { projectedMinnesotaReceipts, parseCutoffInstant } from '@/evidence/minnesota-unified-evidence';
+import { loadProjectedMinnesotaReceipts, parseCutoffInstant } from '@/evidence/minnesota-unified-evidence';
 import { TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION } from '@/sources/texas/forecast-evidence-access';
-import { loadTexasMemberRecords, parseTexasCutoffInstant, readVerifiedTexasMemberEvidence, summarizeUnifiedTexasEvidence } from '@/sources/texas/unified-evidence';
+import { loadTexasProjectionRecords, loadTexasMemberRecords, parseTexasCutoffInstant, readVerifiedTexasMemberEvidence, summarizeUnifiedTexasEvidence } from '@/sources/texas/unified-evidence';
 import type { PoolClient } from 'pg';
 import {
   loadMinnesotaUnifiedEvidenceCoverageForMemberships,
@@ -196,7 +196,7 @@ async function projectedPage(
     };
   }
   if (input.jurisdiction === 'us-mn') {
-    const preview = projectedMinnesotaReceipts(projectedKey, asOf);
+    const preview = await loadProjectedMinnesotaReceipts(client, projectedKey, asOf);
     if (!preview) throw new RangeError('Minnesota projection unavailable at cutoff');
     const { summary, lrlId } = preview;
     return {
@@ -213,7 +213,7 @@ async function projectedPage(
   }
   const records = dossier.target.lrlId
     ? await loadTexasMemberRecords(client, dossier.target.lrlId, new Date(cutoff.ms).toISOString(), dossier)
-    : dossier.records;
+    : await loadTexasProjectionRecords(client, dossier, cutoff.ms);
   const summary = summarizeUnifiedTexasEvidence(records, 0);
   return {
     ...page(records), jurisdiction: 'us-tx', lrlId: dossier.target.lrlId,
