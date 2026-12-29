@@ -47,7 +47,7 @@ export async function writeProjections(db: PoolClient) {
   }
   const review = JSON.parse(readFileSync('data/texas/original-holds-20261227.json','utf8'));
   for (const category of ['holds','researchReview']) {
-    assert.equal(review[category].length,category==='holds'?723:152);
+    assert.equal(review[category].length,category==='holds'?691:152);
     await db.query(`INSERT INTO evidence_review_queue(jurisdiction,snapshot,category,ordinal,review)
       SELECT 'us-tx',$1,$2,i,body FROM jsonb_array_elements($3) WITH ORDINALITY x(body,i)`,
     [vintage,category,JSON.stringify(review[category])]);
@@ -68,7 +68,7 @@ export async function verifyProjections(db: PoolClient) {
     ) a WHERE snapshot=$1 GROUP BY jurisdiction ORDER BY jurisdiction`,[vintage,asOf])).rows;
   assert.deepEqual(rows,[
     {jurisdiction:'us-mn',seats:201,vacant:0,provisional:51,receipts:5907,covered:201,leaked:0},
-    {jurisdiction:'us-tx',seats:181,vacant:3,provisional:28,receipts:88083,covered:178,leaked:0}
+    {jurisdiction:'us-tx',seats:181,vacant:3,provisional:28,receipts:88110,covered:178,leaked:0}
   ]);
   const checks = (await db.query(`SELECT
     (SELECT count(*)::int FROM projected_receipts WHERE snapshot=$1) total,
@@ -79,7 +79,7 @@ export async function verifyProjections(db: PoolClient) {
     EXISTS(SELECT FROM projected_seats s CROSS JOIN LATERAL
       projected_evidence_asof(s.jurisdiction,s.snapshot,s.projected_key,$2) p
       WHERE s.snapshot=$1 AND p.usable_after >= $2) late`, [vintage,asOf])).rows[0];
-  assert.deepEqual(checks,{total:93990,reviews:875,early:false,late:false});
+  assert.deepEqual(checks,{total:94017,reviews:843,early:false,late:false});
 }
 
 async function writeHistory(db:PoolClient) {

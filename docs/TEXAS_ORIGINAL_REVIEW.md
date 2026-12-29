@@ -8,19 +8,21 @@ Reviewed the December 25 corpus and the December 16 public companion on December
 
 | Discovery type | Accepted references | Held references |
 | --- | ---: | ---: |
-| House newsletter | 258 | 150 |
-| House media | 2 | 9 |
-| Senate press | 62 | 115 |
+| House newsletter | 261 | 147 |
+| House media | 4 | 7 |
+| Senate press | 89 | 88 |
 | Campaign | 90 | 260 |
 | Press article | 176 | 162 |
 | Questionnaire | 8 | 10 |
 | Existing capture | 40 | 17 |
 | Prior office, isolated review only | 18 | 0 |
-| **Total** | **654** | **723** |
+| **Total** | **686** | **691** |
 
-Rehashed the downloaded bytes for all 654 references, 42 Legislative Reference Library (LRL) profiles and the current Secretary of State election results. The references include 613 distinct original digests. Repeated aliases of a campaign page and multiple references to one article can describe the same document. Per-person deduplication happens before exposure. Party and policy directories are contextual sources. A questionnaire needs a substantive response. Campaign sites require candidate identity and evidence of campaign control. The 237 rejected site classifications include generic election databases. An unavailable original remains unknown.
+Rehashed the downloaded bytes for all 686 references, 42 Legislative Reference Library (LRL) profiles and the current Secretary of State election results. The references include 645 distinct original digests. Repeated aliases of a campaign page and multiple references to one article can describe the same document. Per-person deduplication happens before exposure. Party and policy directories are contextual sources. A questionnaire needs a substantive response. Campaign sites require candidate identity and evidence of campaign control. The 237 rejected site classifications include generic election databases. An unavailable original remains unknown.
 
-For House and Senate documents, matched owner names in the original PDF text or OCR to the official listing and the relevant LRL term, chamber and district. The 106 official publications with matching date evidence in the original and listing use 07:00 UTC on the following day, after the civil publication day in both Texas time zones. Other sources use actual observation time. A year in a newsletter title can support a legislative session but cannot establish a publication day. A discovery URL may lack a preserved hash. Only original bytes supply the evidence digest.
+For House and Senate documents, matched owner names in the original PDF text or OCR to the official listing and the relevant LRL term, chamber and district. The 111 official publications with matching date evidence in the original and listing use 07:00 UTC on the following day, after the civil publication day in both Texas time zones. Other sources use actual observation time. A year in a newsletter title can support a legislative session but cannot establish a publication day. A discovery URL may lack a preserved hash. Only original bytes supply the evidence digest.
+
+A second review of 49 uncertain publication years recovered 32 official PDFs. Those include 27 Senate publications and five House publications. Each file matched the official host, original digest, owner, chamber, district and service term. Mastheads, legislative session numbers and official listings establish the term. Only five also had matching day evidence in the original and the listing. The other 27 use the observed timestamp. For example, the May 15 Bryan Hughes release has a matching printed day, while the summer 2022 Hinojosa newsletter remains observation-only. The remaining 17 references stayed on hold.
 
 ## Identity checks
 

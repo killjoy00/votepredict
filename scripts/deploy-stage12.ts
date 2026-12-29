@@ -133,7 +133,7 @@ async function run() {
     assert.deepEqual(result.reconciliation,{
       persistedLegislators:264,persistedMemberships:703,persistedSeatHolds:31,persistedBills:50850,
       persistedBillVersions:2243,persistedVoteEvents:32369,persistedMemberVotes:1512925,
-      persistedEvidenceItems:14977,outsideTermMemberVotes:0
+      persistedEvidenceItems:15009,outsideTermMemberVotes:0
     });
     milestone('projections');
     await writeProjections(db);
