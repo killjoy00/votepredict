@@ -21,7 +21,7 @@ import MinnesotaVoteBrowser from '../minnesota-vote-browser';
 import MinnesotaPairedBrowser from '../minnesota-paired-browser';
 import {isMinnesotaPairedMember,readMinnesotaPairedVotes,withoutPairedLegacy} from '@/legislators/preseason-minnesota-paired-reader';
 import {sampledMinnesotaDisplay,recoveredMinnesotaDisplay,sampledEmptyMessage,hasDisputedTally} from '@/legislators/preseason-minnesota-display';
-import {filterUnifiedMinnesotaEvidence,projectedMinnesotaReceipts} from '@/evidence/minnesota-unified-evidence';
+import {filterUnifiedMinnesotaEvidence,loadProjectedMinnesotaReceipts} from '@/evidence/minnesota-unified-evidence';
 
 export const dynamic='force-dynamic';
 const money=(v:number|undefined)=>v===undefined?'Not verified':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v/100);
@@ -97,7 +97,7 @@ export default async function PreseasonDossier({params,searchParams}:{params:Pro
   }
   const educationSource=archive?.policies.find(p=>p.sourceKind==='published_candidate_questionnaire'&&educationOriginalHref(member.lrlId,p.source))?.source;
   const educationHref=educationSource?educationOriginalHref(member.lrlId,educationSource):undefined;
-  const projected=projectedMinnesotaReceipts('lrl:'+member.lrlId);
+  const projected=await loadProjectedMinnesotaReceipts(pool, 'lrl:'+member.lrlId);
   if(!projected)notFound();
   const unifiedReceipts=projected.summary;
   const search=await searchParams;

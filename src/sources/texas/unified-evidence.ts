@@ -1,3 +1,4 @@
+import { storedProjection } from '../../evidence/stored-projection';
 import documentTerms from '../../../data/texas/document-terms.json';
 import { texasBillRoles, texasHistoricalRoles, texasRoleCaption, texasPrefileSeat, members86R } from './bill-roles';
 import { ownedTexasSources, verifiedTexasCommittees, verifiedTexasScorecard } from './source-ownership';
@@ -2578,6 +2579,14 @@ export async function texasCanonicalOriginalKeys(db: Queryable, keys: string[], 
   return found;
 }
 
+export async function loadTexasProjectionRecords(
+  db: Queryable, dossier: VerifiedTexasMemberDossier, cutoff: number|null,
+) {
+  const { seatId, vacant, status90R } = dossier.target;
+  if (!seatId || vacant || status90R==='withheld_before_asof' || !rosterAvailable(cutoff)) return dossier.records;
+  return storedProjection(db,'us-tx',seatId,cutoff,dossier.records);
+}
+
 // Single unpaginated union for the member profile, API and read-only forecast bridge.
 // Apply family, bill, topic and search filters before slicing any pages.
 export async function loadTexasMemberRecords(
@@ -2741,7 +2750,9 @@ export async function loadTexasMemberRecords(
   const owner = `tx-lrl:${lrlId}`;
   const originals = offlineDossier ? (await texasCanonicalOriginalKeys(client, [owner], isoAsOf)).get(owner) : undefined;
   const nonOverlappingOffline = offlineDossier
-    ? offlineTexasRecords(offlineDossier, canonicalFamilies, Date.parse(isoAsOf), originals)
+    ? offlineTexasRecords({
+        ...offlineDossier, records:await loadTexasProjectionRecords(client,offlineDossier,Date.parse(isoAsOf)),
+      }, canonicalFamilies, Date.parse(isoAsOf), originals)
     : [];
 
   const mergedWithSort: Array<{ rec: UnifiedTexasEvidenceRecord; sortMs: number }> = [
@@ -2770,7 +2781,11 @@ export async function loadTexasUnifiedMemberEvidence(
 ): Promise<VerifiedTexasMemberDossier | null> {
   const dossier = readVerifiedTexasMemberEvidence(input.identifier, { asOf: input.asOf });
   const cutoff = parseTexasCutoffInstant(input.asOf);
-  if (!dossier || !cutoff.valid || !dossier.target.lrlId) return dossier;
+  if (!dossier || !cutoff.valid) return dossier;
+  if (!dossier.target.lrlId) {
+    const records=await loadTexasProjectionRecords(db,dossier,cutoff.ms);
+    return { ...dossier, records };
+  }
   const asOf = new Date(cutoff.ms ?? Date.now()).toISOString();
   try {
     const records = await loadTexasMemberRecords(db, dossier.target.lrlId, asOf, dossier);
