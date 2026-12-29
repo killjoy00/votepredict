@@ -43,7 +43,7 @@ export default async function CommitteePage({params,searchParams}:{params:Promis
   const rawMode=f.family==='raw';
   return <main className={styles.shell}>
     <nav className={styles.nav} aria-label="Workspace navigation">
-      <Link href={path}>← Legislator profile</Link><Link href={path+'/votes'}>Voting record</Link><Link href={path+'/activity'}>Legislative activity</Link><Link href={path+'/evidence?family=committee_vote'}>Unified evidence</Link><Link href="/dashboard/legislators">All legislators</Link>
+      <Link href={path}>← Legislator profile</Link><Link href={path+'/votes'}>Voting record</Link><Link href={path+'/activity'}>Legislative activity</Link><Link href={path+'/evidence?ufamily=committee_vote#unified-stage2'}>Unified evidence</Link><Link href="/dashboard/legislators">All legislators</Link>
     </nav>
     <header className={styles.hero}>
       <span className={styles.kicker}>Committee votes</span>

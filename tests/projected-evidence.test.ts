@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import type { PoolClient } from 'pg';
+import texas from '../data/texas/90r-elected-roster-20261225.json';
+import { previewRoster } from '../src/legislators/preseason-preview';
+import { readVerifiedMinnesotaReceiptBridge, summarizeUnifiedMinnesotaEvidence } from '../src/evidence/minnesota-unified-evidence';
+import { readVerifiedTexasMemberEvidence } from '../src/sources/texas/unified-evidence';
+import { loadQuickRuntimeUnifiedEvidencePage } from '../src/forecasting/runtime';
+import { loadQuickShadowUnifiedEvidencePage } from '../src/forecasting/quick-evidence-shadow';
+import { loadDeepRuntimeUnifiedEvidencePage } from '../src/forecasting/deep-runtime';
+
+const readers = [loadQuickRuntimeUnifiedEvidencePage, loadQuickShadowUnifiedEvidencePage, loadDeepRuntimeUnifiedEvidencePage];
+const asOf = '2027-01-01';
+const db: Pick<PoolClient,'query'> = { query() { throw new Error('A projected receipt requires no inferred service'); } };
+
+test('All Minnesota projections share their complete receipt contents with each runtime reader', async () => {
+  let total = 0;
+  for (const member of previewRoster()) {
+    const projectedKey = 'lrl:' + member.lrlId;
+    const records = readVerifiedMinnesotaReceiptBridge(member.lrlId, { memberName: member.name, asOf });
+    const full = summarizeUnifiedMinnesotaEvidence(records, records.length);
+    total += full.total;
+    for (const read of readers) {
+      const page = await read({ jurisdiction:'us-mn', projectedKey, asOf, limit:500 }, db);
+      assert.equal(page.membershipId, null);
+      assert.equal(page.servesProbabilityWeights, false);
+      assert.equal(page.hasMore, false);
+      assert.deepEqual(page.items, full.recentRecords);
+      assert.deepEqual(page.countsByFamily, full.countsByFamily);
+    }
+  }
+  assert.equal(total, 5907);
+});
+
+test('All pending Texas members retain seat-only evidence and no predecessor identity', async () => {
+  const pending = texas.seats.filter(s => !s.vacant && s.lrlMemberId === null);
+  assert.equal(pending.length, 28);
+  for (const { seatId: projectedKey } of pending) {
+    const dossier = readVerifiedTexasMemberEvidence(projectedKey, { asOf })!;
+    assert.ok(dossier.records.length);
+    for (const read of readers) {
+      const args = { jurisdiction:'us-tx' as const, projectedKey, asOf };
+      const page = await read({ ...args, limit:500 }, db);
+      assert.equal(page.membershipId, null);
+      assert.equal(page.lrlId, null);
+      assert.equal(page.servesProbabilityWeights, false);
+      assert.deepEqual(page.items, dossier.records);
+      const finance = await read({ ...args, family:'campaign_finance', limit:1 }, db);
+      assert.deepEqual(finance.items, dossier.records.filter(r=>r.family==='campaign_finance'));
+    }
+  }
+});
+
+test('Projection lookups enforce pagination, strict clocks, roster identity and jurisdiction', async () => {
+  const mn = { jurisdiction:'us-mn' as const, projectedKey:'lrl:15301', asOf };
+  const tx = { jurisdiction:'us-tx' as const, projectedKey:'TX-H-001', asOf };
+  for (const read of readers) {
+    const full = await read(mn,db);
+    assert.ok(full.total>2);
+    const second = await read({...mn,limit:1,offset:1},db);
+    assert.deepEqual(second.items,full.items.slice(1,2));
+    assert.ok(second.hasMore);
+    for (const invalid of [
+      { ...mn, asOf:'2026-11-27T06:00:00Z' }, { ...tx, asOf:texas.collectedAtUtc },
+      { ...mn, projectedKey:'lrl:99999999' }, { ...tx, projectedKey:mn.projectedKey },
+      { ...mn, projectedKey:tx.projectedKey }, { ...mn, asOf:'2027-02-30' },
+      ...texas.seats.filter(s=>s.vacant).map(s=>({...tx,projectedKey:s.seatId})),
+    ]) await assert.rejects(read(invalid,db),RangeError);
+    // @ts-expect-error Reject malformed callers that bypass the discriminated union.
+    await assert.rejects(read({...mn,membershipId:'unrelated'},db),RangeError);
+  }
+});

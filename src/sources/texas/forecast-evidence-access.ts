@@ -11,6 +11,8 @@ import {
   isTexasGamblingCaption,
   loadTexasUnifiedMemberEvidence,
   loadTexasMemberRecords,
+  texasCanonicalOriginalKeys,
+  texasDocumentTerms,
   TX_EVIDENCE_VISIBLE,
   TX_VOTE_VISIBLE,
   parseTexasCutoffInstant,
@@ -34,6 +36,7 @@ export interface UnifiedTexasForecastEvidenceItem {
   choice: 'yea' | 'nay' | 'other' | null;
   stance: string | null;
   usableAfter: string | null;
+  documentTerms?: readonly string[];
   gamblingRelated: boolean;
   sourceSha256: string | null;
 }
@@ -98,6 +101,7 @@ function toForecastItem(r: UnifiedTexasEvidenceRecord): UnifiedTexasForecastEvid
     choice: r.choice,
     stance: r.stance,
     usableAfter: r.usableAfter,
+    documentTerms: r.documentTerms,
     gamblingRelated: r.gamblingRelated,
     sourceSha256: r.sourceSha256,
   };
@@ -380,7 +384,9 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
           : 'floor_vote'
         : classifyCanonicalTexasEvidenceSourceKind(row.source_kind);
     const list = dbItemsByMember.get(row.membership_id) ?? [];
+    const terms = row.row_kind === 'vote' ? undefined : texasDocumentTerms(row.source_kind, row.source_sha256);
     list.push({
+      documentTerms: terms,
       key: row.row_key,
       family: fam,
       origin: 'canonical_db',
@@ -391,12 +397,14 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
       gamblingRelated:
         Boolean(row.bill_is_gambling) ||
         isTexasGamblingCaption(row.bill_title) ||
+        isTexasGamblingCaption(terms?.join(' ')) ||
         isTexasGamblingCaption(row.label_text),
       sourceSha256: row.source_sha256,
     });
     dbItemsByMember.set(row.membership_id, list);
   }
 
+  const originals = await texasCanonicalOriginalKeys(client, identityRes.rows.map(row => row.external_key), isoAsOf);
   for (const row of identityRes.rows) {
     const lrlId = extractTexasLrlId(row.external_key);
     const offline = lrlId ? readTexasSeatEvidenceCoverageDigest(`tx-lrl:${lrlId}`, isoAsOf, { maxItems }) : null;
@@ -413,7 +421,7 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
     // deduplication rules as `queryTexasUnifiedForecastEvidence` so digest totals
     // reconcile 1:1 with full paginated retrieval across every family.
     const nonOverlappingOffline = offlineDossier
-      ? offlineTexasRecords(offlineDossier, canonicalFamilies, cutoff.ms)
+      ? offlineTexasRecords(offlineDossier, canonicalFamilies, cutoff.ms, originals.get(row.external_key))
       : [];
 
     const countsByFamily = emptyCounts();

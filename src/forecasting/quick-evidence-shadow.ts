@@ -17,7 +17,6 @@ import type { UnifiedEvidenceCoverageDigest } from '@/evidence/minnesota-unified
 import {
   loadForecastRuntimeUnifiedEvidenceCoverage,
   queryForecastRuntimeUnifiedEvidencePage,
-  type SupportedForecastEvidenceJurisdiction,
 } from './unified-evidence-runtime';
 import type { ForecastRuntimeRequest, ForecastRuntimeResult } from './runtime';
 
@@ -944,17 +943,10 @@ export async function captureQuickEvidenceShadow(
  * consumers across both `us-mn` and `us-tx` (Stage 3 held, zero serving weight).
  */
 export async function loadQuickShadowUnifiedEvidencePage(
-  input: {
-    jurisdiction?: SupportedForecastEvidenceJurisdiction;
-    membershipId: string;
-    asOf: string;
-    family?: Parameters<typeof queryForecastRuntimeUnifiedEvidencePage>[1]['family'];
-    billIdentifier?: string | null;
-    limit?: number;
-    offset?: number;
-  },
+  input: import('./unified-evidence-runtime').RuntimeEvidenceRequest,
   db: Pick<PoolClient, 'query'> = pool,
 ) {
+  if (input.projectedKey !== undefined && !input.jurisdiction) throw new RangeError('Missing projection jurisdiction');
   return queryForecastRuntimeUnifiedEvidencePage(db, {
     ...input,
     jurisdiction: input.jurisdiction ?? 'us-mn',

@@ -6,6 +6,8 @@ import {
   UNIFIED_TX_EVIDENCE_FAMILIES,
   extractTexasLrlId,
   filterUnifiedTexasEvidence,
+  filterOfflineTexasRecordsForCanonicalFamilies,
+  texasDocumentTerms,
   loadTexasUnifiedMemberEvidence,
   normalizeTexasSeatId,
   parseTexasCutoffInstant,
@@ -868,13 +870,12 @@ test('Fourth-audit TX regressions: C1 special-session committee bills, C2 captio
   assert.equal(unified.toIsoDateFloor('2026-02-30'), null);
   assert.equal(unified.parseTexasCutoffInstant('2026-02-30').valid, false);
 
-  // Evidence API routes validate calendar dates via cutoff parsers and MN route lifts 5,000 truncation cap to 25,000
+  // Evidence API routes validate calendar dates via cutoff parsers and MN API filters the complete single-member ledger
   const txApiRoute = fs.readFileSync('src/app/api/texas/legislators/[legislatorId]/evidence/route.ts', 'utf8');
   assert.match(txApiRoute, /parseTexasCutoffInstant\(trimmed\)\.valid/);
   const mnApiRoute = fs.readFileSync('src/app/api/legislators/[legislatorId]/evidence/route.ts', 'utf8');
   assert.match(mnApiRoute, /parseCutoffInstant\(trimmed\)\.valid/);
-  assert.match(mnApiRoute, /limit:\s*25000/);
-  assert.match(mnApiRoute, /maxRecent:\s*25000/);
+  assert.match(mnApiRoute, /completeLedger:\s*true/);
 });
 
 
@@ -947,4 +948,23 @@ test('Caption-qualified hearings preserve registrations, written submissions and
     assert.equal(h.totalWitnesses, h.counts.testified + h.counts.registeredNotTestifying + h.counts.writtenTestimony);
     assert.ok(h.witnesses.every(w => w.entry.includes('(') && !/^(?:\d+|Austin, TX)$/.test(w.entry)));
   }
+});
+
+test('Texas exact document terms are searchable without assigning an issue position', () => {
+  const dossier = readVerifiedTexasMemberEvidence('TX-H-001',{asOf:'2027-01-01'})!;
+  const matches = filterUnifiedTexasEvidence(dossier.records,{family:'website',query:'Property Tax'});
+  const site = matches.rows.find(row => row.label === 'Chris Spencer')!;
+  assert.ok(site.documentTerms?.includes('property tax'));
+  assert.equal(site.stance,null);
+  assert.equal(site.excerpt,null);
+  assert.equal(texasDocumentTerms('texas_campaign_website','a'.repeat(64)),undefined);
+  assert.equal(texasDocumentTerms('texas_prior_office',site.sourceSha256),undefined);
+  const earlier = readVerifiedTexasMemberEvidence('TX-H-001',{asOf:site.usableAfter!})!;
+  assert.ok(!earlier.records.some(row => row.key === site.key));
+  const statements = dossier.records.filter(r => r.key.startsWith('tx:original:statement:'));
+  assert.ok(statements.length > 1);
+  assert.deepEqual(filterOfflineTexasRecordsForCanonicalFamilies(statements,
+    new Set(['statement']),new Set([statements[0].key])),statements.slice(1));
+  const sample = {...site, billIdentifier:'HB 1942'};
+  assert.equal(filterUnifiedTexasEvidence([sample],{query:'HB1942'}).total,1);
 });

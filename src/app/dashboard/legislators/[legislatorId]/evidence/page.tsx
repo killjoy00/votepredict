@@ -22,6 +22,7 @@ type UnifiedSearchParams = LibraryParams & {
   ugambling?: string | string[];
   uq?: string | string[];
   upage?: string | string[];
+  before?: string | string[];
 };
 type PageProps = { params: Promise<{ legislatorId: string }>; searchParams: Promise<UnifiedSearchParams> };
 
@@ -39,8 +40,10 @@ function unifiedExplorerQuery(params: {
   ugambling: boolean;
   uq: string;
   upage: number;
+  before: string;
 }): string {
   const sp = new URLSearchParams();
+  if (params.before) sp.set('before', params.before);
   if (params.ufamily !== 'all') sp.set('ufamily', params.ufamily);
   if (params.uorigin !== 'all') sp.set('uorigin', params.uorigin);
   if (params.ugambling) sp.set('ugambling', '1');
@@ -70,8 +73,9 @@ async function loadLibrary(legislatorId: string, input: UnifiedSearchParams) {
     const unified = await loadMinnesotaUnifiedMemberEvidence(client, {
       legislatorId,
       lrlId,
-      limit: 500,
-      maxRecent: 1000,
+      memberName: identity.name,
+      completeLedger: true,
+      asOf: scalar(input.before).trim() || undefined,
     });
     const unifiedFiltered = filterUnifiedMinnesotaEvidence(unified.recentRecords, {
       family: scalar(input.ufamily),
@@ -81,7 +85,7 @@ async function loadLibrary(legislatorId: string, input: UnifiedSearchParams) {
       page: Number(scalar(input.upage) || '1'),
       pageSize: 20,
     });
-    return { name: identity.name, summary, filters, total, page, rows, unified, unifiedFiltered };
+    return { name: identity.name, summary, filters, total, page, rows, unified, unifiedFiltered, before: scalar(input.before).trim() };
   } finally {
     try { await client.query('ROLLBACK'); }
     finally { client.release(); }
@@ -95,7 +99,7 @@ export default async function EvidenceLibraryPage({ params, searchParams }: Page
   const library = await loadLibrary(legislatorId, await searchParams);
   if (!library) notFound();
 
-  const { summary, filters, total, page, rows, unified, unifiedFiltered } = library;
+  const { summary, filters, total, page, rows, unified, unifiedFiltered, before } = library;
   const profilePath = '/dashboard/legislators/' + legislatorId;
   const path = profilePath + '/evidence';
 
@@ -123,7 +127,7 @@ export default async function EvidenceLibraryPage({ params, searchParams }: Page
           {UNIFIED_MN_EVIDENCE_FAMILIES.map((family) => (
             <Link
               key={family}
-              href={path + unifiedExplorerQuery({ ufamily: family, uorigin: unifiedFiltered.origin, ugambling: unifiedFiltered.gamblingOnly, uq: unifiedFiltered.query, upage: 1 }) + '#unified-stage2'}
+              href={path + unifiedExplorerQuery({ before, ufamily: family, uorigin: unifiedFiltered.origin, ugambling: unifiedFiltered.gamblingOnly, uq: unifiedFiltered.query, upage: 1 }) + '#unified-stage2'}
               className={styles.family}
             >
               <strong>{display(family)}</strong>
@@ -132,6 +136,9 @@ export default async function EvidenceLibraryPage({ params, searchParams }: Page
           ))}
         </div>
         <form method="get" action={path + '#unified-stage2'} className={styles.filters}>
+          <label>Available before (UTC)
+            <input type="date" name="before" defaultValue={before} />
+          </label>
           <label>Search unified records
             <input name="uq" type="search" defaultValue={unifiedFiltered.query} maxLength={120} placeholder="SF757, HF2000, questionnaire, CFB…" />
           </label>
@@ -161,6 +168,7 @@ export default async function EvidenceLibraryPage({ params, searchParams }: Page
             <Link href={path + '#unified-stage2'}>Reset</Link>
           </div>
         </form>
+        {before && <p className={styles.note}>Only records available before {before} UTC appear in these results. The public records library below shows all dates.</p>}
         <p className={styles.count}>
           {unifiedFiltered.total === 0
             ? 'No unified Stage 2 records match these filters.'
@@ -190,11 +198,11 @@ export default async function EvidenceLibraryPage({ params, searchParams }: Page
         </div>
         <nav className={styles.pagination} aria-label="Unified evidence pages">
           {unifiedFiltered.page > 1 ? (
-            <Link href={path + unifiedExplorerQuery({ ufamily: unifiedFiltered.family, uorigin: unifiedFiltered.origin, ugambling: unifiedFiltered.gamblingOnly, uq: unifiedFiltered.query, upage: unifiedFiltered.page - 1 }) + '#unified-stage2'}>← Previous</Link>
+            <Link href={path + unifiedExplorerQuery({ before, ufamily: unifiedFiltered.family, uorigin: unifiedFiltered.origin, ugambling: unifiedFiltered.gamblingOnly, uq: unifiedFiltered.query, upage: unifiedFiltered.page - 1 }) + '#unified-stage2'}>← Previous</Link>
           ) : <span>Previous</span>}
           <span>Page {unifiedFiltered.page} of {unifiedFiltered.pageCount}</span>
           {unifiedFiltered.page < unifiedFiltered.pageCount ? (
-            <Link href={path + unifiedExplorerQuery({ ufamily: unifiedFiltered.family, uorigin: unifiedFiltered.origin, ugambling: unifiedFiltered.gamblingOnly, uq: unifiedFiltered.query, upage: unifiedFiltered.page + 1 }) + '#unified-stage2'}>Next →</Link>
+            <Link href={path + unifiedExplorerQuery({ before, ufamily: unifiedFiltered.family, uorigin: unifiedFiltered.origin, ugambling: unifiedFiltered.gamblingOnly, uq: unifiedFiltered.query, upage: unifiedFiltered.page + 1 }) + '#unified-stage2'}>Next →</Link>
           ) : <span>Next</span>}
         </nav>
       </section>

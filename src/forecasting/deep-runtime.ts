@@ -510,16 +510,12 @@ export async function executeDeepRuntimeForecast(
  * Returns paginated, strictly as-of-filtered canonical + offline evidence across
  * `us-mn` and `us-tx` (Stage 3 held) without modifying serving probabilities or weights.
  */
-export async function loadDeepRuntimeUnifiedEvidencePage(input: {
-  jurisdiction?: 'us-mn' | 'us-tx';
-  membershipId: string;
-  asOf: string;
-  family?: Parameters<typeof import('./unified-evidence-runtime').queryForecastRuntimeUnifiedEvidencePage>[1]['family'];
-  billIdentifier?: string | null;
-  limit?: number;
-  offset?: number;
-}, db: Pick<PoolClient, 'query'> = pool) {
+export async function loadDeepRuntimeUnifiedEvidencePage(
+  input: import('./unified-evidence-runtime').RuntimeEvidenceRequest,
+  db: Pick<PoolClient, 'query'> = pool,
+) {
   const { queryForecastRuntimeUnifiedEvidencePage } = await import('./unified-evidence-runtime');
+  if (input.projectedKey !== undefined && !input.jurisdiction) throw new RangeError('Missing projection jurisdiction');
   return queryForecastRuntimeUnifiedEvidencePage(db, {
     ...input,
     jurisdiction: input.jurisdiction ?? 'us-mn',

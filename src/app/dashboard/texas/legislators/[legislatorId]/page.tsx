@@ -562,8 +562,11 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
             <form className={catalogStyles.form} action={`${baseHref}#tx-unified-ledger`} method="get">
               <label>
                 Search evidence
-                {asOf && <input type="hidden" name="asOf" value={asOf} />}
-                <input name="q" type="search" maxLength={120} defaultValue={filteredEvidence.query} placeholder="TEC, gambling, bill, committee…" />
+                <input name="q" type="search" maxLength={120} defaultValue={filteredEvidence.query} placeholder="Property tax, gambling, HB 1942…" />
+              </label>
+              <label>
+                Available before (UTC)
+                <input name="asOf" type="text" defaultValue={asOf} placeholder="YYYY-MM-DD" />
               </label>
               <label>
                 Family
@@ -602,6 +605,10 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
                       <td>{rec.family.replaceAll('_', ' ')}</td>
                       <td>
                         <strong>{rec.label}</strong>
+                        {rec.documentTerms?.length ? <p className={styles.note}>
+                          <strong>Terms in this document</strong> · {rec.documentTerms.join(', ')}.
+                          {' '}These may refer to other people. They do not establish the member’s position.
+                        </p> : null}
                         {rec.excerpt ? <p className={styles.note}>{rec.excerpt}</p> : null}
                       </td>
                       <td>

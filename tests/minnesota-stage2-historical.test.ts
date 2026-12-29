@@ -118,6 +118,29 @@ test('Minnesota admission checks requesting identity, every related jurisdiction
     await db.query('UPDATE vote_events SET yea_count=127 WHERE id=$1',[event]);
     await db.query("UPDATE source_documents SET source_url='https://example.org/invalid' WHERE id=$1",[doc]);
     assert.equal((await counts('UTC',good,april)).profile.canonicalDbCount,0);
+    // An older bill must stay searchable beyond both profile preview limits.
+    await db.query("UPDATE source_documents SET source_url='https://www.house.mn.gov/Votes/Details?SessionKey=257&BillNumber=SF0026' WHERE id=$1",[doc]);
+    await db.query(`WITH more AS (
+      INSERT INTO vote_events(session_id,chamber_id,bill_id,source_document_id,external_key,vote_kind,motion_text,
+        occurred_on,yea_count,nay_count,other_count,passed,is_passage,created_at)
+      SELECT session_id,chamber_id,bill_id,source_document_id,'bulk-'||n,vote_kind,'Bulk '||n,
+        occurred_on,yea_count,nay_count,other_count,passed,is_passage,created_at
+      FROM vote_events CROSS JOIN generate_series(1,1050) n
+      WHERE session_id=$1 AND external_key='event-created-late' RETURNING id
+    ) INSERT INTO member_votes(vote_event_id,membership_id,source_member_name,normalized_member_name,choice,source_ordinal,created_at)
+      SELECT id,$2,'Paul Anderson','paul anderson','yea',1,'2025-03-02T00:00:00Z' FROM more`, [mn.s,good]);
+    const complete=await loadMinnesotaUnifiedMemberEvidence(db,{
+      legislatorId:mn.l,lrlId:'15301',asOf:'2025-04-02',completeLedger:true,
+    });
+    assert.equal(complete.canonicalDbCount,1053);
+    assert.equal(complete.truncated,false);
+    const old=filterUnifiedMinnesotaEvidence(complete.recentRecords,{query:'SF 26',origin:'canonical_db'});
+    assert.equal(old.total,1);
+    assert.deepEqual(old.rows,[row]);
+    const runtime=await queryMinnesotaUnifiedForecastEvidence(db,{
+      membershipId:good,asOf:'2025-04-02',family:'floor_vote',billIdentifier:'SF 26',
+    });
+    assert.deepEqual(runtime.items,old.rows);
   } finally {
     await db.query('ROLLBACK');
     db.release();

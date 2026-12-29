@@ -407,7 +407,7 @@ export async function loadLegislatorIssueDossier(
   legislatorId: string,
   area: string,
 ): Promise<LegislatorIssueDossier | undefined> {
-  const profile = await loadLegislatorProfile(legislatorId);
+  const profile = await loadLegislatorProfile(legislatorId, { completeEvidence: true });
   if (!profile) return undefined;
   const rawVotes = await loadBillLinkedVotes(legislatorId);
 
