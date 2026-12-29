@@ -1,0 +1,3708 @@
+{
+  "publications": [
+    {
+      "ordinal": 17,
+      "seatId": "TX-H-036",
+      "owner": "Sergio Muñoz",
+      "label": "House newsletter · Sergio Muñoz, Jr. · Legislative Update · February 21, 2023",
+      "kind": "House newsletter",
+      "sourceUrl": "https://www.house.texas.gov/pdfs/newsletters/36/2023-Newsletter-02-21-2023.pdf",
+      "sourceSha256": "a3bbe5f6c0428268f5f244869b47b0c315a2f9916d0634690712dfb27b73eed9",
+      "bytes": 54040077,
+      "observed": "2026-12-29T19:49:11Z"
+    },
+    {
+      "ordinal": 185,
+      "seatId": "TX-S-12",
+      "owner": "Tan Parker",
+      "label": "Senate event listing · Press Conference: Senators Tan Parker, Brent Hagenbuch, and Adam Hinojosa, January 29, 2025",
+      "kind": "Senate event listing",
+      "sourceUrl": "https://senate.texas.gov/videoplayer.php?vid=21092&lang=en",
+      "sourceSha256": "b09da79b14aed3dd0da226c1528dd9660a4e96057cce7c7b4ad293d5241ba39a",
+      "bytes": 2864,
+      "observed": "2026-12-28T01:30:24Z"
+    },
+    {
+      "ordinal": 196,
+      "seatId": "TX-S-19",
+      "owner": "Roland Gutierrez",
+      "label": "Senate event listing · Press Conference: Senator Roland Gutierrez, May 8, 2023",
+      "kind": "Senate event listing",
+      "sourceUrl": "https://senate.texas.gov/videoplayer.php?vid=18857&lang=en",
+      "sourceSha256": "92c534cf53701c8ba96b1ea1ff0d39bd9c3882ed2d84367215e1aa16f8e0cd7e",
+      "bytes": 2764,
+      "observed": "2026-12-28T01:30:52Z"
+    },
+    {
+      "ordinal": 197,
+      "seatId": "TX-S-19",
+      "owner": "Roland Gutierrez",
+      "label": "Senate event listing · Press Conference: Senator Roland Gutierrez, March 7, 2023",
+      "kind": "Senate event listing",
+      "sourceUrl": "https://senate.texas.gov/videoplayer.php?vid=18856&lang=en",
+      "sourceSha256": "1621571bf7d5e0c8c4c07611049fe711f574b865b8b7ee823aed60876613cb89",
+      "bytes": 2768,
+      "observed": "2026-12-28T01:30:52Z"
+    },
+    {
+      "ordinal": 198,
+      "seatId": "TX-S-19",
+      "owner": "Roland Gutierrez",
+      "label": "Senate event listing · Press Conference: Senator Roland Gutierrez, February 14, 2023",
+      "kind": "Senate event listing",
+      "sourceUrl": "https://senate.texas.gov/videoplayer.php?vid=18855&lang=en",
+      "sourceSha256": "c47cc1d77428ce4490a2c3a03c0850a58ac606d40e8e554b3a5108948ddb598c",
+      "bytes": 2776,
+      "observed": "2026-12-28T01:30:52Z"
+    },
+    {
+      "ordinal": 199,
+      "seatId": "TX-S-19",
+      "owner": "Roland Gutierrez",
+      "label": "Senate event listing · Press Conference: Senator Roland Gutierrez, February 7, 2023",
+      "kind": "Senate event listing",
+      "sourceUrl": "https://senate.texas.gov/videoplayer.php?vid=18854&lang=en",
+      "sourceSha256": "236e96bfc3275f21db4948730da33b371721b0393f36d87b1a401ce773f66750",
+      "bytes": 2774,
+      "observed": "2026-12-28T01:30:56Z"
+    },
+    {
+      "ordinal": 200,
+      "seatId": "TX-S-19",
+      "owner": "Roland Gutierrez",
+      "label": "Senate event listing · Press Conference: Senator Roland Gutierrez, January 24, 2023",
+      "kind": "Senate event listing",
+      "sourceUrl": "https://senate.texas.gov/videoplayer.php?vid=18853&lang=en",
+      "sourceSha256": "734b004bd88d2881968bc1be5c2b7156caa0271783bec8b552f7f79d2c9ad1d5",
+      "bytes": 2774,
+      "observed": "2026-12-28T01:30:56Z"
+    },
+    {
+      "ordinal": 208,
+      "seatId": "TX-S-21",
+      "owner": "Judith Zaffirini",
+      "label": "Senate event listing · Press Conference: Senator Judith Zaffirini, November 10, 2026",
+      "kind": "Senate event listing",
+      "sourceUrl": "https://senate.texas.gov/videoplayer.php?vid=22895&lang=en",
+      "sourceSha256": "a95909fc28bb01b45180692ed726ff865be1ba5174662db1963607d097475c58",
+      "bytes": 2779,
+      "observed": "2026-12-28T01:31:04Z"
+    },
+    {
+      "ordinal": 214,
+      "seatId": "TX-S-21",
+      "owner": "Judith Zaffirini",
+      "label": "Senate newsletter · Senator Judith Zaffirini Reports to the Families of District 21, 2026–2027",
+      "kind": "Senate newsletter",
+      "sourceUrl": "https://senate.texas.gov/members/d21/nl/en/ZAFF-NL-2026-2027-web.pdf",
+      "sourceSha256": "e260b7f027d73764c6e3d8fb9be1232a37a9af11002f2a393ad2d20fa14f2f73",
+      "bytes": 4524322,
+      "observed": "2026-12-28T01:31:08Z"
+    },
+    {
+      "ordinal": 215,
+      "seatId": "TX-S-22",
+      "owner": "David Cook",
+      "label": "Senate event listing · Oath of Office Ceremony for Senator David L. Cook, December 7, 2026",
+      "kind": "Senate event listing",
+      "sourceUrl": "https://senate.texas.gov/videoplayer.php?vid=22910&lang=en",
+      "sourceSha256": "4a4cfa1891835b05df0a0aff8d0edb35999f06b84f486428c983dc4aac25fe3b",
+      "bytes": 2798,
+      "observed": "2026-12-28T01:31:11Z"
+    },
+    {
+      "ordinal": 216,
+      "seatId": "TX-S-23",
+      "owner": "Royce West",
+      "label": "Senate event listing · Press Conference: Senator Royce West, March 2, 2026",
+      "kind": "Senate event listing",
+      "sourceUrl": "https://senate.texas.gov/videoplayer.php?vid=22647&lang=en",
+      "sourceSha256": "bb044df4e33ba44f178d452b48b7410f01f9f3210a394f4ce240f112e50e5324",
+      "bytes": 2753,
+      "observed": "2026-12-28T01:31:11Z"
+    },
+    {
+      "ordinal": 242,
+      "seatId": "TX-S-30",
+      "owner": "Brent Hagenbuch",
+      "label": "Senate event listing · Press Conference: Senators Tan Parker, Brent Hagenbuch, and Adam Hinojosa, January 29, 2025",
+      "kind": "Senate event listing",
+      "sourceUrl": "https://senate.texas.gov/videoplayer.php?vid=21092&lang=en",
+      "sourceSha256": "b09da79b14aed3dd0da226c1528dd9660a4e96057cce7c7b4ad293d5241ba39a",
+      "bytes": 2864,
+      "observed": "2026-12-28T01:30:24Z"
+    },
+    {
+      "ordinal": 244,
+      "seatId": "TX-H-001",
+      "owner": "Chris Spencer",
+      "label": "Published coverage · Rep. VanDeaver Staves Off Abbott-Backed Spencer in Rural Texas House Clash",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2024/rep-vandeaver-staves-off-abbott-backed-spencer-in-rural-texas-house-clash/article_879079ec-1dd7-11ef-a7af-23b5ef560668.html",
+      "sourceSha256": "a78f2808a92c766b9ec5b76e73cc225be48635e9cdb9684a1013cac349946a81",
+      "bytes": 282507,
+      "observed": "2026-12-29T17:17:53Z"
+    },
+    {
+      "ordinal": 245,
+      "seatId": "TX-H-001",
+      "owner": "Chris Spencer",
+      "label": "Published coverage · Texas Rep. Gary VanDeaver, a private school voucher holdout, won’t seek reelection",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.texastribune.org/2025/12/01/texas-election-2026-gary-vandeaver-greg-abbott/",
+      "sourceSha256": "d51f4af1f366ee4257c4c10c1f82ac9707100710cf11bf9091278d50751c72a1",
+      "bytes": 392667,
+      "observed": "2026-12-28T01:29:47Z"
+    },
+    {
+      "ordinal": 253,
+      "seatId": "TX-H-002",
+      "owner": "Brent Money",
+      "label": "Published coverage · Republicans Money, Dutton headed for runoff election in Texas House District 2 race",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.ketr.org/news/2023-11-08/republicans-money-dutton-headed-for-runoff-election-in-texas-house-district-2-race",
+      "sourceSha256": "d8bfd0176b9d1aed6d3400ba5e14b8ee58718c97698ad6a9d2cf659f22a74097",
+      "bytes": 187068,
+      "observed": "2026-12-28T01:32:24Z"
+    },
+    {
+      "ordinal": 258,
+      "seatId": "TX-H-005",
+      "owner": "Cole Hefner",
+      "label": "Candidate site · Conservative Republican for District 5",
+      "kind": "Candidate site",
+      "sourceUrl": "https://www.colehefner.com/",
+      "sourceSha256": "57ee2409f2b79f821f00dc0832b9c724c283d3398dc143e9cdfacfdd4fc2d4e6",
+      "bytes": 181182,
+      "observed": "2026-12-28T01:32:27Z"
+    },
+    {
+      "ordinal": 260,
+      "seatId": "TX-H-006",
+      "owner": "Daniel Alders",
+      "label": "Published coverage · Daniel Alders running for Schaefer’s seat in Texas House",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.ketk.com/news/your-local-election-hq/daniel-alders-running-for-schaefers-seat-in-texas-house/",
+      "sourceSha256": "954448d8d815982c57472818b3bdf6d2756be40dfe675e1538283806efddc949",
+      "bytes": 986744,
+      "observed": "2026-12-28T01:31:08Z"
+    },
+    {
+      "ordinal": 267,
+      "seatId": "TX-H-010",
+      "owner": "Brian Harrison",
+      "label": "Published coverage · Dems get locked out of Texas special election",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.yahoo.com/news/texas-special-election-too-close-063831397.html",
+      "sourceSha256": "399da0809d1199a30c2ea835c1525452c55f47a19564129a61d21e5cff571210",
+      "bytes": 759459,
+      "observed": "2026-12-28T01:32:29Z"
+    },
+    {
+      "ordinal": 269,
+      "seatId": "TX-H-010",
+      "owner": "Brian Harrison",
+      "label": "Published coverage · Silver Bullet Bus Tour to Travel the State Ahead of Runoff Elections",
+      "kind": "Published coverage",
+      "sourceUrl": "https://texasscorecard.com/state/silver-bullet-bus-tour-to-cross-the-state-ahead-of-runoff-elections/",
+      "sourceSha256": "82815c308cd223e9898425b94f65a32692f8de906e9250560516be70cd1a6e03",
+      "bytes": 99963,
+      "observed": "2026-12-28T01:31:09Z"
+    },
+    {
+      "ordinal": 270,
+      "seatId": "TX-H-011",
+      "owner": "Joanne Shofner",
+      "label": "Published coverage · Primary election preview: Shofner challenges Clardy in hotly contested Republican primary for Texas House seat",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.ktre.com/2024/03/04/primary-election-preview-shofner-challenges-clardy-hotly-contested-republican-primary-texas-house-seat/",
+      "sourceSha256": "28ee1e8b248b54854f710c976f67ae672798a67db2944ef69130b711a9b3514f",
+      "bytes": 195796,
+      "observed": "2026-12-28T01:32:27Z"
+    },
+    {
+      "ordinal": 271,
+      "seatId": "TX-H-011",
+      "owner": "Joanne Shofner",
+      "label": "Published coverage · Shofner Defeats Incumbent Clardy for Texas House District 11",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2024/shofner-defeats-incumbent-clardy-for-texas-house-district-11/article_89023708-db6e-11ee-8b32-4fdc9ef402c1.html",
+      "sourceSha256": "5bedf51042624f80d3afb4a1a2aff6dec4a2f64508d748c2e87b3266aea05e10",
+      "bytes": 281768,
+      "observed": "2026-12-28T01:29:52Z"
+    },
+    {
+      "ordinal": 272,
+      "seatId": "TX-H-013",
+      "owner": "Angelia Orr",
+      "label": "Published coverage · Republican Angelia Orr Wins Election to Texas House District 13",
+      "kind": "Published coverage",
+      "sourceUrl": "https://freestonecountytimesonline.com/republican-angelia-orr-wins-election-to-texas-house-district-13/",
+      "sourceSha256": "68dc233fa5ca0d8245c13ba47839a7f74018e2ea273e5b356cef5052846ded15",
+      "bytes": 105108,
+      "observed": "2026-12-28T01:32:27Z"
+    },
+    {
+      "ordinal": 273,
+      "seatId": "TX-H-013",
+      "owner": "Angelia Orr",
+      "label": "Published coverage · Texas GOP censures five lawmakers, but rejects banning anyone from the primary ballot",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.texastribune.org/2025/10/11/texas-gop-srec-censure/",
+      "sourceSha256": "c38f0eb3a0379d80bd43bbb9631670a95456df53dbfb65e23e5cef420f7b5f4e",
+      "bytes": 410599,
+      "observed": "2026-12-28T01:29:47Z"
+    },
+    {
+      "ordinal": 292,
+      "seatId": "TX-H-026",
+      "owner": "Matt Morgan",
+      "label": "Published coverage · Eliz Markowitz to challenge Matt Morgan for House District 26 seat in 2026",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/neighborhood/katy/article/eliz-markowitz-challenge-matt-morgan-house-21151027.php",
+      "sourceSha256": "671532a31198c15b35c4f30fd94d7c2ed38602122359cc22d8b622bd6eb65bfa",
+      "bytes": 478946,
+      "observed": "2026-12-28T01:29:45Z"
+    },
+    {
+      "ordinal": 299,
+      "seatId": "TX-H-029",
+      "owner": "Jeff Barry",
+      "label": "Published coverage · UPDATE: Barry wins Republican primary runoff for Texas House District 29",
+      "kind": "Published coverage",
+      "sourceUrl": "https://communityimpact.com/pearland-friendswood/election/update-barry-wins-republican-primary-runoff-for-texas-house-district-29/",
+      "sourceSha256": "4bc1e08128e7cf871795bc869dd1ac028ec3def93dd42a4144c61b7ca58f02a0",
+      "bytes": 212779,
+      "observed": "2026-12-28T01:30:09Z"
+    },
+    {
+      "ordinal": 300,
+      "seatId": "TX-H-029",
+      "owner": "Jeff Barry",
+      "label": "Published coverage · Jeff Barry Defeats Abbott-Backed Kamkar for Open Texas House Seat",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/jeff-barry-defeats-abbott-backed-kamkar-for-open-texas-house-seat/article_4b28721c-1dbd-11ef-900e-b3c434990224.html",
+      "sourceSha256": "507da6b6f3139bb491b0228025e2dd48663075619524224b8ad17f9c547321b8",
+      "bytes": 285685,
+      "observed": "2026-12-28T01:29:55Z"
+    },
+    {
+      "ordinal": 301,
+      "seatId": "TX-H-030",
+      "owner": "AJ Louderback",
+      "label": "Published coverage · AJ Louderback wins the District 30 House Seat with 55% of the vote",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.crossroadstoday.com/news/aj-louderback-wins-the-district-30-house-seat-with-55-of-the-vote/article_4b2d6b4a-1d4b-11ef-a389-df900942d5ed.html",
+      "sourceSha256": "cb9e505734cafd50363b8d3e77ef0d837243ac3ae8f1f35931d5e9bfa1885912",
+      "bytes": 256683,
+      "observed": "2026-12-28T01:32:31Z"
+    },
+    {
+      "ordinal": 302,
+      "seatId": "TX-H-030",
+      "owner": "AJ Louderback",
+      "label": "Published coverage · Louderback Prevails Over Bauknight in Republican Runoff For House District 30",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2024/louderback-prevails-over-bauknight-in-republican-runoff-for-house-district-30/article_53a362f8-1df4-11ef-98de-c7837e64709b.html",
+      "sourceSha256": "c097f8cc8000088c6cd1564561fc7b04df35aca66fbb559d048261d68c7f518d",
+      "bytes": 276893,
+      "observed": "2026-12-29T17:18:02Z"
+    },
+    {
+      "ordinal": 303,
+      "seatId": "TX-H-031",
+      "owner": "Ryan Guillen",
+      "label": "Candidate site · Texas State Representative - Ryan Guillen",
+      "kind": "Candidate site",
+      "sourceUrl": "https://www.ryanguillen.com/",
+      "sourceSha256": "391d6993b7e837e19ec3a8927a14aa7bc89094cfa179e9cda5c1c4ed72fa8b50",
+      "bytes": 694336,
+      "observed": "2026-12-28T01:32:33Z"
+    },
+    {
+      "ordinal": 308,
+      "seatId": "TX-H-033",
+      "owner": "Katrina Pierson",
+      "label": "Published coverage · Ex-Trump aide Pierson won’t run for Dallas-area House seat",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thehill.com/homenews/campaign/541331-ex-trump-aide-pierson-wont-run-for-texas-house-seat/",
+      "sourceSha256": "ef06182fbdf909acec438909d31940da44e253a28fdd76e96ddcbeca9c6b81ed",
+      "bytes": 384307,
+      "observed": "2026-12-28T01:32:09Z"
+    },
+    {
+      "ordinal": 333,
+      "seatId": "TX-H-042",
+      "owner": "Richard Raymond",
+      "label": "Candidate site · Richard Peña Raymond | Texas House District 42, Laredo",
+      "kind": "Candidate site",
+      "sourceUrl": "https://richardraymond.com/",
+      "sourceSha256": "709f0a02d5b7c8e890c663feb04361b14e191152e5a6fa68e917f840429b2d54",
+      "bytes": 157102,
+      "observed": "2026-12-28T01:32:38Z"
+    },
+    {
+      "ordinal": 336,
+      "seatId": "TX-H-043",
+      "owner": "José Manuel Lozano",
+      "label": "Candidate site · J.M. Lozano – State Representative",
+      "kind": "Candidate site",
+      "sourceUrl": "https://www.lozanofortexas.com/",
+      "sourceSha256": "2c909c1c427eacce26bf1d4d22841a4a9a9c952b661d20b9555b9706c517cd91",
+      "bytes": 39355,
+      "observed": "2026-12-28T01:32:37Z"
+    },
+    {
+      "ordinal": 337,
+      "seatId": "TX-H-044",
+      "owner": "Alan Schoolcraft",
+      "label": "Published coverage · Alan Schoolcraft wins Texas House of Representatives, District 44 Republican primary runoff",
+      "kind": "Published coverage",
+      "sourceUrl": "https://communityimpact.com/new-braunfels/election/alan-schoolcraft-wins-texas-house-of-representatives-district-44-republican-primary-runoff/",
+      "sourceSha256": "a7295c83ba187048cc08a2b54665081ade557d640f1ab8c78604f769561d9f0a",
+      "bytes": 203163,
+      "observed": "2026-12-28T01:30:05Z"
+    },
+    {
+      "ordinal": 338,
+      "seatId": "TX-H-044",
+      "owner": "Alan Schoolcraft",
+      "label": "Published coverage · Q&A: Meet the candidates running for Texas House District 44",
+      "kind": "Published coverage",
+      "sourceUrl": "https://communityimpact.com/new-braunfels/election/qa-meet-the-candidates-running-for-texas-house-district-44/",
+      "sourceSha256": "fcffd3b532ad857edbbc2995b251f7eb2b2556ade23eeac4ec648164a0f1dcf9",
+      "bytes": 229328,
+      "observed": "2026-12-28T01:30:17Z"
+    },
+    {
+      "ordinal": 345,
+      "seatId": "TX-H-047",
+      "owner": "Pooja Sethi",
+      "label": "Published coverage · US Midterms 2026: Pooja Sethi defeats bigotry, makes history as first Hindu, Indian-American woman elected to Texas Legislature",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.wionews.com/world/pooja-sethi-makes-history-as-first-hindu-indian-american-woman-elected-to-texas-legislature-who-is-she-all-you-need-to-know-1793786964768",
+      "sourceSha256": "77dd667f6b67bb9ad24a10386c4340f2b50a4249bb5e9d8ea54521f167016cfb",
+      "bytes": 213865,
+      "observed": "2026-12-28T01:32:39Z"
+    },
+    {
+      "ordinal": 347,
+      "seatId": "TX-H-047",
+      "owner": "Pooja Sethi",
+      "label": "Published coverage · Democratic Rep. Vikki Goodwin announces run for lieutenant governor",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.texastribune.org/2025/05/20/texas-rep-vikki-goodwin-dan-patrick/",
+      "sourceSha256": "5b9d22e4772225e9ffd186361d0a1c37fcd1fb2ad53eff4f27543d704cbe42a5",
+      "bytes": 387657,
+      "observed": "2026-12-28T01:30:08Z"
+    },
+    {
+      "ordinal": 355,
+      "seatId": "TX-H-049",
+      "owner": "Montserrat Garibay",
+      "label": "Published coverage · Union Leader Montserrat Garibay Advances to General Election for Texas House District 49",
+      "kind": "Published coverage",
+      "sourceUrl": "https://austinlaborcouncil.org/news/union-leader-montserrat-garibay-advances-general-election-texas-house",
+      "sourceSha256": "4475fb3cdef54394ae0379a87de4db70611ac6095c7b27913a3bbeafe6e20bd6",
+      "bytes": 55339,
+      "observed": "2026-12-28T01:32:41Z"
+    },
+    {
+      "ordinal": 356,
+      "seatId": "TX-H-049",
+      "owner": "Montserrat Garibay",
+      "label": "Published coverage · Montserrat Garibay beats Kathie Tovo to represent Austin's House District 49",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.kut.org/politics/2026-05-26/austin-tx-primary-election-runoff-kathie-tovo-montserrat-garibay-texas-district-49",
+      "sourceSha256": "d882fab763aad8f9a4ae23e5896b8673fd715076e5b6e89623dd8bb4d92f8b0f",
+      "bytes": 204248,
+      "observed": "2026-12-28T01:31:26Z"
+    },
+    {
+      "ordinal": 363,
+      "seatId": "TX-H-051",
+      "owner": "Lulu Flores",
+      "label": "Published coverage · MAP: Where did Flores perform best in the HD 51 primary?",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.kxan.com/news/your-local-election-hq/map-where-did-flores-perform-best-in-the-hd-51-primary/",
+      "sourceSha256": "f28dfd564a0509154ed61c23fa2fc387806204576e369c2f797bee0b1d4fcf28",
+      "bytes": 1026030,
+      "observed": "2026-12-28T01:31:14Z"
+    },
+    {
+      "ordinal": 364,
+      "seatId": "TX-H-051",
+      "owner": "Lulu Flores",
+      "label": "Published coverage · A proven fighter for Dems, Flores merits District 51 vote",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.statesman.com/story/opinion/2022/02/16/proven-fighter-dems-flores-merits-district-51-vote/6799336001/",
+      "sourceSha256": "10f593c95c9a221f81c904b512a1ea3f780ef4f8026a717d6eb4042460aeb8c7",
+      "bytes": 399779,
+      "observed": "2026-12-28T01:30:07Z"
+    },
+    {
+      "ordinal": 366,
+      "seatId": "TX-H-052",
+      "owner": "Chris Jimenez",
+      "label": "Published coverage · School vouchers and THC divide a Texas House race in Williamson County",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.kut.org/politics/2026-10-15/texas-house-district-52-election-candidates-williamson-county-voting",
+      "sourceSha256": "6b79379afb5147201a2ed1f8c9e8ee2fd62c7f1024c37677433f1ead85074e8f",
+      "bytes": 217529,
+      "observed": "2026-12-28T01:31:34Z"
+    },
+    {
+      "ordinal": 375,
+      "seatId": "TX-H-058",
+      "owner": "Helen Kerwin",
+      "label": "Published coverage · Here’s How Each Texas House Member Voted in Both Rounds of the Speaker Race",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/state/legislature/here-s-how-each-texas-house-member-voted-in-both-rounds-of-the-speaker-race/article_31735eba-d2c4-11ef-b78e-97b9924f1f97.html",
+      "sourceSha256": "0650d739ffe9e04a60d1da63d0116e792ce32ba63a788f17786bd79ddd2718e4",
+      "bytes": 365830,
+      "observed": "2026-12-28T01:34:58Z"
+    },
+    {
+      "ordinal": 376,
+      "seatId": "TX-H-061",
+      "owner": "Keresa Richardson",
+      "label": "Published coverage · Keresa Richardson Knocks Off State Rep. Frederick Frazier in Paxton-Themed House Race",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2024/keresa-richardson-knocks-off-state-rep-frederick-frazier-in-paxton-themed-house-race/article_98e91c0c-1d56-11ef-ad5b-a3c69b4df5ea.html",
+      "sourceSha256": "93fadad226aa54e5f362a97e210958f34d3f86c05f03f25b5560805dd58d677c",
+      "bytes": 284404,
+      "observed": "2026-12-28T01:30:06Z"
+    },
+    {
+      "ordinal": 381,
+      "seatId": "TX-H-061",
+      "owner": "Keresa Richardson",
+      "label": "Published coverage · Texas lawmakers brainstorm anti-Muslim laws at Faith Fest: ‘The more uncomfortable they are, the better’",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/politics/texas/article/faith-fest-republican-lawmakers-islam-sharia-22442220.php",
+      "sourceSha256": "57b157989260c545ed4796528c4689452109eae95fd84ad5fc3dc04706dd58f4",
+      "bytes": 592509,
+      "observed": "2026-12-28T01:29:50Z"
+    },
+    {
+      "ordinal": 386,
+      "seatId": "TX-H-062",
+      "owner": "Shelley Luther",
+      "label": "Published coverage · Luther Wins House Comeback Bid, Defeats Incumbent Smith in House District 62 Rematch",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2024/luther-wins-house-comeback-bid-defeats-incumbent-smith-in-house-district-62-rematch/article_b1b0674c-dca4-11ee-948e-1bb3071ef1cb.html",
+      "sourceSha256": "0590eda0ece58f01e4b911a90c91d89518d0979501088791b3033050251747f8",
+      "bytes": 283183,
+      "observed": "2026-12-29T17:18:07Z"
+    },
+    {
+      "ordinal": 390,
+      "seatId": "TX-H-064",
+      "owner": "Andy Hopper",
+      "label": "Published coverage · Andy Hopper ousts incumbent Stucky in GOP race for House District 64",
+      "kind": "Published coverage",
+      "sourceUrl": "https://dentonrc.com/news/election_2020/andy-hopper-ousts-incumbent-stucky-in-gop-race-for-house-district-64/article_0af85c50-167f-5988-8e47-567b23f4f008.html",
+      "sourceSha256": "fa8dacd5b53cfe5a11bf772c7478f4fe1a5922355237eb9377775354f4dea416",
+      "bytes": 441496,
+      "observed": "2026-12-28T01:32:45Z"
+    },
+    {
+      "ordinal": 391,
+      "seatId": "TX-H-065",
+      "owner": "Mitch Little",
+      "label": "Published coverage · Mitch Little Defeats Kronda Thimesch, Notching Big Win for Paxton in Denton County",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2024/mitch-little-defeats-kronda-thimesch-notching-big-win-for-paxton-in-denton-county/article_f704e5f8-dbd6-11ee-bdcc-975cfc9b2343.html",
+      "sourceSha256": "d6944bb48b74b1bd7592cd0386b8d6c140b53cd0c5b5a66e74197b6fd8188353",
+      "bytes": 282835,
+      "observed": "2026-12-29T17:18:11Z"
+    },
+    {
+      "ordinal": 393,
+      "seatId": "TX-H-065",
+      "owner": "Mitch Little",
+      "label": "Published coverage · Mitch Little, Ken Paxton's impeachment lawyer, wins Texas House District 65 primary",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.fox4news.com/election/mitch-little-ken-paxtons-impeachment-lawyer-wins-texas-house-district-65-primary",
+      "sourceSha256": "7ab903bee05a823caf290ee19d79b09a39111b80fe1a5e8a06c1ea173370c1c5",
+      "bytes": 160061,
+      "observed": "2026-12-28T01:32:07Z"
+    },
+    {
+      "ordinal": 404,
+      "seatId": "TX-H-067",
+      "owner": "Jeff Leach",
+      "label": "Published coverage · Texas Rep. Jeff Leach withstands challenge from Paxton-backed Daren Meis for Texas House seat",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.fox4news.com/election/jeff-leach-daren-meis-sate",
+      "sourceSha256": "87d54606dfafe7a0b60dd254b2366644c4552e463a000735549d4ac81a695437",
+      "bytes": 165722,
+      "observed": "2026-12-28T01:32:11Z"
+    },
+    {
+      "ordinal": 405,
+      "seatId": "TX-H-067",
+      "owner": "Jeff Leach",
+      "label": "Published coverage · Texas Legislature election results – FINAL",
+      "kind": "Published coverage",
+      "sourceUrl": "https://princetonherald.com/2024/11/06/texas-legislature-election-results-final/",
+      "sourceSha256": "ef7fcc062ba876fd0babe8c5c56797c6607e8e36f1ff412ce6713b40d2389ee4",
+      "bytes": 171443,
+      "observed": "2026-12-28T01:32:06Z"
+    },
+    {
+      "ordinal": 426,
+      "seatId": "TX-H-073",
+      "owner": "Carrie Isaac",
+      "label": "Published coverage · Rep. Carrie Isaac Declines to Debate Democratic Opponent at Water Forum but Amps Up Attacks About Drag Queens on Social Media",
+      "kind": "Published coverage",
+      "sourceUrl": "https://mycanyonlake.com/rep-carrie-isaac-declines-to-debate-democratic-opponent-at-water-forum-but-amps-up-attacks-about-drag-queens-on-social-media/",
+      "sourceSha256": "6a7e9c59f828f200d05daa55e190defe0101d03c8de4c2a22fffcc17bf277546",
+      "bytes": 300535,
+      "observed": "2026-12-29T17:18:53Z"
+    },
+    {
+      "ordinal": 442,
+      "seatId": "TX-H-080",
+      "owner": "Cecilia Castellano",
+      "label": "Published coverage · Accused Frio County vote harvester announces bid to become District 80’s state representative",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.ksat.com/news/ksat-investigates/2025/12/04/accused-frio-county-vote-harvester-announces-bid-to-become-district-80s-state-representative/",
+      "sourceSha256": "62820fbf7975ba6a87abef352632aefbc867d4013b918d97b5e8a9b531ffa55e",
+      "bytes": 480217,
+      "observed": "2026-12-28T01:31:08Z"
+    },
+    {
+      "ordinal": 443,
+      "seatId": "TX-H-080",
+      "owner": "Cecilia Castellano",
+      "label": "Published coverage · ELECTION GUIDE: Cecilia Castellano Q&A",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.lmtonline.com/local/article/laredo-election-guide-vote-voter-voting-texas-race-21349262.php",
+      "sourceSha256": "1a4dea3f454b7750bf9d5f85970d91326be3ea40e99bfa4ec94c39c525f04e9c",
+      "bytes": 408037,
+      "observed": "2026-12-28T01:32:52Z"
+    },
+    {
+      "ordinal": 455,
+      "seatId": "TX-H-085",
+      "owner": "Dennis \"Goose\" Geesaman",
+      "label": "Published coverage · Geesaman unseats Kitzman in Primary",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.schulenburgsticker.com/news/geesaman-unseats-kitzman-primary",
+      "sourceSha256": "d21b841a40e21d05a5a147ca3bc216b48d5144cc3c0d5300fecc20243d98abd7",
+      "bytes": 30649,
+      "observed": "2026-12-28T01:32:53Z"
+    },
+    {
+      "ordinal": 458,
+      "seatId": "TX-H-087",
+      "owner": "Caroline Fairly",
+      "label": "Published coverage · Amarillo woman sworn in as youngest elected female Republican in state house history",
+      "kind": "Published coverage",
+      "sourceUrl": "https://abc7amarillo.com/news/local/amarillos-caroline-fairly-sworn-in-as-youngest-elected-female-republican-in-state-history-austin-texas",
+      "sourceSha256": "be362c7afa06c31ea8e584666a04529c0641b57c13347d5f3914664fd87e458f",
+      "bytes": 264376,
+      "observed": "2026-12-28T01:31:52Z"
+    },
+    {
+      "ordinal": 463,
+      "seatId": "TX-H-092",
+      "owner": "Salman Bhojani",
+      "label": "Published coverage · Salman Bhojani is among the first Muslims elected to the Texas Legislature",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.tpr.org/government-politics/2022-11-12/salman-bhojani-is-among-the-first-muslims-elected-to-the-texas-legislature",
+      "sourceSha256": "5c130199f9446ffb29e85f16cbd0469e001e1de2c51f46a16e61a8476db33f53",
+      "bytes": 200064,
+      "observed": "2026-12-28T01:31:13Z"
+    },
+    {
+      "ordinal": 482,
+      "seatId": "TX-H-096",
+      "owner": "Ebony M. Turner",
+      "label": "Candidate directory · Ebony Turner on PoliticalCandidateDirectory.com",
+      "kind": "Candidate directory",
+      "sourceUrl": "https://www.politicalcandidatedirectory.com/tx/ebony-turner",
+      "sourceSha256": "52793ed61b36ee29d582f7ca516fd4840fd8ba52eb8febc2b9a14c986d10e6ac",
+      "bytes": 14589,
+      "observed": "2026-12-28T01:32:57Z"
+    },
+    {
+      "ordinal": 491,
+      "seatId": "TX-H-102",
+      "owner": "Ana-Maria Ramos",
+      "label": "Candidate site · Ana-María Ramos · Senate District 16 campaign",
+      "kind": "Candidate site",
+      "sourceUrl": "https://www.ramos4texas.com/",
+      "sourceSha256": "a7420adf8fec588da8415a81f9c43d2cf633f15a58e3145dde0e16e76b63a194",
+      "bytes": 967021,
+      "observed": "2026-12-28T01:32:59Z"
+    },
+    {
+      "ordinal": 494,
+      "seatId": "TX-H-104",
+      "owner": "Jessica González",
+      "label": "Published coverage · Gonzalez elected LGBTQ Caucus chair",
+      "kind": "Published coverage",
+      "sourceUrl": "https://dallasvoice.com/gonzalez-elected-lgbtq-caucus-chair/",
+      "sourceSha256": "7862a9698bbb75e0e12bad407d30c15d84e167f9f82b45bff9f40a9a56dc7a9c",
+      "bytes": 264912,
+      "observed": "2026-12-28T01:33:01Z"
+    },
+    {
+      "ordinal": 499,
+      "seatId": "TX-H-106",
+      "owner": "Jared Patterson",
+      "label": "Published coverage · Texas GOP censures five lawmakers, but rejects banning anyone from the primary ballot",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.texastribune.org/2025/10/11/texas-gop-srec-censure/",
+      "sourceSha256": "c38f0eb3a0379d80bd43bbb9631670a95456df53dbfb65e23e5cef420f7b5f4e",
+      "bytes": 410599,
+      "observed": "2026-12-28T01:29:47Z"
+    },
+    {
+      "ordinal": 502,
+      "seatId": "TX-H-108",
+      "owner": "Morgan Meyer",
+      "label": "Published coverage · Lifelong Texan Sanjay Narayan Runs For HD 108: Border Security, Tax Relief, Energy Independence",
+      "kind": "Published coverage",
+      "sourceUrl": "https://dallasexpress.com/state/lifelong-texan-sanjay-narayan-runs-for-hd-108-border-security-tax-relief-energy-independence/",
+      "sourceSha256": "cb8e56b538421c9675e7c94ff4e0d95eb17c5e90510bc2feb820c14337200c5e",
+      "bytes": 190166,
+      "observed": "2026-12-28T01:33:01Z"
+    },
+    {
+      "ordinal": 507,
+      "seatId": "TX-H-112",
+      "owner": "Zach Herbert",
+      "label": "Published coverage · Longtime State Rep. Angie Chen Button Faces Zach Herbert in Texas House Race",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2026/longtime-state-rep-angie-chen-button-faces-zach-herbert-in-texas-house-race/article_5fe604c1-a832-4498-894e-9f67a4f98f44.html",
+      "sourceSha256": "d1095aed255ffc1be5819c7d8f141c1305930b422365591132dbf758eedde9ce",
+      "bytes": 286919,
+      "observed": "2026-12-28T01:30:29Z"
+    },
+    {
+      "ordinal": 511,
+      "seatId": "TX-H-112",
+      "owner": "Zach Herbert",
+      "label": "Party profile · Zach Herbert - DLCC Spotlight Race",
+      "kind": "Party profile",
+      "sourceUrl": "https://www.dlcc.org/candidates/zach-herbert/",
+      "sourceSha256": "2625621cadba7d550da472bc1dafe087907da737ef055f5d0256f92a3bfa2fcc",
+      "bytes": 79687,
+      "observed": "2026-12-28T01:31:05Z"
+    },
+    {
+      "ordinal": 515,
+      "seatId": "TX-H-116",
+      "owner": "Trey Martinez Fischer",
+      "label": "Published coverage · We recommend state Rep. Martinez Fischer to keep fighting for House District 116",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.expressnews.com/opinion/editorial/article/texas-house-district-116-trey-martinez-fischer-22422893.php",
+      "sourceSha256": "16a8d4b28c8b7dc112811cb5fbb257db770dbc2c1c7a26f1e0b4cc6c9f5965e6",
+      "bytes": 471304,
+      "observed": "2026-12-28T01:30:33Z"
+    },
+    {
+      "ordinal": 518,
+      "seatId": "TX-H-118",
+      "owner": "Kristian Carranza",
+      "label": "Published coverage · Republicans turn to voucher architect Jorge Borrego for Texas’ toughest statehouse race",
+      "kind": "Published coverage",
+      "sourceUrl": "https://sanantonioreport.org/texas-house-district-118-primary-election-results/",
+      "sourceSha256": "279c6b98591d6c5e141a3473c37fef4fc61d7f1e6f4f1f500c8d73987a61a5a5",
+      "bytes": 316713,
+      "observed": "2026-12-28T01:31:08Z"
+    },
+    {
+      "ordinal": 519,
+      "seatId": "TX-H-118",
+      "owner": "Kristian Carranza",
+      "label": "Published coverage · Former Staffers Square Off in Race to Replace John Lujan in Texas House",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2026/former-staffers-square-off-in-race-to-replace-john-lujan-in-texas-house/article_80e0cc56-cb6e-44d8-8f2d-e70a517aa0a1.html",
+      "sourceSha256": "79142f678e0f7b254c7dfecba476fcaf8b4fc463660ceb230bab39f4996b5c28",
+      "bytes": 288883,
+      "observed": "2026-12-29T17:18:19Z"
+    },
+    {
+      "ordinal": 521,
+      "seatId": "TX-H-118",
+      "owner": "Kristian Carranza",
+      "label": "Published coverage · HD118 candidate Kristian Carranza never wants to leave the Southside district she’s running for",
+      "kind": "Published coverage",
+      "sourceUrl": "https://sanantonioreport.org/tx-house-district-118-midterm-election-kristian-carranza-profile/",
+      "sourceSha256": "3fff6ab8427c70811225ba8ee2732601e8a4409f3351e20645930cc8f90dafcf",
+      "bytes": 333526,
+      "observed": "2026-12-28T01:30:54Z"
+    },
+    {
+      "ordinal": 528,
+      "seatId": "TX-H-124",
+      "owner": "Josey Garcia",
+      "label": "Published coverage · Garcia: ‘A big heart’ — Josey Garcia brings a compelling personal narrative to her Texas House campaign",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.expressnews.com/columnist/gilbert-garcia/article/Garcia-compelling-Texas-house-campaign-17291385.php",
+      "sourceSha256": "aea8607078eb086011439ebe0f829e8e7a9f05e020d5eca159c4a67ac9038be5",
+      "bytes": 513243,
+      "observed": "2026-12-28T01:31:00Z"
+    },
+    {
+      "ordinal": 531,
+      "seatId": "TX-H-124",
+      "owner": "Josey Garcia",
+      "label": "Published coverage · From Foster Care to Military Service, A Female Veteran Elected to Lead HD124",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.texascapitalreport.com/from-foster-care-to-military-service-a-female-veteran-elected-to-lead-hd124/",
+      "sourceSha256": "1832bde4d17b011e967c5e201a946bf77b9efb5edca037e9a12a5c09ee4fe527",
+      "bytes": 76552,
+      "observed": "2026-12-28T01:33:07Z"
+    },
+    {
+      "ordinal": 534,
+      "seatId": "TX-H-126",
+      "owner": "Stefanie Bord",
+      "label": "Published coverage · Former Harris County Clerk, State Rep. Sam Harless District Director Vie for Open Seat in Republican Runoff",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2026/former-harris-county-clerk-state-rep-sam-harless-district-director-vie-for-open-seat-in/article_db175ab6-0693-4f0d-8e8b-9d7e2aa34e7b.html",
+      "sourceSha256": "b57ab4568cbabb605e27df865efa1ee3e57d3079d55601a437b8875b203f8a89",
+      "bytes": 289486,
+      "observed": "2026-12-29T17:18:25Z"
+    },
+    {
+      "ordinal": 536,
+      "seatId": "TX-H-126",
+      "owner": "Stefanie Bord",
+      "label": "Published coverage · For Texas state representative, District 126: Stefanie Bord",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/elections-stan-stanart-stefanie-bord-texas-house-22436753.php",
+      "sourceSha256": "9f969158abf852312699ba06d9727b856085e3a7a612fc3a6439f2a02388f172",
+      "bytes": 543822,
+      "observed": "2026-12-28T01:29:54Z"
+    },
+    {
+      "ordinal": 539,
+      "seatId": "TX-H-127",
+      "owner": "Michelle Williams",
+      "label": "Published coverage · For State Representative, District 127: Charles Cunningham",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/charles-cunningham-state-representative-127-2026-22470274.php",
+      "sourceSha256": "1779c583aeb23f69dc1e12054532cea32df3505427fffcea947dd64f218c3c97",
+      "bytes": 510026,
+      "observed": "2026-12-28T01:29:54Z"
+    },
+    {
+      "ordinal": 542,
+      "seatId": "TX-H-128",
+      "owner": "Tom Butler",
+      "label": "Published coverage · For State Representative, District 128: Desiree Klaus",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/endorsement-texas-house-128-klaus-22458251.php",
+      "sourceSha256": "5e23d39daf9624f4a14a1f94115a1a440554a7a64eee7ec513b5970594071da1",
+      "bytes": 524017,
+      "observed": "2026-12-28T01:29:57Z"
+    },
+    {
+      "ordinal": 545,
+      "seatId": "TX-H-129",
+      "owner": "Scott Bowen",
+      "label": "Published coverage · For Texas state representative, District 129: Scott Bowen",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/scott-bowen-albert-wittliff-state-rep-129-texas-22444569.php",
+      "sourceSha256": "230825cb4fc3da6bb3f403404d3a2858bbeab75b618ab1c6fe8478f6a12233e6",
+      "bytes": 544494,
+      "observed": "2026-12-28T01:29:58Z"
+    },
+    {
+      "ordinal": 549,
+      "seatId": "TX-H-130",
+      "owner": "Tom Oliverson",
+      "label": "Published coverage · A Houston-area lawmaker wants to cut healthcare costs. His firm is accused of raising them for teachers.",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/politics/texas/article/insurance-costs-teachers-22349547.php",
+      "sourceSha256": "1828fe1b5180da41c0c96188703a8455b17987aeaa16859e9ce8988132fe3e87",
+      "bytes": 537682,
+      "observed": "2026-12-28T01:30:02Z"
+    },
+    {
+      "ordinal": 551,
+      "seatId": "TX-H-131",
+      "owner": "Staci Childs",
+      "label": "Published coverage · SBOE Turnover: Six Seats Set for Newly Elected Members",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2026/sboe-turnover-six-seats-set-for-newly-elected-members/article_d9301143-739f-4ac8-b943-55d7fdb2a5a8.html",
+      "sourceSha256": "449efc00f53f93955ae088fc5800b772ad5aeec3dad8e3433049114fbe98af7e",
+      "bytes": 305412,
+      "observed": "2026-12-28T01:35:08Z"
+    },
+    {
+      "ordinal": 552,
+      "seatId": "TX-H-131",
+      "owner": "Staci Childs",
+      "label": "Published coverage · For State Representative, District 131: Staci Childs",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/staci-childs-state-representative-131-2026-22456407.php",
+      "sourceSha256": "b15d78ff7e6deff995b27ea8fd5b4b27fb6eb9b0717d4e3f140593ce3fd3db27",
+      "bytes": 500928,
+      "observed": "2026-12-28T01:30:06Z"
+    },
+    {
+      "ordinal": 553,
+      "seatId": "TX-H-132",
+      "owner": "Sara McGee",
+      "label": "Published coverage · Democrat Sara McGee Defeats Schofield, Flips Houston-Area Texas House Seat",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2026/democrat-sara-mcgee-defeats-schofield-flips-houston-area-texas-house-seat/article_ce2da621-6e29-4dd4-9a82-76b95329eaa6.html",
+      "sourceSha256": "481fbe8b6da434130e933393f8f38b0730ed433ad4f9c92deae5807b7f21da4c",
+      "bytes": 283614,
+      "observed": "2026-12-28T01:30:36Z"
+    },
+    {
+      "ordinal": 554,
+      "seatId": "TX-H-132",
+      "owner": "Sara McGee",
+      "label": "Published coverage · Incumbent Republican Schofield Faces Democrat McGee for Houston-Area Texas House Seat",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2026/incumbent-republican-schofield-faces-democrat-mcgee-for-houston-area-texas-house-seat/article_adfbd75d-33b7-4593-8470-ca2822f4b747.html",
+      "sourceSha256": "09220959be09d4a5e26e99e55a7a669e2ca4bb08aaad2850faf580fa9a958481",
+      "bytes": 287622,
+      "observed": "2026-12-29T17:18:33Z"
+    },
+    {
+      "ordinal": 555,
+      "seatId": "TX-H-132",
+      "owner": "Sara McGee",
+      "label": "Published coverage · For State Representative, District 132: Sara McGee",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/sara-mcgee-state-representative-132-2026-22467017.php",
+      "sourceSha256": "e8bf37f47770261e1a03a2f93971c769715eefaec83d0f108a1f288dd08d5534",
+      "bytes": 522406,
+      "observed": "2026-12-28T01:30:06Z"
+    },
+    {
+      "ordinal": 557,
+      "seatId": "TX-H-133",
+      "owner": "Mano DeAyala",
+      "label": "Published coverage · For Texas state representative, District 133: Mano DeAyala",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/mano-deayala-state-representative-133-texas-2026-22445572.php",
+      "sourceSha256": "73759f80d4cad2668cab3405d509f9e4045902decfb0937530513411b66cf39a",
+      "bytes": 523870,
+      "observed": "2026-12-28T01:30:10Z"
+    },
+    {
+      "ordinal": 560,
+      "seatId": "TX-H-134",
+      "owner": "Ann Johnson",
+      "label": "Published coverage · For State Representative, District 134: Ann Johnson",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/ann-johnson-state-representative-district-134-2026-22477232.php",
+      "sourceSha256": "b7f5abaaf66da5a9ea4b1384211255ed2ae0fb04b3bbbdeb8c3e27b67c8c4af6",
+      "bytes": 522527,
+      "observed": "2026-12-28T01:30:15Z"
+    },
+    {
+      "ordinal": 563,
+      "seatId": "TX-H-135",
+      "owner": "Odus Evbagharu",
+      "label": "Published coverage · Harris County Democratic Party elects first African-American chair",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/politics/houston/article/Harris-County-Democratic-Party-elects-first-16278057.php",
+      "sourceSha256": "b9ccd79db062fb35a190d736d9b8c746a66b44df0c47ab0160df3fef133a07c7",
+      "bytes": 513247,
+      "observed": "2026-12-28T01:30:15Z"
+    },
+    {
+      "ordinal": 572,
+      "seatId": "TX-H-136",
+      "owner": "John Bucy III",
+      "label": "Published coverage · Gov. Abbott vetoes bill offering new mail voting option to people with disabilities",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.votebeat.org/texas/2023/6/20/23767777/texas-voting-mail-ballot-disabilities-abbott-veto/",
+      "sourceSha256": "286764c27a84bbcfefeaa846c80376469cbe93389251a72087c98391d1467a65",
+      "bytes": 187745,
+      "observed": "2026-12-28T01:33:13Z"
+    },
+    {
+      "ordinal": 577,
+      "seatId": "TX-H-137",
+      "owner": "Gene Wu",
+      "label": "Published coverage · For State Representative, District 137: Gene Wu",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/gene-wu-state-representative-137-2026-22468562.php",
+      "sourceSha256": "0edd9fdc0a892d2d9c48a30c05a2ddbcbada95fe0941f3f88b4169deadea8cd3",
+      "bytes": 538386,
+      "observed": "2026-12-28T01:30:21Z"
+    },
+    {
+      "ordinal": 578,
+      "seatId": "TX-H-138",
+      "owner": "Tyler Smith",
+      "label": "Published coverage · For Texas state representative, District 138: Tyler Smith",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/tyler-smith-lacey-hull-state-rep-texas-2026-vote-22466643.php",
+      "sourceSha256": "b60edb4897735574f171a2dade050f1b4d494a2bd8957cbd2c30525b8e86dbef",
+      "bytes": 538575,
+      "observed": "2026-12-28T01:30:23Z"
+    },
+    {
+      "ordinal": 582,
+      "seatId": "TX-H-139",
+      "owner": "Charlene Ward Johnson",
+      "label": "Published coverage · Charlene Ward Johnson Wins Democratic Primary Runoff to Replace Rep. Jarvis Johnson in Texas House",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2024/charlene-ward-johnson-wins-democratic-primary-runoff-to-replace-rep-jarvis-johnson-in-texas-house/article_e61bf176-1dd7-11ef-9be7-6372b24ce216.html",
+      "sourceSha256": "8e648b1a4fc5b544449ad29d20dcc30cdf78737c6001190e50325fe21b303762",
+      "bytes": 288480,
+      "observed": "2026-12-28T01:30:46Z"
+    },
+    {
+      "ordinal": 584,
+      "seatId": "TX-H-139",
+      "owner": "Charlene Ward Johnson",
+      "label": "Published coverage · Texas state representative, District 139: Charlene Ward Johnson",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/charlene-ward-johnson-texas-rep-139-2026-22447450.php",
+      "sourceSha256": "2b0857ab85b97f37f94b624abcf85a994fe8a1e916c0b6873d9cd5e4270c5012",
+      "bytes": 510809,
+      "observed": "2026-12-28T01:30:23Z"
+    },
+    {
+      "ordinal": 585,
+      "seatId": "TX-H-140",
+      "owner": "Armando Walle",
+      "label": "Published coverage · For Texas state representative, District 140: Armando Walle",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/armando-walle-texas-house-140-2026-22442540.php",
+      "sourceSha256": "a8e3498a431ecd0bfa81396f7690aa652891d90f46419ecc92c2057896d4c736",
+      "bytes": 518439,
+      "observed": "2026-12-28T01:30:27Z"
+    },
+    {
+      "ordinal": 586,
+      "seatId": "TX-H-141",
+      "owner": "Senfronia Thompson",
+      "label": "Published coverage · Regime Change: Democrats Take the Texas House, Ending Republicans’ Two-Decade Reign",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2026/regime-change-democrats-take-the-texas-house-ending-republicans-two-decade-reign/article_8633636a-c402-4903-85b3-aae93edcd393.html",
+      "sourceSha256": "4b7d56f818ddb75426660225c2b8497c32c42a36d1a468ee2c0a9f325f8797e9",
+      "bytes": 373154,
+      "observed": "2026-12-29T17:18:37Z"
+    },
+    {
+      "ordinal": 587,
+      "seatId": "TX-H-141",
+      "owner": "Senfronia Thompson",
+      "label": "Published coverage · Senfronia Thompson could make Texas history. Meet the lawmaker with five decades in office.",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/politics/election/2026/article/senfronia-thompson-what-to-know-22516275.php",
+      "sourceSha256": "635eca2f0e3074ade5aa95f382238f9ae62d794b50f826ca719862eabe346b56",
+      "bytes": 619118,
+      "observed": "2026-12-28T01:30:27Z"
+    },
+    {
+      "ordinal": 591,
+      "seatId": "TX-H-146",
+      "owner": "Lauren Ashley Simmons",
+      "label": "Published coverage · Lauren Ashley Simmons looking toward Texas Capitol after unseating state Rep. Shawn Thierry in lopsided primary runoff",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonpublicmedia.org/articles/news/politics/election-2024/2024/05/29/489043/lauren-ashley-simmons-looking-toward-texas-capitol-after-unseating-state-rep-shawn-thierry-in-lopsided-primary-runoff/",
+      "sourceSha256": "97e6d413f5800427a3e4811df188f22c3a725040bef572739a672860300544db",
+      "bytes": 119482,
+      "observed": "2026-12-28T01:31:11Z"
+    },
+    {
+      "ordinal": 592,
+      "seatId": "TX-H-146",
+      "owner": "Lauren Ashley Simmons",
+      "label": "Published coverage · State Rep. Shawn Thierry, a Houston Democrat who voted with Republicans on anti-LGBTQ+ bills, headed to likely primary runoff",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonpublicmedia.org/articles/news/politics/election-2024/2024/03/06/479964/state-rep-shawn-thierry-a-houston-democrat-who-voted-with-republicans-on-anti-lgbtq-bills-headed-to-likely-primary-runoff/",
+      "sourceSha256": "af9b04d2228fbb5e1b0f3af8331d016dc6510684962b9ce78b73c5e138bddf35",
+      "bytes": 117813,
+      "observed": "2026-12-28T01:31:16Z"
+    },
+    {
+      "ordinal": 593,
+      "seatId": "TX-H-146",
+      "owner": "Lauren Ashley Simmons",
+      "label": "Published coverage · Lauren Ashley Simmons defeats Houston state Rep. Shawn Thierry in heated primary runoff",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/politics/election/2024/article/shawn-thierry-lauren-simmons-primary-runoff-19468277.php",
+      "sourceSha256": "4ee8abdd9f51886e3bbfd5f9f925c6e7005a5bebfa8723aaf976f27953a29824",
+      "bytes": 546098,
+      "observed": "2026-12-28T01:30:38Z"
+    },
+    {
+      "ordinal": 595,
+      "seatId": "TX-H-146",
+      "owner": "Lauren Ashley Simmons",
+      "label": "Press photo caption · Houston ISD takeover panel calls for changes to how state takes control of districts",
+      "kind": "Press photo caption",
+      "sourceUrl": "https://www.houstonchronicle.com/news/houston-texas/education/hisd/article/commission-takeover-report-curriculum-educators-22464617.php",
+      "sourceSha256": "a4667b5a3feda2db627971619367b21197bd26325e12b6c11e405c0ac87ab2a6",
+      "bytes": 505122,
+      "observed": "2026-12-28T01:30:43Z"
+    },
+    {
+      "ordinal": 596,
+      "seatId": "TX-H-146",
+      "owner": "Lauren Ashley Simmons",
+      "label": "Published coverage · For State Representative, District 146: Lauren Ashley Simmons",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/lauren-ashley-simmons-district-146-2026-22463459.php",
+      "sourceSha256": "e98fc391254a41a4877d06481b6dcaf214a240f6838cf701186e0b525a18a697",
+      "bytes": 513516,
+      "observed": "2026-12-28T01:30:41Z"
+    },
+    {
+      "ordinal": 606,
+      "seatId": "TX-H-148",
+      "owner": "Penny Morales Shaw",
+      "label": "Published coverage · Incumbent Democrat Penny Morales Shaw Faces Republican Amanda LaBrie for Houston-Area House District",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/elections/2026/incumbent-democrat-penny-morales-shaw-faces-republican-amanda-labrie-for-houston-area-house-district/article_6d734620-3426-49c0-90fd-2b4567b5d64f.html",
+      "sourceSha256": "c47916932ea9c0f94b14554dec7aad1aa1591dbb2ade278ad873646da5c6c391",
+      "bytes": 286304,
+      "observed": "2026-12-29T17:18:41Z"
+    },
+    {
+      "ordinal": 607,
+      "seatId": "TX-H-148",
+      "owner": "Penny Morales Shaw",
+      "label": "Published coverage · For State Representative, District 148: Penny Morales Shaw",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/penny-morales-shaw-state-representative-148-2026-22477303.php",
+      "sourceSha256": "81382695b66ecc22912e8443e65278ba2a365f84441f16c57c327516d8507268",
+      "bytes": 522616,
+      "observed": "2026-12-28T01:30:50Z"
+    },
+    {
+      "ordinal": 609,
+      "seatId": "TX-H-150",
+      "owner": "A'Yonna Kellum",
+      "label": "Published coverage · For State Representative, District 150: A’Yonna Kellum",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.houstonchronicle.com/opinion/endorsements/article/endorsements-texas-house-150-swanson-kellum-22475561.php",
+      "sourceSha256": "0af0f8943df9a17c2b06fe639dc0a3656f34352ebc3cc6b0ae9c15c0ceb5f0c8",
+      "bytes": 500841,
+      "observed": "2026-12-28T01:30:55Z"
+    },
+    {
+      "ordinal": 624,
+      "seatId": "TX-S-04",
+      "owner": "Brett Ligon",
+      "label": "Published coverage · Montgomery attorney wins Republican primary Texas Senate District 4 race",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.beaumontenterprise.com/news/article/texas-senate-district-4-live-results-charlie-21953670.php",
+      "sourceSha256": "899aa6e8468efdc5a8ae9b8fc9db593d601f1cf9ace2149906cd35100546ec27",
+      "bytes": 400031,
+      "observed": "2026-12-28T01:31:55Z"
+    },
+    {
+      "ordinal": 625,
+      "seatId": "TX-S-04",
+      "owner": "Brett Ligon",
+      "label": "Published coverage · Republican Brett Ligon, former Montgomery County DA, wins special election for open Texas Senate seat",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.texastribune.org/2026/05/02/texas-senate-district-4-special-election/",
+      "sourceSha256": "235dc76d9f016fd6d59f97905cf4bd4920f5766183573fd1c14ce09e5f2bbfbd",
+      "bytes": 395020,
+      "observed": "2026-12-28T01:30:47Z"
+    },
+    {
+      "ordinal": 631,
+      "seatId": "TX-S-05",
+      "owner": "Charles Schwertner",
+      "label": "Published coverage · Dr. Charles Schwertner Announces for Re-Election to Texas Senate District 5",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.itemonline.com/news/dr-charles-schwertner-announces-for-re-election-to-texas-senate-district-5/article_06faf8fd-92e0-4723-9f34-7244d6e73904.html",
+      "sourceSha256": "1eeed692c52489362e06670a2102f846ff31ce4499091626d0f56a8418bff136",
+      "bytes": 273230,
+      "observed": "2026-12-29T17:19:23Z"
+    },
+    {
+      "ordinal": 643,
+      "seatId": "TX-S-07",
+      "owner": "Paul Bettencourt",
+      "label": "Published coverage · Texas judge blocks state law abolishing Harris County elections administrator",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.chron.com/news/houston-texas/article/harris-county-elections-administrator-18297399.php",
+      "sourceSha256": "0bf5580ddb48b8fab7d29a6705c3906e5133a683f18dff520d37c86a132db526",
+      "bytes": 439698,
+      "observed": "2026-12-28T01:31:29Z"
+    },
+    {
+      "ordinal": 649,
+      "seatId": "TX-S-09",
+      "owner": "Taylor Rehmet",
+      "label": "Published coverage · Newly-Elected State Sen. Taylor Rehmet Complains of Lack of Interim Senate Committee Assignments",
+      "kind": "Published coverage",
+      "sourceUrl": "https://thetexan.news/state/legislature/texas-state-senate-news/newly-elected-state-sen-taylor-rehmet-complains-of-lack-of-interim-senate-committee-assignments/article_8e0ad408-12f9-4a99-95df-19bda4fc1204.html",
+      "sourceSha256": "65407407367dde50f3e4a66132941669b63e1d412a7029c994ace7e88c1e9475",
+      "bytes": 289666,
+      "observed": "2026-12-29T17:18:46Z"
+    },
+    {
+      "ordinal": 672,
+      "seatId": "TX-S-21",
+      "owner": "Judith Zaffirini",
+      "label": "Published coverage · Texas senator extends record after casting 75,000 consecutive votes",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.kxan.com/news/texas/texas-senator-extends-record-after-casting-75000-consecutive-votes/",
+      "sourceSha256": "e26b0bc7ed916e925f54d63b3a2da8653a68ea87b5d12fd5a52456c991577960",
+      "bytes": 966987,
+      "observed": "2026-12-28T01:31:33Z"
+    },
+    {
+      "ordinal": 674,
+      "seatId": "TX-S-22",
+      "owner": "David Cook",
+      "label": "Published coverage · Can Texas Rep. Dustin Burrows call himself 'speaker-elect'? Why one House member is objecting",
+      "kind": "Published coverage",
+      "sourceUrl": "https://www.statesman.com/story/news/politics/state/2024/12/11/dustin-burrows-david-cook-texas-republican-state-election-code-house-speaker-elect/76889871007/",
+      "sourceSha256": "f182d99dd3d9496069d0d401409697f8ef7ac7c904dbfb26dbde2413d8b8f26b",
+      "bytes": 444792,
+      "observed": "2026-12-28T01:30:20Z"
+    }
+  ],
+  "decisions": [
+    {
+      "ordinal": 17,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 18,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 19,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 20,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 21,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 22,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 23,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 24,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 25,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 26,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 27,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 28,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 29,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 30,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 31,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 32,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 33,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 34,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 35,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 36,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 37,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 38,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 39,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 40,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 41,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 42,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 43,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 44,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 45,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 46,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 47,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 48,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 49,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 50,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 51,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 52,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 53,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 54,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 55,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 56,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 57,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 58,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 59,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 60,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 61,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 62,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 63,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 64,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 65,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 66,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 67,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 68,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 69,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 70,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 71,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 72,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 76,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 77,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 78,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 79,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 80,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 81,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 82,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 83,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 84,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 85,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 86,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 87,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 88,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 89,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 90,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 91,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 92,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 93,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 94,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 95,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 96,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 97,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 98,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 99,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 100,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 101,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 102,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 103,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 104,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 105,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 106,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 107,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 108,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 109,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 111,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 112,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 113,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 114,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 115,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 116,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 117,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 118,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 119,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 120,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 121,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 122,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 123,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 124,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 125,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 126,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 127,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 128,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 129,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 130,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 131,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 132,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 133,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 134,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 135,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 136,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 137,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 138,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 139,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 140,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 141,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 142,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 143,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 144,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 145,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 146,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 147,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 148,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 149,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 150,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 151,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 152,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 153,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 154,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 155,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 156,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 157,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 158,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 163,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 164,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 165,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 166,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 167,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 168,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 169,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 170,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 171,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 172,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 173,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 179,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 180,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 181,
+      "decision": "former_member_event"
+    },
+    {
+      "ordinal": 185,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 186,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 187,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 189,
+      "decision": "former_member_event"
+    },
+    {
+      "ordinal": 190,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 196,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 197,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 198,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 199,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 200,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 206,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 207,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 208,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 213,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 214,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 215,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 216,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 220,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 221,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 224,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 225,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 226,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 227,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 228,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 229,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 230,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 231,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 232,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 233,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 234,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 235,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 236,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 242,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 243,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 244,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 245,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 246,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 247,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 248,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 249,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 250,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 251,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 252,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 253,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 254,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 255,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 256,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 257,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 258,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 259,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 260,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 261,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 262,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 263,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 264,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 265,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 266,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 267,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 268,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 269,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 270,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 271,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 272,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 273,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 274,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 275,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 276,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 277,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 278,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 279,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 280,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 281,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 282,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 283,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 284,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 285,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 286,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 287,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 288,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 289,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 290,
+      "decision": "insufficient_text"
+    },
+    {
+      "ordinal": 291,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 292,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 293,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 294,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 295,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 296,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 297,
+      "decision": "existing_original"
+    },
+    {
+      "ordinal": 298,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 299,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 300,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 301,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 302,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 303,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 304,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 305,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 306,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 307,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 308,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 309,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 310,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 311,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 312,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 313,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 314,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 315,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 316,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 317,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 318,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 319,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 320,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 321,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 322,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 323,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 324,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 325,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 326,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 327,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 328,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 329,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 330,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 331,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 332,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 333,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 334,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 335,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 336,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 337,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 338,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 339,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 340,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 341,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 342,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 343,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 344,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 345,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 346,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 347,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 348,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 349,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 350,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 351,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 352,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 353,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 354,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 355,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 356,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 357,
+      "decision": "existing_original"
+    },
+    {
+      "ordinal": 358,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 359,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 360,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 361,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 362,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 363,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 364,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 365,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 366,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 367,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 368,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 369,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 370,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 371,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 372,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 373,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 374,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 375,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 376,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 377,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 378,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 379,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 380,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 381,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 382,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 383,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 384,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 385,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 386,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 387,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 388,
+      "decision": "existing_original"
+    },
+    {
+      "ordinal": 389,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 390,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 391,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 392,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 393,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 394,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 395,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 396,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 397,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 398,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 399,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 400,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 401,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 402,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 403,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 404,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 405,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 406,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 407,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 408,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 409,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 410,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 411,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 412,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 413,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 414,
+      "decision": "insufficient_text"
+    },
+    {
+      "ordinal": 415,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 416,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 417,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 418,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 419,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 420,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 421,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 422,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 423,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 424,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 425,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 426,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 427,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 428,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 429,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 430,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 431,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 432,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 433,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 434,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 435,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 436,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 437,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 438,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 439,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 440,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 441,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 442,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 443,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 444,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 445,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 446,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 447,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 448,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 449,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 450,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 451,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 452,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 453,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 454,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 455,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 456,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 457,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 458,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 459,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 460,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 461,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 462,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 463,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 464,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 465,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 466,
+      "decision": "unassigned"
+    },
+    {
+      "ordinal": 467,
+      "decision": "unassigned"
+    },
+    {
+      "ordinal": 468,
+      "decision": "unassigned"
+    },
+    {
+      "ordinal": 469,
+      "decision": "unassigned"
+    },
+    {
+      "ordinal": 470,
+      "decision": "unassigned"
+    },
+    {
+      "ordinal": 471,
+      "decision": "unassigned"
+    },
+    {
+      "ordinal": 472,
+      "decision": "unassigned"
+    },
+    {
+      "ordinal": 473,
+      "decision": "unassigned"
+    },
+    {
+      "ordinal": 474,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 475,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 476,
+      "decision": "existing_original"
+    },
+    {
+      "ordinal": 477,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 478,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 479,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 480,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 481,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 482,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 483,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 484,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 485,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 486,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 487,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 488,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 489,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 490,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 491,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 492,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 493,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 494,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 495,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 496,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 497,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 498,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 499,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 500,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 501,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 502,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 503,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 504,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 505,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 506,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 507,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 508,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 509,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 510,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 511,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 512,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 513,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 514,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 515,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 516,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 517,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 518,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 519,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 520,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 521,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 522,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 523,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 524,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 525,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 526,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 527,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 528,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 529,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 530,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 531,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 532,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 533,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 534,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 535,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 536,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 537,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 538,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 539,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 540,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 541,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 542,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 543,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 544,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 545,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 546,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 547,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 548,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 549,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 550,
+      "decision": "existing_original"
+    },
+    {
+      "ordinal": 551,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 552,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 553,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 554,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 555,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 556,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 557,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 558,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 559,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 560,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 561,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 562,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 563,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 564,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 565,
+      "decision": "existing_original"
+    },
+    {
+      "ordinal": 566,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 567,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 568,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 569,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 570,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 571,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 572,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 573,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 574,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 575,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 576,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 577,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 578,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 579,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 580,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 581,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 582,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 583,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 584,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 585,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 586,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 587,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 588,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 589,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 590,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 591,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 592,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 593,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 594,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 595,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 596,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 597,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 598,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 599,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 600,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 601,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 602,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 603,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 604,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 605,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 606,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 607,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 608,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 609,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 610,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 611,
+      "decision": "nonresponse"
+    },
+    {
+      "ordinal": 612,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 613,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 614,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 615,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 616,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 617,
+      "decision": "official_directory"
+    },
+    {
+      "ordinal": 618,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 619,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 620,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 621,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 622,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 623,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 624,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 625,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 626,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 627,
+      "decision": "official_directory"
+    },
+    {
+      "ordinal": 628,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 629,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 630,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 631,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 632,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 633,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 634,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 635,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 636,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 637,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 638,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 639,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 640,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 641,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 642,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 643,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 644,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 645,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 646,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 647,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 648,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 649,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 650,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 651,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 652,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 653,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 654,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 655,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 656,
+      "decision": "insufficient_text"
+    },
+    {
+      "ordinal": 657,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 658,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 659,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 660,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 661,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 662,
+      "decision": "insufficient_text"
+    },
+    {
+      "ordinal": 663,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 664,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 665,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 666,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 667,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 668,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 669,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 670,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 671,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 672,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 673,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 674,
+      "decision": "verified_context"
+    },
+    {
+      "ordinal": 675,
+      "decision": "not_established"
+    },
+    {
+      "ordinal": 676,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 677,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 678,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 679,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 680,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 681,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 682,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 683,
+      "decision": "outside_2021_26"
+    },
+    {
+      "ordinal": 684,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 685,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 686,
+      "decision": "not_personal_evidence"
+    },
+    {
+      "ordinal": 687,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 688,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 689,
+      "decision": "original_unavailable"
+    },
+    {
+      "ordinal": 690,
+      "decision": "election_reference"
+    },
+    {
+      "ordinal": 691,
+      "decision": "original_unavailable"
+    }
+  ]
+}

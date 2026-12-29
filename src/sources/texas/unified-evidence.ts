@@ -1,3 +1,7 @@
+import sourceReview from '../../../data/texas/source-review-20261229.json';
+
+export const TEXAS_REVIEWED_AT = '2026-12-29T19:45:00Z';
+export const PUBLICATION_PREFIX = 'tx:publication-review:';
 import { storedProjection } from '../../evidence/stored-projection';
 import documentTerms from '../../../data/texas/document-terms.json';
 import { texasBillRoles, texasHistoricalRoles, texasRoleCaption, texasPrefileSeat, members86R } from './bill-roles';
@@ -1463,6 +1467,22 @@ export function readVerifiedTexasMemberEvidence(
   const seatId = safeTarget.seatId;
   const lrlId = safeTarget.lrlId;
 
+  // The review is a separate publication vintage. Discovery links and the
+  // unverified queue are never evidence. A press mention implies no position.
+  if (current && seat && !seat.vacant && seat.electedMemberName && isAvailableAsOf(TEXAS_REVIEWED_AT,asOfMs)) {
+    for (const item of sourceReview.publications) {
+      if (item.seatId!==seatId || item.owner!==seat.electedMemberName) continue;
+      pushIfAvailable({
+        key:PUBLICATION_PREFIX+item.ordinal, family:item.kind==='Candidate site'?'website':'context',
+        origin:'stage1_corpus', seatId, lrlId, billIdentifier:null, sessionSlug:null,
+        label:item.label, excerpt:null, choice:null, stance:null, sourceUrl:item.sourceUrl,
+        sourceSha256:item.sourceSha256, usableAfter:Date.parse(item.observed)>Date.parse(TEXAS_REVIEWED_AT)
+          ? item.observed : TEXAS_REVIEWED_AT,
+        gamblingRelated:isTexasGamblingCaption(item.label),
+      });
+    }
+  }
+
   // 1. 90R Seat context, 2026 election result, and TLC district partisanship
   if (seat) {
     const chamberRosterSrc =
@@ -2584,7 +2604,13 @@ export async function loadTexasProjectionRecords(
 ) {
   const { seatId, vacant, status90R } = dossier.target;
   if (!seatId || vacant || status90R==='withheld_before_asof' || !rosterAvailable(cutoff)) return dossier.records;
-  return storedProjection(db,'us-tx',seatId,cutoff,dossier.records);
+  const isPublication=(r:UnifiedTexasEvidenceRecord)=>r.key.startsWith(PUBLICATION_PREFIX);
+  const publications=dossier.records.filter(isPublication);
+  if (!publications.length) return storedProjection(db,'us-tx',seatId,cutoff,dossier.records);
+  const original=await storedProjection(db,'us-tx',seatId,cutoff,dossier.records.filter(r=>!isPublication(r)));
+  const supplement=await storedProjection(db,'us-tx',seatId,cutoff,publications,'20261229-publications');
+  let i=0,j=0;
+  return dossier.records.map(r=>isPublication(r)?supplement[i++]:original[j++]);
 }
 
 // Single unpaginated union for the member profile, API and read-only forecast bridge.

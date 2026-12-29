@@ -8,7 +8,7 @@ const SNAPSHOT = '20261228';
 // JSONB field order or PostgreSQL row order. Never splice two partial snapshots.
 export async function storedProjection<T extends {key:string}>(
   db: Pick<PoolClient,'query'>, state: 'us-mn'|'us-tx', key: string,
-  cutoffMs: number|null, approved: T[],
+  cutoffMs: number|null, approved: T[], vintage: '20261228'|'20261229-publications'=SNAPSHOT,
 ): Promise<T[]> {
   if (!approved.length || (cutoffMs !== null && !Number.isFinite(cutoffMs))) return approved;
   const cutoff = cutoffMs === null ? 'infinity' : new Date(cutoffMs).toISOString();
@@ -16,7 +16,7 @@ export async function storedProjection<T extends {key:string}>(
   try {
     rows = (await db.query<{receipt:T}>(`
       SELECT receipt FROM public.projected_evidence_asof($1,$2,$3,$4::timestamptz)
-      LIMIT $5`, [state,SNAPSHOT,key,cutoff,approved.length+1])).rows;
+      LIMIT $5`, [state,vintage,key,cutoff,approved.length+1])).rows;
   } catch {
     // The existing verified bundle supports offline readers and pre-migration databases.
     return approved;

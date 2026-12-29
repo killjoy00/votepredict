@@ -11,7 +11,8 @@ const ledger = readdirSync('migrations').filter(f=>f.endsWith('.sql')).sort().ma
   filename, checksum:sha(readFileSync('migrations/'+filename,'utf8'))
 }));
 const publications = ['--rehearse-publications','--commit-publications'].includes(process.argv[2]);
-const rehearsal = process.argv[2]==='--rehearse' || process.argv[2]==='--rehearse-publications';
+const review=['--rehearse-review','--commit-review'].includes(process.argv[2]);
+const rehearsal = process.argv[2]==='--rehearse-review' || process.argv[2]==='--rehearse' || process.argv[2]==='--rehearse-publications';
 let phase = 'guard';
 function milestone(label:string) {
   phase = label;
@@ -33,16 +34,16 @@ async function database() {
     assert(!url.search && !url.hash && url.pathname==='/votepredict');
     return new Pool({connectionString:url.toString(),max:1});
   }
-  assert.deepEqual(process.argv.slice(2),[publications?'--commit-publications':'--commit']);
+  assert.deepEqual(process.argv.slice(2),[review?'--commit-review':publications?'--commit-publications':'--commit']);
   assert.equal(env.GITHUB_REPOSITORY,'killjoy00/votepredict');
   assert.equal(env.GITHUB_WORKFLOW_REF,'killjoy00/votepredict/.github/workflows/live-stage12.yml@refs/heads/main');
   assert.equal(env.GITHUB_RUN_ATTEMPT,'1');
   assert.equal(env.GITHUB_EVENT_NAME,'push');
   assert.equal(env.GITHUB_REF,'refs/heads/main');
   const event = JSON.parse(readFileSync(env.GITHUB_EVENT_PATH!,'utf8'));
-  assert.equal(event.before,publications?'3537d9497a65bcc1b57a277aec22c30a9655fff4':'b0b4ef300b1aae38ca5a78bcf52d86e86b82b6b3');
+  assert.equal(event.before,review?'ea38f377a40f28d549a85d25ce4917fd29d128fd':publications?'3537d9497a65bcc1b57a277aec22c30a9655fff4':'b0b4ef300b1aae38ca5a78bcf52d86e86b82b6b3');
   assert(event.after===env.GITHUB_SHA && event.after===event.head_commit.id && !event.forced && !event.deleted);
-  assert(event.head_commit.message.includes(publications?'VERIFY_TX_PUBLICATIONS_20261229':'ADMIT_STAGE12_20261228'));
+  assert(event.head_commit.message.includes(review?'ADMIT_REVIEW_20261229':publications?'VERIFY_TX_PUBLICATIONS_20261229':'ADMIT_STAGE12_20261228'));
   assert.equal(env.VOTEPREDICT_NEON_PROJECT_ID,'long-sunset-19921337');
   await requireHead();
   const target=await discoverExistingVotePredictNeonConnection({apiKey:env.NEON_API_KEY!,
@@ -109,6 +110,11 @@ async function run() {
   const db=await pool.connect();
   try {
     milestone('preflight');
+    if (review) {
+      const {reviewStage12}=await import('./review-stage12');
+      await reviewStage12(db,rehearsal,requireHead,()=>assertLedger(db,45),()=>baseline(db),milestone);
+      return;
+    }
     if (publications) {
       const { recover } = await import('./recover-texas-publications');
       await recover(db,rehearsal,requireHead,()=>assertLedger(db,45),()=>baseline(db),milestone);
