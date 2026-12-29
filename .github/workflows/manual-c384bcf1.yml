@@ -1,4 +1,4 @@
-name: Manual release request for c384bcf1
+name: Manual deployment metadata check for c384bcf1
 on:
   push:
     branches: ['ops/manual-c384bcf1-20261229']
@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
-      actions: write
+      actions: read
       contents: read
     steps:
       - name: Verify the reviewed main commit and its completed CI
@@ -20,12 +20,26 @@ jobs:
           set -euo pipefail
           test "$(gh api repos/killjoy00/votepredict/git/ref/heads/main --jq .object.sha)" = "$EXPECTED"
           test "$(gh api "repos/killjoy00/votepredict/actions/workflows/ci.yml/runs?head_sha=$EXPECTED&event=push&per_page=1" --jq .workflow_runs[0].conclusion)" = success
-          test "$(gh api "repos/killjoy00/votepredict/actions/workflows/live-stage12.yml/runs?head_sha=$EXPECTED&event=push&per_page=1" --jq .workflow_runs[0].conclusion)" = success
-          test "$(gh api "repos/killjoy00/votepredict/actions/workflows/deploy-production.yml/runs?head_sha=$EXPECTED&event=workflow_dispatch" --jq .total_count)" = 0
-      - name: Dispatch exactly one readiness deployment only on the manual second attempt
+      - name: Read live cron count and deployment status for the approved release
         if: github.run_attempt == 2 && github.triggering_actor == 'killjoy00'
         env:
-          GH_TOKEN: ${{ github.token }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
-          set -euo pipefail
-          gh workflow run deploy-production.yml --repo killjoy00/votepredict --ref main -f run_vercel=true -f reason="Owner approved Texas and Minnesota evidence release at c384bcf1 for verified schema 45. Keep scheduling and forecasting off."
+          node --input-type=module <<'JS'
+          const team='team_Ayjs9f3ahL8cNptN9huz7G12',project='prj_ahLcbRLMMwZD6LzyuO61aOTnnb8j',deploy='dpl_5FVyG5rgc88HtHxrwi9rNeG6B8i8';
+          const read=async path=>{
+            const r=await fetch('https://api.vercel.com/'+path+'?teamId='+team,{headers:{Authorization:'Bearer '+process.env.VERCEL_TOKEN},redirect:'error',signal:AbortSignal.timeout(15000)});
+            if(!r.ok)throw Error('Metadata unavailable '+r.status);
+            return await r.json()
+          };
+          const p=await read('v9/projects/'+project),d=await read('v13/deployments/'+deploy);
+          if(p.accountId!==team||p.id!==project||d.id!==deploy||d.projectId!==project||d.meta?.githubCommitSha!=='c384bcf19132d7b47cef2156a23b438295bea8dc'||d.readyState!=='READY') throw Error('Release mismatch');
+          console.log('VP_RELEASE_CHECK',JSON.stringify({
+            cronDefinitions:Array.isArray(p.crons?.definitions)?p.crons.definitions.length:null,
+            stagedCrons:Array.isArray(d.crons)?d.crons.length:null,
+            stagedBuildCrons:Array.isArray(d.builds?.[0]?.config?.crons)?d.builds[0].config.crons.length:null,
+            autoAliasesAssigned:!!d.aliasAssigned,
+            ready:d.readyState==='READY',paused:p.paused===true||!!p.pausedAt,
+            limited:!!p.abuse?.block||!!p.abuse?.interstitial||!!p.abuse?.scanner||!!p.abuse?.updatedAt
+          }))
+          JS
