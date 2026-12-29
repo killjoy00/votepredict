@@ -33,7 +33,7 @@ const { researchReview, holds } = read<{
 }>('original-holds-20261227.json');
 
 test('Texas originals are owner-specific, separate from discovery and explicitly held where unavailable', () => {
-  assert.equal(original.originals.length, 654);
+  assert.equal(original.originals.length, 686);
   for (const r of original.originals) {
     const receipt = r.recordKey ? texasPriorOfficeReceipt(r.recordKey)
       : texasOriginalReceipt(r.url, r.owners[0], r.kind);
@@ -50,7 +50,7 @@ test('Texas originals are owner-specific, separate from discovery and explicitly
       assert.equal(receipt.usableAfter, receipt.fetchedAtUtc);
     }
   }
-  assert.equal(holds.length, 723);
+  assert.equal(holds.length, 691);
   for (const hold of holds) {
     assert.ok(hold.reason);
     if (hold.owner) assert.equal(texasOriginalReceipt(hold.url, hold.owner, hold.kind), null);
@@ -183,4 +183,19 @@ test('Texas targeted research roles and House records independently match the re
       assert.equal(match.printedNays, event.printedCounts.nay ?? 0);
     }
   }
+});
+
+test('A recovered official PDF establishes only the date precision supported by its original', () => {
+  const release = texasOriginalReceipt(
+    'https://senate.texas.gov/members/d01/press/en/p20260515a.pdf','Bryan Hughes','senate_press');
+  assert.ok(release);
+  assert.equal(release.historicalSession,'89R');
+  assert.equal(release.publishedOn,'2026-05-15');
+  assert.equal(release.usableAfter,'2026-05-16T07:00:00Z');
+  const issue = texasOriginalReceipt(
+    'https://senate.texas.gov/members/d20/nl/en/HinojosaNL2022.pdf',"Juan 'Chuy' Hinojosa",'senate_press');
+  assert.ok(issue);
+  assert.equal(issue.historicalSession,'87R');
+  assert.equal(issue.publishedOn,null);
+  assert.equal(issue.usableAfter,issue.fetchedAtUtc);
 });
