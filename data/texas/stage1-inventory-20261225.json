@@ -1,16 +1,20 @@
 {
-  "schemaVersion": "texas-stage1-inventory-v6",
+  "schemaVersion": "texas-stage1-inventory-v7",
   "jurisdiction": "us-tx",
-  "asOfUtc": "2026-12-26T15:23:59Z",
+  "asOfUtc": "2026-12-30T19:50:00Z",
   "stage": "stage_1_evidence_collection",
   "stageGateStatus": {
     "stage1SubstantiallyComplete": true,
+    "stage1GapClosureWave20261230OpenAsDraftPrs": true,
     "stage2ReadyToBegin": true,
     "stage2HeldPendingUserApproval": false,
+    "stage2NewDatasetsWiringPending": true,
     "stage3Active": false,
-    "remainingOptionalStage1Enrichments": [
-      "Refresh SD-14, SD-16, and HD-93 special election winners once Texas holds special elections to fill the Dec 2026 vacancies",
-      "Refresh 90R committee rosters, fresh member pages, and 28 pending service decisions once the 90th Legislature convenes on January 12, 2027"
+    "remainingStage1Gaps": [
+      "TX #2 Senate committee votes: 286 targets return HTTP 404 (proven_not_published, mostly resolutions) + 9 GAA/redistricting cover-book PDFs without vote tables (proven_not_published); 3 clerk-blank/mismatched *S.pdf files remain published_not_yet_collected",
+      "TX #3 Senate floor votes: 547 passage and 442 non-passage sub-quorum abbreviated rolls without printed names or previous-roll cross-references in the official Senate Journal (proven_not_published)",
+      "TX #7 Candidate statements & questionnaires: Ballotpedia is bot-challenge gated (published_not_yet_collected, never bypassed); 15 Senate video-only media items have no text transcript (proven_not_published); VOTE411/LWV Texas questionnaires collected for 3 pilot races (6 candidates, 30 Q&A pairs) with statewide crawl remaining published_not_yet_collected under Crawl-delay: 10",
+      "Post-convening refresh: SD-14, SD-16, and HD-93 special elections plus 90R committee rosters and 28 incoming freshman LRL IDs after the 90th Legislature convenes on January 12, 2027"
     ]
   },
   "artifacts": {
@@ -328,6 +332,123 @@
       "totalWrittenTestimony": 587,
       "emptyHearings": 0,
       "errors": 0
+    }
+  },
+  "stage1GapClosureWave20261230DraftPrs": {
+    "txItem1HistoricalBillTexts86Rto89R": {
+      "draftPr": 2025,
+      "branch": "stage1/tx-historical-bill-texts",
+      "commit": "4543a666",
+      "manifestPath": "data/texas/historical-bill-texts-manifest-86r-89r-20261230.json",
+      "status": "collected",
+      "totalVersionedDocuments": 92977,
+      "distinctSessionBills": 48618,
+      "voted87Rto89RAndSpecialsDocs": 32373,
+      "unvoted87Rto89RAndSpecialsDocs": 38729,
+      "session86RDocs": 21875,
+      "shardCount": 9,
+      "fetchErrors": 0,
+      "spotCheck": "30/30 passed (0.00% error rate)"
+    },
+    "txItem2SenateCommitteeVotesBySenator": {
+      "draftPr": 2022,
+      "branch": "stage1/tx-senate-committee-votes",
+      "commit": "69758072",
+      "manifestPath": "data/texas/senate-committee-votes-manifest-20261230.json",
+      "shardPath": "data/texas/senate-committee-votes-87r-89r-20261230.json.gz",
+      "status": "collected",
+      "verifiedCommitteeRolls": 5017,
+      "targetsEvaluated": 5315,
+      "individualSenatorBallots": 46843,
+      "unresolvedNames": 0,
+      "provenNotPublishedCount": 295,
+      "publishedNotYetCollectedCount": 3,
+      "manifestTotalsOnlyNoteCorrected": true,
+      "spotCheck": "30/30 passed (0.00% error rate)"
+    },
+    "txItem3SenateFloorVotesUnanimousAndJournal": {
+      "draftPr": 2020,
+      "branch": "stage1/tx-senate-floor-votes-unanimous-and-journal",
+      "commit": "96470211",
+      "manifestPath": "data/texas/senate-floor-votes-supplement-manifest-20261230.json",
+      "shardPath": "data/texas/senate-floor-votes-supplement-87r-89r-20261230.json.gz",
+      "status": "collected",
+      "journalsVerified": 258,
+      "passageUnanimousDerivedRolls": 1554,
+      "passageUnanimousDerivedBallots": 48160,
+      "passagePreviousRollFullRecovered": 1,
+      "passagePreviousRollDissentOnly": 296,
+      "nonPassageUnanimousDerivedRolls": 1156,
+      "nonPassageUnanimousDerivedBallots": 35834,
+      "provenNotPublishedSubQuorumPassage": 547,
+      "provenNotPublishedSubQuorumNonPassage": 442,
+      "spotCheck": "30/30 passed (0.00% error rate)"
+    },
+    "txItem4WitnessLists87Rand88R": {
+      "draftPr": 2019,
+      "branch": "stage1/tx-87r-88r-witness-lists",
+      "commit": "277a1a50",
+      "manifest87RPath": "data/texas/witness-lists-87r-manifest-20261230.json",
+      "manifest88RPath": "data/texas/witness-lists-88r-manifest-20261230.json",
+      "status": "collected",
+      "hearings87R": 3497,
+      "rows87R": 44427,
+      "hearings88R": 3880,
+      "rows88R": 60763,
+      "combined87Rto89RHearings": 11247,
+      "combined87Rto89RRows": 158136,
+      "errors": 0,
+      "spotCheck": "30/30 passed (0.00% error rate)"
+    },
+    "txItem5BillAnalysesAndFiscalNotes87Rto89R": {
+      "draftPr": 2026,
+      "branch": "stage1/tx-bill-analyses-and-fiscal-notes",
+      "commit": "84259aa9",
+      "manifestPath": "data/texas/analyses-fiscalnotes-manifest-87r-89r-20261230.json",
+      "status": "collected",
+      "totalDocuments": 39360,
+      "billAnalyses": 17641,
+      "fiscalNotes": 21719,
+      "distinctBillsCovered": 11373,
+      "votedBillDocuments": 35912,
+      "shardCount": 4,
+      "fetchErrors": 0,
+      "spotCheck": "30/30 passed (0.00% error rate)"
+    },
+    "txItem6OutsideSpendingTecArchive": {
+      "draftPr": 2018,
+      "branch": "stage1/tx-tec-outside-spending",
+      "commit": "624cd252",
+      "manifestPath": "data/texas/tec-outside-spending-manifest-20261230.json",
+      "shardPath": "data/texas/tec-outside-spending-2021-2026-20261230.json.gz",
+      "status": "collected",
+      "targetLegislatorsMatched": 280,
+      "seats90RMatched": 165,
+      "supportingSpacs": 30,
+      "supportingSpacTotal": 53319227.23,
+      "coverSheet2Notices": 1869,
+      "coverSheet3PacDeclarations": 41992,
+      "singleLegislatorDirectExpenditures": 464,
+      "singleLegislatorDirectExpenditureTotal": 7451113.22,
+      "spotCheck": "30/30 passed (0.00% error rate)"
+    },
+    "txItem7StatementsPressAndQuestionnaires": {
+      "draftPr": 2024,
+      "branch": "stage1/tx-statements-press-and-questionnaires",
+      "commit": "3ce7c6c7",
+      "manifestPath": "data/texas/statements-press-and-questionnaires-manifest-20261230.json",
+      "shardPath": "data/texas/statements-press-and-questionnaires-2021-2026-20261230.json.gz",
+      "status": "collected",
+      "officialStatementsPressNewsletters": 184,
+      "senatePressReleases": 142,
+      "houseNewsletters": 42,
+      "originalHoldsRecovered": 94,
+      "settledRejectionsRespected": 465,
+      "vote411Questionnaires": 6,
+      "vote411QaPairs": 30,
+      "videoOnlyProvenNotPublished": 15,
+      "ballotpediaGapStatus": "published_not_yet_collected",
+      "spotCheck": "30/30 passed (0.00% error rate)"
     }
   }
 }
