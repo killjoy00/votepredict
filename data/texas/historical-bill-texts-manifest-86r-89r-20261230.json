@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "texas-historical-bill-texts-manifest-v1",
+  "jurisdiction": "us-tx",
+  "generatedAtUtc": "2026-12-30T18:34:25Z",
+  "sessions": [
+    "86R",
+    "871",
+    "872",
+    "873",
+    "87R",
+    "881",
+    "882",
+    "883",
+    "884",
+    "88R",
+    "891",
+    "892",
+    "89R"
+  ],
+  "summary": {
+    "totalVersionedBillTexts": 92977,
+    "totalErrors": 0,
+    "totalDistinctSessionBills": 48618,
+    "votedBillsWindow87Rto89RFiles": 32373,
+    "unvotedBillsWindow87Rto89RFiles": 38729,
+    "session86RFiles": 21875,
+    "totalCompressedBytes": 103898214,
+    "maxShardCompressedBytes": 24862447,
+    "versionsBreakdown": {
+      "E": 9101,
+      "F": 18229,
+      "H": 11254,
+      "I": 47139,
+      "S": 7254
+    }
+  },
+  "gapClassification": {
+    "historicalBillTexts87Rto89RAndSpecialsVoted": "collected",
+    "historicalBillTexts87Rto89RAndSpecialsUnvoted": "collected",
+    "historicalBillTexts86R": "collected"
+  },
+  "shards": [
+    {
+      "group": "87r-voted",
+      "sessions": [
+        "87R"
+      ],
+      "scope": "voted_bills_all_published_versions",
+      "path": "data/texas/bill-texts/bill-texts-87r-voted-20261230.json.gz",
+      "sha256": "762aaf94e3b9dec97fc772ca1f2abe234fdafa315011e833c671d4f5882bfabc",
+      "compressedBytes": 10803336,
+      "recordCount": 9737,
+      "errorCount": 0,
+      "distinctBills": 2726,
+      "versions": {
+        "E": 1917,
+        "F": 1130,
+        "H": 2471,
+        "I": 2712,
+        "S": 1507
+      }
+    },
+    {
+      "group": "87r-unvoted",
+      "sessions": [
+        "87R"
+      ],
+      "scope": "unvoted_bills_all_published_versions",
+      "path": "data/texas/bill-texts/bill-texts-87r-unvoted-20261230.json.gz",
+      "sha256": "64beff81b7eb5c60a6ea5a16a19a62816092f917445663a5b299defa6fc52feb",
+      "compressedBytes": 9904429,
+      "recordCount": 9616,
+      "errorCount": 0,
+      "distinctBills": 7274,
+      "versions": {
+        "E": 85,
+        "F": 2674,
+        "H": 70,
+        "I": 6733,
+        "S": 54
+      }
+    },
+    {
+      "group": "88r-voted",
+      "sessions": [
+        "88R"
+      ],
+      "scope": "voted_bills_all_published_versions",
+      "path": "data/texas/bill-texts/bill-texts-88r-voted-20261230.json.gz",
+      "sha256": "84edb6fde12bb7480b5cfca3a287dff3c02436b1c16302771ede504e3097a186",
+      "compressedBytes": 14295469,
+      "recordCount": 11234,
+      "errorCount": 0,
+      "distinctBills": 3108,
+      "versions": {
+        "E": 2361,
+        "F": 1319,
+        "H": 2745,
+        "I": 3106,
+        "S": 1703
+      }
+    },
+    {
+      "group": "88r-unvoted",
+      "sessions": [
+        "88R"
+      ],
+      "scope": "unvoted_bills_all_published_versions",
+      "path": "data/texas/bill-texts/bill-texts-88r-unvoted-20261230.json.gz",
+      "sha256": "6254e2ee61204dbf2f5cd863e6e07f6c1b02963c2d573c649f8f9717fbf99e1e",
+      "compressedBytes": 10801141,
+      "recordCount": 12182,
+      "errorCount": 0,
+      "distinctBills": 8699,
+      "versions": {
+        "E": 92,
+        "F": 3231,
+        "H": 95,
+        "I": 8696,
+        "S": 68
+      }
+    },
+    {
+      "group": "89r-voted",
+      "sessions": [
+        "89R"
+      ],
+      "scope": "voted_bills_all_published_versions",
+      "path": "data/texas/bill-texts/bill-texts-89r-voted-20261230.json.gz",
+      "sha256": "2c25771a68b1b0f530b0b5efcae98a031cc4bc079584435cb1a8ad37221e981c",
+      "compressedBytes": 12822747,
+      "recordCount": 10821,
+      "errorCount": 0,
+      "distinctBills": 3045,
+      "versions": {
+        "E": 2140,
+        "F": 1255,
+        "H": 2634,
+        "I": 3042,
+        "S": 1750
+      }
+    },
+    {
+      "group": "89r-unvoted",
+      "sessions": [
+        "89R"
+      ],
+      "scope": "unvoted_bills_all_published_versions",
+      "path": "data/texas/bill-texts/bill-texts-89r-unvoted-20261230.json.gz",
+      "sha256": "0c26b56365bb8bb28cb70141d4b518d3d32eb324101abedbdde20d73ef5e9089",
+      "compressedBytes": 11570066,
+      "recordCount": 11050,
+      "errorCount": 0,
+      "distinctBills": 8458,
+      "versions": {
+        "E": 75,
+        "F": 2307,
+        "H": 119,
+        "I": 8451,
+        "S": 98
+      }
+    },
+    {
+      "group": "specials-87-89-voted",
+      "sessions": [
+        "871",
+        "872",
+        "873",
+        "881",
+        "882",
+        "883",
+        "884",
+        "891",
+        "892"
+      ],
+      "scope": "voted_bills_all_published_versions",
+      "path": "data/texas/bill-texts/bill-texts-specials-87-89-voted-20261230.json.gz",
+      "sha256": "f64a56259161fee06d2da8def88e7157bc5e2182b5cfdaeea0450347017be408",
+      "compressedBytes": 2846710,
+      "recordCount": 581,
+      "errorCount": 0,
+      "distinctBills": 189,
+      "versions": {
+        "E": 120,
+        "F": 75,
+        "H": 98,
+        "I": 187,
+        "S": 101
+      }
+    },
+    {
+      "group": "specials-87-89-unvoted",
+      "sessions": [
+        "871",
+        "872",
+        "873",
+        "881",
+        "882",
+        "883",
+        "884",
+        "891",
+        "892"
+      ],
+      "scope": "unvoted_bills_all_published_versions",
+      "path": "data/texas/bill-texts/bill-texts-specials-87-89-unvoted-20261230.json.gz",
+      "sha256": "5a3d8cafff30fbe87ae5e1b4e29e9004bfb1d8e1d0e985ebd6c16e350c02c7d9",
+      "compressedBytes": 5991869,
+      "recordCount": 5881,
+      "errorCount": 0,
+      "distinctBills": 4242,
+      "versions": {
+        "E": 26,
+        "F": 1657,
+        "H": 12,
+        "I": 4180,
+        "S": 6
+      }
+    },
+    {
+      "group": "86r-all",
+      "sessions": [
+        "86R"
+      ],
+      "scope": "all_published_versions",
+      "path": "data/texas/bill-texts/bill-texts-86r-all-20261230.json.gz",
+      "sha256": "d2e5dcd3a6adcd77314bbfc38693e79835e1e5240612aee9ad659d3e23dd20fb",
+      "compressedBytes": 24862447,
+      "recordCount": 21875,
+      "errorCount": 0,
+      "distinctBills": 10877,
+      "versions": {
+        "E": 2285,
+        "F": 4581,
+        "H": 3010,
+        "I": 10032,
+        "S": 1967
+      }
+    }
+  ]
+}
