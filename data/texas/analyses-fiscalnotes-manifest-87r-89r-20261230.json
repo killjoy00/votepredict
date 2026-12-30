@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "texas-bill-analyses-and-fiscal-notes-manifest-v1",
+  "jurisdiction": "us-tx",
+  "generatedAtUtc": "2026-12-30T18:35:35Z",
+  "sessions": [
+    "871",
+    "872",
+    "873",
+    "87R",
+    "881",
+    "882",
+    "883",
+    "884",
+    "88R",
+    "891",
+    "892",
+    "89R"
+  ],
+  "summary": {
+    "totalDocuments": 39360,
+    "totalBillAnalyses": 17641,
+    "totalFiscalNotes": 21719,
+    "votedBillDocuments": 35912,
+    "distinctBillsCovered": 11373,
+    "totalErrors": 0,
+    "totalCompressedBytes": 31255192,
+    "maxShardCompressedBytes": 10872952,
+    "stageBreakdown": {
+      "A": 693,
+      "C": 155,
+      "E": 5829,
+      "F": 2706,
+      "H": 11238,
+      "I": 14711,
+      "S": 4028
+    }
+  },
+  "gapClassification": {
+    "billAnalyses87Rto89RAndSpecials": "collected",
+    "fiscalNotes87Rto89RAndSpecials": "collected"
+  },
+  "shards": [
+    {
+      "group": "87r",
+      "sessions": [
+        "87R"
+      ],
+      "path": "data/texas/analyses-fiscalnotes/analyses-fiscalnotes-87r-20261230.json.gz",
+      "sha256": "de2c572e3dc38c03ce021ce867ed8aa7b593078a23da3d56124a6f4017776a6c",
+      "compressedBytes": 8721043,
+      "recordCount": 11995,
+      "billAnalyses": 5407,
+      "fiscalNotes": 6588,
+      "votedBillFiles": 10893,
+      "distinctBills": 3506,
+      "errorCount": 0
+    },
+    {
+      "group": "88r",
+      "sessions": [
+        "88R"
+      ],
+      "path": "data/texas/analyses-fiscalnotes/analyses-fiscalnotes-88r-20261230.json.gz",
+      "sha256": "202b6fea5ab42ab6462f1cb0b117b64b99635bbe37acc033466f994023a5ca90",
+      "compressedBytes": 10366043,
+      "recordCount": 13337,
+      "billAnalyses": 5894,
+      "fiscalNotes": 7443,
+      "votedBillFiles": 12219,
+      "distinctBills": 3824,
+      "errorCount": 0
+    },
+    {
+      "group": "89r",
+      "sessions": [
+        "89R"
+      ],
+      "path": "data/texas/analyses-fiscalnotes/analyses-fiscalnotes-89r-20261230.json.gz",
+      "sha256": "777614f3fda724edbb612e5fe178e0423480ffeaa8f62b79e6f93f6cb3bed02d",
+      "compressedBytes": 10872952,
+      "recordCount": 13350,
+      "billAnalyses": 6030,
+      "fiscalNotes": 7320,
+      "votedBillFiles": 12198,
+      "distinctBills": 3831,
+      "errorCount": 0
+    },
+    {
+      "group": "specials-87-89",
+      "sessions": [
+        "871",
+        "872",
+        "873",
+        "881",
+        "882",
+        "883",
+        "884",
+        "891",
+        "892"
+      ],
+      "path": "data/texas/analyses-fiscalnotes/analyses-fiscalnotes-specials-87-89-20261230.json.gz",
+      "sha256": "0030e761bf477cde0d1e22dd2f6b906709729e44cd5515fdfb380569403dad71",
+      "compressedBytes": 1295154,
+      "recordCount": 678,
+      "billAnalyses": 310,
+      "fiscalNotes": 368,
+      "votedBillFiles": 602,
+      "distinctBills": 212,
+      "errorCount": 0
+    }
+  ]
+}
