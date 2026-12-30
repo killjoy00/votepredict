@@ -239,6 +239,11 @@ def parse_2026_district_citations(page_title: str) -> tuple[dict[str, Any], dict
         "bytes": len(raw),
     }
 
+    def sanitize_extracted_url(raw_url: str) -> str:
+        # Guard against malformed comma-joined URLs (e.g. "https://a.com/,%20https://a.com/")
+        cleaned = re.split(r",(?:%20|\s)*https?://", raw_url.strip(), maxsplit=1, flags=re.I)[0]
+        return cleaned.rstrip(",.;")
+
     # Build named-ref dictionary for resolving <ref name="..." />
     named_refs: dict[str, dict[str, str | None]] = {}
     for rm in re.finditer(r'<ref\s+name=["\']?([^"\'/>\s]+)["\']?\s*>(.*?)</ref>', wt, re.S | re.I):
@@ -250,7 +255,7 @@ def parse_2026_district_citations(page_title: str) -> tuple[dict[str, Any], dict
         w_m = re.search(r"\|\s*(?:website|work|publisher|newspaper)\s*=\s*([^|}\n]+)", rbody, re.I)
         if u_m:
             named_refs[rname] = {
-                "url": u_m.group(1).strip(),
+                "url": sanitize_extracted_url(u_m.group(1)),
                 "title": re.sub(r"\[\[([^\]|]+\|)?([^\]]+)\]\]", r"\2", t_m.group(1)).strip() if t_m else None,
                 "date": d_m.group(1).strip() if d_m else None,
                 "publisher": re.sub(r"\[\[([^\]|]+\|)?([^\]]+)\]\]", r"\2", w_m.group(1)).strip() if w_m else None,
@@ -288,7 +293,7 @@ def parse_2026_district_citations(page_title: str) -> tuple[dict[str, Any], dict
             u_m = re.search(r"\|\s*url\s*=\s*(https?://[^|\s}<]+)", rbody, re.I) or re.search(r"(https?://[^\s\]<>|]+)", rbody)
             if not u_m:
                 continue
-            u = u_m.group(1).strip()
+            u = sanitize_extracted_url(u_m.group(1))
             if u in seen_urls or "results.texas-election.com" in u.lower():
                 continue
             seen_urls.add(u)

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "texas-source-review-supplement-v1",
+  "jurisdiction": "us-tx",
+  "reviewedAtUtc": "2026-12-30T05:00:00Z",
+  "supersedesNoImmutableSnapshot": true,
+  "baseReviewFile": "data/texas/source-review-20261229.json",
+  "auditSummary": {
+    "queueBucketsProbed": [
+      "original_unavailable",
+      "not_established",
+      "unassigned"
+    ],
+    "totalQueueItemsProbed": 215,
+    "publicAndArchiveOriginalsFetched": 79,
+    "liveOriginalsFetched": 66,
+    "waybackOriginalsFetched": 13,
+    "paywallOrCaptchaBypasses": 0,
+    "notEstablishedConfirmedFalsePositive": 67,
+    "excludedPre2021": [
+      {
+        "ordinal": 600,
+        "owner": "Penny Morales Shaw",
+        "publishedOn": "2020-11-05",
+        "reason": "outside_2021_26"
+      }
+    ],
+    "urlRepairedReclassified": [
+      {
+        "ordinal": 248,
+        "owner": "Chris Spencer",
+        "repairedUrl": "https://myparistexas.com/lamar-county-voters-deliver-split-decisions-incumbent-bell-wins-spencer-edges-bray-two-runoffs-set/",
+        "sourceSha256": "e5fffde9d3c015772c88e12d7536878f663a6d93902dc58f1177077ea20264b8",
+        "publishedOn": "2026-03-04",
+        "reclassifiedDecision": "election_reference"
+      }
+    ],
+    "recoveredVerifiedPublications": 3
+  },
+  "publications": [
+    {
+      "ordinal": 247,
+      "priorDecision": "original_unavailable",
+      "seatId": "TX-H-001",
+      "lrlId": null,
+      "owner": "Chris Spencer",
+      "label": "The Texan · Chris Spencer · Primary Victory and ESA Endorsement Context · March 4, 2026",
+      "kind": "News publication",
+      "publishedOn": "2026-03-04",
+      "observed": "2026-12-30T04:57:50Z",
+      "sourceUrl": "https://thetexan.news/elections/chris-spencer-secures-win-in-republican-primary-for-rep-vandeaver-s-open-seat/article_62a4b6bf-048b-4cbc-b0cb-0ffb8a257555.html",
+      "sourceSha256": "504b961dda983de326457297b78d519af5980109e0d2629eb644a2bfa2c401b2",
+      "sourceBytes": 278495,
+      "terms": [
+        "education savings accounts",
+        "greg abbott",
+        "republican primary"
+      ]
+    },
+    {
+      "ordinal": 417,
+      "priorDecision": "original_unavailable",
+      "seatId": "TX-H-070",
+      "lrlId": 5890,
+      "owner": "Mihaela Plesa",
+      "label": "The Texan · Mihaela Plesa · Legislative Record and Policy Priorities · October 15, 2026",
+      "kind": "News publication",
+      "publishedOn": "2026-10-15",
+      "observed": "2026-12-30T04:57:50Z",
+      "sourceUrl": "https://thetexan.news/elections/2026/state-rep-mihaela-plesa-faces-republican-george-flint-in-north-dallas-race/article_e66bf40c-f0f2-444f-a211-eea482af5fcf.html",
+      "sourceSha256": "f887f2198b23620ba639a6b2743cb5171c47b2958bb52ccba92210aab01d0b34",
+      "sourceBytes": 288289,
+      "terms": [
+        "affordability",
+        "election-integrity",
+        "health care",
+        "public education",
+        "public safety",
+        "school choice"
+      ]
+    },
+    {
+      "ordinal": 467,
+      "priorDecision": "unassigned",
+      "seatId": null,
+      "lrlId": 5895,
+      "owner": "Nate Schatzline",
+      "label": "The Texas Tribune · Nate Schatzline · House Resignation and Election Policy Portfolio · July 2, 2026",
+      "kind": "News publication",
+      "publishedOn": "2026-07-02",
+      "observed": "2026-12-30T04:57:50Z",
+      "sourceUrl": "https://www.texastribune.org/2026/07/02/texas-nate-schatzline-appointed-greg-abbott-governors-office-election-adviser/",
+      "sourceSha256": "7d188ff0980c1b337a0e493bf691e738076a6ca2d2755d5e2ede69ec0bf993aa",
+      "sourceBytes": 431313,
+      "terms": [
+        "election integrity",
+        "election policy",
+        "primary elections"
+      ]
+    }
+  ]
+}

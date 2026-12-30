@@ -1,5 +1,6 @@
 import searchReview from '../../../data/texas/platform-search-20261229.json';
 import sourceReview from '../../../data/texas/source-review-20261229.json';
+import sourceReviewSupplement from '../../../data/texas/source-review-supplement-20261230.json';
 
 export const TEXAS_SEARCH_AT = '2026-12-29T22:28:50Z';
 export const PLATFORM_PREFIX = 'tx:platform-review:';
@@ -7,6 +8,8 @@ const publicationTerms = new Map(searchReview.documents.map(row => [row.ordinal,
 
 export const TEXAS_REVIEWED_AT = '2026-12-29T19:45:00Z';
 export const PUBLICATION_PREFIX = 'tx:publication-review:';
+export const TEXAS_REVIEW_SUPPLEMENT_AT = '2026-12-30T05:00:00Z';
+export const PUBLICATION_SUPPLEMENT_PREFIX = 'tx:reviewed-publication-supplement:';
 import { storedProjection } from '../../evidence/stored-projection';
 import documentTerms from '../../../data/texas/document-terms.json';
 import { texasBillRoles, texasHistoricalRoles, texasRoleCaption, texasPrefileSeat, members86R } from './bill-roles';
@@ -65,6 +68,7 @@ export const TEXAS_STAGE2_WIRED_SOURCES = {
     'bill-role-bindings.json',
     'bill-role-supplement.json.gz',
     'original-receipts-20261227.json',
+    'source-review-supplement-20261230.json',
     '90r-bill-texts-20261225.json.gz',
     'gambling-87r-89r-votes-20261225.json',
     'gambling-analyses-fiscalnotes-87r-89r-20261225.json',
@@ -1533,6 +1537,60 @@ export function readVerifiedTexasMemberEvidence(
         sourceSha256:item.sourceSha256, usableAfter:terms ? TEXAS_SEARCH_AT : Date.parse(item.observed)>Date.parse(TEXAS_REVIEWED_AT)
           ? item.observed : TEXAS_REVIEWED_AT,
         gamblingRelated:isTexasGamblingCaption(item.label) || isTexasGamblingCaption(terms?.join(" ")),
+      });
+    }
+    if (isAvailableAsOf(TEXAS_REVIEW_SUPPLEMENT_AT, asOfMs)) {
+      for (const item of sourceReviewSupplement.publications) {
+        if (item.seatId !== seatId || item.owner !== seat.electedMemberName) continue;
+        const usableAfter =
+          Date.parse(item.observed) > Date.parse(TEXAS_REVIEW_SUPPLEMENT_AT)
+            ? item.observed
+            : TEXAS_REVIEW_SUPPLEMENT_AT;
+        pushIfAvailable({
+          key: PUBLICATION_SUPPLEMENT_PREFIX + item.ordinal,
+          family: 'context',
+          origin: 'stage1_corpus',
+          seatId,
+          lrlId,
+          billIdentifier: null,
+          sessionSlug: null,
+          label: item.label,
+          excerpt: null,
+          documentTerms: item.terms,
+          choice: null,
+          stance: null,
+          sourceUrl: item.sourceUrl,
+          sourceSha256: item.sourceSha256,
+          usableAfter,
+          gamblingRelated: isTexasGamblingCaption(item.label) || isTexasGamblingCaption(item.terms.join(' ')),
+        });
+      }
+    }
+  }
+  if (lrlId !== null && isAvailableAsOf(TEXAS_REVIEW_SUPPLEMENT_AT, asOfMs)) {
+    for (const item of sourceReviewSupplement.publications) {
+      if (item.seatId !== null || item.lrlId !== lrlId) continue;
+      const usableAfter =
+        Date.parse(item.observed) > Date.parse(TEXAS_REVIEW_SUPPLEMENT_AT)
+          ? item.observed
+          : TEXAS_REVIEW_SUPPLEMENT_AT;
+      pushIfAvailable({
+        key: PUBLICATION_SUPPLEMENT_PREFIX + item.ordinal,
+        family: 'context',
+        origin: 'stage1_corpus',
+        seatId: null,
+        lrlId,
+        billIdentifier: null,
+        sessionSlug: null,
+        label: item.label,
+        excerpt: null,
+        documentTerms: item.terms,
+        choice: null,
+        stance: null,
+        sourceUrl: item.sourceUrl,
+        sourceSha256: item.sourceSha256,
+        usableAfter,
+        gamblingRelated: isTexasGamblingCaption(item.label) || isTexasGamblingCaption(item.terms.join(' ')),
       });
     }
   }
