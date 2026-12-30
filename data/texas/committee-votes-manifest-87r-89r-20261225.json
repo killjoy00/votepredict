@@ -18,7 +18,7 @@
   "collectedAtUtc": "2026-12-25T04:38:11Z",
   "stage": "stage_1_evidence_collection",
   "sourceSystem": "Texas Legislature Online (capitol.texas.gov/tlodocs/{87R,88R,89R}/minutes/html/)",
-  "zeroFabricationNote": "House committee minutes contain printed named roll-call ballots (verified against printed tallies); Senate committee minutes record aggregate roll-call tallies only, so individual Senate committee ballots are intentionally left empty rather than fabricated.",
+  "zeroFabricationNote": "House committee minutes contain printed named roll-call ballots (verified against printed tallies). Senate committee minutes HTML files record aggregate roll-call tallies only, so individual ballots in this minutes shard are left empty rather than fabricated; however, official Texas Legislature Online Senate Committee Report PDFs (capitol.texas.gov/tlodocs/{session}/billtext/pdf/{bill}S.pdf) DO publish per-senator COMMITTEE VOTE tables, which are collected and tally-reconciled in data/texas/senate-committee-votes-87r-89r-20261230.json.gz (5,017 verified reports, 46,843 senator ballots).",
   "shard": {
     "path": "data/texas/committee-votes-87r-89r-20261225.json.gz",
     "sha256": "292ec41663c6d9e68b9f74e4a1f9eeafd98e2e3408d98505f31d30535083f7ba",
