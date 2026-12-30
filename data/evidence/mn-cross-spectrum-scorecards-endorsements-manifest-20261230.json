@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "mn-cross-spectrum-scorecards-endorsements-manifest-v1",
+  "generatedAtUtc": "2026-12-30T15:18:22Z",
+  "dataFile": "data/evidence/mn-cross-spectrum-scorecards-endorsements-2021-2026-20261230.json",
+  "dataFileSha256": "f107572d083e37a17d47994cd4d9b4c3e14c0732e870499db65bc09c0203d696",
+  "dataFileBytes": 1368759,
+  "summary": {
+    "totalRecords": 1485,
+    "totalLrlLinkedRecords": 1044,
+    "distinctLrlMembersCovered": 321,
+    "houseRecords": 1116,
+    "houseLrlLinkedRecords": 770,
+    "senateRecords": 369,
+    "senateLrlLinkedRecords": 274,
+    "scorecardUnlinkedCount": 1,
+    "publishers": [
+      "Action 4 Liberty",
+      "Clean Water Action Minnesota",
+      "Education Minnesota",
+      "Minnesota AFL-CIO",
+      "Minnesota Citizens Concerned for Life (MCCL)",
+      "Minnesota Gun Owners Caucus"
+    ],
+    "spectrumsCovered": [
+      "environmental_progressive",
+      "labor_progressive",
+      "libertarian_conservative",
+      "pro_life_conservative",
+      "public_education_labor",
+      "second_amendment_gun_rights"
+    ],
+    "bySource": {
+      "a4l_2025": {
+        "total": 201,
+        "house": 133,
+        "senate": 68,
+        "lrlLinked": 201,
+        "houseLrlLinked": 133
+      },
+      "aflcio_2026": {
+        "total": 130,
+        "house": 87,
+        "senate": 43,
+        "lrlLinked": 106,
+        "houseLrlLinked": 70
+      },
+      "cleanwater_2026": {
+        "total": 31,
+        "house": 28,
+        "senate": 3,
+        "lrlLinked": 27,
+        "houseLrlLinked": 25
+      },
+      "edmn_2024": {
+        "total": 99,
+        "house": 99,
+        "senate": 0,
+        "lrlLinked": 59,
+        "houseLrlLinked": 59
+      },
+      "edmn_2026_round1": {
+        "total": 99,
+        "house": 70,
+        "senate": 29,
+        "lrlLinked": 65,
+        "houseLrlLinked": 46
+      },
+      "edmn_2026_round2": {
+        "total": 54,
+        "house": 35,
+        "senate": 19,
+        "lrlLinked": 29,
+        "houseLrlLinked": 19
+      },
+      "edmn_2026_round4": {
+        "total": 12,
+        "house": 6,
+        "senate": 6,
+        "lrlLinked": 8,
+        "houseLrlLinked": 3
+      },
+      "mccl_2021_house": {
+        "total": 132,
+        "house": 132,
+        "senate": 0,
+        "lrlLinked": 131,
+        "houseLrlLinked": 131
+      },
+      "mccl_2021_senate": {
+        "total": 66,
+        "house": 0,
+        "senate": 66,
+        "lrlLinked": 66,
+        "houseLrlLinked": 0
+      },
+      "mngoc_2022": {
+        "total": 395,
+        "house": 262,
+        "senate": 133,
+        "lrlLinked": 212,
+        "houseLrlLinked": 145
+      },
+      "mngoc_2024": {
+        "total": 266,
+        "house": 264,
+        "senate": 2,
+        "lrlLinked": 140,
+        "houseLrlLinked": 139
+      }
+    }
+  },
+  "gapClassification": {
+    "crossSpectrumHouseAndSenateScorecardsAndEndorsements": "collected",
+    "aflcioImageOnlyVoteGridPdfs": "published_not_yet_collected",
+    "botGatedThirdPartyQuestionnairesBallotpedia": "published_not_yet_collected"
+  }
+}
