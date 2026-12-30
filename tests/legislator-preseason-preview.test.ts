@@ -161,3 +161,24 @@ test('finance labels only report versions corroborated by amendment index and fi
    const result=review(reference);assert.equal(result.filingVersion,undefined);assert.equal(result.receiptsCents,1000);
  }
 });
+
+test('the campaign filing confirmation is a separate, strict availability boundary', async()=>{
+  const {projectedPolicyContext}=await import('../src/evidence/minnesota-unified-evidence');
+  const [policy]=reviewPreviewArchive(member,[row(supplement)]).policies;
+  const checkedAt='2026-12-30T00:55:24Z';
+  const p={...policy,filingProof:{url:'https://example.org/filing',checkedAt}};
+  const at=Date.parse(checkedAt);
+  for(const shift of [-1,0,1]){
+    const result=projectedPolicyContext(member.lrlId,[p],at+shift);
+    assert.equal(result.length,shift===1?1:0);
+    if(shift===1){
+      assert.equal(result[0].usableAfter,new Date(at).toISOString());
+      assert.equal(result[0].policyReview?.modelWeight,0);
+      assert.equal(result[0].stance,null);
+    }
+  }
+  assert.equal(projectedPolicyContext(member.lrlId,[{...p,filingProof:{...p.filingProof,checkedAt:'invalid'}}],null).length,0);
+  const legacy={...statement,representation:'reviewer_paraphrase_of_candidate_campaign_position'};
+  assert.equal(reviewPreviewArchive(member,[row({...supplement,statements:[legacy]})]).held,1);
+  assert.equal(reviewPreviewArchive(member,[row(supplement,{receipt_value:{...receipt,identityNameMentioned:false}})]).held,1);
+});

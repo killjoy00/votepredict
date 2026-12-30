@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import mn from '../data/evidence/mn-roll-publication-20261229.json';
 import journals from '../data/evidence/mn-daily-journal-availability.json';
 import tx from '../data/texas/source-review-20261229.json';
-import { PUBLICATION_PREFIX, readVerifiedTexasMemberEvidence, TEXAS_REVIEWED_AT } from '../src/sources/texas/unified-evidence';
+import search from '../data/texas/platform-search-20261229.json';
+import { filterUnifiedTexasEvidence, PLATFORM_PREFIX, TEXAS_SEARCH_AT, PUBLICATION_PREFIX, readVerifiedTexasMemberEvidence, TEXAS_REVIEWED_AT } from '../src/sources/texas/unified-evidence';
 
 test('Minnesota historical proofs keep exact journal authorities and archive capture clocks',()=>{
   assert.equal(new Set(mn.map(r=>r.key)).size,240);
@@ -57,4 +58,45 @@ test('Texas reviewed publications respect person, seat, observation and non-infe
       assert.equal(r.sessionSlug,null);
     }
   }
+});
+
+test('Texas search version respects equality, prior publications, seat and document identity',()=>{
+  const keys=new Set([...search.sources,...tx.publications].map(p=>p.seatId));
+  const snapshots=['2026-12-29T22:28:49.999Z',TEXAS_SEARCH_AT,'2026-12-29T22:28:50.001Z'];
+  let existing=0, platforms=0;
+  const targets=new Set<string>();
+  for(const key of keys){
+    const [before,at,after]=snapshots.map(asOf=>readVerifiedTexasMemberEvidence(key,{asOf})!.records
+      .filter(r=>r.key.startsWith(PUBLICATION_PREFIX)||r.key.startsWith(PLATFORM_PREFIX)));
+    assert.deepEqual(before,at);
+    assert(at.every(r=>r.key.startsWith(PUBLICATION_PREFIX) && !r.documentTerms));
+    assert.equal(new Set(after.map(r=>r.key)).size,after.length);
+    for(const r of after){
+      assert.equal(r.seatId,key);
+      assert.equal(r.stance,null);
+      assert.equal(r.choice,null);
+      assert.equal(r.usableAfter,TEXAS_SEARCH_AT);
+      assert(r.documentTerms?.length);
+      if(r.key.startsWith(PLATFORM_PREFIX)){
+        const original=search.sources.find(p=>p.sha===r.sourceSha256)!;
+        assert.equal(original.seatId,key);
+        assert.equal(r.sourceUrl,original.url);
+        assert.equal(r.family,original.kind==='Campaign website'?'website':'scorecard_questionnaire');
+        assert.equal(r.excerpt,original.summary);
+        targets.add(key);
+        platforms++;
+      }else{
+        const old=at.find(v=>v.key===r.key)!;
+        assert.equal(old.sourceSha256,r.sourceSha256);
+        assert.equal(old.sourceUrl,r.sourceUrl);
+        existing++;
+      }
+      for(const query of r.documentTerms)assert(filterUnifiedTexasEvidence(after,{query,pageSize:100}).rows.includes(r));
+    }
+  }
+  assert.deepEqual([existing,platforms,targets.size],[106,18,17]);
+  const current=readVerifiedTexasMemberEvidence('TX-H-150')!.records.filter(r=>r.key.startsWith(PLATFORM_PREFIX));
+  assert.equal(current.length,1);
+  assert.equal(current[0].family,'scorecard_questionnaire');
+  assert.equal(filterUnifiedTexasEvidence(current,{query:'single-payer'}).total,1);
 });

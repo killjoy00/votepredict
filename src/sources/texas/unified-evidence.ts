@@ -1,4 +1,9 @@
+import searchReview from '../../../data/texas/platform-search-20261229.json';
 import sourceReview from '../../../data/texas/source-review-20261229.json';
+
+export const TEXAS_SEARCH_AT = '2026-12-29T22:28:50Z';
+export const PLATFORM_PREFIX = 'tx:platform-review:';
+const publicationTerms = new Map(searchReview.documents.map(row => [row.ordinal, row]));
 
 export const TEXAS_REVIEWED_AT = '2026-12-29T19:45:00Z';
 export const PUBLICATION_PREFIX = 'tx:publication-review:';
@@ -1470,15 +1475,35 @@ export function readVerifiedTexasMemberEvidence(
   // The review is a separate publication vintage. Discovery links and the
   // unverified queue are never evidence. A press mention implies no position.
   if (current && seat && !seat.vacant && seat.electedMemberName && isAvailableAsOf(TEXAS_REVIEWED_AT,asOfMs)) {
+    const indexed = isAvailableAsOf(TEXAS_SEARCH_AT, asOfMs);
+    if (indexed) {
+      for (const item of searchReview.sources) {
+        if (item.seatId !== seatId || item.owner !== seat.electedMemberName) continue;
+        const website = item.kind === 'Campaign website';
+        pushIfAvailable({
+          key: PLATFORM_PREFIX + seatId + ':' + item.sha,
+          family: website ? 'website' : 'scorecard_questionnaire',
+          origin: 'stage1_corpus', seatId, lrlId, billIdentifier: null, sessionSlug: null,
+          label: item.kind + ' · ' + item.owner, excerpt: item.summary,
+          documentTerms: item.terms, choice: null, stance: null,
+          sourceUrl: item.url, sourceSha256: item.sha,
+          usableAfter: Date.parse(item.observed) > Date.parse(TEXAS_SEARCH_AT) ? item.observed : TEXAS_SEARCH_AT,
+          gamblingRelated: isTexasGamblingCaption(item.terms.join(' ')),
+        });
+      }
+    }
     for (const item of sourceReview.publications) {
       if (item.seatId!==seatId || item.owner!==seat.electedMemberName) continue;
+      const proof = indexed ? publicationTerms.get(item.ordinal) : undefined;
+      const terms = proof?.sha === item.sourceSha256 ? proof.terms : undefined;
       pushIfAvailable({
         key:PUBLICATION_PREFIX+item.ordinal, family:item.kind==='Candidate site'?'website':'context',
         origin:'stage1_corpus', seatId, lrlId, billIdentifier:null, sessionSlug:null,
         label:item.label, excerpt:null, choice:null, stance:null, sourceUrl:item.sourceUrl,
-        sourceSha256:item.sourceSha256, usableAfter:Date.parse(item.observed)>Date.parse(TEXAS_REVIEWED_AT)
+        ...(terms ? { documentTerms: terms } : {}),
+        sourceSha256:item.sourceSha256, usableAfter:terms ? TEXAS_SEARCH_AT : Date.parse(item.observed)>Date.parse(TEXAS_REVIEWED_AT)
           ? item.observed : TEXAS_REVIEWED_AT,
-        gamblingRelated:isTexasGamblingCaption(item.label),
+        gamblingRelated:isTexasGamblingCaption(item.label) || isTexasGamblingCaption(terms?.join(" ")),
       });
     }
   }
@@ -2604,11 +2629,12 @@ export async function loadTexasProjectionRecords(
 ) {
   const { seatId, vacant, status90R } = dossier.target;
   if (!seatId || vacant || status90R==='withheld_before_asof' || !rosterAvailable(cutoff)) return dossier.records;
-  const isPublication=(r:UnifiedTexasEvidenceRecord)=>r.key.startsWith(PUBLICATION_PREFIX);
+  const isPublication=(r:UnifiedTexasEvidenceRecord)=>r.key.startsWith(PUBLICATION_PREFIX) || r.key.startsWith(PLATFORM_PREFIX);
   const publications=dossier.records.filter(isPublication);
   if (!publications.length) return storedProjection(db,'us-tx',seatId,cutoff,dossier.records);
   const original=await storedProjection(db,'us-tx',seatId,cutoff,dossier.records.filter(r=>!isPublication(r)));
-  const supplement=await storedProjection(db,'us-tx',seatId,cutoff,publications,'20261229-publications');
+  const supplement=await storedProjection(db,'us-tx',seatId,cutoff,publications,
+    isAvailableAsOf(TEXAS_SEARCH_AT, cutoff) ? '20261229-search' : '20261229-publications');
   let i=0,j=0;
   return dossier.records.map(r=>isPublication(r)?supplement[i++]:original[j++]);
 }

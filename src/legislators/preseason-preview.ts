@@ -134,7 +134,7 @@ function projected(v:Obj,m:ProjectedMember) {
   return bound(v,m)&&v.rosterStatus==='projected_not_activation_verified';
 }
 export type PolicySourceKind='candidate_campaign_page'|'published_candidate_questionnaire'|'candidate_interview';
-export type PolicyItem={key:string;topic:string;direction:string;paraphrase?:string;exactQuote?:string;locator:string;clarification?:string;source:string;observedAt:string;reviewedOn:string;bodySha:string;reviewSha:string;sourceKind:PolicySourceKind;nonDirectional:boolean;reviewStatus:string;homepageSource?:string};
+export type PolicyItem={key:string;topic:string;direction:string;paraphrase?:string;exactQuote?:string;locator:string;clarification?:string;source:string;observedAt:string;reviewedOn:string;bodySha:string;reviewSha:string;sourceKind:PolicySourceKind;nonDirectional:boolean;reviewStatus:string;homepageSource?:string;filingProof?:{url:string;checkedAt:string}};
 export const POLICY_SOURCE_LABELS:Record<PolicySourceKind,string>={
   candidate_campaign_page:'Campaign platforms',
   published_candidate_questionnaire:'Candidate questionnaires',
@@ -162,6 +162,31 @@ function homepageProof(member:ProjectedMember,row:ArchiveRow,v:Obj,receipt:Obj):
   const site=new URL(u),homepage=new URL(home);
   if(site.origin!==homepage.origin||site.pathname==='/'||homepage.pathname!=='/'||homepage.search||homepage.hash)return;
   return home;
+}
+// Two early campaign reviews use distinct archive conventions. Bind only
+// those exact append-only review, receipt and original objects. All ordinary
+// member, statement, time and non-serving checks still apply.
+const lobergFiling = {
+  url: 'https://candidates.sos.mn.gov/CandidateFilingResults.aspx?executive=True&judicial=True&representative=True&senate=True',
+  checkedAt: '2026-12-30T00:55:24Z',
+};
+function earlyCampaignReview(member:ProjectedMember,row:ArchiveRow,v:Obj,receipt:Obj){
+  if(row.media_type!==TYPES.supplement || v.sourceKind!=='candidate_campaign_page' ||
+     receipt.sourceKind!==v.sourceKind || receipt.runId!=='45941461152:1' ||
+     v.publisher!=='Candidate campaign' || receipt.publisher!==v.publisher ||
+     v.homepageAttribution!==undefined || !Array.isArray(v.statements))return;
+  if(member.lrlId==='15662' && member.seat==='house:13B' && v.statements.length===1 &&
+     v.batch==='2026-11-27-archived-policy-supplement-v1' && receipt.identityNameMentioned===false &&
+     v.sourceUrl==='https://lobergformnhouse.com/' && v.sourceBodyBytes===99268 &&
+     row.sha256==='76b4a79c170c0b2c6f423acda7bc8304f8db0eeb472b31444ef1dd164948bcd5' &&
+     v.sourceReceiptSha256==='9ab10433f46e08e5f06c97f112e518e6c8ddfbd60dbfa64856f6be9857a21e2b' &&
+     v.sourceBodySha256==='14ff8dc174784661f9e5ec6c1952f15bd92b9ecb9f95a0d309a1aa5bdc1e80f7')return 'filing';
+  if(member.lrlId==='15669' && member.seat==='house:23A' && v.statements.length===11 &&
+     v.batch==='2026-11-26-ronnenberg-archived-policy-review-v4' && receipt.identityNameMentioned===true &&
+     v.sourceUrl==='https://www.ronnenbergformn.com/' && v.sourceBodyBytes===584688 &&
+     row.sha256==='0f7825b5043cb713c6ed8fa8ff2268279f3fb5354abbc789c30574749573befc' &&
+     v.sourceReceiptSha256==='28f71994b6b84e69afbb57228a1c29e9e5f82d8d8d54d8e2ece5a57c39e84f9d' &&
+     v.sourceBodySha256==='5cd4ea32a90f3d586fec77c97d38c2316fcc03e11e9a0312a92a6d5576506f66')return 'legacy';
 }
 function archivedAttribution(member:ProjectedMember,row:ArchiveRow,v:Obj,receipt:Obj,kind:PolicySourceKind,exact:boolean){
   if(v.homepageAttribution!==undefined){
@@ -302,7 +327,8 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
        receipt.sourceUrl!==v.sourceUrl||receipt.bodySha256!==bodySha||receipt.bodyBytes!==v.sourceBodyBytes||receipt.observedAt!==v.observedAt||
        (!education&&v.sourceKind!==undefined&&v.sourceKind!==kind)){held++;continue;}
     const attribution=archivedAttribution(member,row,v,receipt,kind,exact);
-    if(!attribution.ok){held++;continue;}
+    const early=earlyCampaignReview(member,row,v,receipt);
+    if(!attribution.ok && early!=='filing'){held++;continue;}
     const prior=obj(row.prior_value);
     const housing=prior?.schemaVersion==='2027-preseason-housing-questionnaire-review-v1';
     if(exact&&(!sha(v.priorReviewSha256)||!prior||!projected(prior,member)||
@@ -320,13 +346,13 @@ export function reviewPreviewArchive(member:ProjectedMember,rows:ArchiveRow[]) {
       const status=exact?String(item.status):'exact_source_reviewed';
       if(education&&(!str(item.exactQuote,300)||item.pageNumber!==educationScope.page||item.questionNumber!==educationScope.question||locator!=='Page '+educationScope.page+', Q'+educationScope.question+' candidate-written answer'))break;
       const nonDirectional=NON_DIRECTIONAL_STATUSES.has(status)||original?.directionalCandidate===false;
-      const representation=housing?'reviewer_paraphrase_of_candidate_response':'reviewer_paraphrase_of_candidate_position';
+      const representation=early==='legacy'?'reviewer_paraphrase_of_candidate_campaign_position':housing?'reviewer_paraphrase_of_candidate_response':'reviewer_paraphrase_of_candidate_position';
       if(!original||!topic||!direction||!locator||original.topic!==topic||original.direction!==direction||
          original.billId!==null||original.voteChoice!==null||original.representation!==representation||
          (housing&&(!Number.isInteger(original.questionNumber)||Number(original.questionNumber)<1||Number(original.questionNumber)>6))||
          (exact&&(item.statementIndex!==i||!['supported','supported_with_clarification'].includes(status)&&!NON_DIRECTIONAL_STATUSES.has(status)||
            (status==='supported_with_clarification'&&!str(item.clarification,500)))))break;
-      accepted.push({key:row.sha256+':'+i,topic,direction,paraphrase:str(original.paraphrase,600),exactQuote:education||gambling?str(original.exactQuote,300):undefined,locator,clarification:str(item.clarification,500),source,observedAt,reviewedOn,bodySha,reviewSha:row.sha256,sourceKind:kind,nonDirectional,reviewStatus:status,homepageSource:attribution.home});
+      accepted.push({key:row.sha256+':'+i,topic,direction,paraphrase:str(original.paraphrase,600),exactQuote:education||gambling?str(original.exactQuote,300):undefined,locator,clarification:str(item.clarification,500),source,observedAt,reviewedOn,bodySha,reviewSha:row.sha256,sourceKind:kind,nonDirectional,reviewStatus:status,homepageSource:attribution.home,...(early==='filing'?{filingProof:lobergFiling}:{})});
     }
     if(accepted.length!==statements.length){held++;continue;}
     policies.push(...accepted);

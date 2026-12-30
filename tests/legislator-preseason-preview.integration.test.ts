@@ -1,3 +1,7 @@
+import { loadProjectedMinnesotaReceipts, filterUnifiedMinnesotaEvidence } from '../src/evidence/minnesota-unified-evidence';
+import { loadQuickRuntimeUnifiedEvidencePage } from '../src/forecasting/runtime';
+import { loadQuickShadowUnifiedEvidencePage } from '../src/forecasting/quick-evidence-shadow';
+import { loadDeepRuntimeUnifiedEvidencePage } from '../src/forecasting/deep-runtime';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -40,6 +44,28 @@ test('preseason archive SQL reads only pinned member metadata, supports actual o
     assert.equal(result.policies.length,1);
     assert.equal(result.held,2);
     assert.equal(result.policies[0].bodySha,bodySha);
+    const projectedKey = 'lrl:'+member.lrlId;
+    const asOf = '2026-11-29T06:00:00.001Z';
+    const read = async (key:string, at:string) =>
+      (await loadProjectedMinnesotaReceipts(client,key,at))!.summary.recentRecords;
+    for(const before of ['2026-11-29T05:59:59.999Z','2026-11-29T06:00:00Z']){
+      assert(!(await read(projectedKey,before)).some(r=>r.policyReview));
+    }
+    assert(!(await read('lrl:'+other.lrlId,asOf)).some(r=>r.policyReview));
+    const projected = await read(projectedKey,asOf);
+    const valid = projected.filter(r=>r.policyReview);
+    assert.equal(valid.length,1);
+    assert.equal(valid[0].policyReview?.reviewSha,good);
+    assert.equal(valid[0].policyReview?.servingEligible,false);
+    assert.equal(valid[0].policyReview?.modelWeight,0);
+    assert.equal(valid[0].stance,null);
+    assert.equal(valid[0].choice,null);
+    assert.deepEqual(filterUnifiedMinnesotaEvidence(projected,{query:'school grants'}).rows,valid);
+    for(const readPage of [loadQuickRuntimeUnifiedEvidencePage,loadQuickShadowUnifiedEvidencePage,loadDeepRuntimeUnifiedEvidencePage]){
+      const result=await readPage({jurisdiction:'us-mn',projectedKey,asOf,limit:500},client);
+      assert.equal(result.servesProbabilityWeights,false);
+      assert.deepEqual(result.items,projected);
+    }
     const pdf=Buffer.from('%PDF-synthetic report fixture '+process.pid+' '+Date.now());
     const pdfSha=await store(pdf,'application/pdf');
     const reference={registrationNumber:'12345',filingYear:2026};

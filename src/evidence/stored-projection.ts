@@ -8,7 +8,7 @@ const SNAPSHOT = '20261228';
 // JSONB field order or PostgreSQL row order. Never splice two partial snapshots.
 export async function storedProjection<T extends {key:string}>(
   db: Pick<PoolClient,'query'>, state: 'us-mn'|'us-tx', key: string,
-  cutoffMs: number|null, approved: T[], vintage: '20261228'|'20261229-publications'=SNAPSHOT,
+  cutoffMs: number|null, approved: T[], vintage: '20261228'|'20261229-publications'|'20261229-search'=SNAPSHOT,
 ): Promise<T[]> {
   if (!approved.length || (cutoffMs !== null && !Number.isFinite(cutoffMs))) return approved;
   const cutoff = cutoffMs === null ? 'infinity' : new Date(cutoffMs).toISOString();
