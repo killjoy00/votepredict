@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "texas-senate-committee-votes-manifest-v1",
+  "generatedAtUtc": "2026-12-30T15:07:51Z",
+  "dataFile": "data/texas/senate-committee-votes-87r-89r-20261230.json.gz",
+  "dataFileSha256": "ae21a92a2488040b9aabdb83a0f26520d2a344ab2356e03bc1ac15f5effbea09",
+  "dataFileBytes": 434752,
+  "summary": {
+    "totalSenateMinutesRollsIndexed": 5441,
+    "distinctSessionBillTargets": 5315,
+    "verifiedSenateCommitteeReports": 5017,
+    "totalVerifiedSenatorBallots": 46843,
+    "heldOrUnpublishedTargets": 298,
+    "statusBreakdown": {
+      "ambiguous_x_mark": 1,
+      "http_404": 286,
+      "no_committee_vote_table": 9,
+      "ok": 5017,
+      "tally_mismatch": 2
+    },
+    "verifiedBySession": {
+      "871": 12,
+      "872": 18,
+      "873": 10,
+      "87R": 1494,
+      "881": 7,
+      "883": 7,
+      "88R": 1686,
+      "891": 16,
+      "892": 22,
+      "89R": 1745
+    },
+    "unresolvedNames": 0
+  },
+  "gapClassification": {
+    "publishedSenateCommitteeReportPdfs": "collected",
+    "resolutionsAndBillsWithoutPrintedSenateReportPdf404": "proven_not_published",
+    "budgetAndRedistrictingBookPdfsWithoutVoteTable": "proven_not_published",
+    "clerkBlankOrMismatchedPdfRows": "published_not_yet_collected"
+  }
+}
