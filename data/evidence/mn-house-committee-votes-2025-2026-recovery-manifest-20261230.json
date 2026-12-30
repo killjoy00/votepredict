@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "mn-house-committee-votes-2025-2026-recovery-manifest-v1",
+  "jurisdiction": "us-mn",
+  "session": "2025-2026",
+  "collectedAtUtc": "2026-12-30T19:45:00Z",
+  "shardPath": "data/evidence/mn-house-committee-votes-2025-2026-recovery-20261230.json.gz",
+  "shardSha256": "318ddccf86bb92be6e908ae7280353d79eb8581161b4c01ab49585d58699152a",
+  "shardBytes": 70749,
+  "lrlRosterSource": {
+    "lsYear": 94,
+    "url": "https://www.lrl.mn.gov/legdb/results?sess=94&body=house",
+    "sha256": "25fce37520aae0d52b92f25d51e2d39935ff9b9edfa35eeb0e120ace923fc399",
+    "memberCount": 137
+  },
+  "summary": {
+    "session": "2025-2026",
+    "lsYear": 94,
+    "baselineVerifiedPdfRolls": 232,
+    "baselineVerifiedPdfBallots": 3588,
+    "baselineQuarantinedRolls": 69,
+    "baselineHeldScannedPdfs": 86,
+    "htmlMinutesMeetingsAudited": 815,
+    "htmlMinutesMeetingsFailed": 0,
+    "htmlMinutesVerifiedRolls": 347,
+    "htmlMinutesTallyVerifiedRolls": 340,
+    "htmlMinutesVerifiedBallots": 5512,
+    "htmlMinutesDistinctMembers": 135,
+    "htmlMinutesDistinctBills": 201,
+    "htmlMinutesQuarantinedRolls": 25,
+    "pdfEngineNewlyRecoveredRolls": 22,
+    "pdfEngineNewlyRecoveredBallots": 434,
+    "pdfEngineNewlyRecoveredCorroboratedByHtml": 18,
+    "quarantinedRollsResolution": {
+      "resolved_via_official_html_minutes": 55,
+      "resolved_via_pdf_engine_recovery": 6,
+      "published_not_yet_collected_ambiguous_scan_no_html_minutes": 8
+    },
+    "heldScannedPdfsResolution": {
+      "resolved_via_official_html_minutes": 66,
+      "published_not_yet_collected_unparseable_scan_no_html_minutes": 5,
+      "resolved_via_pdf_engine_recovery": 15
+    },
+    "quarantinedRollsResolvedCount": 61,
+    "heldScannedPdfsResolvedCount": 81,
+    "crossVerificationBaselineVsHtml": {
+      "matchedRolls": 211,
+      "exactIdenticalRolls": 210,
+      "individualBallotsCompared": 3208,
+      "individualBallotsIdentical": 3208,
+      "ballotAgreementRate": 1.0
+    }
+  },
+  "gapClassification": {
+    "official94thHtmlMinutesRollCalls": "collected",
+    "archivePdfEngineRecoveredRolls": "collected",
+    "remainingUnresolvedQuarantinedOrHeldScans": "published_not_yet_collected",
+    "clerkTallyContradictionsInOriginal": "proven_not_published"
+  }
+}

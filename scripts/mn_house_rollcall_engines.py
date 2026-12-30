@@ -277,10 +277,14 @@ def parse_digital_pdf_bbox(
             if re.search(r"\bNON-?VOTING\b", up):
                 continue
 
-            name_words = [w for w in ln if w["xc"] < vote_x_min]
             vote_words = [w for w in ln if vote_x_min <= w["xc"] <= vote_x_max]
-            # Filter vote_words to valid vote mark tokens
+            # Filter vote_words to valid vote mark tokens; any non-mark alphabetic word left of nay_xc is an overflowing surname
             marks = [w for w in vote_words if w["text"].upper().strip("._") in MARK_TOKENS]
+            mark_ids = {id(w) for w in marks}
+            name_words = [
+                w for w in ln
+                if w["xc"] < vote_x_min or (id(w) not in mark_ids and w["xc"] < nay_xc and re.search(r"[A-Za-z]{2,}", w["text"]))
+            ]
 
             name_txt = " ".join(w["text"] for w in name_words).strip()
             if not marks:
@@ -607,14 +611,28 @@ def parse_scanned_pdf_grid_ink(
                 for ci in wide_cis:
                     c_words = _ocr_tsv(rot.crop((xs[ci] + 4, y0 + 3, xs[ci + 1] - 4, y1 - 3)), "7")
                     c_up = " ".join(w[4] for w in c_words).upper()
-                    if re.search(r"MEMBER|NAME|REPRESENTATIVE", c_up):
+                    if re.search(r"MEMBER|EMBERS|IBERS|NAME|REPRESENTATIVE", c_up):
                         name_hdr_ci = ci
                         break
                 if name_hdr_ci is None:
-                    continue
+                    # Fallback when a false vertical line slices the MEMBERS column: check unbroken left strip before each vote-column boundary
+                    for ci in wide_cis:
+                        strip_x0 = max(12, xs[0] - 40)
+                        if xs[ci + 1] - strip_x0 < 140:
+                            continue
+                        s_words = _ocr_tsv(rot.crop((strip_x0, y0 + 3, xs[ci + 1] - 4, y1 - 3)), "7")
+                        s_up = " ".join(w[4] for w in s_words).upper()
+                        if re.search(r"MEMBER|EMBERS|NAME|REPRESENTATIVE", s_up):
+                            name_hdr_ci = ci
+                            break
+                if name_hdr_ci is None:
+                    # Second fallback: if this row directly has verified AYE + NAY (or ABSTAIN+ABSENT) headers across xs, pick the wide column left of them
+                    scan_start = 0
+                else:
+                    scan_start = name_hdr_ci + 1
 
                 cmap: dict[int, str] = {}
-                for ci in range(name_hdr_ci + 1, len(xs) - 1):
+                for ci in range(scan_start, len(xs) - 1):
                     if xs[ci + 1] - xs[ci] < 35:
                         continue
                     cell_crop = rot.crop((xs[ci] + 4, y0 + 3, xs[ci + 1] - 4, y1 - 3))
@@ -637,7 +655,8 @@ def parse_scanned_pdf_grid_ink(
                 other_cis = [ci for ci, r in cmap.items() if r in ("abstain", "absent")]
                 if not yea_cis and nay_cis and other_cis:
                     cand_aye = nay_cis[0] - 1
-                    if cand_aye > name_hdr_ci and (xs[cand_aye + 1] - xs[cand_aye]) >= 35:
+                    min_left = name_hdr_ci if name_hdr_ci is not None else 0
+                    if cand_aye > min_left and (xs[cand_aye + 1] - xs[cand_aye]) >= 35:
                         cmap[cand_aye] = "yea"
                         yea_cis = [cand_aye]
                 if not nay_cis and yea_cis and other_cis:
@@ -645,6 +664,14 @@ def parse_scanned_pdf_grid_ink(
                     if cand_nay < other_cis[0] and (xs[cand_nay + 1] - xs[cand_nay]) >= 35:
                         cmap[cand_nay] = "nay"
                         nay_cis = [cand_nay]
+                # If both AYE and NAY OCR failed slightly (e.g. Rules 5.14.25: "'av" + "wAY") but BOTH ABSTAIN and ABSENT are clearly detected right after two ~130-165px vote columns:
+                if not yea_cis and not nay_cis and len(other_cis) >= 2:
+                    c_ab = other_cis[0]
+                    if c_ab >= 3 and (xs[c_ab] - xs[c_ab - 1]) >= 100 and (xs[c_ab - 1] - xs[c_ab - 2]) >= 100:
+                        cmap[c_ab - 2] = "yea"
+                        cmap[c_ab - 1] = "nay"
+                        yea_cis = [c_ab - 2]
+                        nay_cis = [c_ab - 1]
 
                 if yea_cis and nay_cis and nay_cis[0] > yea_cis[0]:
                     name_x_left = max(12, xs[0] - 40) if xs[0] > 50 else max(12, xs[0])
