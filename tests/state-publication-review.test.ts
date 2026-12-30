@@ -3,8 +3,18 @@ import assert from 'node:assert/strict';
 import mn from '../data/evidence/mn-roll-publication-20261229.json';
 import journals from '../data/evidence/mn-daily-journal-availability.json';
 import tx from '../data/texas/source-review-20261229.json';
+import txSupplement from '../data/texas/source-review-supplement-20261230.json';
 import search from '../data/texas/platform-search-20261229.json';
-import { filterUnifiedTexasEvidence, PLATFORM_PREFIX, TEXAS_SEARCH_AT, PUBLICATION_PREFIX, readVerifiedTexasMemberEvidence, TEXAS_REVIEWED_AT } from '../src/sources/texas/unified-evidence';
+import {
+  filterUnifiedTexasEvidence,
+  PLATFORM_PREFIX,
+  PUBLICATION_PREFIX,
+  PUBLICATION_SUPPLEMENT_PREFIX,
+  readVerifiedTexasMemberEvidence,
+  TEXAS_REVIEW_SUPPLEMENT_AT,
+  TEXAS_REVIEWED_AT,
+  TEXAS_SEARCH_AT,
+} from '../src/sources/texas/unified-evidence';
 
 test('Minnesota historical proofs keep exact journal authorities and archive capture clocks',()=>{
   assert.equal(new Set(mn.map(r=>r.key)).size,240);
@@ -99,4 +109,46 @@ test('Texas search version respects equality, prior publications, seat and docum
   assert.equal(current.length,1);
   assert.equal(current[0].family,'scorecard_questionnaire');
   assert.equal(filterUnifiedTexasEvidence(current,{query:'single-payer'}).total,1);
+});
+
+test('Texas additive review-queue supplement respects strict cutoff gating, searchability, and vacant-seat isolation', () => {
+  assert.equal(txSupplement.publications.length, 3);
+  assert.equal(txSupplement.auditSummary.totalQueueItemsProbed, 215);
+  assert.equal(txSupplement.auditSummary.paywallOrCaptchaBypasses, 0);
+
+  const preCutoffs = ['2026-12-30T00:55:25Z', TEXAS_REVIEW_SUPPLEMENT_AT];
+  const postCutoff = '2026-12-30T05:00:01Z';
+
+  for (const [target, expectedOrdinal, expectedTerm] of [
+    ['TX-H-001', 247, 'education savings accounts'],
+    ['TX-H-070', 417, 'school choice'],
+    ['tx-lrl:5895', 467, 'election integrity'],
+  ] as const) {
+    for (const asOf of preCutoffs) {
+      const before = readVerifiedTexasMemberEvidence(target, { asOf })!.records.filter((r) =>
+        r.key.startsWith(PUBLICATION_SUPPLEMENT_PREFIX),
+      );
+      assert.equal(before.length, 0, `${target} leaked supplement before ${TEXAS_REVIEW_SUPPLEMENT_AT}`);
+    }
+    const after = readVerifiedTexasMemberEvidence(target, { asOf: postCutoff })!.records.filter((r) =>
+      r.key.startsWith(PUBLICATION_SUPPLEMENT_PREFIX),
+    );
+    assert.equal(after.length, 1);
+    const rec = after[0];
+    const src = txSupplement.publications.find((p) => p.ordinal === expectedOrdinal)!;
+    assert.equal(rec.key, PUBLICATION_SUPPLEMENT_PREFIX + expectedOrdinal);
+    assert.equal(rec.sourceSha256, src.sourceSha256);
+    assert.equal(rec.sourceUrl, src.sourceUrl);
+    assert.equal(rec.usableAfter, TEXAS_REVIEW_SUPPLEMENT_AT);
+    assert.equal(rec.stance, null);
+    assert.equal(rec.choice, null);
+    assert.equal(rec.sessionSlug, null);
+    assert.equal(filterUnifiedTexasEvidence(after, { query: expectedTerm }).total, 1);
+  }
+
+  // Former HD-93 member Nate Schatzline's recovered article (#467) must NEVER leak onto vacant TX-H-093
+  const vacantHd93 = readVerifiedTexasMemberEvidence('TX-H-093', { asOf: postCutoff })!.records.filter((r) =>
+    r.key.startsWith(PUBLICATION_SUPPLEMENT_PREFIX),
+  );
+  assert.equal(vacantHd93.length, 0);
 });
