@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "texas-stage1-88r-witness-lists-manifest-v1",
+  "jurisdiction": "us-tx",
+  "session": "88R",
+  "collectedAtUtc": "2026-12-30T14:45:31Z",
+  "stage": "stage_1_evidence_collection",
+  "shard": {
+    "file": "data/texas/witness-lists-88r-20261230.json.gz",
+    "sha256": "096906869d3550afd9bd69163e746c37177a2d3e485337ca1bbf7850e29e4e1f",
+    "bytes": 1521649
+  },
+  "summary": {
+    "witnessListFilesCollected": 3880,
+    "distinctBillsWithHearings": 3010,
+    "totalWitnessEntries": 60763,
+    "totalFor": 35094,
+    "totalAgainst": 19911,
+    "totalOn": 5758,
+    "totalTestified": 10822,
+    "totalRegisteredNotTestifying": 49585,
+    "totalWrittenTestimony": 356,
+    "emptyHearings": 0,
+    "errors": 0
+  }
+}
