@@ -29,7 +29,7 @@ test('All Minnesota projections share their complete receipt contents with each 
       assert.deepEqual(page.countsByFamily, full.countsByFamily);
     }
   }
-  assert.equal(total, 5907);
+  assert.equal(total, 6579);
 });
 
 test('All pending Texas members retain seat-only evidence and no predecessor identity', async () => {

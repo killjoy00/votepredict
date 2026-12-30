@@ -37,10 +37,11 @@ export const reconciledHouseRolls: Roll[] = (() => {
     const ballots = question.ballot.filter(b => b.choice === 'yea' || b.choice === 'nay');
     const ayes = ballots.filter(b => b.choice === 'yea').length;
     const nays = ballots.length - ayes;
+    const priorBinary = prior ? prior.ballots.filter(b => b.choice === 'yea' || b.choice === 'nay') : null;
     if (new Set(ballots.map(b => b.lrlId)).size !== ballots.length ||
         ayes !== question.statedMinutesTally.yea || nays !== question.statedMinutesTally.nay ||
-        (prior && (prior.quarantined || prior.ballots.length !== ballots.length ||
-          !ballots.every(b => prior.ballots.some(v => v.lrlId === b.lrlId && v.choice === b.choice))))) {
+        (prior && (prior.quarantined || priorBinary!.length !== ballots.length ||
+          !ballots.every(b => priorBinary!.some(v => v.lrlId === b.lrlId && v.choice === b.choice))))) {
       throw new Error(`Conflicting Minnesota amendment ballots for ${question.candidateKey}`);
     }
     byPage.set(page, {
