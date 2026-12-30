@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "texas-senate-floor-votes-supplement-manifest-v1",
+  "generatedAtUtc": "2026-12-30T14:57:22Z",
+  "dataFile": "data/texas/senate-floor-votes-supplement-87r-89r-20261230.json.gz",
+  "dataFileSha256": "b139badc442955f190eb3abbf23f926d6f2257df0d277fd975ceab62f28935b0",
+  "dataFileBytes": 169199,
+  "journalsVerifiedCount": 258,
+  "journalSha256Mismatches": 0,
+  "sessionActiveRosterProofs": {
+    "872": {
+      "session": "872",
+      "activeSenatorsServing": 31,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/872/HTML/87S208-07-F.HTM",
+      "openingRollCallJournalSha256": "b1f203fd8868d52290f948562aba4692de231d06ba023dabb7954db43cb89a7e",
+      "presentCount": 30,
+      "absentCount": 1,
+      "totalCalledOnRoll": 31,
+      "resolvedLrlMemberIdsCount": 31,
+      "absentNames": [
+        "Hall"
+      ]
+    },
+    "873": {
+      "session": "873",
+      "activeSenatorsServing": 31,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/873/HTML/87S309-22-F.HTM",
+      "openingRollCallJournalSha256": "8e5e4b13f4242d3dbf26d3b81cca5acc0a59562734a2044d9f0689038f9fdaf0",
+      "presentCount": 31,
+      "absentCount": 0,
+      "totalCalledOnRoll": 31,
+      "resolvedLrlMemberIdsCount": 31,
+      "absentNames": []
+    },
+    "87R": {
+      "session": "87R",
+      "activeSenatorsServing": 31,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/87R/HTML/87RSJ01-26-F.HTM",
+      "openingRollCallJournalSha256": "076f2aa8438c9948cb6dedceea84e9ffdc2530fdcbe94cb89c6c705e58e22eb0",
+      "presentCount": 30,
+      "absentCount": 1,
+      "totalCalledOnRoll": 31,
+      "resolvedLrlMemberIdsCount": 31,
+      "absentNames": [
+        "Johnson"
+      ]
+    },
+    "881": {
+      "session": "881",
+      "activeSenatorsServing": 31,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/881/HTML/88S1SJ05-30-F.HTM",
+      "openingRollCallJournalSha256": "cfccf3984e665c464859ebfea63c606fa0d41ec23250c9dfd3780b93f3666a43",
+      "presentCount": 30,
+      "absentCount": 1,
+      "totalCalledOnRoll": 31,
+      "resolvedLrlMemberIdsCount": 31,
+      "absentNames": [
+        "Kolkhorst"
+      ]
+    },
+    "882": {
+      "session": "882",
+      "activeSenatorsServing": 31,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/882/HTML/88S2SJ06-28-F.HTM",
+      "openingRollCallJournalSha256": "d786b481b1a7534a8cc2064524c19cbb31d0c061224778c3dee8cb34d477eee0",
+      "presentCount": 31,
+      "absentCount": 0,
+      "totalCalledOnRoll": 31,
+      "resolvedLrlMemberIdsCount": 31,
+      "absentNames": []
+    },
+    "883": {
+      "session": "883",
+      "activeSenatorsServing": 31,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/883/HTML/88S3SJ10-09-F.HTM",
+      "openingRollCallJournalSha256": "b819ac036d01e2f0c2f9d0edb520a18b529988190f7963382f11113ffd284585",
+      "presentCount": 31,
+      "absentCount": 0,
+      "totalCalledOnRoll": 31,
+      "resolvedLrlMemberIdsCount": 31,
+      "absentNames": []
+    },
+    "884": {
+      "session": "884",
+      "activeSenatorsServing": 31,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/884/HTML/88S4SJ11-09-F.HTM",
+      "openingRollCallJournalSha256": "3edb666e79ea9d014dbe27692e3c41b75f92a6454463cc9e66cb7a7024bec1b1",
+      "presentCount": 28,
+      "absentCount": 3,
+      "totalCalledOnRoll": 31,
+      "resolvedLrlMemberIdsCount": 31,
+      "absentNames": [
+        "Johnson",
+        "Nichols",
+        "Whitmire"
+      ]
+    },
+    "88R": {
+      "session": "88R",
+      "activeSenatorsServing": 31,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/88R/HTML/88RSJ01-11-F.HTM",
+      "openingRollCallJournalSha256": "b8326709ce786c24b0d7ea2f87ec56ac74fd56629a7305b3170e8c03ddc9517e",
+      "presentCount": 31,
+      "absentCount": 0,
+      "totalCalledOnRoll": 31,
+      "resolvedLrlMemberIdsCount": 31,
+      "absentNames": []
+    },
+    "891": {
+      "session": "891",
+      "activeSenatorsServing": 30,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/891/HTML/89S1SJ07-21-F.HTM",
+      "openingRollCallJournalSha256": "3cd50e32ba07f3b16cf88693357bcc3ebeb92974c2c2af70f80c1e061c85b3ea",
+      "presentCount": 30,
+      "absentCount": 0,
+      "totalCalledOnRoll": 30,
+      "resolvedLrlMemberIdsCount": 30,
+      "absentNames": []
+    },
+    "892": {
+      "session": "892",
+      "activeSenatorsServing": 30,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/892/HTML/89S2SJ08-15-F.HTM",
+      "openingRollCallJournalSha256": "995fe007cde7952c0f2f288a1148116b06f58d589371bd2ed53b00b1f54b587f",
+      "presentCount": 27,
+      "absentCount": 3,
+      "totalCalledOnRoll": 30,
+      "resolvedLrlMemberIdsCount": 30,
+      "absentNames": [
+        "Cook",
+        "Johnson",
+        "Miles"
+      ]
+    },
+    "89R": {
+      "session": "89R",
+      "activeSenatorsServing": 31,
+      "openingRollCallJournalUrl": "https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ01-28-F.HTM",
+      "openingRollCallJournalSha256": "e9b19c24204ace56e6a631d3eb7b1bd82c52796ade4b040915cab44b25531f6c",
+      "presentCount": 31,
+      "absentCount": 0,
+      "totalCalledOnRoll": 31,
+      "resolvedLrlMemberIdsCount": 31,
+      "absentNames": []
+    }
+  },
+  "summary": {
+    "totalUnnamedSenateFloorVotesAudited": 3998,
+    "passageUnnamedAudited": 2398,
+    "nonPassageUnnamedAudited": 1600,
+    "byCategory": {
+      "non_passage:abbreviated_sub_quorum_yeas_unprinted": 438,
+      "non_passage:derived_from_unanimous_tally": 1156,
+      "non_passage:non_senate_certification_anomaly": 1,
+      "non_passage:printed_absent_only_via_same_as_previous_roll_call": 4,
+      "non_passage:printed_dissent_or_pnv_via_same_as_previous_roll_call": 1,
+      "passage:abbreviated_sub_quorum_yeas_unprinted": 139,
+      "passage:derived_from_unanimous_tally": 1554,
+      "passage:printed_absent_only_via_same_as_previous_roll_call": 408,
+      "passage:printed_dissent_or_pnv_via_same_as_previous_roll_call": 296,
+      "passage:printed_full_via_same_as_previous_roll_call": 1
+    },
+    "ballotsAddedByCategory": {
+      "non_passage:derived_from_unanimous_tally": 35834,
+      "non_passage:printed_absent_only_via_same_as_previous_roll_call": 0,
+      "non_passage:printed_dissent_or_pnv_via_same_as_previous_roll_call": 1,
+      "passage:derived_from_unanimous_tally": 48160,
+      "passage:printed_absent_only_via_same_as_previous_roll_call": 0,
+      "passage:printed_dissent_or_pnv_via_same_as_previous_roll_call": 298,
+      "passage:printed_full_via_same_as_previous_roll_call": 31
+    },
+    "totalDerivedUnanimousBallots": 83994,
+    "totalPrintedViaPreviousRollBallots": 330,
+    "unresolvedSenatorNames": 0
+  },
+  "gapClassification": {
+    "derivedUnanimousRolls": "collected",
+    "sameAsPreviousRollFullNames": "collected",
+    "sameAsPreviousRollDissentOrAbsentOnly": "proven_not_published",
+    "abbreviatedSubQuorumUnprintedYeas": "proven_not_published",
+    "nonSenateCertificationAnomaly": "proven_not_published"
+  },
+  "policyNote": "Unanimous ballots are emitted ONLY where printedYeas equals the verified active serving senator count for that session/date (31 in 87R-89R/871-884; 30 in 891-892 after SD-09 resignation) with printedNays=0 and printedPresentNotVoting=0, and are explicitly tagged ballotSource='derived_from_unanimous_tally'. Unprinted Yeas on sub-quorum or dissent-only rolls are NEVER inferred."
+}
