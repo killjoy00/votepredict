@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "texas-statements-press-and-questionnaires-manifest-v1",
+  "generatedAtUtc": "2026-12-30T18:32:19Z",
+  "dataFile": "data/texas/statements-press-and-questionnaires-2021-2026-20261230.json.gz",
+  "dataFileSha256": "08d8c6c244355419d5ace3cd557e651b8b6fdc00354f91e068de8ee99973c679",
+  "dataFileBytes": 449080,
+  "summary": {
+    "totalStatementsAndPressCollected": 184,
+    "bySourceFamily": {
+      "official_house_newsletter": 42,
+      "official_senate_press_release": 142
+    },
+    "byOrigin": {
+      "recovered_from_original_holds": 94,
+      "official_senate_member_website": 90
+    },
+    "distinctLrlMembersCovered": 29,
+    "distinctSeats90RCovered": 25,
+    "newUrlsNotInOriginalReceipts": 96,
+    "houseMediaPagesScanned": 150,
+    "houseMediaPressLinksPublished": 0,
+    "questionnairesCollected": 6,
+    "questionnairesLrlLinked": 3,
+    "videoOnlyHolds": 15,
+    "settledRejectionsRespectedNotRelitigated": {
+      "campaign:not_verified_candidate_site": 237,
+      "campaign:original_unavailable": 16,
+      "capture:not_a_candidate_specific_capture": 8,
+      "house_media:original_unavailable": 2,
+      "house_media:outside_historical_term_range": 1,
+      "house_newsletter:original_unavailable": 1,
+      "house_newsletter:outside_historical_term_range": 103,
+      "press:original_unavailable": 68,
+      "press:vacancy_or_unknown_identity": 8,
+      "senate_press:outside_historical_term_range": 21
+    },
+    "statusBreakdown": {
+      "empty_text": 1,
+      "fetch_error": 1,
+      "ok": 184
+    }
+  },
+  "gapClassification": {
+    "officialSenatePressReleasesHtmlAndPdf": "collected",
+    "recoverableHouseNewsletterHolds": "collected",
+    "houseMemberMediaPagesWithoutPublishedItems": "proven_not_published",
+    "senateVideoOnlyPressItems": "proven_not_published",
+    "vote411PublicTexasLegislativeRaces": "collected",
+    "ballotpediaBotGatedQuestionnaires": "published_not_yet_collected"
+  }
+}
