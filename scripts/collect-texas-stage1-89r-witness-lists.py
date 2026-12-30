@@ -72,24 +72,22 @@ def parse_witness_html_89r(
     witnesses: list[dict[str, Any]] = []
 
     for line in lines[date_index + 1:]:
-        # Skip Word page-break headers and standalone page numbers
+        # Skip Word page-break headers, subcommittee labels, and standalone page numbers
         if (
             line.isdigit()
             or line in (committee, hearing_date)
             or line.upper().replace(" ", "") == bill
             or re.fullmatch(r"WITNESS LIST|(?:HOUSE|SENATE) COMMITTEE REPORT", line, re.I)
-            or re.fullmatch(r"Providing written testimony:?", line, re.I)
-            or re.fullmatch(r"Registering,? but not testifying:?", line, re.I)
+            or re.match(r"^\(SUBCOMMITTEE\b.*\)$", line, re.I)
         ):
-            if re.match(r"Registering,? but not testifying", line, re.I):
-                mode, position = "registered_not_testifying", None
-            elif re.match(r"Providing written testimony", line, re.I):
-                mode, position = "written_testimony", None
             continue
-        if re.match(r"Registering,? but not testifying", line, re.I):
+        if re.match(r"^(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b", line, re.I):
+            mode = "testified"
+            continue
+        if re.match(r"^Registering,? but not testifying\s*:?\s*$", line, re.I):
             mode, position = "registered_not_testifying", None
             continue
-        if re.match(r"Providing written testimony", line, re.I):
+        if re.match(r"^Providing written testimony\s*:\s*$", line, re.I):
             mode, position = "written_testimony", None
             continue
 
@@ -153,16 +151,22 @@ def parse_witness_html_89r(
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cache-dir", type=Path, help="Optional directory to cache/replay raw 89R HTML witness lists")
-    ap.add_argument("--workers", type=int, default=16, help="Concurrent HTTPS fetch workers")
-    ap.add_argument("--output-gz", type=Path, default=OUT_GZ)
-    ap.add_argument("--output-manifest", type=Path, default=OUT_MANIFEST)
+    ap.add_argument("--session", default="89R", choices=["87R", "88R", "89R"], help="Texas regular session to collect")
+    ap.add_argument("--cache-dir", type=Path, help="Optional directory to cache/replay raw HTML witness lists")
+    ap.add_argument("--workers", type=int, default=14, help="Concurrent HTTPS fetch workers")
+    ap.add_argument("--output-gz", type=Path, help="Output gzipped JSON path")
+    ap.add_argument("--output-manifest", type=Path, help="Output manifest JSON path")
     args = ap.parse_args()
 
+    target_session = args.session.upper()
+    slug = target_session.lower()
+    out_gz = args.output_gz or (OUT_GZ if target_session == "89R" else DATA / f"witness-lists-{slug}-20261230.json.gz")
+    out_manifest = args.output_manifest or (OUT_MANIFEST if target_session == "89R" else DATA / f"witness-lists-{slug}-manifest-20261230.json")
+
     catalog = json.loads(gzip.decompress(CATALOG_PATH.read_bytes()))
-    rows_89r = [r for r in catalog["records"] if r["session"] == "89R"]
-    if not rows_89r:
-        raise RuntimeError("No 89R witness catalog entries found")
+    rows_sess = [r for r in catalog["records"] if r["session"] == target_session]
+    if not rows_sess:
+        raise RuntimeError(f"No {target_session} witness catalog entries found")
 
     if args.cache_dir:
         args.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -188,23 +192,23 @@ def main() -> int:
 
     hearings: list[dict[str, Any]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for h in pool.map(_process, rows_89r):
+        for h in pool.map(_process, rows_sess):
             hearings.append(h)
 
     hearings.sort(key=lambda h: h["key"])
     if len({h["key"] for h in hearings}) != len(hearings):
-        raise RuntimeError("Duplicate 89R witness hearing keys detected")
+        raise RuntimeError(f"Duplicate {target_session} witness hearing keys detected")
 
-    # Verify exact parity with 89R gambling subset
+    # Verify exact parity with session gambling subset
     if GAMBLING_PATH.exists():
         gambling = json.loads(GAMBLING_PATH.read_text(encoding="utf-8"))
         by_key = {h["key"]: h for h in hearings}
         for gh in gambling["hearings"]:
-            if gh["session"] != "89R":
+            if gh["session"] != target_session:
                 continue
             ah = by_key.get(gh["key"])
             if not ah or ah["totalWitnesses"] != gh["totalWitnesses"] or ah["counts"] != gh["counts"]:
-                raise RuntimeError(f"Parity mismatch against 89R gambling hearing {gh['key']}")
+                raise RuntimeError(f"Parity mismatch against {target_session} gambling hearing {gh['key']}")
 
     summary = {
         "witnessListFilesCollected": len(hearings),
@@ -221,29 +225,29 @@ def main() -> int:
     }
     collected_at = max(h["fetchedAtUtc"] for h in hearings)
     payload = {
-        "schemaVersion": "texas-stage1-89r-witness-lists-v1",
+        "schemaVersion": f"texas-stage1-{slug}-witness-lists-v1",
         "jurisdiction": "us-tx",
-        "session": "89R",
+        "session": target_session,
         "collectedAtUtc": collected_at,
         "summary": summary,
         "hearings": hearings,
     }
     raw_gz = gzip.compress(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), mtime=0)
-    args.output_gz.write_bytes(raw_gz)
+    out_gz.write_bytes(raw_gz)
     manifest = {
-        "schemaVersion": "texas-stage1-89r-witness-lists-manifest-v1",
+        "schemaVersion": f"texas-stage1-{slug}-witness-lists-manifest-v1",
         "jurisdiction": "us-tx",
-        "session": "89R",
+        "session": target_session,
         "collectedAtUtc": collected_at,
         "stage": "stage_1_evidence_collection",
         "shard": {
-            "file": str(args.output_gz.relative_to(ROOT)),
+            "file": str(out_gz.relative_to(ROOT)),
             "sha256": hashlib.sha256(raw_gz).hexdigest(),
             "bytes": len(raw_gz),
         },
         "summary": summary,
     }
-    args.output_manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    out_manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
     return 0
 
