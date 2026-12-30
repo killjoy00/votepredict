@@ -13,6 +13,7 @@ import {
   parseTexasCutoffInstant,
   readTexas90RSeatDirectory,
   readTexasStage2ReadinessSummary,
+  readVerifiedTexasBillDetail,
   readVerifiedTexasBillReceipts,
   readVerifiedTexasGamblingCorpus,
   readVerifiedTexasMemberEvidence,
@@ -967,4 +968,39 @@ test('Texas exact document terms are searchable without assigning an issue posit
     new Set(['statement']),new Set([statements[0].key])),statements.slice(1));
   const sample = {...site, billIdentifier:'HB 1942'};
   assert.equal(filterUnifiedTexasEvidence([sample],{query:'HB1942'}).total,1);
+});
+
+test('Texas Stage 2 bill readers wire all 3,870 parsed 89R witness hearings with coalition summaries, deduplication, and strict asOf cutoffs', () => {
+  const readiness = readTexasStage2ReadinessSummary();
+  assert.equal(readiness.parsedWitnessHearings89R, 3870);
+  assert.equal(readiness.parsedWitnessEntries89R, 52946);
+
+  // Non-gambling 89R bill (HB100, heard March 25, 2025) is now fully parsed and summarized
+  const hb100 = readVerifiedTexasBillDetail('HB100', '89R');
+  assert.equal(hb100.witnessHearings.length, 1);
+  assert.equal(hb100.witnessHearings[0].key, '89R:HB100:house');
+  assert.equal(hb100.witnessSummary.totalHearings, 1);
+  assert.equal(hb100.witnessSummary.totalWitnesses, 18);
+  assert.equal(hb100.witnessSummary.forCount, 9);
+  assert.equal(hb100.witnessSummary.againstCount, 5);
+  assert.equal(hb100.witnessSummary.onCount, 4);
+  assert.ok(hb100.witnessSummary.topOrganizationsFor.length > 0);
+
+  // Point-in-time cutoff: HB100 hearing on March 25, 2025 must NOT leak on or before 2025-03-25, and appears on 2025-03-26
+  const before = readVerifiedTexasBillDetail('HB100', '89R', { asOf: '2025-03-25' });
+  assert.equal(before.witnessHearings.length, 0);
+  assert.equal(before.witnessSummary.totalWitnesses, 0);
+  const after = readVerifiedTexasBillDetail('HB100', '89R', { asOf: '2025-03-26' });
+  assert.equal(after.witnessHearings.length, 1);
+  assert.equal(after.witnessSummary.totalWitnesses, 18);
+
+  // Invalid asOf fails closed
+  const invalid = readVerifiedTexasBillDetail('HB100', '89R', { asOf: '2025-02-30' });
+  assert.equal(invalid.witnessHearings.length, 0);
+
+  // Gambling 89R bill (SB1346) is deduplicated cleanly (no duplicate 89R:SB1346:house)
+  const sb1346 = readVerifiedTexasBillReceipts('SB1346', '89R');
+  const keys = sb1346.witnessHearings.map((h) => h.key);
+  assert.equal(new Set(keys).size, keys.length);
+  assert.ok(keys.includes('89R:SB1346:house'));
 });

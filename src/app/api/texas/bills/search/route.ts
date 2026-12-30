@@ -46,6 +46,7 @@ export async function GET(request: Request) {
         gamblingVoteCount: receipts.gamblingVotes.length,
         analysisAndFiscalNoteCount: receipts.analysesAndFiscalNotes.length,
         gamblingWitnessHearingCount: receipts.witnessHearings.length,
+        parsedWitnessHearingCount: receipts.witnessHearings.length,
         witnessListCatalogCount: receipts.witnessCatalogCount,
       },
     };
