@@ -151,6 +151,7 @@ export interface UnifiedMinnesotaEvidenceRecord {
   policyReview?: {
     reviewSha: string; observedAt: string; reviewedOn: string; locator: string;
     nonDirectional: boolean; reviewStatus: string;
+    filingProof?: PolicyItem['filingProof'];
     servingEligible: false; canonicalWriteAllowed: false; modelWeight: 0;
   };
   key: string;
@@ -459,7 +460,8 @@ export function projectedPolicyContext(
     // Review dates are Chicago calendar days. The first possible instant
     // after the full day in these November/December batches is 06:00 UTC.
     const reviewed = Date.parse(p.reviewedOn.slice(0,10) + 'T06:00:00Z') + 86400000;
-    const clock = Math.max(reviewed, Date.parse(p.observedAt));
+    const clock = Math.max(reviewed, Date.parse(p.observedAt),
+      p.filingProof ? Date.parse(p.filingProof.checkedAt) : 0);
     if (!Number.isFinite(clock) || (cutoff !== null && !(clock < cutoff))) continue;
     const nonDirectional = p.nonDirectional || p.direction === 'undecided';
     const topic = p.topic.replaceAll('_', ' ');
@@ -476,6 +478,7 @@ export function projectedPolicyContext(
       policyReview: {
         reviewSha: p.reviewSha, observedAt: p.observedAt, reviewedOn: p.reviewedOn,
         locator: p.locator, nonDirectional, reviewStatus: p.reviewStatus,
+        ...(p.filingProof ? { filingProof: p.filingProof } : {}),
         servingEligible: false, canonicalWriteAllowed: false, modelWeight: 0,
       },
     });

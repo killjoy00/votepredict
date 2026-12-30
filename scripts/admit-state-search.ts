@@ -18,7 +18,7 @@ import { loadQuickShadowUnifiedEvidencePage } from '../src/forecasting/quick-evi
 import { loadDeepRuntimeUnifiedEvidencePage } from '../src/forecasting/deep-runtime';
 
 const vintage = '20261229-search';
-const asOf = '2026-12-29T22:30:00Z';
+const asOf = '2026-12-30T00:55:25Z';
 const isNew = (r: UnifiedTexasEvidenceRecord) =>
   r.key.startsWith(PLATFORM_PREFIX) || r.key.startsWith(PUBLICATION_PREFIX);
 const digest = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -134,7 +134,7 @@ export async function verifySearch(db:PoolClient, rehearsal:boolean, log:(messag
       if(!r.policyReview){assert(seen.has(r));core++;continue;}
       const p=r.policyReview;
       assert(!p.servingEligible && !p.canonicalWriteAllowed && p.modelWeight===0 && !r.choice && !r.stance);
-      assert(r.lrlId===member.lrlId && r.usableAfter!<asOf);
+      assert(r.lrlId===member.lrlId && Date.parse(r.usableAfter!)<Date.parse(asOf));
       assert(filterUnifiedMinnesotaEvidence(rows,{query:r.label.slice(0,95),pageSize:100}).rows.some(v=>v.key===r.key));
       const work=cases.find(c=>c.review===p.reviewSha);
       if(work){

@@ -194,6 +194,7 @@ export default async function PreseasonDossier({params,searchParams}:{params:Pro
                             <a href={item.source} target="_blank" rel="noreferrer">Publisher source ↗</a>
                             {educationHref&&educationSource===item.source&&item.sourceKind==='published_candidate_questionnaire'?<p><a href={educationHref}>Open verified retained PDF (owner only)</a></p>:null}
                             {item.homepageSource?<p className={preview.note}>Attribution verified via <a href={item.homepageSource} target="_blank" rel="noreferrer">campaign website</a>.</p>:null}
+                            {item.filingProof?<p className={preview.note}>Campaign domain verified in the <a href={item.filingProof.url} target="_blank" rel="noreferrer">state candidate filings</a> for District 13B.</p>:null}
                             <details className={preview.note}><summary>Source verification details</summary><p>Original SHA-256: <code>{item.bodySha}</code></p><p>Review SHA-256: <code>{item.reviewSha}</code></p><p>Review status: {label(item.reviewStatus)}</p></details>
                           </article>
                         ))}

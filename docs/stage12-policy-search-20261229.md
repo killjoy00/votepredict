@@ -19,3 +19,7 @@ The new snapshot supplies 124 searchable records across 78 seats. It replaces th
 ## Verification
 
 The protected admission workflow checks the previous sources, rehearses an idempotent import with rollback, and checks the schema, exact roster, archive and search results. Its live readback compares the profile and API filters to all three forecast readers for the incoming Minnesota members and the 17 Texas members receiving new sources. It checks stored records separately across both full rosters. No forecast job or scheduler is required.
+
+### Two older Minnesota review formats
+
+Replaying all 81 reviews uncovered two additional display gaps outside the 26 worklist cases. For Dominick Ronnenberg, the November 26 archive uses a longer label for a campaign paraphrase. Accept that spelling only for the pinned 11-entry review, source receipt and homepage. For Dawn Loberg, the retained homepage identifies the campaign by surname and contains the Social Security tax statement. The [Minnesota candidate filings](https://candidates.sos.mn.gov/CandidateFilingResults.aspx?executive=True&judicial=True&representative=True&senate=True) identify the same domain for Dawn Loberg in House 13B. Require that exact one-entry review, original and receipt, and use the later filing check as a strict cutoff. These records remain review-only.
