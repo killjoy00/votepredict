@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "minnesota-stage1-inventory-v1",
+  "jurisdiction": "us-mn",
+  "asOfUtc": "2026-12-30T19:50:00Z",
+  "baselineMainCommit": "fbb788af",
+  "stage": "stage_1_evidence_collection",
+  "stageGateStatus": {
+    "stage1SubstantiallyComplete": true,
+    "stage1GapClosureWave20261230OpenAsDraftPrs": true,
+    "stage2NewDatasetsWiringPending": true,
+    "stage3Active": false,
+    "remainingStage1Gaps": [
+      "MN #1 2025-2026 House committee votes: 8/69 baseline quarantined rolls and 5/86 baseline held scanned PDFs remain published_not_yet_collected (ambiguous handwritten marks or unparseable scans with no matching typed 94th HTML committee minutes); 25/372 94th HTML minutes rolls remain quarantined for clerk errors or unresolved ambiguity",
+      "MN #2 2021-2024 House committee votes: 0 standalone archive roll-call PDFs exist across all 125 archive pages (proven_not_published); 159/1,933 HTML minutes rolls remain quarantined (clerk copy-paste duplicates, ambiguous bare surnames on multi-surname committees, or tally typos)",
+      "MN #3 House committee rosters 2021-2028: 0 unresolved across 2021-2026 (92nd-94th); 3 assignments on 'Lee, K.' in the bonus 95th (2027-2028) roster remain explicitly held pending LRL verification",
+      "MN #4 House scorecards, endorsements & questionnaires: Ballotpedia is bot-challenge gated (published_not_yet_collected, never bypassed); MNCPA & MHP questionnaires remain in baseline dataset (35 full MHP + 233 MNCPA answers)"
+    ]
+  },
+  "baselineArtifactsOnMain": {
+    "projectedRoster2027": {
+      "totalSeats": 201,
+      "returningMembers": 150,
+      "incomingMembers": 51,
+      "recountWinnersVerified": 3,
+      "incomingOfficialWebsites": 51
+    },
+    "canonicalFloorVotesAndBills": {
+      "memberVotesStored": 371885,
+      "regularHfSfBillsWithNonEmptyText": 31010,
+      "dailyJournalOriginalsReplayed": 393
+    },
+    "senateCommitteeMinutesAndFilings": {
+      "indexedMeetings2022To2025": 1592,
+      "officialLinkedOriginalPdfBodies": 1452,
+      "cfbSenateFilingsReconciled": 830
+    },
+    "cfbCampaignFinance": {
+      "currentDistinctCommitteeMatches": 201,
+      "historicalCfbArchivesReplayed": 4,
+      "independentExpenditureTargetSummaries": 133
+    },
+    "houseCommitteeRollCalls2025To2026Baseline": {
+      "path": "data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.json",
+      "indexPath": "data/evidence/mn-house-committee-rollcalls-index.json",
+      "archiveRollCallPdfsIndexed": 286,
+      "verifiedNamedRolls": 232,
+      "printedTallyReconciledRolls": 208,
+      "verifiedMemberBallots": 3588,
+      "quarantinedRolls": 69,
+      "heldScannedPdfs": 86
+    },
+    "scorecardsAndQuestionnairesBaseline": {
+      "path": "data/evidence/mn-scorecards-and-questionnaires-20261225.json",
+      "scorecardRecords": 518,
+      "mncpaAnswers": 233,
+      "mhpCompleteQuestionnaires": 35
+    }
+  },
+  "stage1GapClosureWave20261230DraftPrs": {
+    "mnItem1HouseCommitteeVotes2025To2026Recovery": {
+      "draftPr": 2028,
+      "branch": "stage1/mn-house-committee-votes-2025-2026-deep-recovery",
+      "commit": "05ae958d",
+      "manifestPath": "data/evidence/mn-house-committee-votes-2025-2026-recovery-manifest-20261230.json",
+      "shardPath": "data/evidence/mn-house-committee-votes-2025-2026-recovery-20261230.json.gz",
+      "status": "collected",
+      "htmlMinutesMeetingsAudited": 815,
+      "htmlMinutesMeetingsFailed": 0,
+      "htmlMinutesVerifiedRolls": 347,
+      "htmlMinutesTallyVerifiedRolls": 340,
+      "htmlMinutesVerifiedBallots": 5512,
+      "pdfEngineNewlyRecoveredRolls": 22,
+      "pdfEngineNewlyRecoveredBallots": 434,
+      "pdfEngineRecoveredCorroboratedByHtml": 18,
+      "baselineQuarantinedResolved": 61,
+      "baselineQuarantinedTotal": 69,
+      "baselineHeldScannedPdfsResolved": 81,
+      "baselineHeldScannedPdfsTotal": 86,
+      "crossVerificationBallotAgreement": "3208/3208 (100.00%)",
+      "spotCheck": "30/30 passed (0.00% error rate)",
+      "remainingGapStatus": "published_not_yet_collected"
+    },
+    "mnItem2HouseCommitteeVotes2021To2024": {
+      "draftPr": 2027,
+      "branch": "stage1/mn-house-committee-votes-2021-2024",
+      "commit": "0a363f0f",
+      "manifestPath": "data/evidence/mn-house-committee-votes-2021-2024-manifest-20261230.json",
+      "shardPath": "data/evidence/mn-house-committee-votes-2021-2024-20261230.json.gz",
+      "status": "collected",
+      "standaloneArchivePagesAudited": 125,
+      "standaloneArchiveDocsIndexed": 31528,
+      "standaloneArchiveRollCallPdfsFound": 0,
+      "standaloneArchiveRollCallPdfsStatus": "proven_not_published",
+      "htmlMeetingsAudited": 2346,
+      "htmlMeetingsFailed": 0,
+      "verifiedRolls": 1774,
+      "verifiedRolls2021To2022": 1324,
+      "verifiedRolls2023To2024": 450,
+      "printedTallyReconciledRolls": 1758,
+      "verifiedMemberBallots": 29213,
+      "distinctHouseMembersLinked": 181,
+      "distinctSessionBillsLinked": 916,
+      "quarantinedRolls": 159,
+      "spotCheck": "30/30 passed (0.00% error rate)",
+      "remainingGapStatus": "published_not_yet_collected"
+    },
+    "mnItem3HouseCommitteeRostersAndLeadership2021To2028": {
+      "draftPr": 2021,
+      "branch": "stage1/mn-house-committee-rosters-2021-2026",
+      "commit": "b912d9bd",
+      "manifestPath": "data/evidence/mn-house-committee-rosters-and-leadership-manifest-20261230.json",
+      "dataPath": "data/evidence/mn-house-committee-rosters-and-leadership-2021-2028-20261230.json",
+      "status": "collected",
+      "committees2021To2026": 84,
+      "assignments2021To2026": 1304,
+      "leadershipRoles2021To2026": 65,
+      "unresolved2021To2026": 0,
+      "bonus95thCommittees": 34,
+      "bonus95thAssignments": 486,
+      "bonus95thExplicitHolds": 3,
+      "spotCheck": "30/30 passed (0.00% error rate)",
+      "remainingGapStatus": "collected"
+    },
+    "mnItem4CrossSpectrumScorecardsAndEndorsements": {
+      "draftPr": 2023,
+      "branch": "stage1/mn-house-scorecards-endorsements-questionnaires",
+      "commit": "0f8cb084",
+      "manifestPath": "data/evidence/mn-cross-spectrum-scorecards-endorsements-manifest-20261230.json",
+      "dataPath": "data/evidence/mn-cross-spectrum-scorecards-endorsements-2021-2026-20261230.json",
+      "status": "collected",
+      "publishers": [
+        "Action 4 Liberty (2025)",
+        "MCCL (2021)",
+        "Minnesota Gun Owners Caucus (2022 & 2024)",
+        "Minnesota AFL-CIO (2026)",
+        "Education Minnesota (2024 & 2026)",
+        "Clean Water Action Minnesota (2026)"
+      ],
+      "totalRecords": 1485,
+      "houseRecords": 1116,
+      "senateRecords": 369,
+      "lrlLinkedRecords": 1044,
+      "houseLrlLinkedRecords": 770,
+      "spotCheck": "30/30 passed (0.00% error rate)",
+      "remainingGapStatus": "published_not_yet_collected"
+    }
+  }
+}
