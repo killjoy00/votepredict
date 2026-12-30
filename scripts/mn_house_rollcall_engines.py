@@ -510,11 +510,20 @@ def _orient_upright_scan(im_gray: Image.Image) -> tuple[Image.Image, int, list[t
     return None
 
 
-def _cell_ink_fraction(im_gray: Image.Image, x0: int, y0: int, x1: int, y1: int, dark_thresh: int = 180) -> float:
+def _cell_ink_fraction(
+    im_gray: Image.Image,
+    x0: int,
+    y0: int,
+    x1: int,
+    y1: int,
+    dark_thresh: int = 180,
+    pad_x_frac: float = 0.12,
+    pad_y_frac: float = 0.15,
+) -> float:
     cw = x1 - x0
     ch = y1 - y0
-    pad_x = max(8, int(cw * 0.14))
-    pad_y = max(6, int(ch * 0.18))
+    pad_x = max(7, int(cw * pad_x_frac))
+    pad_y = max(5, int(ch * pad_y_frac))
     if cw <= 2 * pad_x + 4 or ch <= 2 * pad_y + 4:
         return 0.0
     cell = im_gray.crop((x0 + pad_x, y0 + pad_y, x1 - pad_x, y1 - pad_y))
@@ -523,6 +532,14 @@ def _cell_ink_fraction(im_gray: Image.Image, x0: int, y0: int, x1: int, y1: int,
     if not tot:
         return 0.0
     return sum(hist[:dark_thresh]) / tot
+
+
+NON_MEMBER_ROW_RE = re.compile(
+    r"^(?:REPRESENTATIVE|MEMBERS?|MEMBER\s+NAME|COMMITTEE\s+MEMBER|LEGISLATOR|NAME|"
+    r"CO-?VICE\s*CHAIR|VICE\s*CHAIR|CO-?CHAIR|CHAIR|AUTHOR\s*:?|MOTION\s*:?|DATE\s*:?|"
+    r"BILL\s*:?|HF/?SF\s*:?|AMENDMENT\s*:?|AYE|NAY|ABSTAIN|ABSENT|EXCUSED)$",
+    re.I,
+)
 
 
 def parse_scanned_pdf_grid_ink(
@@ -562,52 +579,82 @@ def parse_scanned_pdf_grid_ink(
             ys = [y for y in ys if 40 < y < rh - 20]
 
             if len(xs) < 4 or len(ys) < 6:
+                # Retry with slightly more permissive span fractions for light/skewed scans
+                ys2 = [y for y in _detect_grid_lines_fast(rot, "h", min_span_frac=0.35, dark_thresh=205) if 40 < y < rh - 20]
+                xs2 = [x for x in _detect_grid_lines_fast(rot, "v", min_span_frac=0.24, dark_thresh=205) if 20 < x < rw - 20]
+                if len(xs2) >= 4 and len(ys2) >= 6:
+                    xs, ys = xs2, ys2
+
+            if len(xs) < 4 or len(ys) < 6:
                 held_pages.append({"pdfPage": pno, "reason": f"grid_not_detected:xs={len(xs)}:ys={len(ys)}"})
                 continue
 
-            # Find table header row among top 6 grid bands by cropping INSIDE each cell (border-free!)
+            # Find table header row among top 8 grid bands.
+            # The MEMBERS/NAME column is always wide (>= 110px); false left-margin vertical lines
+            # create narrow strips left of it, so check candidate wide columns border-free first.
+            wide_cis = [ci for ci in range(len(xs) - 1) if (xs[ci + 1] - xs[ci]) >= 110]
+            if not wide_cis:
+                wide_cis = [max(range(len(xs) - 1), key=lambda ci: xs[ci + 1] - xs[ci])]
+
             hdr_row_idx = None
             col_role_map: dict[int, str] = {}
-            for ri in range(min(6, len(ys) - 1)):
+            aye_col_idx: int | None = None
+            for ri in range(min(8, len(ys) - 1)):
                 y0, y1 = ys[ri], ys[ri + 1]
                 if y1 - y0 < 18 or y1 - y0 > 130:
                     continue
-                c0_words = _ocr_tsv(rot.crop((xs[0] + 4, y0 + 3, xs[1] - 4, y1 - 3)), "7")
-                c0_up = " ".join(w[4] for w in c0_words).upper()
-                if "MEMBER" not in c0_up and "NAME" not in c0_up:
+                name_hdr_ci: int | None = None
+                for ci in wide_cis:
+                    c_words = _ocr_tsv(rot.crop((xs[ci] + 4, y0 + 3, xs[ci + 1] - 4, y1 - 3)), "7")
+                    c_up = " ".join(w[4] for w in c_words).upper()
+                    if re.search(r"MEMBER|NAME|REPRESENTATIVE", c_up):
+                        name_hdr_ci = ci
+                        break
+                if name_hdr_ci is None:
                     continue
+
                 cmap: dict[int, str] = {}
-                for ci in range(1, len(xs) - 1):
+                for ci in range(name_hdr_ci + 1, len(xs) - 1):
                     if xs[ci + 1] - xs[ci] < 35:
                         continue
                     cell_crop = rot.crop((xs[ci] + 4, y0 + 3, xs[ci + 1] - 4, y1 - 3))
                     cw_words = _ocr_tsv(cell_crop, "7")
                     c_txt = " ".join(w[4] for w in cw_words).upper()
-                    if not re.search(r"AYE|YES|NAY|\bNO\b|ABST|PASS|PNV|PRES|ABSEN|EXCUS|\bNV\b", c_txt):
+                    if not re.search(r"AYE|YES|\bRYE\b|NAY|\bNO\b|ABST|ABSP|PASS|PNV|PRES|ABSEN|EXCUS|\bNV\b", c_txt):
                         cw_words = _ocr_tsv(cell_crop, "6")
                         c_txt = " ".join(w[4] for w in cw_words).upper()
-                    if re.search(r"AYE|YES", c_txt):
+                    if re.search(r"AYE|YES|\bRYE\b", c_txt):
                         cmap[ci] = "yea"
                     elif re.search(r"NAY|\bNO\b", c_txt):
                         cmap[ci] = "nay"
-                    elif re.search(r"ABST|PASS|PNV|PRES", c_txt):
+                    elif re.search(r"ABST|ABSP|PASS|PNV|PRES", c_txt):
                         cmap[ci] = "abstain"
                     elif re.search(r"ABSEN|EXCUS|\bNV\b", c_txt):
                         cmap[ci] = "absent"
-                # Standard MN House roll-call table always orders AYE immediately left of NAY;
-                # if handwritten motion text above the header clipped one of AYE/NAY while at
-                # least two other printed column headers (e.g. NAY + ABSTAIN) confirm exact geometry,
-                # recover that single clipped header safely.
-                if "yea" not in cmap.values() and cmap.get(2) == "nay" and (cmap.get(3) in ("abstain", "absent") or cmap.get(4) == "absent"):
-                    cmap[1] = "yea"
-                if "nay" not in cmap.values() and cmap.get(1) == "yea" and (cmap.get(3) in ("abstain", "absent") or cmap.get(4) == "absent"):
-                    cmap[2] = "nay"
-                if "yea" in cmap.values() and "nay" in cmap.values():
-                    hdr_row_idx = ri
-                    col_role_map = cmap
-                    break
 
-            if hdr_row_idx is None:
+                nay_cis = [ci for ci, r in cmap.items() if r == "nay"]
+                yea_cis = [ci for ci, r in cmap.items() if r == "yea"]
+                other_cis = [ci for ci, r in cmap.items() if r in ("abstain", "absent")]
+                if not yea_cis and nay_cis and other_cis:
+                    cand_aye = nay_cis[0] - 1
+                    if cand_aye > name_hdr_ci and (xs[cand_aye + 1] - xs[cand_aye]) >= 35:
+                        cmap[cand_aye] = "yea"
+                        yea_cis = [cand_aye]
+                if not nay_cis and yea_cis and other_cis:
+                    cand_nay = yea_cis[0] + 1
+                    if cand_nay < other_cis[0] and (xs[cand_nay + 1] - xs[cand_nay]) >= 35:
+                        cmap[cand_nay] = "nay"
+                        nay_cis = [cand_nay]
+
+                if yea_cis and nay_cis and nay_cis[0] > yea_cis[0]:
+                    name_x_left = max(12, xs[0] - 40) if xs[0] > 50 else max(12, xs[0])
+                    if xs[yea_cis[0]] - name_x_left >= 120:
+                        hdr_row_idx = ri
+                        col_role_map = {ci: r for ci, r in cmap.items() if ci >= yea_cis[0]}
+                        aye_col_idx = yea_cis[0]
+                        break
+
+            if hdr_row_idx is None or aye_col_idx is None:
                 held_pages.append({"pdfPage": pno, "reason": "table_header_row_not_verified"})
                 continue
 
@@ -633,10 +680,12 @@ def parse_scanned_pdf_grid_ink(
             bills = sorted(set((item.get("billIdentifiers") or []) + ocr_bills))
             meeting_on = parse_date(header_text, item["fileName"])
 
-            # Single-pass Tesseract TSV on entire MEMBERS column from hdr_row_idx+1 to ys[-1]
+            # Single-pass Tesseract TSV on entire unbroken MEMBERS column spanning left of xs[aye_col_idx]
             y_table_top = ys[hdr_row_idx + 1]
             y_table_bot = ys[-1]
-            name_col_words = _ocr_tsv(rot.crop((xs[0] + 4, y_table_top, xs[1] - 4, y_table_bot)), "6")
+            name_x0 = max(12, xs[0] - 40) if aye_col_idx > 1 else (xs[0] + 4)
+            name_x1 = xs[aye_col_idx] - 4
+            name_col_words = _ocr_tsv(rot.crop((name_x0, y_table_top, name_x1, y_table_bot)), "6")
 
             ballots: list[dict[str, Any]] = []
             unresolved_names: list[str] = []
@@ -661,6 +710,8 @@ def parse_scanned_pdf_grid_ink(
                     continue
                 if re.search(r"\bNON-?VOTING\b", nm_up):
                     continue
+                if NON_MEMBER_ROW_RE.match(nm.strip(" .,:;-_")):
+                    continue
 
                 inks = [(col_role_map[ci], _cell_ink_fraction(rot, xs[ci], y0, xs[ci + 1], y1)) for ci in vote_col_indices]
                 # Combine multiple absent/excused columns by taking max per role
@@ -675,9 +726,31 @@ def parse_scanned_pdf_grid_ink(
                 if top_val < 0.005:
                     continue
 
-                # Strict unambiguous ink-box gate
-                ratio = (top_val / sec_val) if sec_val > 1e-6 else 999.0
-                if top_val < 0.012 or sec_val >= 0.008 or ratio < 4.5:
+                # Strict unambiguous ink-box gate (allow minor border bleed up to 1.5% only when winner has >=6% ink and >=8x ratio)
+                def _passes_ink_gate(tv: float, sv: float) -> tuple[bool, float]:
+                    r_val = (tv / sv) if sv > 1e-6 else 999.0
+                    ok_low = tv >= 0.012 and sv < 0.008 and r_val >= 4.5
+                    ok_strong = tv >= 0.06 and sv < 0.015 and r_val >= 8.0
+                    return (ok_low or ok_strong), r_val
+
+                passed_gate, ratio = _passes_ink_gate(top_val, sec_val)
+                if not passed_gate:
+                    # Retry with tighter inset crop to trim border-line bleed while requiring same top_role
+                    inks2 = [
+                        (col_role_map[ci], _cell_ink_fraction(rot, xs[ci], y0, xs[ci + 1], y1, pad_x_frac=0.18, pad_y_frac=0.22))
+                        for ci in vote_col_indices
+                    ]
+                    role_ink2: dict[str, float] = {}
+                    for role, val in inks2:
+                        role_ink2[role] = max(role_ink2.get(role, 0.0), val)
+                    ranked2 = sorted(role_ink2.items(), key=lambda kv: -kv[1])
+                    top_role2, top_val2 = ranked2[0]
+                    sec_val2 = ranked2[1][1] if len(ranked2) > 1 else 0.0
+                    if top_val2 >= 0.005:
+                        passed2, ratio2 = _passes_ink_gate(top_val2, sec_val2)
+                        if passed2 and top_role2 == top_role:
+                            passed_gate, ratio = True, ratio2
+                if not passed_gate:
                     ambiguous_rows.append(f"{nm}(top={top_role}:{top_val:.4f},2nd={sec_val:.4f})")
                     continue
 

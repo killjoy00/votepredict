@@ -173,6 +173,13 @@ SURNAME_ALIASES: dict[str, str] = {
     "coutler": "coulter",
     "schomaker": "schomacker",
     "swedzinksi": "swedzinski",
+    "swedzinskl": "swedzinski",
+    "friebweg": "freiberg",
+    "friebreg": "freiberg",
+    "weiner": "wiener",
+    "kotyza witthurn": "kotyza witthuhn",
+    "kotyza witthumn": "kotyza witthuhn",
+    "kotyza witthubn": "kotyza witthuhn",
     "carrol": "carroll",
     "franson": "franson",
     "koznick": "koznick",
@@ -185,6 +192,22 @@ SURNAME_ALIASES: dict[str, str] = {
     "van binsbergen": "van binsbergen",
     "luger nikolai": "luger nikolai",
 }
+
+
+def _levenshtein(a: str, b: str) -> int:
+    if a == b:
+        return 0
+    if not a:
+        return len(b)
+    if not b:
+        return len(a)
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, start=1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, start=1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (0 if ca == cb else 1))
+        prev = cur
+    return prev[-1]
 
 
 def build_member_matcher(roster_by_lrl: dict[str, dict[str, Any]]):
@@ -216,6 +239,17 @@ def build_member_matcher(roster_by_lrl: dict[str, dict[str, Any]]):
                 "firstTok": first_tok,
                 "firstVariants": first_variants,
             }
+        )
+
+    def _first_matches(e: dict[str, Any], ft: str) -> bool:
+        if not ft:
+            return False
+        return (
+            ft == e["firstTok"]
+            or ft in e["firstVariants"]
+            or e["firstTok"].startswith(ft)
+            or ft.startswith(e["firstTok"])
+            or (len(ft) >= 4 and len(e["firstTok"]) >= 4 and _levenshtein(ft, e["firstTok"]) <= 2)
         )
 
     def match_name(printed: str) -> tuple[str | None, str | None]:
@@ -275,12 +309,34 @@ def build_member_matcher(roster_by_lrl: dict[str, dict[str, Any]]):
             init_f = [e for e in cands if e["firstTok"].startswith(ft[0])]
             return init_f if init_f else cands
 
+        def find_fuzzy_ocr_candidate(ln: str, ft: str) -> list[dict[str, Any]]:
+            # Strict OCR typo recovery: require both a substantial surname (>= 5 chars)
+            # and a matching first name (>= 3 chars), with a unique Levenshtein <= 2 match
+            # and ZERO competing 94th House members within distance <= 3.
+            if len(ln) < 5 or len(ft) < 3:
+                return []
+            close = [e for e in entries if _first_matches(e, ft) and _levenshtein(ln, e["lastNorm"]) <= 2]
+            if len(close) != 1:
+                return []
+            best = close[0]
+            competitors = [
+                e for e in entries
+                if e["lrlId"] != best["lrlId"]
+                and _levenshtein(ln, e["lastNorm"]) <= 3
+                and e["firstTok"][:1] == ft[:1]
+            ]
+            return [best] if not competitors else []
+
         cands = find_candidates(last_n, first_tok)
         if not cands and "," not in s:
             # Maybe printed as "LAST FIRST" without comma (e.g., "ANDERSON Patti")
             toks = [t for t in norm_text(s).split() if t not in {"r", "d", "dfl", "gop", "jr", "sr", "ii", "iii"}]
             if len(toks) >= 2:
                 cands = find_candidates(toks[0], toks[1])
+                if not cands:
+                    cands = find_fuzzy_ocr_candidate(SURNAME_ALIASES.get(toks[0], toks[0]), toks[1])
+        if not cands:
+            cands = find_fuzzy_ocr_candidate(last_n, first_tok)
         if len(cands) == 1:
             return cands[0]["lrlId"], cands[0]["name"]
         return None, None

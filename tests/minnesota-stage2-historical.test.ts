@@ -148,9 +148,9 @@ test('Minnesota admission checks requesting identity, every related jurisdiction
   }
 });
 
-test('All nine amendment sheets and 2,791 collector ballots reconcile per page and LRL identity',()=>{
-  assert.equal(archive.verifiedRolls.reduce((n,r)=>n+r.ballots.length,0),2791);
-  assert.equal(reconciledHouseRolls.length,177);
+test('All nine amendment sheets and 3,588 collector ballots reconcile per page and LRL identity',()=>{
+  assert.equal(archive.verifiedRolls.reduce((n,r)=>n+r.ballots.length,0),3588);
+  assert.equal(reconciledHouseRolls.length,233);
   const ballots = new Map<string,Map<string,string|null>>();
   for (const roll of reconciledHouseRolls) {
     const bill=readVerifiedMinnesotaBillReceipts(roll.billIdentifiers[0] ?? "",{sessionSlug:roll.session});
@@ -166,7 +166,7 @@ test('All nine amendment sheets and 2,791 collector ballots reconcile per page a
       assert.equal(ballots.get(b.lrlId)!.get(roll.sourceUrl+'#page='+roll.pdfPage),['yea','nay'].includes(b.choice)?b.choice:'other');
     }
   }
-  assert.equal([...ballots.values()].reduce((n,m)=>n+m.size,0),2822);
+  assert.equal([...ballots.values()].reduce((n,m)=>n+m.size,0),3601);
   for (const q of pilot.questions) {
     const sheet=pilot.sources[q.sourceLocators.originalRollSheet as keyof typeof pilot.sources];
     const url=sheet.url+'#page='+q.sourceLocators.originalRollSheetPdfPage;

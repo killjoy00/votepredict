@@ -936,12 +936,12 @@ test('Audit 2cdf9b19 MN fixes: zero misleading verified-tally labels, 152 printe
     readFileSync('data/evidence/mn-house-committee-rollcalls-audited-overrides.json', 'utf8'),
   ) as { overrides: Record<string, unknown> };
 
-  assert.equal(rc.verifiedRolls.length, 175);
-  assert.equal(rc.summary.printedTallyReconciledRolls, 152);
-  assert.equal(rc.verifiedRolls.filter((r) => r.tallyVerified).length, 152);
+  assert.equal(rc.verifiedRolls.length, 232);
+  assert.equal(rc.summary.printedTallyReconciledRolls, 208);
+  assert.equal(rc.verifiedRolls.filter((r) => r.tallyVerified).length, 208);
   assert.equal(rc.verifiedRolls.some((r) => r.rollKey === 'mn-house-cmte:2025-2026:2eccca2e6209:p1'), false);
   assert.ok(rc.quarantinedRolls.some((r) => r.rollKey === 'mn-house-cmte:2025-2026:2eccca2e6209:p1'));
-  assert.ok(Object.keys(overrides.overrides).length >= 100);
+  assert.ok(Object.keys(overrides.overrides).length >= 170);
 
   // Zero misleading "verified tally" strings across all 201 projected members
   for (const seat of previewRoster()) {
@@ -1325,7 +1325,7 @@ test('94th House archive binds each roll to its source, meeting and posting date
     assert.equal(index.archivePages[item.archivePage - 1].page, item.archivePage);
   }
   const rolls = [...data.verifiedRolls, ...data.quarantinedRolls];
-  assert.equal(data.quarantinedRolls.length, 94);
+  assert.equal(data.quarantinedRolls.length, 69);
   assert.equal(new Set(rolls.map(r => r.rollKey)).size, rolls.length);
   assert.deepEqual(new Set([...rolls, ...data.scannedImagePdfsHeld].map(r => r.sourceSha256)), hashes);
   for (const r of rolls) {
@@ -1338,9 +1338,9 @@ test('94th House archive binds each roll to its source, meeting and posting date
     assert.equal(r.rollKey, `mn-house-cmte:2025-2026:${r.sourceSha256.slice(0,12)}:p${r.pdfPage}`);
   }
   assert.ok(data.quarantinedRolls.every(r => !r.ballotExtractionVerified));
-  assert.equal(data.summary.verifiedRollsWithBillIds, 165);
-  assert.equal(data.summary.verifiedMemberBallots, 2791);
-  assert.equal(data.verifiedRolls.reduce((n,r) => n + r.ballots.length, 0), 2791);
+  assert.equal(data.summary.verifiedRollsWithBillIds, 215);
+  assert.equal(data.summary.verifiedMemberBallots, 3588);
+  assert.equal(data.verifiedRolls.reduce((n,r) => n + r.ballots.length, 0), 3588);
   for (const r of data.verifiedRolls) {
     assert.ok(r.ballotExtractionVerified);
     assert.equal(new Set(r.ballots.map(b => b.lrlId)).size, r.ballots.length);
@@ -1359,5 +1359,64 @@ test('94th House archive binds each roll to its source, meeting and posting date
   for (const src of [...hf6.corroboratingSources!, ...amendment.corroboratingSources!]) {
     assert.ok(src.url.startsWith('https://www.house.mn.gov/comm/docs/'));
     assert.match(src.sha256, /^[a-f0-9]{64}$/);
+  }
+});
+
+test('MN House committee recovery exposes visually verified rolls via bill lookups while strictly holding disputed bills and tally mismatches', async () => {
+  const { readFileSync } = await import('node:fs');
+  const data = JSON.parse(
+    readFileSync('data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.json', 'utf8'),
+  ) as {
+    verifiedRolls: Array<{
+      rollKey: string;
+      billIdentifiers: string[];
+      billAssociationHeldReason?: string;
+      tallyVerified: boolean;
+    }>;
+    quarantinedRolls: Array<{ rollKey: string; quarantineReason?: string }>;
+  };
+
+  for (const [bill, rollSuffix] of [
+    ['HF2625', 'b2c3772a4c49:p1'],
+    ['HF3843', '297e6e9dbe61:p1'],
+    ['HF3674', '1aeadfe68738:p1'],
+    ['HF4308', '07dabe44d1af:p1'],
+    ['HF4413', '28e0273d76df:p1'],
+    ['HF3830', 'a54ad41f9932:p1'],
+    ['HF550', 'e2be2a2e3395:p1'],
+    ['HF3548', '99a9f5e21a36:p1'],
+    ['HF3127', '4f6d56f2fffc:p1'],
+    ['HF4101', '3d3a78a49525:p1'],
+    ['HF4703', 'f134c1668697:p1'],
+    ['HF2113', 'bb3b0c5cd194:p1'],
+  ] as const) {
+    const billReceipts = readVerifiedMinnesotaBillReceipts(bill, { sessionSlug: '2025-2026' });
+    assert.ok(
+      billReceipts.houseCommitteeRolls.some((r) => r.rollKey.endsWith(rollSuffix)),
+      `Expected newly recovered roll ${rollSuffix} under ${bill}`,
+    );
+  }
+
+  // Disputed sheet (HF4407) vs filename (HF4077) stays explicitly held and absent from both bill lookups
+  const heldRoll = data.verifiedRolls.find((r) => r.rollKey === 'mn-house-cmte:2025-2026:35f435aeb21e:p2');
+  assert.ok(heldRoll);
+  assert.deepEqual(heldRoll.billIdentifiers, []);
+  assert.match(heldRoll.billAssociationHeldReason ?? '', /HF4407_vs_HF4077/);
+  for (const disputedBill of ['HF4407', 'HF4077']) {
+    const res = readVerifiedMinnesotaBillReceipts(disputedBill, { sessionSlug: '2025-2026' });
+    assert.equal(res.houseCommitteeRolls.some((r) => r.rollKey.endsWith('35f435aeb21e:p2')), false);
+  }
+
+  // Visually caught tally mismatches stay strictly quarantined and absent from verifiedRolls
+  for (const mismatchedKey of [
+    'mn-house-cmte:2025-2026:2eccca2e6209:p1',
+    'mn-house-cmte:2025-2026:4a66bf30308f:p1',
+    'mn-house-cmte:2025-2026:974ff07b290d:p2',
+    'mn-house-cmte:2025-2026:9a4ff7216123:p1',
+    'mn-house-cmte:2025-2026:6ffdd9ae9e06:p1',
+    'mn-house-cmte:2025-2026:e2d45ed0165a:p1',
+  ]) {
+    assert.equal(data.verifiedRolls.some((r) => r.rollKey === mismatchedKey), false, `${mismatchedKey} must stay quarantined`);
+    assert.ok(data.quarantinedRolls.some((r) => r.rollKey === mismatchedKey), `${mismatchedKey} must be in quarantinedRolls`);
   }
 });
