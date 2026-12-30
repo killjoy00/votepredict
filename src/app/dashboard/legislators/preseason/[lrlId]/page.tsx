@@ -283,7 +283,8 @@ export default async function PreseasonDossier({params,searchParams}:{params:Pro
           {unifiedReceipts.total>0?<section id="unified-stage2" className={preview.panel}>
             <span className={styles.kicker}>Unified Stage 2 contract ({unifiedReceipts.contractVersion})</span>
             <h2>Verified Stage 2 evidence receipts</h2>
-            <p className={preview.note}>Verified receipts bridged across all 28 Minnesota input modules for LRL {member.lrlId}. Reference evidence shared with forecast shadow coverage; does not alter serving probabilities.</p>
+            <p className={preview.note}>Search the sources shared with the forecast readers. Reviewed campaign and questionnaire records are for research only and carry no forecast weight.</p>
+            {'archiveUnavailable' in projected && projected.archiveUnavailable ? <p role="status">Policy archive unavailable in search. Other verified records are still shown.</p> : null}
             <div className={preview.metrics}>
               <div><span>Total verified receipts</span><strong>{unifiedReceipts.total}</strong><small>Deduplicated across sources</small></div>
               <div><span>Floor &amp; committee rolls</span><strong>{unifiedReceipts.countsByFamily.floor_vote+unifiedReceipts.countsByFamily.committee_vote}</strong><small>Official verified rolls</small></div>

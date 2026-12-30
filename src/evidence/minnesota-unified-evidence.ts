@@ -11,7 +11,7 @@ import { readMinnesotaMunicipalOriginalInput } from '@/forecasting/minnesota-mun
 import type { MinnesotaInputObservation } from '@/forecasting/minnesota-input-preview';
 import { reconciledHouseRolls } from '@/evidence/minnesota-house-reconciliation';
 import { MN_SENATE_MEDIA_ARCHIVE_SOURCE_VERSION } from '@/evidence/minnesota-senate-media-archive';
-import { PREVIEW_DATE, previewRoster } from '@/legislators/preseason-preview';
+import { PREVIEW_DATE, previewRoster, isIncoming, PREVIEW_ARCHIVE_SQL, archiveParams, reviewPreviewArchive, type ArchiveRow, type PolicyItem, type ProjectedMember } from '@/legislators/preseason-preview';
 import correctedSenateRolls from '@/forecasting/data/minnesota-gambling-corrected-senate-rolls.json';
 import gamblingCommitteeRolls from '@/forecasting/data/minnesota-hf2000-hf5274-committee-rolls.json';
 import hf1938A35Roll from '@/forecasting/data/minnesota-hf1938-a35-floor-roll.json';
@@ -148,6 +148,11 @@ export const MINNESOTA_STAGE2_WIRED_SOURCES = {
 } as const;
 
 export interface UnifiedMinnesotaEvidenceRecord {
+  policyReview?: {
+    reviewSha: string; observedAt: string; reviewedOn: string; locator: string;
+    nonDirectional: boolean; reviewStatus: string;
+    servingEligible: false; canonicalWriteAllowed: false; modelWeight: 0;
+  };
   key: string;
   family: UnifiedMinnesotaEvidenceFamily;
   origin: 'canonical_db' | 'verified_receipt';
@@ -426,8 +431,8 @@ const AUTHORSHIP_RECEIPT_SETS = [
   ...senateGamblingAuthorshipC,
 ];
 
-const PREVIEW_MEMBER_BY_LRL = new Map<string, { name: string; chamber: string }>(
-  previewRoster().map((m) => [m.lrlId, { name: m.name, chamber: m.seat.startsWith('senate:') ? 'senate' : 'house' }]),
+const PREVIEW_MEMBER_BY_LRL = new Map<string, ProjectedMember & { chamber: string }>(
+  previewRoster().map((m) => [m.lrlId, { ...m, chamber: m.seat.startsWith('senate:') ? 'senate' : 'house' }]),
 );
 
 /** Projected seat evidence stays separate from service and canonical history. */
@@ -444,11 +449,59 @@ export function projectedMinnesotaReceipts(projectedKey: string, asOf?: string) 
   return { lrlId, name: member.name, summary: summarizeUnifiedMinnesotaEvidence(rows, rows.length) };
 }
 
+// Read-only context from the profile's validated archive. Do not create terms,
+// canonical statements, stances, or forecast features from projected reviews.
+export function projectedPolicyContext(
+  lrlId: string, policies: readonly PolicyItem[], cutoff: number | null,
+): UnifiedMinnesotaEvidenceRecord[] {
+  const result: UnifiedMinnesotaEvidenceRecord[] = [];
+  for (const p of policies) {
+    // Review dates are Chicago calendar days. The first possible instant
+    // after the full day in these November/December batches is 06:00 UTC.
+    const reviewed = Date.parse(p.reviewedOn.slice(0,10) + 'T06:00:00Z') + 86400000;
+    const clock = Math.max(reviewed, Date.parse(p.observedAt));
+    if (!Number.isFinite(clock) || (cutoff !== null && !(clock < cutoff))) continue;
+    const nonDirectional = p.nonDirectional || p.direction === 'undecided';
+    const topic = p.topic.replaceAll('_', ' ');
+    const direction = nonDirectional ? 'No clear position' : p.direction.replaceAll('_', ' ');
+    const excerpt = [direction, p.paraphrase, p.exactQuote, p.clarification, p.locator].filter(Boolean).join(' · ');
+    result.push({
+      key: 'mn:projected-policy:' + lrlId + ':' + p.key,
+      family: p.sourceKind === 'published_candidate_questionnaire' ? 'questionnaire_scorecard'
+        : p.sourceKind === 'candidate_campaign_page' ? 'website' : 'statement',
+      origin: 'verified_receipt', lrlId, billIdentifier: null, sessionSlug: '2027-2028',
+      label: 'Reviewed ' + p.sourceKind.replaceAll('_',' ') + ' · ' + topic,
+      excerpt, choice: null, stance: null, sourceUrl: p.source, sourceSha256: p.bodySha,
+      usableAfter: new Date(clock).toISOString(), gamblingRelated: GAMBLING_TEXT.test(topic + ' ' + excerpt),
+      policyReview: {
+        reviewSha: p.reviewSha, observedAt: p.observedAt, reviewedOn: p.reviewedOn,
+        locator: p.locator, nonDirectional, reviewStatus: p.reviewStatus,
+        servingEligible: false, canonicalWriteAllowed: false, modelWeight: 0,
+      },
+    });
+  }
+  return result;
+}
+
 export async function loadProjectedMinnesotaReceipts(db: Queryable, key: string, asOf?: string) {
   const preview = projectedMinnesotaReceipts(key, asOf);
   if (!preview) return null;
-  const recentRecords = await storedProjection(db,'us-mn',key,parseCutoffInstant(asOf).ms,preview.summary.recentRecords);
-  return { ...preview, summary:{...preview.summary,recentRecords} };
+  const cutoff = parseCutoffInstant(asOf).ms;
+  const recentRecords = await storedProjection(db,'us-mn',key,cutoff,preview.summary.recentRecords);
+  const member = PREVIEW_MEMBER_BY_LRL.get(preview.lrlId)!;
+  if (!isIncoming(member)) return { ...preview, summary: {...preview.summary,recentRecords} };
+  let context: UnifiedMinnesotaEvidenceRecord[] = [];
+  let archiveUnavailable = false;
+  try {
+    const rows = await db.query<ArchiveRow>(PREVIEW_ARCHIVE_SQL, archiveParams(member.lrlId));
+    const checked = reviewPreviewArchive(member, rows.rows);
+    context = projectedPolicyContext(member.lrlId, checked.policies, cutoff);
+  } catch {
+    // The separately verified core projection remains valid without the archive.
+    archiveUnavailable = true;
+  }
+  const combined = [...recentRecords, ...context];
+  return { ...preview, archiveUnavailable, summary: summarizeUnifiedMinnesotaEvidence(combined, combined.length) };
 }
 
 function normalizeMnPersonName(value: string | null | undefined): string {

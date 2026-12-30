@@ -83,6 +83,7 @@ export async function GET(
       name: identity.name,
       lrlId,
     },
+    ...(preview && 'archiveUnavailable' in preview ? { policyArchiveUnavailable: preview.archiveUnavailable } : {}),
     asOf: asOf ?? null,
     summary: {
       total: summary.total,
