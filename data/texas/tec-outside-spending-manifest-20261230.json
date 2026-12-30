@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "texas-stage1-tec-outside-spending-manifest-v1",
+  "jurisdiction": "us-tx",
+  "cycles": [
+    "2021-2022",
+    "2023-2024",
+    "2025-2026"
+  ],
+  "collectedAtUtc": "2026-12-30T14:43:02Z",
+  "stage": "stage_1_evidence_collection",
+  "source": {
+    "url": "https://prd.tecprd.ethicsefile.com/public/cf/public/TEC_CF_CSV.zip",
+    "archiveSha256": "904f775df316d4383edd44f9d864d33b67b58a9ddde2457ba1be1908efb6d80e",
+    "archiveBytes": 1094625875,
+    "tables": [
+      "spacs.csv",
+      "cover.csv",
+      "notices.csv",
+      "purpose.csv",
+      "expn_t.csv",
+      "expend_01..14.csv"
+    ],
+    "supersededReportsExcluded": true
+  },
+  "shard": {
+    "file": "data/texas/tec-outside-spending-2021-2026-20261230.json.gz",
+    "sha256": "fed0243a50adacd8de6c370962e9643fff5f1ce79d5c78e32228e82bfae0ba16",
+    "bytes": 1531471
+  },
+  "summary": {
+    "targetLegislatorsChecked": 293,
+    "targetLegislatorsWithAnyOutsideActivity": 280,
+    "seats90RWithAnyOutsideActivity": 165,
+    "spacLinksMatched": 30,
+    "singleCandidateSpacLinks": 29,
+    "opposingSpacLinks": 2,
+    "singleCandidateSpacSupportItemizedDollars": 53319227.23,
+    "singleCandidateSpacOpposeItemizedDollars": 0.0,
+    "candidateNoticesMatched": 1869,
+    "distinctLegislatorsWithNotices": 228,
+    "pacPurposeDeclarationsMatched": 41992,
+    "pacPurposeSupportMatched": 31754,
+    "pacPurposeOpposeMatched": 273,
+    "pacPurposeAssistMatched": 9965,
+    "pacPurposeUnmatchedLegislativeHeld": 8742,
+    "directExpendituresMatched": 464,
+    "directExpendituresMatchedDollars": 7451113.22,
+    "directExpendituresSupportDollars": 886529.74,
+    "directExpendituresOpposeDollars": 5696085.52,
+    "archiveTotalActiveDceRows2021To2026": 4870,
+    "archiveTotalActiveDceDollars2021To2026": 33467697.27,
+    "archiveDceUnmatchedOrNonLegislativeHeld": 4692,
+    "archiveTotalActiveDailyExpnRows2021To2026": 3630,
+    "archiveTotalActiveDailyExpnDollars2021To2026": 20404074.24
+  }
+}
