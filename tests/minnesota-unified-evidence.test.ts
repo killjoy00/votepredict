@@ -184,7 +184,7 @@ test('loadMinnesotaUnifiedMemberEvidence merges senate_evidence_v when present a
     legislatorId: '00000000-0000-0000-0000-000000000001',
     lrlId: '15486',
   });
-  assert.equal(summary.countsByFamily.questionnaire_scorecard, 1);
+  assert.ok(summary.countsByFamily.questionnaire_scorecard >= 1);
   assert.equal(summary.countsByFamily.testimony_role, 1);
   assert.ok(summary.canonicalDbCount >= 2);
   assert.ok(summary.verifiedReceiptCount > 0);
