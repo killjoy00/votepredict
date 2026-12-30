@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "mn-house-committee-votes-2021-2024-manifest-v1",
+  "jurisdiction": "us-mn",
+  "collectedAtUtc": "2026-12-30T19:18:34Z",
+  "shardPath": "data/evidence/mn-house-committee-votes-2021-2024-20261230.json.gz",
+  "shardSha256": "a6642d8e0b0dc92b9ab940368b037230fae9a642f67a319178dc07821f9670d9",
+  "shardBytes": 204470,
+  "lrlRosterSources": {
+    "92": {
+      "lsYear": 92,
+      "url": "https://www.lrl.mn.gov/legdb/results?sess=92&body=house",
+      "sha256": "2400d9a64b03c397e4b4643a29d34a85c9e64a39083b97d3ec3e2b664d8e56d9",
+      "memberCount": 134
+    },
+    "93": {
+      "lsYear": 93,
+      "url": "https://www.lrl.mn.gov/legdb/results?sess=93&body=house",
+      "sha256": "e8d75cc25608ee1842901ca0e04d67af5aa4402b7a5986cc79d6a93310684e29",
+      "memberCount": 136
+    }
+  },
+  "summary": {
+    "sessionsCovered": [
+      "2021-2022",
+      "2023-2024"
+    ],
+    "committeesIndexed": 60,
+    "htmlMeetingsAudited": 2346,
+    "htmlMeetingsFailed": 0,
+    "verifiedRolls": 1774,
+    "printedTallyReconciledRolls": 1758,
+    "namedWithoutPrintedTallyRolls": 16,
+    "verifiedMemberBallots": 29213,
+    "distinctHouseMembersLinked": 181,
+    "distinctSessionBillsLinked": 916,
+    "verifiedRollsWithBillIds": 1619,
+    "quarantinedRolls": 159,
+    "bySession": {
+      "2021-2022": {
+        "meetingsAudited": 1271,
+        "meetingsWithRollCalls": 578,
+        "verifiedRolls": 1324,
+        "verifiedBallots": 22406,
+        "tallyVerifiedRolls": 1312,
+        "rollsWithBills": 1228,
+        "quarantinedRolls": 119
+      },
+      "2023-2024": {
+        "meetingsAudited": 1075,
+        "meetingsWithRollCalls": 224,
+        "verifiedRolls": 450,
+        "verifiedBallots": 6807,
+        "tallyVerifiedRolls": 446,
+        "rollsWithBills": 391,
+        "quarantinedRolls": 40
+      }
+    },
+    "quarantineReasonBreakdown": {
+      "duplicate_member_choice": 40,
+      "tally_mismatch": 124,
+      "unresolved_names": 65,
+      "too_few_ballots": 6
+    },
+    "standaloneArchivePdfAudit": {
+      "92": {
+        "sessionSlug": "2021-2022",
+        "totalArchivePages": 66,
+        "fetchedPages": 66,
+        "failedPages": [],
+        "totalDocumentsIndexed": 15185,
+        "standaloneRollCallSheetsFound": 0,
+        "falsePositiveVoteTitleHits": []
+      },
+      "93": {
+        "sessionSlug": "2023-2024",
+        "totalArchivePages": 59,
+        "fetchedPages": 59,
+        "failedPages": [],
+        "totalDocumentsIndexed": 16343,
+        "standaloneRollCallSheetsFound": 0,
+        "falsePositiveVoteTitleHits": [
+          {
+            "url": "https://www.house.mn.gov/comm/docs/0Y2BJwgZck2UHoMsgmMGIA.pdf",
+            "fileName": "Vote Solar Letter_HF2747.docx - Google Docs.pdf",
+            "postedOnRaw": "3/21/2023",
+            "archivePage": 29
+          },
+          {
+            "url": "https://www.house.mn.gov/comm/docs/FKlOfTHns0Svh4AvDfl4fQ.pdf",
+            "fileName": "Vote Run Lead HF2468 PRO.pdf",
+            "postedOnRaw": "3/16/2023",
+            "archivePage": 30
+          }
+        ]
+      }
+    }
+  },
+  "gapClassification": {
+    "standaloneArchiveRollCallPdfs": "proven_not_published",
+    "htmlCommitteeMinutesNamedRollCalls": "collected",
+    "quarantinedAmbiguousOrMismatchedRolls": "published_not_yet_collected"
+  }
+}
