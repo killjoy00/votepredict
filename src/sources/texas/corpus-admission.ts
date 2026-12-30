@@ -1640,12 +1640,20 @@ export async function admitTexasStage1Corpus(
       ? witDoc.records.slice(0, Math.max(0, options.maxWitnessLists))
       : witDoc.records;
     // Published testimony and registration are bill context, never inferred legislator positions.
-    const verifiedHearings = readJsonFile<{ hearings: Array<{
+    type VerifiedWitnessHearing = {
       sourceUrl: string; sourceSha256: string; fetchedAtUtc: string; session: string;
       billIdentifier: string; chamber: string; totalWitnesses: number; witnesses: unknown[];
       hearingDate: string; counts: Record<string, number>; committee: string;
-    }> }>('gambling-witness-lists-87r-89r-20261225.json');
-    const byWitnessUrl = new Map(verifiedHearings.hearings.map((h) => [h.sourceUrl, h]));
+    };
+    const verifiedHearings = readJsonFile<{ hearings: VerifiedWitnessHearing[] }>(
+      'gambling-witness-lists-87r-89r-20261225.json',
+    );
+    const verified89RHearings = readJsonFile<{ hearings: VerifiedWitnessHearing[] }>(
+      'witness-lists-89r-20261225.json.gz',
+    );
+    const byWitnessUrl = new Map<string, VerifiedWitnessHearing>();
+    for (const h of verified89RHearings.hearings) byWitnessUrl.set(h.sourceUrl, h);
+    for (const h of verifiedHearings.hearings) byWitnessUrl.set(h.sourceUrl, h);
     const witDocBySession = new Map<string, SourceDocInput>();
     for (const r of witRecords) {
       const sessCode = r.session.trim().toUpperCase();

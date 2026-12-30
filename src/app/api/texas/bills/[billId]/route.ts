@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireOwner } from '@/lib/auth/guard';
 import {
+  parseTexasCutoffInstant,
   readVerifiedTexasBillDetail,
   UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
 } from '@/sources/texas/unified-evidence';
@@ -16,8 +17,12 @@ export async function GET(
   const decoded = decodeURIComponent(billId).trim();
   const url = new URL(request.url);
   const session = url.searchParams.get('session')?.trim() || undefined;
+  const asOf = url.searchParams.get('asOf')?.trim() || undefined;
+  if (asOf && !parseTexasCutoffInstant(asOf).valid) {
+    return NextResponse.json({ error: 'Invalid asOf cutoff timestamp' }, { status: 400 });
+  }
 
-  const detail = readVerifiedTexasBillDetail(decoded, session);
+  const detail = readVerifiedTexasBillDetail(decoded, session, { asOf });
   if (
     !detail.billIdentifier ||
     (detail.prefiles90R.length === 0 &&

@@ -312,6 +312,22 @@
       "legislatorMatchedDetailRows": 1621,
       "membersWithLobbyRecipientRecords": 236,
       "seats90RWithLobbyRecipientRecords": 142
+    },
+    "witnessLists89R": {
+      "manifestPath": "data/texas/witness-lists-89r-manifest-20261225.json",
+      "shardPath": "data/texas/witness-lists-89r-20261225.json.gz",
+      "session": "89R",
+      "witnessListFilesCollected": 3870,
+      "distinctBillsWithHearings": 3005,
+      "totalWitnessEntries": 52946,
+      "totalFor": 29588,
+      "totalAgainst": 17585,
+      "totalOn": 5773,
+      "totalTestified": 11812,
+      "totalRegisteredNotTestifying": 40547,
+      "totalWrittenTestimony": 587,
+      "emptyHearings": 0,
+      "errors": 0
     }
   }
 }

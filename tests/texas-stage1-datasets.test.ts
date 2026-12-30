@@ -911,6 +911,100 @@ test('Texas Stage 1 Senate journal-reference recovery resolves all 1,267 exact (
   assert.equal(regPassage + spec.passage, 974);
 });
 
+test('Texas Stage 1 89R full witness-list shard covers all 3,870 official hearings across 3,005 bills with zero anomalies and exact gambling parity', () => {
+  const manifest = readJson<{
+    schemaVersion: string;
+    jurisdiction: string;
+    session: string;
+    shard: { file: string; sha256: string; bytes: number };
+    summary: {
+      witnessListFilesCollected: number;
+      distinctBillsWithHearings: number;
+      totalWitnessEntries: number;
+      totalFor: number;
+      totalAgainst: number;
+      totalOn: number;
+      totalTestified: number;
+      totalRegisteredNotTestifying: number;
+      totalWrittenTestimony: number;
+      emptyHearings: number;
+      errors: number;
+    };
+  }>('data/texas/witness-lists-89r-manifest-20261225.json');
+
+  assert.equal(manifest.schemaVersion, 'texas-stage1-89r-witness-lists-manifest-v1');
+  assert.equal(manifest.jurisdiction, 'us-tx');
+  assert.equal(manifest.session, '89R');
+  assert.equal(manifest.summary.witnessListFilesCollected, 3870);
+  assert.equal(manifest.summary.distinctBillsWithHearings, 3005);
+  assert.equal(manifest.summary.totalWitnessEntries, 52946);
+  assert.equal(manifest.summary.emptyHearings, 0);
+  assert.equal(manifest.summary.errors, 0);
+  assert.equal(
+    manifest.summary.totalFor + manifest.summary.totalAgainst + manifest.summary.totalOn,
+    manifest.summary.totalWitnessEntries,
+  );
+  assert.equal(
+    manifest.summary.totalTestified + manifest.summary.totalRegisteredNotTestifying + manifest.summary.totalWrittenTestimony,
+    manifest.summary.totalWitnessEntries,
+  );
+
+  const rawGz = readFileSync(path.join(REPO_ROOT, manifest.shard.file));
+  assert.equal(rawGz.length, manifest.shard.bytes);
+  assert.equal(createHash('sha256').update(rawGz).digest('hex'), manifest.shard.sha256);
+
+  const doc = JSON.parse(gunzipSync(rawGz).toString('utf8')) as {
+    hearings: Array<{
+      key: string;
+      session: string;
+      billIdentifier: string;
+      chamber: string;
+      committee: string;
+      hearingDate: string;
+      totalWitnesses: number;
+      counts: { FOR: number; AGAINST: number; ON: number; testified: number; registeredNotTestifying: number; writtenTestimony: number };
+      sourceUrl: string;
+      sourceSha256: string;
+      witnesses: Array<{ mode: string; position: string; entry: string; organizations?: string[] }>;
+    }>;
+  };
+  assert.equal(doc.hearings.length, 3870);
+  const byKey = new Map(doc.hearings.map((h) => [h.key, h]));
+  assert.equal(byKey.size, 3870);
+
+  let totalRows = 0;
+  for (const h of doc.hearings) {
+    assert.equal(h.session, '89R');
+    assert.match(h.sourceSha256, SHA256_RE);
+    assert.match(h.sourceUrl, /^https:\/\/capitol\.texas\.gov\/tlodocs\/89R\/witlistbill\/html\//);
+    assert.ok(h.totalWitnesses > 0);
+    assert.equal(h.totalWitnesses, h.witnesses.length);
+    assert.equal(h.totalWitnesses, h.counts.FOR + h.counts.AGAINST + h.counts.ON);
+    assert.equal(
+      h.totalWitnesses,
+      h.counts.testified + h.counts.registeredNotTestifying + h.counts.writtenTestimony,
+    );
+    totalRows += h.totalWitnesses;
+    for (const w of h.witnesses) {
+      assert.ok(!/^(?:\d+|Austin, TX)$/.test(w.entry), `Spurious fragment in ${h.key}: ${w.entry}`);
+    }
+  }
+  assert.equal(totalRows, 52946);
+
+  // Exact parity on all 89R gambling hearings
+  const gambling = readJson<{
+    hearings: Array<{ key: string; session: string; totalWitnesses: number; counts: Record<string, number> }>;
+  }>('data/texas/gambling-witness-lists-87r-89r-20261225.json');
+  const gambling89R = gambling.hearings.filter((h) => h.session === '89R');
+  assert.equal(gambling89R.length, 12);
+  for (const gh of gambling89R) {
+    const full = byKey.get(gh.key);
+    assert.ok(full, `Missing 89R gambling hearing ${gh.key} from full 89R shard`);
+    assert.equal(full.totalWitnesses, gh.totalWitnesses);
+    assert.deepEqual(full.counts, gh.counts);
+  }
+});
+
 
 
 

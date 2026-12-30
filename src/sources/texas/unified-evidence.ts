@@ -69,6 +69,7 @@ export const TEXAS_STAGE2_WIRED_SOURCES = {
     'gambling-87r-89r-votes-20261225.json',
     'gambling-analyses-fiscalnotes-87r-89r-20261225.json',
     'gambling-witness-lists-87r-89r-20261225.json',
+    'witness-lists-89r-20261225.json.gz',
     'committee-votes-87r-89r-20261225.json.gz',
     'special-sessions-votes-87-89-20261225.json.gz',
     'bill-histories-index-86r-89r-20261225.json.gz',
@@ -111,6 +112,20 @@ export interface UnifiedTexasEvidenceSummary {
   recentRecords: UnifiedTexasEvidenceRecord[];
 }
 
+export interface TexasBillWitnessSummary {
+  totalHearings: number;
+  totalWitnesses: number;
+  forCount: number;
+  againstCount: number;
+  onCount: number;
+  testifiedCount: number;
+  registeredNotTestifyingCount: number;
+  writtenTestimonyCount: number;
+  topOrganizationsFor: Array<{ organization: string; count: number }>;
+  topOrganizationsAgainst: Array<{ organization: string; count: number }>;
+  hearingDates: string[];
+}
+
 export interface TexasStage2ReadinessSummary {
   contractVersion: typeof UNIFIED_TX_EVIDENCE_CONTRACT_VERSION;
   jurisdiction: 'us-tx';
@@ -133,6 +148,8 @@ export interface TexasStage2ReadinessSummary {
   gamblingAnalysesAndFiscalNotes: number;
   gamblingWitnessHearings: number;
   gamblingWitnessEntries: number;
+  parsedWitnessHearings89R: number;
+  parsedWitnessEntries89R: number;
   committeeVotes87Rto89R: number;
   specialSessionFloorVotes: number;
   scorecardEntries: number;
@@ -432,7 +449,12 @@ interface RawGamblingWitnessHearing {
   committee: string;
   hearingDate: string | null;
   counts: { FOR: number; AGAINST: number; ON: number; testified: number; registeredNotTestifying: number; writtenTestimony: number };
-  witnesses: Array<{ mode: 'testified' | 'registered_not_testifying' | 'written_testimony'; entry: string; position: string }>;
+  witnesses: Array<{
+    mode: 'testified' | 'registered_not_testifying' | 'written_testimony';
+    entry: string;
+    position: string;
+    organizations?: string[];
+  }>;
   totalWitnesses: number;
   sourceUrl: string;
   sourceSha256: string;
@@ -828,6 +850,8 @@ interface TexasStage1Indexes {
     specialSessionFloorVotes: number;
     indexedBills86Rto89R: number;
     witnessListCatalogCount: number;
+    parsedWitnessHearings89R: number;
+    parsedWitnessEntries89R: number;
   };
 }
 
@@ -1018,6 +1042,9 @@ function getIndexes(): TexasStage1Indexes {
   const witnessCatalogManifest = readTexasJson<{ summary?: { totalWitnessListFiles?: number } }>(
     'witness-lists-catalog-manifest-87r-89r-20261225.json',
   );
+  const witness89RManifest = readTexasJson<{
+    summary?: { witnessListFilesCollected?: number; totalWitnessEntries?: number };
+  }>('witness-lists-89r-manifest-20261225.json');
 
   void inv;
 
@@ -1067,6 +1094,8 @@ function getIndexes(): TexasStage1Indexes {
       specialSessionFloorVotes: specialManifest.summary?.totalFloorRollCalls ?? 0,
       indexedBills86Rto89R: billHistoryManifest.summary?.grandTotalBillsIndexed ?? 0,
       witnessListCatalogCount: witnessCatalogManifest.summary?.totalWitnessListFiles ?? 0,
+      parsedWitnessHearings89R: witness89RManifest.summary?.witnessListFilesCollected ?? 0,
+      parsedWitnessEntries89R: witness89RManifest.summary?.totalWitnessEntries ?? 0,
     },
   };
 
@@ -2272,6 +2301,8 @@ export function readTexasStage2ReadinessSummary(): TexasStage2ReadinessSummary {
     gamblingAnalysesAndFiscalNotes: idx.gamblingAnalyses.length,
     gamblingWitnessHearings: idx.gamblingWitnessHearings.length,
     gamblingWitnessEntries: idx.gamblingWitnessTotalEntries,
+    parsedWitnessHearings89R: idx.stage1InventorySummary.parsedWitnessHearings89R,
+    parsedWitnessEntries89R: idx.stage1InventorySummary.parsedWitnessEntries89R,
     committeeVotes87Rto89R: idx.stage1InventorySummary.committeeVotes87Rto89R,
     specialSessionFloorVotes: idx.stage1InventorySummary.specialSessionFloorVotes,
     scorecardEntries: idx.scorecardTotalCount,
@@ -2323,13 +2354,95 @@ function getWitnessCatalog(): RawWitnessCatalogEntry[] {
   return doc.records;
 }
 
-export function readVerifiedTexasBillReceipts(billIdentifier: string, session?: string) {
+let cached89RWitnessHearingsByBill: Map<string, RawGamblingWitnessHearing[]> | null = null;
+
+function get89RWitnessHearingsByBill(): Map<string, RawGamblingWitnessHearing[]> {
+  if (cached89RWitnessHearingsByBill) return cached89RWitnessHearingsByBill;
+  const doc = readTexasJson<{ hearings: RawGamblingWitnessHearing[] }>('witness-lists-89r-20261225.json.gz');
+  const map = new Map<string, RawGamblingWitnessHearing[]>();
+  for (const h of doc.hearings) {
+    const normBill = normalizeTexasBillIdentifier(h.billIdentifier);
+    if (!normBill) continue;
+    const list = map.get(normBill) ?? [];
+    list.push(h);
+    map.set(normBill, list);
+  }
+  cached89RWitnessHearingsByBill = map;
+  return map;
+}
+
+export function parseTexasWitnessHearingUsableAfter(hearingDate: string | null | undefined): string | null {
+  if (!hearingDate) return null;
+  const match = /^([A-Za-z]+\.?\s+\d{1,2},?\s+\d{4})/.exec(hearingDate.trim());
+  return match ? toIsoDateFloor(match[1]) : null;
+}
+
+export function summarizeTexasBillWitnesses(hearings: RawGamblingWitnessHearing[]): TexasBillWitnessSummary {
+  let totalWitnesses = 0;
+  let forCount = 0;
+  let againstCount = 0;
+  let onCount = 0;
+  let testifiedCount = 0;
+  let registeredNotTestifyingCount = 0;
+  let writtenTestimonyCount = 0;
+  const orgFor = new Map<string, number>();
+  const orgAgainst = new Map<string, number>();
+  const hearingDatesSet = new Set<string>();
+
+  for (const h of hearings) {
+    totalWitnesses += h.totalWitnesses;
+    forCount += h.counts.FOR ?? 0;
+    againstCount += h.counts.AGAINST ?? 0;
+    onCount += h.counts.ON ?? 0;
+    testifiedCount += h.counts.testified ?? 0;
+    registeredNotTestifyingCount += h.counts.registeredNotTestifying ?? 0;
+    writtenTestimonyCount += h.counts.writtenTestimony ?? 0;
+    if (h.hearingDate) hearingDatesSet.add(h.hearingDate);
+    for (const w of h.witnesses) {
+      const orgs = w.organizations ?? [];
+      const targetMap = w.position === 'FOR' ? orgFor : w.position === 'AGAINST' ? orgAgainst : null;
+      if (!targetMap) continue;
+      for (const org of orgs) {
+        const clean = org.trim();
+        if (!clean || clean.toLowerCase() === 'self') continue;
+        targetMap.set(clean, (targetMap.get(clean) ?? 0) + 1);
+      }
+    }
+  }
+
+  const topN = (m: Map<string, number>) =>
+    [...m.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 10)
+      .map(([organization, count]) => ({ organization, count }));
+
+  return {
+    totalHearings: hearings.length,
+    totalWitnesses,
+    forCount,
+    againstCount,
+    onCount,
+    testifiedCount,
+    registeredNotTestifyingCount,
+    writtenTestimonyCount,
+    topOrganizationsFor: topN(orgFor),
+    topOrganizationsAgainst: topN(orgAgainst),
+    hearingDates: [...hearingDatesSet].sort(),
+  };
+}
+
+export function readVerifiedTexasBillReceipts(
+  billIdentifier: string,
+  session?: string,
+  options: { asOf?: string } = {},
+) {
   const idx = getIndexes();
   const normBill = normalizeTexasBillIdentifier(billIdentifier);
   const normSession = session ? session.trim().toUpperCase() : null;
-  if (!normBill) {
+  const cutoff = parseTexasCutoffInstant(options.asOf);
+  if (!normBill || !cutoff.valid) {
     return {
-      billIdentifier: '',
+      billIdentifier: normBill,
       authorRelationships: [],
       prefiles90R: [] as RawPrefileBill[],
       indexedHistories: [] as RawIndexedBill[],
@@ -2339,6 +2452,7 @@ export function readVerifiedTexasBillReceipts(billIdentifier: string, session?: 
       witnessCatalogCount: 0,
     };
   }
+  const asOfMs = cutoff.ms;
 
   const prefiles90R =
     !normSession || normSession === '90R'
@@ -2348,14 +2462,33 @@ export function readVerifiedTexasBillReceipts(billIdentifier: string, session?: 
     (b) => normalizeTexasBillIdentifier(b.billId) === normBill && (!normSession || b.session.toUpperCase() === normSession),
   );
   const gamblingVotes = idx.gamblingVotes.filter(
-    (v) => normalizeTexasBillIdentifier(v.billIdentifier) === normBill && (!normSession || v.session.toUpperCase() === normSession),
+    (v) =>
+      normalizeTexasBillIdentifier(v.billIdentifier) === normBill &&
+      (!normSession || v.session.toUpperCase() === normSession) &&
+      (asOfMs === null || isAvailableAsOf(toIsoDateFloor(v.occurredOn), asOfMs)),
   );
   const analysesAndFiscalNotes = idx.gamblingAnalyses
     .filter((d) => normalizeTexasBillIdentifier(d.billId) === normBill && (!normSession || d.session.toUpperCase() === normSession))
     .map(({ text: _text, ...rest }) => rest);
-  const witnessHearings = idx.gamblingWitnessHearings.filter(
-    (h) => normalizeTexasBillIdentifier(h.billIdentifier) === normBill && (!normSession || h.session.toUpperCase() === normSession),
-  );
+
+  // Merge caption-verified gambling hearings (87R-89R) with complete 89R parsed witness lists, deduplicating by key.
+  const hearingByKey = new Map<string, RawGamblingWitnessHearing>();
+  for (const h of idx.gamblingWitnessHearings) {
+    if (normalizeTexasBillIdentifier(h.billIdentifier) !== normBill) continue;
+    if (normSession && h.session.toUpperCase() !== normSession) continue;
+    if (asOfMs !== null && !isAvailableAsOf(parseTexasWitnessHearingUsableAfter(h.hearingDate), asOfMs)) continue;
+    hearingByKey.set(h.key, h);
+  }
+  if (!normSession || normSession === '89R') {
+    for (const h of get89RWitnessHearingsByBill().get(normBill) ?? []) {
+      if (asOfMs !== null && !isAvailableAsOf(parseTexasWitnessHearingUsableAfter(h.hearingDate), asOfMs)) continue;
+      if (!hearingByKey.has(h.key)) {
+        hearingByKey.set(h.key, h);
+      }
+    }
+  }
+  const witnessHearings = [...hearingByKey.values()].sort((a, b) => a.key.localeCompare(b.key));
+
   const witnessCatalogCount = getWitnessCatalog().filter(
     (w) => normalizeTexasBillIdentifier(w.billId) === normBill && (!normSession || w.session.toUpperCase() === normSession),
   ).length;
@@ -3400,13 +3533,20 @@ function getRecoveredHistoriesByBill(): Map<string, RawRecoveredBillHistory[]> {
   return map;
 }
 
-export function readVerifiedTexasBillDetail(billIdentifier: string, session?: string) {
-  const base = readVerifiedTexasBillReceipts(billIdentifier, session);
+export function readVerifiedTexasBillDetail(
+  billIdentifier: string,
+  session?: string,
+  options: { asOf?: string } = {},
+) {
+  const base = readVerifiedTexasBillReceipts(billIdentifier, session, options);
   const normBill = base.billIdentifier;
   const normSession = session ? session.trim().toUpperCase() : null;
-  if (!normBill) {
+  const cutoff = parseTexasCutoffInstant(options.asOf);
+  const witnessSummary = summarizeTexasBillWitnesses(base.witnessHearings);
+  if (!normBill || !cutoff.valid) {
     return {
       ...base,
+      witnessSummary,
       prefile90RText: null as {
         stageCode: string | null;
         wordCount: number;
@@ -3445,6 +3585,7 @@ export function readVerifiedTexasBillDetail(billIdentifier: string, session?: st
       }>,
     };
   }
+  const asOfMs = cutoff.ms;
 
   const rawText = !normSession || normSession === '90R' ? get90RBillTextById().get(normBill) ?? null : null;
   const prefile90RText = rawText
@@ -3473,7 +3614,8 @@ export function readVerifiedTexasBillDetail(billIdentifier: string, session?: st
     .filter(
       (v) =>
         normalizeTexasBillIdentifier(v.billIdentifier) === normBill &&
-        (!normSession || v.session.toUpperCase() === normSession),
+        (!normSession || v.session.toUpperCase() === normSession) &&
+        (asOfMs === null || isAvailableAsOf(toIsoDateFloor(v.occurredOn), asOfMs)),
     )
     .slice(0, 50)
     .map((v) => ({
@@ -3511,7 +3653,8 @@ export function readVerifiedTexasBillDetail(billIdentifier: string, session?: st
         v.tallyVerified !== false &&
         v.uniqueMemberChoices !== false &&
         normalizeTexasBillIdentifier(v.billId) === normBill &&
-        (!normSession || v.session.toUpperCase() === normSession),
+        (!normSession || v.session.toUpperCase() === normSession) &&
+        (asOfMs === null || isAvailableAsOf(toIsoDateFloor(v.date), asOfMs)),
     )
     .slice(0, 50)
     .map((v) => ({
@@ -3526,6 +3669,7 @@ export function readVerifiedTexasBillDetail(billIdentifier: string, session?: st
 
   return {
     ...base,
+    witnessSummary,
     prefile90RText,
     recoveredHistories,
     floorRollCalls,
