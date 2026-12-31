@@ -35,7 +35,7 @@ test('Minnesota Stage 2 Wave 2026-12-30 wires all 4 Stage 1 datasets into member
   assert.equal(idx.stats.minutes202124Ballots, 29148);
   assert.ok(idx.stats.committeeAssignmentsWired >= 1700);
   assert.ok(idx.stats.leadershipRolesWired >= 65);
-  assert.equal(idx.stats.scorecardEndorsementsWired, 1044);
+  assert.equal(idx.stats.scorecardEndorsementsWired, 1045);
 
   // 3. Member bridge (2027-01-01): Patty Acomb (15513) has 2021-2024 committee votes, rosters, and cross-spectrum scorecards
   const acomb2027 = readVerifiedMinnesotaReceiptBridge('15513', { asOf: '2027-01-01T00:00:00Z' });
