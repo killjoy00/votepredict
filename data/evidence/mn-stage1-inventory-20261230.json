@@ -6,8 +6,11 @@
   "stage": "stage_1_evidence_collection",
   "stageGateStatus": {
     "stage1SubstantiallyComplete": true,
-    "stage1GapClosureWave20261230OpenAsDraftPrs": true,
-    "stage2NewDatasetsWiringPending": true,
+    "stage1GapClosureWave20261230OpenAsDraftPrs": false,
+    "stage2NewDatasetsWiringPending": false,
+    "stage2RepositoryWiringComplete": true,
+    "repositoryStatusAsOf": "2026-12-31",
+    "repositoryStatusReport": "docs/STAGE1_AND_STAGE2_COMPLETION_STATUS_20261230.md",
     "stage3Active": false,
     "remainingStage1Gaps": [
       "MN #1 2025-2026 House committee votes: 8/69 baseline quarantined rolls and 5/86 baseline held scanned PDFs remain published_not_yet_collected (ambiguous handwritten marks or unparseable scans with no matching typed 94th HTML committee minutes); 25/372 94th HTML minutes rolls remain quarantined for clerk errors or unresolved ambiguity",

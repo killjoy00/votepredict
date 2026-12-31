@@ -74,6 +74,15 @@ async function main() {
       assert.equal(first.inserted, first.checked);
       if (process.argv.includes('--replay')) {
         assert.deepEqual(await admitStage2Receipts(db, state, scope), { checked: first.checked, inserted: 0 });
+        console.log(state, scope, 'identical replay verified');
+        if (state === 'us-mn') {
+          await db.query('SAVEPOINT drift');
+          await db.query(`UPDATE public.stage2_receipts SET receipt=receipt || '{"drift":true}'
+            WHERE ctid=(SELECT ctid FROM public.stage2_receipts WHERE jurisdiction=$1 AND vintage=$2 LIMIT 1)`,
+            [state, STAGE2_VINTAGE]);
+          await assert.rejects(admitStage2Receipts(db, state, scope), /Conflicting Stage 2 receipt/);
+          await db.query('ROLLBACK TO SAVEPOINT drift');
+        }
       }
     }
     await verify(db);

@@ -98,7 +98,9 @@ test('A Stage 2 receipt cannot cross its state, carry a projected seat or move e
     const approved = [receipt];
     const read = (ms: number) => storedReceipts(db, 'us-tx', 'tx-lrl:5544', ms, approved, r => r.key);
     const at = Date.parse(receipt.usableAfter);
-    assert.equal(await read(at), approved);
+    assert.deepEqual(await read(at), []);
+    assert.deepEqual(await read(Number.NaN), []);
+    assert.deepEqual(await storedReceipts(db, 'us-mn', 'tx-lrl:5544', at + 1, approved, r => r.key), []);
     const after = await read(at + 1);
     assert.notEqual(after, approved);
     assert.deepEqual(after, approved);

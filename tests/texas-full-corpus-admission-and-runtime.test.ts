@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Pool, type PoolClient } from 'pg';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { loadTexasBillDetail } from '../src/sources/texas/stored-research';
 import { ownedTexasSources } from '../src/sources/texas/source-ownership';
 import { texasBillRoles } from '../src/sources/texas/bill-roles';
 import {
@@ -18,7 +19,7 @@ import {
 } from '../src/forecasting/unified-evidence-runtime';
 import { loadQuickRuntimeUnifiedEvidencePage } from '../src/forecasting/runtime';
 import { loadQuickShadowUnifiedEvidencePage } from '../src/forecasting/quick-evidence-shadow';
-import { loadDeepRuntimeUnifiedEvidencePage } from '../src/forecasting/deep-runtime';
+import { loadDeepRuntimeUnifiedEvidencePage, loadDeepTexasBillResearch } from '../src/forecasting/deep-runtime';
 
 const dbUrl = process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL || process.env.DATABASE_URL;
 const isLocalPg = Boolean(dbUrl && ['localhost', '127.0.0.1'].includes(new URL(dbUrl).hostname));
@@ -210,6 +211,21 @@ test(
       );
       assert.equal(lists.rows.reduce((sum, row) => sum + row.originals, 0), first.evidence.witnessListsInserted);
       if (runUnboundedTxAudit) {
+        const seen = new WeakSet<object>();
+        const reader = { query: (async (sql: string, args: unknown[]) => {
+          const result = await client.query(sql, args);
+          for (const row of result.rows) if (row.witnesses) seen.add(row.witnesses);
+          return result;
+        }) as PoolClient['query'] };
+        const cutoff = '2021-03-30';
+        const detail = await loadTexasBillDetail(reader, 'HB1002', '87R', cutoff);
+        const packet = await loadDeepTexasBillResearch({
+          jurisdiction: 'us-tx', session: '87R', billIdentifier: 'HB1002', asOf: cutoff,
+        }, reader);
+        assert.equal(detail.witnessHearings.length, 1);
+        assert.deepEqual(detail.witnessHearings, packet?.witnessHearings);
+        assert.ok(seen.has(detail.witnessHearings[0].witnesses));
+        assert.ok(packet && seen.has(packet.witnessHearings[0].witnesses));
         assert.deepEqual(lists.rows, [
           { session: '87R', hearings: 3497, originals: 3497, entries: 44427 },
           { session: '88R', hearings: 3880, originals: 3880, entries: 60763 },

@@ -70,7 +70,8 @@ function* billRows(): Generator<Entry> {
 // Caller owns the transaction. Immutable, state-specific snapshot. Replays must agree
 // with every existing payload, even when insertion would otherwise be a no-op.
 export async function admitStage2Receipts(db: PoolClient, state: State, scope: 'members' | 'bills') {
-  if (state !== 'us-tx' && (state !== 'us-mn' || scope !== 'members')) throw new RangeError('Invalid state or scope');
+  if (!((state === 'us-mn' || state === 'us-tx') && scope === 'members') &&
+      !(state === 'us-tx' && scope === 'bills')) throw new RangeError('Invalid state or scope');
   let inserted = 0;
   let checked = 0;
   let batch: Entry[] = [];
@@ -82,11 +83,16 @@ export async function admitStage2Receipts(db: PoolClient, state: State, scope: '
        SELECT $1,$2,subject,key,family,(receipt->>'usableAfter')::timestamptz,receipt FROM ${incoming}
        ON CONFLICT DO NOTHING`, args);
     if (write.rowCount !== batch.length) {
-      const same = await db.query(
-        `SELECT 1 FROM ${incoming} JOIN public.stage2_receipts s
-          ON s.jurisdiction=$1 AND s.vintage=$2 AND s.subject=x.subject AND s.receipt_key=x.key
-         AND s.family=x.family AND s.receipt=x.receipt`, args);
-      if (same.rowCount !== batch.length) throw new Error('Conflicting Stage 2 receipt');
+      // Look up each primary key before comparing potentially large bill texts.
+      // Avoid hashing every stored document as part of a many-column join.
+      const conflict = await db.query(
+        `SELECT 1 FROM ${incoming}
+          WHERE (SELECT s.family = x.family AND s.receipt = x.receipt
+                   FROM public.stage2_receipts s
+                  WHERE s.jurisdiction=$1 AND s.vintage=$2
+                    AND s.subject=x.subject AND s.receipt_key=x.key) IS NOT TRUE
+          LIMIT 1`, args);
+      if (conflict.rowCount) throw new Error('Conflicting Stage 2 receipt');
     }
     checked += batch.length;
     inserted += write.rowCount ?? 0;

@@ -11,10 +11,14 @@ export function isWaveReceipt(key: string) {
 
 // The reviewed source determines eligibility before the SQL lookup. Never let an
 // added, stale, or reordered database row change the returned evidence.
-export async function storedReceipts<T>(
+export async function storedReceipts<T extends {usableAfter: string | null}>(
   db: Reader, state: State, subject: string, cutoff: number | null, approved: T[], key: (r: T) => string,
 ): Promise<T[]> {
-  if (!approved.length || (cutoff !== null && !Number.isFinite(cutoff))) return approved;
+  if (!approved.length) return approved;
+  if (cutoff !== null && (!Number.isFinite(cutoff) ||
+      approved.some(r => !(Date.parse(r.usableAfter ?? '') < cutoff)))) return [];
+  if (state === 'us-mn' ? !/^lrl:[1-9]\d*$/.test(subject) :
+      state !== 'us-tx' || !/^tx-(lrl|bill):/.test(subject)) return [];
   const keys = approved.map(key);
   let rows: { receipt_key: string; receipt: T }[];
   try {
@@ -41,7 +45,7 @@ export async function storedReceipts<T>(
   return result;
 }
 
-export async function storedMemberReceipts<T extends { key: string; seatId?: string | null }>(
+export async function storedMemberReceipts<T extends { key: string; seatId?: string | null; usableAfter: string | null }>(
   db: Reader, state: State, subject: string, cutoff: number | null, records: T[],
 ): Promise<T[]> {
   const wave = records.filter(r => isWaveReceipt(r.key));
@@ -50,6 +54,7 @@ export async function storedMemberReceipts<T extends { key: string; seatId?: str
   const approved = state === 'us-tx' ? wave.map(r => ({ ...r, seatId: null })) : wave;
   const stored = await storedReceipts(db, state, subject, cutoff, approved, r => r.key);
   if (stored === approved) return records;
+  if (!stored.length) return records.filter(r => !isWaveReceipt(r.key));
   let i = 0;
   return records.map(r => {
     if (!isWaveReceipt(r.key)) return r;

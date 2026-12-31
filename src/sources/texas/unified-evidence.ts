@@ -3334,6 +3334,7 @@ export async function loadTexasMemberRecords(
       rec: {
         key: `tx:db:vote:${row.id}`,
         eventKey: row.external_key,
+        ...(!isCommittee ? { ballotProvenance: 'printed' as const } : {}),
         family: fam,
         origin: 'canonical_db',
         seatId,
@@ -3432,6 +3433,7 @@ export function offlineTexasRecords(
     records = records.filter(r => !r.key.startsWith('tx:gambling-vote:'));
     for (const v of collectMemberFloorVotes(lrlId, cutoff)) {
       records.push({
+        ballotProvenance: 'printed',
         key: `tx:floor:${v.eventKey}:${lrlId}`, eventKey: v.eventKey, family: 'floor_vote', origin: 'stage1_corpus', seatId, lrlId,
         billIdentifier: v.billIdentifier, sessionSlug: v.session.toLowerCase(),
         label: `${v.session} ${v.occurredOn} · ${v.motionText}`, excerpt: `Floor roll ${v.eventKey} · ${v.tally}`,

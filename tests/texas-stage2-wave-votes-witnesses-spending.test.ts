@@ -301,6 +301,10 @@ test('Texas profile and all three runtime adapters preserve the optional Senate 
   const profile = await loadTexasUnifiedMemberEvidence(db, { ...input, identifier: 'tx-lrl:5544' });
   const floor = profile!.records.filter(r => r.family === 'floor_vote');
   assert.equal(floor.length, 4495 + 2720);
+  assert.equal(floor.filter(r => r.ballotProvenance === 'printed').length, 4495);
+  const { loadTexasPacReceipts } = await import('../src/sources/texas/stored-research');
+  const pac = await loadTexasPacReceipts(db, 5544, input.asOf);
+  assert.ok(pac.length > 0 && pac.every(r => r.stance === null && Date.parse(r.usableAfter!) < Date.parse(input.asOf)));
   const derived = floor.findIndex(r => r.ballotProvenance === 'derived_from_unanimous_tally');
   assert.ok(derived >= 0 && typeof floor[derived].isPassage === 'boolean');
   for (const read of [loadQuickRuntimeUnifiedEvidencePage, loadQuickShadowUnifiedEvidencePage, loadDeepRuntimeUnifiedEvidencePage]) {
@@ -308,6 +312,11 @@ test('Texas profile and all three runtime adapters preserve the optional Senate 
       offset: derived, limit: 1 };
     const result = await read(args, db);
     assert.equal(result.total, floor.length);
+    assert.ok(!('pacPurposes' in result));
+    const withPac = await read({ ...args, includePacPurposes: true }, db);
+    assert.equal(withPac.total, result.total);
+    assert.ok(withPac.jurisdiction === 'us-tx');
+    assert.deepEqual(withPac.pacPurposes, pac);
     assert.deepEqual(result.items, [floor[derived]]);
     assert.equal(result.servesProbabilityWeights, false);
     assert.equal((await read({ ...args, includeDerivedUnanimous: false }, db)).total, 4495);
