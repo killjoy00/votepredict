@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { getTexasWaveStatementsByLrl, getTexasWaveStatementsStats, texasWaveMemberIds } from '../src/sources/texas/stage1-wave-20261230';
 import {
   TEXAS_STAGE2_WIRED_SOURCES,
   loadTexasUnifiedMemberEvidence,
@@ -46,7 +48,7 @@ test('TEXAS_STAGE2_WIRED_SOURCES and readiness summary expose all 5 Texas Wave 2
   assert.equal(readiness.outsideSpendingDirectExpenditures, 432);
   assert.equal(readiness.outsideSpendingCandidateNotices, 1833);
   assert.equal(readiness.outsideSpendingPacPurposeDeclarations, 41992);
-  assert.equal(readiness.waveNetNewStatements, 96);
+  assert.equal(readiness.waveNetNewStatements, 39);
   assert.equal(readiness.waveMatchedQuestionnaires, 3);
 });
 
@@ -207,16 +209,23 @@ test('TX #6: TEC third-party outside spending is wired strictly as context (neve
 });
 
 test('TX #7: Net-new official statements/newsletters & VOTE411 questionnaires respect proven vs conservative observation clocks', () => {
-  // Sergio Muñoz, Jr. (5691) has both a dated 2023-03-03 House newsletter and undated newsletters (fetched 2026-12-30T18:32:19Z)
-  const munozApr2025 = readVerifiedTexasMemberEvidence('tx-lrl:5691', { asOf: '2025-04-01' })!;
-  assert.ok(munozApr2025.waveStatements.some((s) => s.publishedOn === '2023-03-03'));
-  assert.ok(munozApr2025.waveStatements.every((s) => s.dateIsProvenPublication && (s.publishedOn ?? '') < '2025-04-01'));
-
-  const munozDec29 = readVerifiedTexasMemberEvidence('tx-lrl:5691', { asOf: '2026-12-29T23:59:59Z' })!;
-  const munozDec31 = readVerifiedTexasMemberEvidence('tx-lrl:5691', { asOf: '2026-12-31T00:00:00Z' })!;
-  assert.ok(munozDec31.waveStatements.length > munozDec29.waveStatements.length);
-  assert.ok(munozDec31.waveStatements.some((s) => s.publishedOn === null && !s.dateIsProvenPublication));
-  assert.ok(munozDec31.records.some((r) => r.key.startsWith('tx:stmt-wave:') && r.family === 'statement' && r.stance === null));
+  // PostgreSQL already holds the 57 publications recovered on 2026-12-29. The wave must not repeat them.
+  const recovered = new Set((JSON.parse(readFileSync('data/texas/verified-publications-20261229.json', 'utf8')) as
+    Array<{ lrlId: number; url: string }>).map((p) => `${p.lrlId}:${p.url}`));
+  assert.equal(recovered.size, 57);
+  assert.equal(getTexasWaveStatementsStats().recoveredPublicationRepeats, 57);
+  const waveIds = texasWaveMemberIds();
+  const statements = waveIds.flatMap((id) => getTexasWaveStatementsByLrl(id, null));
+  assert.equal(statements.length, 39);
+  assert.ok(statements.every((s) => !recovered.has(`${s.lrlMemberId}:${s.sourceUrl}`)));
+  for (const s of statements) {
+    const from = Date.parse(s.usableAfter);
+    const has = (ms: number) => getTexasWaveStatementsByLrl(s.lrlMemberId, ms).some((x) => x.key === s.key);
+    assert.ok(!has(from) && has(from + 1));
+    if (!s.dateIsProvenPublication) assert.equal(s.publishedOn, null);
+  }
+  const member = readVerifiedTexasMemberEvidence(`tx-lrl:${statements[0].lrlMemberId}`, { asOf: '2026-12-31T00:00:00Z' })!;
+  assert.ok(member.records.some((r) => r.key.startsWith('tx:stmt-wave:') && r.family === 'statement' && r.stance === null));
 
   // VOTE411 matched LRL members (Pete Flores 5822, Wes Virdell 5937, Ellen Troxclair 5881) have null publishedOn -> conservative 2026-12-30T18:32:19Z gate
   for (const lrl of [5822, 5937, 5881]) {

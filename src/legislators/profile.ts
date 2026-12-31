@@ -573,7 +573,10 @@ export async function loadLegislatorProfile(legislatorId: string, options: { com
     loadNotableVotes(legislatorId),
     loadEvidence(legislatorId),
     loadMemberPrimaryEvidence(legislatorId),
-    loadMinnesotaUnifiedMemberEvidence(pool, { legislatorId, lrlId, memberName: identity.name, limit: 5000, maxRecent: 12, completeLedger: options.completeEvidence }).catch(() => undefined),
+    loadMinnesotaUnifiedMemberEvidence(pool, { legislatorId, lrlId, memberName: identity.name, limit: 5000, maxRecent: 12, completeLedger: options.completeEvidence }).catch((error) => {
+      console.error('Unified Minnesota evidence failed to load', error);
+      return undefined;
+    }),
   ]);
   const alignments = currentMembership ? await loadAlignmentRows(currentMembership) : [];
   const closestAlignments = alignments.slice(0, 8);

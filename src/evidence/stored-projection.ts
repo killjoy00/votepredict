@@ -1,6 +1,6 @@
 import type { PoolClient } from 'pg';
 import { isDeepStrictEqual } from 'node:util';
-import { isMissingSchema } from './stage2-receipts';
+import { isInFrozenProjection, isMissingSchema } from './stage2-receipts';
 
 const SNAPSHOT = '20261228';
 
@@ -18,8 +18,8 @@ export async function storedProjection<T extends {key:string; gamblingRelated?:b
   let rows: {receipt:T}[];
   try {
     rows = (await db.query<{receipt:T}>(`
-      SELECT receipt FROM public.projected_evidence_asof($1,$2,$3,$4::timestamptz)
-      LIMIT $5`, [state,vintage,key,cutoff,approved.length+1])).rows;
+      SELECT receipt FROM public.projected_evidence_asof($1,$2,$3,$4::timestamptz)`,
+    [state,vintage,key,cutoff])).rows.filter(r=>isInFrozenProjection(r.receipt?.key ?? ''));
   } catch (error) {
     // The existing verified bundle supports pre-migration databases. Real failures propagate.
     if (!isMissingSchema(error)) throw error;

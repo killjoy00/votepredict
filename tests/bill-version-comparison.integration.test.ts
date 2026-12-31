@@ -71,3 +71,43 @@ test('disposable PostgreSQL: cross-session discovery, exact version membership, 
     await pool.end();
   }
 });
+
+test('official text captures join the version list once each, with the complete text',{skip:!local,timeout:30000},async()=>{
+  const pool=new Pool({connectionString:connection!,max:1});
+  const db=await pool.connect();
+  const {loadComparisonWorkspace}=await import('../src/bills/compare-data');
+  const query=(sql:string,args?:unknown[])=>/^(BEGIN|COMMIT|ROLLBACK)/.test(sql)?Promise.resolve({rows:[]}):db.query(sql,args);
+  const inside={connect:async()=>({query,release(){}})} as unknown as Pick<Pool,'connect'>;
+  const jurisdiction=randomUUID(),session=randomUUID(),bill=randomUUID(),slug='capture-test-'+jurisdiction;
+  try{
+    await db.query('BEGIN');
+    await db.query("INSERT INTO jurisdictions(id,slug,name,country_code) VALUES($1,$2,'Capture fixture','US')",[jurisdiction,slug]);
+    await db.query("INSERT INTO legislative_sessions(id,jurisdiction_id,slug,name,starts_on) VALUES($1,$2,'2023-2024','Capture fixture','2023-01-01')",[session,jurisdiction]);
+    await db.query("INSERT INTO bills(id,session_id,identifier,title) VALUES($1,$2,'SF73','Cannabis')",[bill,session]);
+    await db.query(`INSERT INTO bill_versions(bill_id,version_key,published_at,raw_text,text_url)
+      VALUES($1,'2023.0-SF0073-0','2023-01-05','Section 1. Fee is 5 percent.','https://example.org/versions/0/'),
+            ($1,E'1st Engrossment\n\nPDF',NULL,'Section 1. Fee is 6 percent.','https://example.org/pdf')`,[bill]);
+    const capture=(family:string,locator:string,label:string,text:string,url=`https://example.org/${locator}`)=>db.query(
+      `INSERT INTO senate_official_bill_text_captures(session_id,bill_id,family,source_url,source_locator,printed_label,raw_text,
+         original_body_sha256,body_hash_provenance,extracted_text_sha256,fetched_at)
+       VALUES($1,$2,$3,$4,$5,$6,$7::text,encode(sha256(convert_to($7::text,'UTF8')),'hex'),'fetched_original_bytes',encode(sha256(convert_to($7::text,'UTF8')),'hex'),'2026-10-20')`,
+      [session,bill,family,url,locator,label,text]);
+    await capture('numbered_version','versions/0/','Introduction','Section 1. Fee is 5  percent.');
+    await capture('numbered_version','versions/1/','1st Engrossment','Section 1. Fee is 6  percent.');
+    await capture('numbered_version','versions/2/','2nd Engrossment','Section 1. Fee is 7 percent. Section 2. Effective July 1.');
+    await capture('numbered_version','versions/2/','versions/2/','Section 1. Fee is','https://example.org/archive?version=2');
+    await capture('numbered_version','versions/10/','versions/10/','Section 1. Fee is 10 percent. Section 2. Effective August 1.');
+    await capture('amendment','versions/2/#a1','A-1','Page 1, delete line 2');
+    const found=await loadComparisonWorkspace({bill},inside,slug);
+    assert.deepEqual(found.versions.map(v=>v.version_key.split('\n')[0]),['2023.0-SF0073-0','1st Engrossment','2nd Engrossment','Version 10']);
+    const id=(key:string)=>found.versions.find(v=>v.version_key===key)!.id;
+    const compared=await loadComparisonWorkspace({bill,from:id('2nd Engrossment'),to:id('Version 10')},inside,slug);
+    assert.equal(compared.originals?.before,'Section 1. Fee is 7 percent. Section 2. Effective July 1.');
+    assert.ok(compared.comparison?.blocks.some(b=>b.kind==='modified'));
+    assert.equal((await loadComparisonWorkspace({q:'SF73'},inside,slug)).matches[0].text_count,4);
+  } finally {
+    await db.query('ROLLBACK');
+    db.release();
+    await pool.end();
+  }
+});

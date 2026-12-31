@@ -1311,6 +1311,7 @@ interface StatementsWaveIndex {
   statementsByLrl: Map<number, TexasWaveStatementItem[]>;
   questionnairesByLrl: Map<number, TexasWaveQuestionnaireItem[]>;
   netNewStatementsCount: number;
+  recoveredPublicationRepeats: number;
   matchedQuestionnairesCount: number;
 }
 
@@ -1326,12 +1327,20 @@ function getStatementsWaveIndex(): StatementsWaveIndex {
   const statementsByLrl = new Map<number, TexasWaveStatementItem[]>();
   const questionnairesByLrl = new Map<number, TexasWaveQuestionnaireItem[]>();
   let netNewStatementsCount = 0;
+  let recoveredPublicationRepeats = 0;
+  // PostgreSQL already holds these as evidence items (scripts/recover-texas-publications.ts).
+  const recovered = new Set((JSON.parse(fs.readFileSync(path.join(TEXAS_DATA_DIR, 'verified-publications-20261229.json'), 'utf8')) as
+    Array<{ lrlId: number; url: string }>).map((p) => `${p.lrlId}:${p.url}`));
   let matchedQuestionnairesCount = 0;
 
   for (const r of doc.records) {
     if (r.status !== 'ok' || !r.lrlMemberId) continue;
     // Skip items already represented verbatim in original-receipts-20261227.json to prevent double-counting.
     if (r.alreadyInOriginalReceipts) continue;
+    if (recovered.has(`${r.lrlMemberId}:${r.sourceUrl}`)) {
+      recoveredPublicationRepeats += 1;
+      continue;
+    }
     const provenUsable = r.publishedOn ? toStrictIsoDateFloor(r.publishedOn) : null;
     const usableAfter = provenUsable ?? r.fetchedAtUtc;
     const cleanTitle = cleanWhitespace(r.title).slice(0, 180) || `${r.sourceFamily.replaceAll('_', ' ')}`;
@@ -1381,6 +1390,7 @@ function getStatementsWaveIndex(): StatementsWaveIndex {
     statementsByLrl,
     questionnairesByLrl,
     netNewStatementsCount,
+    recoveredPublicationRepeats,
     matchedQuestionnairesCount,
   };
   return cachedStatementsWaveIndex;
@@ -1406,11 +1416,13 @@ export function getTexasWaveQuestionnairesByLrl(
 
 export function getTexasWaveStatementsStats(): {
   netNewStatementsCount: number;
+  recoveredPublicationRepeats: number;
   matchedQuestionnairesCount: number;
 } {
   const idx = getStatementsWaveIndex();
   return {
     netNewStatementsCount: idx.netNewStatementsCount,
+    recoveredPublicationRepeats: idx.recoveredPublicationRepeats,
     matchedQuestionnairesCount: idx.matchedQuestionnairesCount,
   };
 }

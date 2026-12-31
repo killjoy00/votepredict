@@ -11,8 +11,14 @@ export type Stage2ReceiptSource =
   | { source: 'bundle'; reason: 'table_missing' | 'never_admitted' | 'database_unavailable' }
   | { source: 'none'; reason: 'invalid_request' };
 
+// House committee ballots were extended after the 20261228 projection, so every one is stored here.
 export function isWaveReceipt(key: string) {
-  return /^(?:receipt:mn-(?:house-cmte-(?:recovery-2025-26|minutes-2021-24|roster)|house-leadership|ext-scorecard)|tx:(?:senate-cmte-vote|floor-unanimous|floor-prev-roll|tec-outside-(?:notice|direct|spac)|stmt-wave|questionnaire-wave)):/.test(key);
+  return /^(?:receipt:mn-(?:house-cmte-(?:rollcall|recovery-2025-26|minutes-2021-24|roster)|house-leadership|ext-scorecard)|tx:(?:senate-cmte-vote|floor-unanimous|floor-prev-roll|tec-outside-(?:notice|direct|spac)|stmt-wave|questionnaire-wave)):/.test(key);
+}
+
+/** Rows the frozen 20261228 projection covers. Later summaries are computed from other records at each cutoff. */
+export function isInFrozenProjection(key: string) {
+  return !isWaveReceipt(key) && !/^tx:(?:tec-outside-pac-summary|senate-committee-votes):/.test(key);
 }
 
 const MISSING_SCHEMA = new Set(['42P01', '42703', '42883', '3F000']);

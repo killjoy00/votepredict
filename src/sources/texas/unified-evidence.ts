@@ -1,5 +1,5 @@
 import {
-  isDatabaseUnavailable, isMissingSchema, isWaveReceipt, storedMemberReceipts, type Stage2ReceiptSource,
+  isDatabaseUnavailable, isMissingSchema, isInFrozenProjection, storedMemberReceipts, type Stage2ReceiptSource,
 } from '../../evidence/stage2-receipts';
 import searchReview from '../../../data/texas/platform-search-20261229.json';
 import sourceReview from '../../../data/texas/source-review-20261229.json';
@@ -3209,7 +3209,7 @@ export async function loadTexasProjectionRecords(
   const isPublication=(r:UnifiedTexasEvidenceRecord)=>r.key.startsWith(PUBLICATION_PREFIX) || r.key.startsWith(PLATFORM_PREFIX);
   const publications=dossier.records.filter(isPublication);
   // The frozen projection predates the Stage 2 receipts, which are stored separately.
-  const inProjection=(r:UnifiedTexasEvidenceRecord)=>!isPublication(r) && !isWaveReceipt(r.key);
+  const inProjection=(r:UnifiedTexasEvidenceRecord)=>!isPublication(r) && isInFrozenProjection(r.key);
   const original=await storedProjection(db,'us-tx',seatId,cutoff,dossier.records.filter(inProjection));
   const supplement=await storedProjection(db,'us-tx',seatId,cutoff,publications,
     isAvailableAsOf(TEXAS_SEARCH_AT, cutoff) ? '20261229-search' : '20261229-publications');

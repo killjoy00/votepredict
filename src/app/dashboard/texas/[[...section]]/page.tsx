@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import {
   TEXAS_DASHBOARD_ROUTES as routes,
+  texasBillHref,
   texasRouteKey,
   type DashboardRoute,
 } from '@/dashboard/navigation';
@@ -694,7 +695,9 @@ export default async function TexasWorkspacePage({
               <article className={catalogStyles.versionRow} key={`${b.session}:${b.billIdentifier}`}>
                 <div>
                   <strong>
-                    {b.billIdentifier} · {b.session} ({b.chamber})
+                    <Link prefetch={false} href={texasBillHref(b.session, b.billIdentifier)}>
+                      {b.billIdentifier} · {b.session}
+                    </Link> ({b.chamber})
                   </strong>
                   <span>{b.caption}</span>
                   <details>

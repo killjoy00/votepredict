@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Pool, type PoolClient } from 'pg';
-import { isWaveReceipt, loadStage2Receipts, STAGE2_VINTAGE } from '../src/evidence/stage2-receipts';
+import { isInFrozenProjection, isWaveReceipt, loadStage2Receipts, STAGE2_VINTAGE } from '../src/evidence/stage2-receipts';
 import { storedProjection } from '../src/evidence/stored-projection';
 import { loadProjectedMinnesotaReceipts, projectedMinnesotaReceipts } from '../src/evidence/minnesota-unified-evidence';
 import { loadTexasUnifiedMemberEvidence, readVerifiedTexasMemberEvidence } from '../src/sources/texas/unified-evidence';
@@ -40,8 +40,8 @@ test('Both state profiles and all forecast readers use the admitted snapshot, wi
     for (const input of inputs) {
       const {jurisdiction:state,projectedKey:key}=input;
       const approved=state==='us-mn'
-        ? projectedMinnesotaReceipts(key,asOf)!.summary.recentRecords.filter(r=>!isWaveReceipt(r.key))
-        : readVerifiedTexasMemberEvidence(key,{asOf})!.records.filter(r=>!isWaveReceipt(r.key));
+        ? projectedMinnesotaReceipts(key,asOf)!.summary.recentRecords.filter(r=>isInFrozenProjection(r.key))
+        : readVerifiedTexasMemberEvidence(key,{asOf})!.records.filter(r=>isInFrozenProjection(r.key));
       await db.query("INSERT INTO jurisdictions(slug,name,country_code) VALUES($1,$1,'US') ON CONFLICT DO NOTHING",[state]);
       await db.query(`INSERT INTO projected_seats VALUES($1,'20261228',$2,$2,'Projected','pending','2026-12-27','{}')`,[state,key]);
       await db.query(`INSERT INTO projected_receipts(jurisdiction,snapshot,projected_key,receipt,usable_after)
@@ -58,7 +58,7 @@ test('Both state profiles and all forecast readers use the admitted snapshot, wi
       const profile=state==='us-mn'
         ? (await loadProjectedMinnesotaReceipts(reader,key,asOf))!.summary.recentRecords
         : (await loadTexasUnifiedMemberEvidence(reader,{identifier:key,asOf}))!.records;
-      const frozen=profile.filter(x=>!isWaveReceipt(x.key));
+      const frozen=profile.filter(x=>isInFrozenProjection(x.key));
       assert.equal(frozen.length,approved.length);
       assert.ok(frozen.length>0 && frozen.every(x=>seen.has(x)));
       for(const read of [loadQuickRuntimeUnifiedEvidencePage,loadQuickShadowUnifiedEvidencePage,loadDeepRuntimeUnifiedEvidencePage]){
@@ -67,7 +67,7 @@ test('Both state profiles and all forecast readers use the admitted snapshot, wi
         assert.equal(page.membershipId,null);
         assert.equal(page.servesProbabilityWeights,false);
         assert.deepEqual(page.items,profile);
-        assert.ok(page.items.every(x=>isWaveReceipt(x.key) || seen.has(x)));
+        assert.ok(page.items.every(x=>!isInFrozenProjection(x.key) || seen.has(x)));
       }
     }
   } finally {

@@ -5,6 +5,8 @@ on:
       - .github/workflows/stage2-rehearsal.yml
       - migrations/0046_stage2_receipts.sql
       - scripts/rehearse-stage2-receipts.ts
+      - scripts/admit-stage2-production.ts
+      - scripts/stage2-verification.ts
       - src/evidence/stage2-*.ts
       - src/sources/texas/corpus-admission.ts
       - src/sources/texas/stored-research.ts
@@ -24,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [chicago, texas-corpus, receipts]
+        check: [chicago, texas-corpus, receipts, admission]
     services:
       postgres:
         image: postgres:18-alpine
@@ -55,3 +57,5 @@ jobs:
         run: TZ=UTC npm run test:tx-unbounded-audit
       - if: matrix.check == 'receipts'
         run: TZ=UTC npm run test:stage2-admission -- --replay
+      - if: matrix.check == 'admission'
+        run: TZ=UTC node --import tsx scripts/admit-stage2-production.ts --rehearse

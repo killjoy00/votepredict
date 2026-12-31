@@ -185,6 +185,13 @@ function slugify(s: string): string {
 
 let cachedIndex: MnWave20261230Index | null = null;
 
+// Rows the publisher misspelled. Each is confirmed by the member's official LRL record.
+// MCCL printed "Christiansen, Shelly" for 39B. Michelle "Shelly" Christensen held that seat
+// from 2021-01-04 to 2023-01-01: https://www.lrl.mn.gov/legdb/fulldetail?id=15509
+const CONFIRMED_SCORECARD_IDS: Readonly<Record<string, string>> = {
+  'mn-ext:mccl_2021_house:house:39B:19': '15509',
+};
+
 export function getMnStage1Wave20261230Index(): MnWave20261230Index {
   if (cachedIndex) return cachedIndex;
 
@@ -627,10 +634,11 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
     const defaultAvail = toIsoDateFloor(payload.collectedAtUtc) ?? '2026-12-30T15:18:22.000Z';
 
     for (const rec of payload.records ?? []) {
-      if (!rec.lrlId) continue;
+      const lrlId = rec.lrlId ?? CONFIRMED_SCORECARD_IDS[rec.key];
+      if (!lrlId) continue;
       const avail = toIsoDateFloor(rec.publishedOn) ?? toIsoDateFloor(rec.fetchedAtUtc) ?? defaultAvail;
       scorecardEndorsementsWired += 1;
-      pushScorecard(rec.lrlId, {
+      pushScorecard(lrlId, {
         key: rec.key,
         sourceId: rec.sourceId,
         organization: rec.organization,
@@ -640,7 +648,7 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
         legislature: rec.legislature,
         chamber: rec.chamber,
         district: rec.district ?? null,
-        lrlId: rec.lrlId,
+        lrlId,
         scorePercent: rec.scorePercent ?? null,
         lifetimeScorePercent: rec.lifetimeScorePercent ?? null,
         grade: rec.grade ?? null,

@@ -1,4 +1,4 @@
-import { isWaveReceipt, loadStage2Receipts, replaceWaveReceipts, storedMemberReceipts, type Stage2ReceiptSource } from './stage2-receipts';
+import { isInFrozenProjection, loadStage2Receipts, replaceWaveReceipts, storedMemberReceipts, type Stage2ReceiptSource } from './stage2-receipts';
 import { storedProjection } from './stored-projection';
 import cfbPublicSnapshots from '../../data/evidence/mn-cfb-public-snapshots.json';
 import reviewedRolls from '../../data/evidence/mn-roll-publication-20261229.json';
@@ -512,9 +512,9 @@ export async function loadProjectedMinnesotaReceipts(db: Queryable, key: string,
   const cutoff = parseCutoffInstant(asOf).ms;
   // The frozen projection predates the Stage 2 receipts, which are stored separately.
   const bundled = preview.summary.recentRecords;
-  const projected = await storedProjection(db,'us-mn',key,cutoff,bundled.filter(r => !isWaveReceipt(r.key)));
+  const projected = await storedProjection(db,'us-mn',key,cutoff,bundled.filter(r => isInFrozenProjection(r.key)));
   const { records, origin } = await storedMemberReceipts(db, 'us-mn', key, cutoff,
-    [...projected, ...bundled.filter(r => isWaveReceipt(r.key))]);
+    [...projected, ...bundled.filter(r => !isInFrozenProjection(r.key))]);
   const recentRecords = deduplicateAndSortRecords(records);
   const stage2Receipts = origin;
   const member = PREVIEW_MEMBER_BY_LRL.get(preview.lrlId)!;
