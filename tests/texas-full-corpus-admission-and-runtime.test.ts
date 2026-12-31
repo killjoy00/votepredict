@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Pool } from 'pg';
+import { Pool, type PoolClient } from 'pg';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { ownedTexasSources } from '../src/sources/texas/source-ownership';
@@ -24,29 +24,40 @@ const dbUrl = process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL || process.env.DA
 const isLocalPg = Boolean(dbUrl && ['localhost', '127.0.0.1'].includes(new URL(dbUrl).hostname));
 const runUnboundedTxAudit = process.env.VOTEPREDICT_UNBOUNDED_TX_AUDIT === '1';
 
+// The corpus holds the unique us-tx jurisdiction key until rollback. Give it
+// a clean, local database so concurrent isolation tests can use that key.
+// Cleanup follows the actual query lifetime, even if the test deadline fires.
+async function withCorpusDatabase(run: (client: PoolClient) => Promise<void>) {
+  const url = new URL(dbUrl!);
+  assert(isLocalPg && !url.search && !url.hash, 'Expected a local disposable PostgreSQL URL');
+  const name = 'tx_corpus_' + randomUUID().replaceAll('-', '');
+  const admin = new Pool({ connectionString: url.href, max: 1 });
+  try {
+    await admin.query(`CREATE DATABASE "${name}"`);
+    try {
+      url.pathname = '/' + name;
+      execFileSync(process.execPath, ['--import', 'tsx', 'scripts/migrate.ts'], {
+        env: { ...process.env, DATABASE_URL: url.href, DATABASE_URL_UNPOOLED: url.href },
+      });
+      const pool = new Pool({ connectionString: url.href, max: 1 });
+      try {
+        const client = await pool.connect();
+        try { await run(client); } finally { client.release(true); }
+      } finally {
+        await pool.end();
+      }
+    } finally {
+      await admin.query(`DROP DATABASE "${name}"`);
+    }
+  } finally {
+    await admin.end();
+  }
+}
+
 test(
   'Full Texas Stage 1 canonical corpus admission (all 5 families), idempotency, dedup, and Quick/Shadow/Deep read-only runtime bridge',
   { skip: !isLocalPg, timeout: runUnboundedTxAudit ? 600_000 : 120_000 },
-  async (t) => {
-    // The corpus holds the unique us-tx jurisdiction key until rollback. Give it
-    // a clean, local database so concurrent isolation tests can use that key.
-    const url = new URL(dbUrl!);
-    const name = 'tx_corpus_' + randomUUID().replaceAll('-', '');
-    const admin = new Pool({ connectionString: url.href, max: 1 });
-    await admin.query(`CREATE DATABASE "${name}"`);
-    t.after(async () => {
-      try {
-        await admin.query(`DROP DATABASE "${name}"`);
-      } finally {
-        await admin.end();
-      }
-    });
-    url.pathname = '/' + name;
-    execFileSync(process.execPath, ['--import', 'tsx', 'scripts/migrate.ts'], {
-      env: { ...process.env, DATABASE_URL: url.href, DATABASE_URL_UNPOOLED: url.href },
-    });
-    const pool = new Pool({ connectionString: url.href, max: 1 });
-    const client = await pool.connect();
+  () => withCorpusDatabase(async client => {
     try {
       await client.query('BEGIN');
 
@@ -474,8 +485,6 @@ test(
       assert.equal(senateSqlLeakRes.rows[0].fn_rows, 0, 'senate_evidence_asof must NEVER return us-tx rows');
     } finally {
       await client.query('ROLLBACK');
-      client.release();
-      await pool.end();
     }
-  },
+  }),
 );

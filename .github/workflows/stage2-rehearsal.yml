@@ -1,0 +1,57 @@
+name: Stage 2 admission rehearsal
+on:
+  pull_request:
+    paths:
+      - .github/workflows/stage2-rehearsal.yml
+      - migrations/0046_stage2_receipts.sql
+      - scripts/rehearse-stage2-receipts.ts
+      - src/evidence/stage2-*.ts
+      - src/sources/texas/corpus-admission.ts
+      - src/sources/texas/stored-research.ts
+      - tests/texas-full-corpus-admission-and-runtime.test.ts
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage2-rehearsal-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [chicago, texas-corpus, receipts]
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: votepredict
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d votepredict"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@127.0.0.1:5432/votepredict
+      VOTEPREDICT_INTEGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/votepredict
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npm run db:migrate
+      - if: matrix.check == 'chicago'
+        run: TZ=America/Chicago npm test
+      - if: matrix.check == 'texas-corpus'
+        run: TZ=UTC npm run test:tx-unbounded-audit
+      - if: matrix.check == 'receipts'
+        run: TZ=UTC npm run test:stage2-admission -- --replay
