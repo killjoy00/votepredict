@@ -610,13 +610,18 @@ export default async function LegislatorProfilePage({ params }: PageProps) {
                     ))}
                 </div>
               ) : null}
+              {profile.unifiedEvidence.stage2Receipts?.source === 'bundle' ? (
+                <p className={styles.note}>The newest records come from the reviewed file bundle. They are not in the database yet.</p>
+              ) : null}
               <p className={styles.note}>
                 <Link href={`/dashboard/legislators/${legislatorId}/evidence#unified-stage2`}>
                   Open full unified Stage 2 evidence explorer →
                 </Link>
               </p>
             </section>
-          ) : null}
+          ) : (
+            <p className={styles.note} role="alert">The unified evidence for this member could not be loaded. Reload to try again.</p>
+          )}
 
           <section className={styles.panel}>
             <header className={styles.panelHeader}>

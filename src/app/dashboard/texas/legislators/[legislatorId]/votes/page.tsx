@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import { pool } from '@/lib/db';
-import { TEXAS_DASHBOARD_ROUTES as routes } from '@/dashboard/navigation';
+import { TEXAS_DASHBOARD_ROUTES as routes, texasBillHref } from '@/dashboard/navigation';
 import { TEXAS_LEGISLATOR_IDENTITY_SQL } from '@/sources/texas/legislators';
 import { readVerifiedTexasMemberFloorVotes } from '@/sources/texas/unified-evidence';
 import { safeSource } from '@/bills/compare-selection';
@@ -42,6 +42,7 @@ export default async function TexasLegislatorVotesPage({
   const session = scalar(query.session);
   const choice = scalar(query.choice);
   const passageOnly = scalar(query.passage) === '1';
+  const derived = scalar(query.derived) === '1';
   const q = scalar(query.q);
   const page = /^\d{1,5}$/.test(scalar(query.page)) ? Math.max(1, Number(scalar(query.page))) : 1;
 
@@ -49,6 +50,7 @@ export default async function TexasLegislatorVotesPage({
     session,
     choice,
     passageOnly,
+    includeDerivedUnanimous: derived,
     q,
     page,
     pageSize: 30,
@@ -62,6 +64,7 @@ export default async function TexasLegislatorVotesPage({
     if (session) sp.set('session', session);
     if (choice) sp.set('choice', choice);
     if (passageOnly) sp.set('passage', '1');
+    if (derived) sp.set('derived', '1');
     if (q) sp.set('q', q);
     if (p > 1) sp.set('page', String(p));
     const qs = sp.toString();
@@ -170,8 +173,21 @@ export default async function TexasLegislatorVotesPage({
               <option value="1">Final passage only</option>
             </select>
           </label>
+          <label>
+            Unanimous votes without printed names
+            <select name="derived" defaultValue={derived ? '1' : ''}>
+              <option value="">Leave out</option>
+              <option value="1">Include, labeled as derived</option>
+            </select>
+          </label>
           <button type="submit">Filter</button>
         </form>
+        {derived ? (
+          <p className={styles.note}>
+            Derived rows are not printed ballots. The journal recorded a unanimous tally equal to every serving
+            senator, or repeated the previous roll, so each senator&apos;s vote follows from it.
+          </p>
+        ) : null}
 
         {data.rows.length > 0 ? (
           <table>
@@ -191,10 +207,11 @@ export default async function TexasLegislatorVotesPage({
                   <td>
                     {v.occurredOn} · <strong>{v.session}</strong>
                   </td>
-                  <td>{v.billIdentifier ?? '—'}</td>
+                  <td>{v.billIdentifier ? <Link prefetch={false} href={texasBillHref(v.session, v.billIdentifier)}>{v.billIdentifier}</Link> : '—'}</td>
                   <td>
                     <strong>{v.choice.toUpperCase()}</strong>
                     {v.dissentOnlyPrinted ? <small> (dissent-only shorthand)</small> : null}
+                    {v.ballotProvenance && v.ballotProvenance !== 'printed' ? <small> (derived, not printed)</small> : null}
                   </td>
                   <td>{v.tally}</td>
                   <td>{v.motionText.slice(0, 160)}</td>

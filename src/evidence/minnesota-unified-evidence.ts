@@ -1,4 +1,4 @@
-import { storedMemberReceipts } from './stage2-receipts';
+import { isInFrozenProjection, loadStage2Receipts, replaceWaveReceipts, storedMemberReceipts, type Stage2ReceiptSource } from './stage2-receipts';
 import { storedProjection } from './stored-projection';
 import cfbPublicSnapshots from '../../data/evidence/mn-cfb-public-snapshots.json';
 import reviewedRolls from '../../data/evidence/mn-roll-publication-20261229.json';
@@ -165,6 +165,8 @@ export interface UnifiedMinnesotaEvidenceRecord {
   origin: 'canonical_db' | 'verified_receipt';
   lrlId: string | null;
   billIdentifier: string | null;
+  /** Every bill one roll call decided, when it decided more than one. */
+  billIdentifiers?: string[];
   sessionSlug: string | null;
   label: string;
   excerpt: string | null;
@@ -177,6 +179,8 @@ export interface UnifiedMinnesotaEvidenceRecord {
 }
 
 export interface UnifiedMinnesotaEvidenceSummary {
+  /** Where the Stage 2 receipts in this result came from. */
+  stage2Receipts?: Stage2ReceiptSource;
   contractVersion: typeof UNIFIED_MN_EVIDENCE_CONTRACT_VERSION;
   total: number;
   canonicalDbCount: number;
@@ -203,7 +207,16 @@ export interface UnifiedForecastEvidenceItem {
   sourceSha256: string | null;
 }
 
+/** Every eligible record on the forecast's own bill. Context only: no model reads it. */
+export interface ForecastBillEvidence {
+  billIdentifier: string;
+  sessionSlug: string;
+  servesProbabilityWeights: false;
+  records: UnifiedForecastEvidenceItem[];
+}
+
 export interface UnifiedEvidenceCoverageDigest {
+  forecastBill?: ForecastBillEvidence;
   contractVersion: typeof UNIFIED_MN_EVIDENCE_CONTRACT_VERSION;
   total: number;
   canonicalDbCount: number;
@@ -212,6 +225,7 @@ export interface UnifiedEvidenceCoverageDigest {
   latestUsableAfter: string | null;
   coverageDigestSha256: string;
   topRecordKeys: string[];
+  stage2Receipts?: Stage2ReceiptSource;
   items: UnifiedForecastEvidenceItem[];
 }
 
@@ -496,10 +510,17 @@ export async function loadProjectedMinnesotaReceipts(db: Queryable, key: string,
   const preview = projectedMinnesotaReceipts(key, asOf);
   if (!preview) return null;
   const cutoff = parseCutoffInstant(asOf).ms;
-  const projected = await storedProjection(db,'us-mn',key,cutoff,preview.summary.recentRecords);
-  const recentRecords = await storedMemberReceipts(db, 'us-mn', key, cutoff, projected);
+  // The frozen projection predates the Stage 2 receipts, which are stored separately.
+  const bundled = preview.summary.recentRecords;
+  const projected = await storedProjection(db,'us-mn',key,cutoff,bundled.filter(r => isInFrozenProjection(r.key)));
+  const { records, origin } = await storedMemberReceipts(db, 'us-mn', key, cutoff,
+    [...projected, ...bundled.filter(r => !isInFrozenProjection(r.key))]);
+  const recentRecords = deduplicateAndSortRecords(records);
+  const stage2Receipts = origin;
   const member = PREVIEW_MEMBER_BY_LRL.get(preview.lrlId)!;
-  if (!isIncoming(member)) return { ...preview, summary: {...preview.summary,recentRecords} };
+  if (!isIncoming(member)) {
+    return { ...preview, summary: { ...summarizeUnifiedMinnesotaEvidence(recentRecords, recentRecords.length), stage2Receipts } };
+  }
   let context: UnifiedMinnesotaEvidenceRecord[] = [];
   let archiveUnavailable = false;
   try {
@@ -511,7 +532,8 @@ export async function loadProjectedMinnesotaReceipts(db: Queryable, key: string,
     archiveUnavailable = true;
   }
   const combined = [...recentRecords, ...context];
-  return { ...preview, archiveUnavailable, summary: summarizeUnifiedMinnesotaEvidence(combined, combined.length) };
+  return { ...preview, archiveUnavailable,
+    summary: { ...summarizeUnifiedMinnesotaEvidence(combined, combined.length), stage2Receipts } };
 }
 
 function normalizeMnPersonName(value: string | null | undefined): string {
@@ -1608,8 +1630,9 @@ export function readVerifiedMinnesotaReceiptBridge(
       origin: 'verified_receipt',
       lrlId,
       billIdentifier: primaryBill,
+      ...(hr.billIdentifiers.length > 1 ? { billIdentifiers: [...hr.billIdentifiers] } : {}),
       sessionSlug: hr.session,
-      label: `${hr.committeeName} (${dayTag}) · ${primaryBill ?? hr.motion}${hr.amendment ? ` ${hr.amendment}` : ''} committee roll call`,
+      label: `${hr.committeeName} (${dayTag}) · ${hr.billIdentifiers.join(', ') || hr.motion}${hr.amendment ? ` ${hr.amendment}` : ''} committee roll call`,
       excerpt: `${hr.motion} · ${hr.printedChoice} · ${tallyStr}${hr.outcome ? ` (${hr.outcome})` : ''} · posted ${hr.postedOn ?? 'archive'}`,
       choice: hr.choice,
       stance: null,
@@ -1693,8 +1716,9 @@ export function readVerifiedMinnesotaReceiptBridge(
       origin: 'verified_receipt',
       lrlId,
       billIdentifier: primaryBill,
+      ...(hr.billIdentifiers.length > 1 ? { billIdentifiers: [...hr.billIdentifiers] } : {}),
       sessionSlug: hr.session,
-      label: `${hr.committeeName} (${dayTag}) · ${primaryBill ?? hr.motion}${hr.amendment ? ` ${hr.amendment}` : ''} committee roll call`,
+      label: `${hr.committeeName} (${dayTag}) · ${hr.billIdentifiers.join(', ') || hr.motion}${hr.amendment ? ` ${hr.amendment}` : ''} committee roll call`,
       excerpt: `${hr.motion} · ${hr.printedChoice} · ${tallyStr}${hr.outcome ? ` (${hr.outcome})` : ''} · source ${hr.sourceChannel}`,
       choice: hr.choice,
       stance: null,
@@ -2447,8 +2471,8 @@ export function filterUnifiedMinnesotaEvidence(
     if (gamblingOnly && !r.gamblingRelated) return false;
     if (qLower) {
       const haystack = `${r.label} ${r.excerpt ?? ''} ${r.billIdentifier ?? ''} ${r.sessionSlug ?? ''} ${r.family}`.toLowerCase();
-      const bill = r.billIdentifier && normalizeMinnesotaBillIdentifier(r.billIdentifier);
-      if (!haystack.includes(qLower) && !(bill && billQuery && bill.includes(billQuery))) return false;
+      if (!haystack.includes(qLower) && !(billQuery &&
+          recordBills(r).some((bill) => bill.includes(billQuery)))) return false;
     }
     return true;
   });
@@ -2475,6 +2499,21 @@ export function filterUnifiedMinnesotaEvidence(
 
 export function normalizeMinnesotaBillIdentifier(value: string): string {
   return value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+/** Normalized identifiers of every bill a record belongs to. */
+export function recordBills(record: { billIdentifier: string | null; billIdentifiers?: string[] }): string[] {
+  return (record.billIdentifiers ?? (record.billIdentifier ? [record.billIdentifier] : []))
+    .map(normalizeMinnesotaBillIdentifier);
+}
+
+/** Bill numbers restart every session, so a session filter excludes undated matches too. */
+export function matchesBill(
+  record: { billIdentifier: string | null; billIdentifiers?: string[]; sessionSlug: string | null },
+  bill: string | null | undefined, sessionSlug?: string | null,
+): boolean {
+  if (bill && !recordBills(record).includes(normalizeMinnesotaBillIdentifier(bill))) return false;
+  return !sessionSlug || record.sessionSlug?.toLowerCase() === sessionSlug.toLowerCase();
 }
 
 function sessionSlugForYear(year: number): string {
@@ -2882,9 +2921,10 @@ export async function loadMinnesotaUnifiedMemberEvidence(
   const senateRows = senateTruncated ? senateViewRes.rows.slice(0, limit) : senateViewRes.rows;
 
   const merged = collectMemberRecords(input, asOf, evRows, voteRows, senateRows);
-  const records = input.lrlId
+  const stored = input.lrlId
     ? await storedMemberReceipts(db, 'us-mn', 'lrl:' + input.lrlId, asOf ? Date.parse(asOf) : null, merged)
-    : merged;
+    : null;
+  const records = stored?.records ?? merged;
   const summary = summarizeUnifiedMinnesotaEvidence(records, input.completeLedger ? records.length : input.maxRecent ?? 16);
   const canonicalFetchedCount = summary.canonicalDbCount;
   const truncated = evTruncated || votesTruncated || senateTruncated;
@@ -2909,6 +2949,7 @@ export async function loadMinnesotaUnifiedMemberEvidence(
 
   return {
     ...summary,
+    ...(stored ? { stage2Receipts: stored.origin } : {}),
     total: canonicalTotalCount + summary.verifiedReceiptCount,
     canonicalDbCount: canonicalTotalCount,
     truncated,
@@ -2927,7 +2968,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
   client: Pick<PoolClient, 'query'>,
   membershipIds: readonly string[],
   asOf: string,
-  options: { maxItems?: number } = {},
+  options: { maxItems?: number; forecastBill?: { billIdentifier: string; sessionSlug: string } } = {},
 ): Promise<Map<string, UnifiedEvidenceCoverageDigest>> {
   const result = new Map<string, UnifiedEvidenceCoverageDigest>();
   if (membershipIds.length === 0) return result;
@@ -2985,16 +3026,31 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
     const evidence = await group<CanonicalEvidenceDbRow>(CANONICAL_MN_EVIDENCE_SQL);
     const votes = await group<CanonicalVoteDbRow>(CANONICAL_MN_VOTES_SQL);
     const senate = hasSenateView ? await group<SenateEvidenceViewRow>(senateSql) : null;
+    const subjects = [...new Set(targets.flatMap((target) => {
+      const lrlId = extractLrlId(target.external_key);
+      return lrlId ? ['lrl:' + lrlId] : [];
+    }))];
+    const { bySubject, origin } = await loadStage2Receipts<UnifiedMinnesotaEvidenceRecord>(
+      client, 'us-mn', 'members', subjects, cutoff.ms, () => []);
     for (const row of targets) {
       const id = row.legislator_id;
-      const records = collectMemberRecords(
-        { lrlId: extractLrlId(row.external_key), memberName: row.member_name }, asOf,
+      const lrlId = extractLrlId(row.external_key);
+      const collected = collectMemberRecords(
+        { lrlId, memberName: row.member_name }, asOf,
         evidence.get(id) ?? [], votes.get(id) ?? [], senate?.get(id) ?? [],
       );
+      const records = lrlId ? replaceWaveReceipts(collected, bySubject.get('lrl:' + lrlId)!, origin) : collected;
       const summary = summarizeUnifiedMinnesotaEvidence(records, maxItems);
       result.set(row.membership_id, {
         ...toCoverageDigest(summary),
+        stage2Receipts: origin,
         items: summary.recentRecords.map(toForecastEvidenceItem),
+        ...(options.forecastBill ? { forecastBill: {
+          ...options.forecastBill, servesProbabilityWeights: false as const,
+          records: deduplicateAndSortRecords(records.filter((r) =>
+            matchesBill(r, options.forecastBill!.billIdentifier, options.forecastBill!.sessionSlug)))
+            .map(toForecastEvidenceItem),
+        } } : {}),
       });
     }
   }
@@ -3015,6 +3071,9 @@ export interface PaginatedMinnesotaForecastEvidencePage {
   offset: number;
   hasMore: boolean;
   countsByFamily: Record<UnifiedMinnesotaEvidenceFamily, number>;
+  /** Digest of the member's complete eligible record set, before any filter or page. */
+  coverageDigestSha256?: string;
+  stage2Receipts?: Stage2ReceiptSource;
   items: UnifiedMinnesotaEvidenceRecord[];
 }
 
@@ -3033,6 +3092,7 @@ export async function queryMinnesotaUnifiedForecastEvidence(
     asOf: string;
     family?: UnifiedMinnesotaEvidenceFamily | 'all';
     billIdentifier?: string | null;
+    sessionSlug?: string | null;
     limit?: number;
     offset?: number;
   },
@@ -3082,12 +3142,9 @@ export async function queryMinnesotaUnifiedForecastEvidence(
     completeLedger: true,
   });
 
-  const billNorm = input.billIdentifier ? normalizeMinnesotaBillIdentifier(input.billIdentifier) : null;
   const filtered = full.recentRecords.filter((rec) => {
     if (family !== 'all' && rec.family !== family) return false;
-    if (billNorm && (!rec.billIdentifier || normalizeMinnesotaBillIdentifier(rec.billIdentifier) !== billNorm)) {
-      return false;
-    }
+    if (!matchesBill(rec, input.billIdentifier, input.sessionSlug)) return false;
     return true;
   });
 
@@ -3104,6 +3161,8 @@ export async function queryMinnesotaUnifiedForecastEvidence(
     offset,
     hasMore: offset + limit < filtered.length,
     countsByFamily: full.countsByFamily,
+    coverageDigestSha256: full.coverageDigestSha256,
+    stage2Receipts: full.stage2Receipts,
     items: filtered.slice(offset, offset + limit),
   };
 }

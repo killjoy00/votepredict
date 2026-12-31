@@ -11,7 +11,12 @@ import { loadDeepRuntimeUnifiedEvidencePage } from '../src/forecasting/deep-runt
 
 const readers = [loadQuickRuntimeUnifiedEvidencePage, loadQuickShadowUnifiedEvidencePage, loadDeepRuntimeUnifiedEvidencePage];
 const asOf = '2027-01-01';
-const db: Pick<PoolClient,'query'> = { query() { throw new Error('A projected receipt requires no inferred service'); } };
+// A database without the evidence tables. Any other lookup, such as a service term, fails the test.
+const db = { async query(sql: string) {
+  if (sql.includes('projected_evidence_asof')) throw Object.assign(new Error('undefined function'), { code: '42883' });
+  if (sql.includes("to_regclass('public.stage2_receipts')")) return { rows: [{ present: false }] };
+  throw new Error('A projected receipt requires no inferred service');
+} } as unknown as Pick<PoolClient,'query'>;
 
 test('All Minnesota projections share their complete receipt contents with each runtime reader', async () => {
   let total = 0;
@@ -36,7 +41,7 @@ test('All Minnesota projections share their complete receipt contents with each 
       assert.deepEqual(lastPage.countsByFamily, full.countsByFamily);
     }
   }
-  assert.equal(total, 24537);
+  assert.equal(total, 24484);
 });
 
 test('All pending Texas members retain seat-only evidence and no predecessor identity', async () => {

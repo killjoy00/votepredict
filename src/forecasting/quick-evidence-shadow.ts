@@ -846,6 +846,7 @@ export async function captureQuickEvidenceShadow(
       jurisdiction: 'us-mn',
       membershipIds,
       asOf: quick.asOf,
+      forecastBill: { billIdentifier: request.subject.identifier, sessionSlug: request.subject.sessionSlug },
     }),
   ]);
   const unifiedCoverage = unifiedCoverageSummary.digests;

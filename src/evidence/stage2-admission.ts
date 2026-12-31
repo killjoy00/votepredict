@@ -106,7 +106,7 @@ export async function admitStage2Receipts(db: PoolClient, state: State, scope: '
   const result = await db.query(
     `SELECT count(*)::int AS n FROM public.stage2_receipts WHERE jurisdiction=$1 AND vintage=$2
       AND (subject LIKE 'tx-bill:%') = $3`, [state, STAGE2_VINTAGE, scope === 'bills']);
-  const expected = scope === 'bills' ? 132337 : state === 'us-mn' ? 34422 : 175556;
+  const expected = scope === 'bills' ? 132337 : state === 'us-mn' ? 37934 : 175467;
   if (result.rows[0].n !== checked || checked !== expected) {
     throw new Error(`${state} ${scope} expected ${expected}, read ${checked}, persisted ${result.rows[0].n}`);
   }

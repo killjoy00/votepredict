@@ -5,6 +5,7 @@ import type { PoolClient } from 'pg';
 import { AiGatewayDeepResearchProvider } from '@/evidence/ai-gateway-provider';
 import type { DeepForecastMember } from '@/evidence/deep-revision';
 import { runPersistedDeepResearch } from '@/evidence/persisted-deep-research';
+import type { StoredMemberEvidence } from '@/evidence/provider';
 import type { DeepResearchSourceReference } from '@/evidence/provider';
 import { failResearchRun } from '@/evidence/repository';
 import { pool } from '@/lib/db';
@@ -74,7 +75,9 @@ export interface DeepRuntimeResult extends Omit<ForecastRuntimeResult, 'research
       totalCanonicalDbRecords: number;
       totalOfflineBridgeRecords: number;
       paginatedAccessor: 'loadDeepRuntimeUnifiedEvidencePage';
-    };
+      /** Stored bill records handed to the provider for each target. */
+      targets?: Array<{ membershipId: string; total: number; coverageDigestSha256: string | null; recordKeys: string[] }>;
+    } | { status: 'unavailable'; servesProbabilityWeights: false };
   };
 }
 
@@ -418,8 +421,12 @@ export async function executeDeepRuntimeForecast(
         totalOfflineBridgeRecords: coverage.totalOfflineBridgeRecords,
         paginatedAccessor: 'loadDeepRuntimeUnifiedEvidencePage',
       };
-    } catch {
-      // Non-fatal on minimal schemas without full unified evidence tables.
+    } catch (error) {
+      // Zero-weight context cannot change the forecast, but a failed read must be visible.
+      unifiedEvidenceContext = { status: 'unavailable', servesProbabilityWeights: false };
+      console.error('Deep stored evidence unavailable', {
+        revisionId: skeleton.id, message: error instanceof Error ? error.message : String(error),
+      });
     }
 
     const persisted = await runPersistedDeepResearch(deepMembers, {
@@ -430,6 +437,21 @@ export async function executeDeepRuntimeForecast(
       asOf: base.asOf,
       passageRule: base.chamber.passageRule,
       targetLimit: DEEP_TARGET_LIMIT,
+      loadStoredEvidence: async (membershipIds) => {
+        if (!unifiedEvidenceContext || 'status' in unifiedEvidenceContext) return new Map();
+        try {
+          const stored = await loadDeepStoredEvidence(membershipIds, request.subject, base.asOf);
+          unifiedEvidenceContext.targets = [...stored].map(([membershipId, e]) => ({ membershipId, total: e.total,
+            coverageDigestSha256: e.coverageDigestSha256, recordKeys: e.records.map((r) => r.key) }));
+          return stored;
+        } catch (error) {
+          unifiedEvidenceContext = { status: 'unavailable', servesProbabilityWeights: false };
+          console.error('Deep stored evidence unavailable', {
+            revisionId: skeleton.id, message: error instanceof Error ? error.message : String(error),
+          });
+          return new Map();
+        }
+      },
       subject: {
         identifier: request.subject.kind === 'bill' ? request.subject.identifier : undefined,
         title: request.subject.title,
@@ -520,6 +542,37 @@ export async function loadDeepRuntimeUnifiedEvidencePage(
     ...input,
     jurisdiction: input.jurisdiction ?? 'us-mn',
   });
+}
+
+/**
+ * The stored records on this bill for each Deep target, through the same page reader the
+ * profile and Quick use. Proposals have no bill records, so only the totals are returned.
+ */
+export async function loadDeepStoredEvidence(
+  membershipIds: readonly string[], subject: ForecastRuntimeRequest['subject'], asOf: string,
+  db: Pick<PoolClient, 'query'> = pool,
+): Promise<Map<string, StoredMemberEvidence>> {
+  const result = new Map<string, StoredMemberEvidence>();
+  const read = (membershipId: string, offset: number) => loadDeepRuntimeUnifiedEvidencePage({
+    jurisdiction: 'us-mn', membershipId, asOf, limit: 500, offset,
+    ...(subject.kind === 'bill' ? { billIdentifier: subject.identifier, sessionSlug: subject.sessionSlug } : {}),
+  }, db);
+  for (const membershipId of membershipIds) {
+    let page = await read(membershipId, 0);
+    const items = subject.kind === 'bill' ? [...page.items] : [];
+    while (subject.kind === 'bill' && page.hasMore) {
+      page = await read(membershipId, page.offset + page.limit);
+      items.push(...page.items);
+    }
+    result.set(membershipId, {
+      servesProbabilityWeights: false, asOf,
+      coverageDigestSha256: 'coverageDigestSha256' in page ? page.coverageDigestSha256 ?? null : null,
+      total: Object.values(page.countsByFamily).reduce((sum, n) => sum + n, 0),
+      records: items.map((r) => ({ key: r.key, family: r.family, billIdentifier: r.billIdentifier, choice: r.choice,
+        sourceUrl: r.sourceUrl, sourceSha256: r.sourceSha256, usableAfter: r.usableAfter })),
+    });
+  }
+  return result;
 }
 
 /** Stage 2 research only. No provider calls, model execution or persistence. */

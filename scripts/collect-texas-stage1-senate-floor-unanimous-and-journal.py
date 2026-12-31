@@ -316,7 +316,9 @@ def main() -> None:
                 "sourceUrl": u,
                 "sourceSha256": j_sha or v.get("sourceSha256"),
                 "fetchedAtUtc": fetched_at,
-                "publishedOn": v["occurredOn"],
+                # Journals do not print a publication date. Do not substitute the vote date.
+                "publishedOn": None,
+                "availabilityBasis": "event_date",
             }
 
             # Case 1: House Clerk certification quoted inside Senate journal (not a Senate roll call)

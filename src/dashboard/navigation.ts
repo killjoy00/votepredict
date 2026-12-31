@@ -32,6 +32,11 @@ export function activeDestination(pathname: string): Destination | undefined {
     : inRoute(path, item.href))?.key;
 }
 
+export function texasBillHref(session: string, billIdentifier: string) {
+  return '/dashboard/texas/bills/' + encodeURIComponent(session.toUpperCase()) + '/' +
+    encodeURIComponent(billIdentifier.toUpperCase().replace(/[^A-Z0-9]/g, ''));
+}
+
 export function billComparisonHref(billId: string) {
   return DASHBOARD_ROUTES.billComparison + '?bill=' + encodeURIComponent(billId);
 }

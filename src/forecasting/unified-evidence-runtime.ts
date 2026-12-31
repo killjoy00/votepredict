@@ -1,4 +1,4 @@
-import { loadProjectedMinnesotaReceipts, parseCutoffInstant } from '@/evidence/minnesota-unified-evidence';
+import { loadProjectedMinnesotaReceipts, parseCutoffInstant, matchesBill } from '@/evidence/minnesota-unified-evidence';
 import { TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION } from '@/sources/texas/forecast-evidence-access';
 import { loadTexasProjectionRecords, loadTexasMemberRecords, parseTexasCutoffInstant, readVerifiedTexasMemberEvidence, summarizeUnifiedTexasEvidence } from '@/sources/texas/unified-evidence';
 import type { PoolClient } from 'pg';
@@ -50,6 +50,7 @@ export async function loadForecastRuntimeUnifiedEvidenceCoverage(
     membershipIds: readonly string[];
     asOf: string;
     maxItems?: number;
+    forecastBill?: { billIdentifier: string; sessionSlug: string };
   },
 ): Promise<ForecastRuntimeUnifiedEvidenceSummary<UnifiedEvidenceCoverageDigest>>;
 export async function loadForecastRuntimeUnifiedEvidenceCoverage(
@@ -68,6 +69,7 @@ export async function loadForecastRuntimeUnifiedEvidenceCoverage(
     membershipIds: readonly string[];
     asOf: string;
     maxItems?: number;
+    forecastBill?: { billIdentifier: string; sessionSlug: string };
   },
 ): Promise<ForecastRuntimeUnifiedEvidenceSummary> {
   if (input.jurisdiction === 'us-tx') {
@@ -104,7 +106,7 @@ export async function loadForecastRuntimeUnifiedEvidenceCoverage(
     client,
     input.membershipIds,
     input.asOf,
-    { maxItems: input.maxItems },
+    { maxItems: input.maxItems, forecastBill: input.forecastBill },
   );
   let totalRecords = 0;
   let totalCanonicalDbRecords = 0;
@@ -135,6 +137,8 @@ interface EvidenceFilters {
   asOf: string;
   family?: UnifiedMinnesotaEvidenceFamily | UnifiedTexasEvidenceFamily | 'all';
   billIdentifier?: string | null;
+  /** Bill numbers restart each session. Set this whenever the bill is known. */
+  sessionSlug?: string | null;
   limit?: number;
   offset?: number;
 }
@@ -197,11 +201,9 @@ async function projectedPage(
   const limit = Number.isFinite(input.limit) ? Math.min(500, Math.max(1, Math.trunc(input.limit!))) : 100;
   const offset = Number.isFinite(input.offset) ? Math.max(0, Math.trunc(input.offset!)) : 0;
   const family = input.family ?? 'all';
-  const compact = (value: string) => value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const bill = input.billIdentifier ? compact(input.billIdentifier) : null;
-  function page<T extends { family: string; billIdentifier: string | null }>(records: T[]) {
+  function page<T extends { family: string; billIdentifier: string | null; billIdentifiers?: string[]; sessionSlug: string | null }>(records: T[]) {
     const matches = records.filter(r => (family === 'all' || r.family === family) &&
-      (bill === null || (bill && r.billIdentifier && compact(r.billIdentifier) === bill)));
+      matchesBill(r, input.billIdentifier, input.sessionSlug));
     return {
       projectedKey, asOf, membershipId: null, limit, offset, total: matches.length,
       runtimeBridgeVersion: FORECAST_RUNTIME_UNIFIED_EVIDENCE_VERSION,
@@ -214,7 +216,7 @@ async function projectedPage(
     if (!preview) throw new RangeError('Minnesota projection unavailable at cutoff');
     const { summary, lrlId } = preview;
     return {
-      ...page(summary.recentRecords), jurisdiction: 'us-mn', legislatorId: null, lrlId,
+      ...page(summary.recentRecords), stage2Receipts: summary.stage2Receipts, jurisdiction: 'us-mn', legislatorId: null, lrlId,
       contractVersion: summary.contractVersion, countsByFamily: summary.countsByFamily,
       family: family as PaginatedMinnesotaForecastEvidencePage['family'],
     };
@@ -225,12 +227,12 @@ async function projectedPage(
       dossier.target.status90R === 'withheld_before_asof' || !dossier.target.seat?.electedMemberName) {
     throw new RangeError('Texas projection unavailable at cutoff');
   }
-  const records = dossier.target.lrlId
+  const { records, stage2Receipts } = dossier.target.lrlId
     ? await loadTexasMemberRecords(client, dossier.target.lrlId, new Date(cutoff.ms).toISOString(), dossier, input)
-    : await loadTexasProjectionRecords(client, dossier, cutoff.ms);
+    : { records: await loadTexasProjectionRecords(client, dossier, cutoff.ms), stage2Receipts: undefined };
   const summary = summarizeUnifiedTexasEvidence(records, 0);
   return {
-    ...page(records), jurisdiction: 'us-tx', lrlId: dossier.target.lrlId,
+    ...page(records), stage2Receipts, jurisdiction: 'us-tx', lrlId: dossier.target.lrlId,
     ...await texasContext(client, input, dossier.target.lrlId),
     accessVersion: TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION, contractVersion: summary.contractVersion,
     countsByFamily: summary.countsByFamily, family: family as PaginatedTexasForecastEvidencePage['family'],
@@ -255,6 +257,7 @@ export async function queryForecastRuntimeUnifiedEvidencePage(
       includeDerivedUnanimous: input.includeDerivedUnanimous === true,
       family: input.family as UnifiedTexasEvidenceFamily | 'all' | undefined,
       billIdentifier: input.billIdentifier,
+      sessionSlug: input.sessionSlug,
       limit: input.limit,
       offset: input.offset,
     });
@@ -271,6 +274,7 @@ export async function queryForecastRuntimeUnifiedEvidencePage(
     asOf: input.asOf,
     family: input.family as UnifiedMinnesotaEvidenceFamily | 'all' | undefined,
     billIdentifier: input.billIdentifier,
+    sessionSlug: input.sessionSlug,
     limit: input.limit,
     offset: input.offset,
   });

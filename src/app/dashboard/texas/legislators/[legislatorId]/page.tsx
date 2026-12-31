@@ -2,13 +2,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireOwner } from '@/lib/auth/guard';
 import { pool } from '@/lib/db';
-import { TEXAS_DASHBOARD_ROUTES as routes } from '@/dashboard/navigation';
+import { TEXAS_DASHBOARD_ROUTES as routes, texasBillHref } from '@/dashboard/navigation';
 import { loadTexasLegislatorProfile } from '@/sources/texas/legislators';
 import {
   filterUnifiedTexasEvidence,
   loadTexasUnifiedMemberEvidence,
   UNIFIED_TX_EVIDENCE_FAMILIES,
 } from '@/sources/texas/unified-evidence';
+import { loadTexasPacReceipts } from '@/sources/texas/stored-research';
 import { safeSource } from '@/bills/compare-selection';
 import catalogStyles from '../../../bills/compare/compare.module.css';
 import styles from '../../../command-center.module.css';
@@ -54,8 +55,13 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
   const unifiedIdentifier = resolvedProfile?.externalKey ?? decoded;
   // Ungated current profile panels must never fill an empty historical view.
   const dbProfile = asOf ? undefined : resolvedProfile;
-  const dossier = await loadTexasUnifiedMemberEvidence(pool, { identifier: unifiedIdentifier, asOf });
+  const includeDerived = scalar(query.derived) === '1';
+  const showPacs = scalar(query.pacs) === '1';
+  const dossier = await loadTexasUnifiedMemberEvidence(pool, {
+    identifier: unifiedIdentifier, asOf, includeDerivedUnanimous: includeDerived,
+  });
   if (!dbProfile && !dossier) notFound();
+  const pacs = showPacs && dossier?.target.lrlId ? await loadTexasPacReceipts(pool, dossier.target.lrlId, asOf) : [];
 
   const filterFamily = scalar(query.family);
   const filterGamblingOnly = scalar(query.gambling) === '1' || scalar(query.gambling) === 'true';
@@ -95,6 +101,8 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
   const ledgerHref = (page: number) => {
     const p = new URLSearchParams();
     if (asOf) p.set('asOf', asOf);
+    if (includeDerived) p.set('derived', '1');
+    if (showPacs) p.set('pacs', '1');
     if (filteredEvidence?.family && filteredEvidence.family !== 'all') p.set('family', filteredEvidence.family);
     if (filteredEvidence?.gamblingOnly) p.set('gambling', '1');
     if (filteredEvidence?.query) p.set('q', filteredEvidence.query);
@@ -586,8 +594,29 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
                   <option value="1">Gambling-related only</option>
                 </select>
               </label>
+              {dossier?.target.chamber === 'senate' ? <label>
+                Unanimous votes without printed names
+                <select name="derived" defaultValue={includeDerived ? '1' : ''}>
+                  <option value="">Leave out</option>
+                  <option value="1">Include, labeled as derived</option>
+                </select>
+              </label> : null}
+              <label>
+                PAC filings naming this member
+                <select name="pacs" defaultValue={showPacs ? '1' : ''}>
+                  <option value="">Hide</option>
+                  <option value="1">Show below</option>
+                </select>
+              </label>
               <button type="submit">Filter</button>
             </form>
+            {dossier?.stage2Receipts?.source === 'bundle' ? (
+              <p className={styles.note}>
+                {dossier.stage2Receipts.reason === 'database_unavailable'
+                  ? 'The database did not answer. This page shows the reviewed file bundle.'
+                  : 'The newest records come from the reviewed file bundle. They are not in the database yet.'}
+              </p>
+            ) : null}
             {filteredEvidence.rows.length > 0 ? (
               <table>
                 <thead>
@@ -605,6 +634,12 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
                       <td>{rec.family.replaceAll('_', ' ')}</td>
                       <td>
                         <strong>{rec.label}</strong>
+                        {rec.billIdentifier && rec.sessionSlug && /^[HS](?:B|JR|CR|R)\d+$/.test(rec.billIdentifier.replace(/\s/g, '')) ? (
+                          <> · <Link prefetch={false} href={texasBillHref(rec.sessionSlug, rec.billIdentifier)}>Bill</Link></>
+                        ) : null}
+                        {rec.ballotProvenance && rec.ballotProvenance !== 'printed' ? (
+                          <p className={styles.note}>Derived from the recorded tally. Not a printed ballot.</p>
+                        ) : null}
                         {rec.documentTerms?.length ? <p className={styles.note}>
                           <strong>Terms in this document</strong> · {rec.documentTerms.join(', ')}.
                           {' '}These may refer to other people. They do not establish the member’s position.
@@ -658,6 +693,39 @@ export default async function TexasLegislatorProfilePage({ params, searchParams 
                   </Link>
                 )}
               </nav>
+            )}
+          </section>
+        )}
+        {showPacs && (
+          <section className={styles.panel} aria-labelledby="tx-pac-filings">
+            <div className={styles.panelHeading}>
+              <h2 id="tx-pac-filings">PAC filings naming this member ({pacs.length.toLocaleString('en-US')})</h2>
+            </div>
+            <p className={styles.note}>
+              Each PAC describes its own purpose. The dollar figure is the report&apos;s total for every purpose, not money
+              spent on this member. A filing does not show the member&apos;s position.
+            </p>
+            {pacs.length ? (
+              <div className={catalogStyles.results} tabIndex={0} role="region" aria-label="PAC filings">
+                <table>
+                  <thead>
+                    <tr><th>Received</th><th>PAC</th><th>Stated purpose</th><th>Whole report total</th><th>Source</th></tr>
+                  </thead>
+                  <tbody>
+                    {pacs.map((r) => (
+                      <tr key={r.key}>
+                        <td>{r.receivedOn}</td>
+                        <td>{r.pacFilerName}</td>
+                        <td>{r.position.toLowerCase().replaceAll('_', ' ')}</td>
+                        <td>{usd(r.reportTotalExpendAmount)}</td>
+                        <td>{safeSource(r.sourceUrl) ? <a href={safeSource(r.sourceUrl)} target="_blank" rel="noreferrer">Source ↗</a> : '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className={styles.empty}>No PAC filings match.</p>
             )}
           </section>
         )}

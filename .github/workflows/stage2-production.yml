@@ -1,0 +1,81 @@
+name: Stage 2 receipt admission (manual)
+# The owner starts this by hand. Merging never runs it. It changes no forecast or model.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: commit writes the receipts. readback only checks them.
+        required: true
+        type: choice
+        default: readback
+        options: [readback, commit]
+      main_sha:
+        description: Full SHA of the main commit you approve
+        required: true
+        type: string
+      approval:
+        description: ADMIT_STAGE2_20261230 to commit, VERIFY_STAGE2_20261230 to read back
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage2-production
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.main_sha == github.sha
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: votepredict
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d votepredict"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DATABASE_URL_UNPOOLED: postgresql://postgres:postgres@127.0.0.1:5432/votepredict
+      VOTEPREDICT_INTEGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/votepredict
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npm run db:migrate
+      - run: node --import tsx scripts/admit-stage2-production.ts --rehearse
+
+  production:
+    needs: rehearse
+    environment: evidence-readonly-sandbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Check the primary database and its ledger, then admit or read back
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          VOTEPREDICT_NEON_PROJECT_ID: ${{ vars.VOTEPREDICT_NEON_PROJECT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+        run: node --import tsx scripts/admit-stage2-production.ts "--$MODE"
