@@ -185,7 +185,7 @@ export function getTexasHistoricalBillDocumentManifestStats(): TexasHistoricalBi
 // TX #1 — Historical Versioned Bill Texts (9 Lazy Per-Session Shards)
 // ---------------------------------------------------------------------------
 
-interface RawBillTextRecord {
+export interface RawBillTextRecord {
   session: string;
   billIdentifier: string;
   versionCode: string;
@@ -318,25 +318,8 @@ export function readVerifiedTexasBillTexts(
   const out: TexasHistoricalBillTextVersion[] = [];
   for (const rec of matched) {
     if (versionFilter && rec.versionCode.toUpperCase() !== versionFilter) continue;
-    const avail = sessionAvailability(normSession, rec.fetchedAtUtc);
-    if (!isBeforeCutoff(avail.usableAfter, cutoff.ms)) continue;
-    out.push({
-      session: rec.session,
-      billIdentifier: rec.billIdentifier,
-      versionCode: rec.versionCode,
-      versionLabel: rec.versionLabel,
-      isVotedBill: Boolean(rec.isVotedBill),
-      wordCount: rec.wordCount ?? 0,
-      charCount: rec.charCount ?? rec.text.length,
-      excerpt: rec.text.slice(0, maxExcerptChars),
-      fullText: includeFullText ? rec.text : null,
-      sourceUrl: rec.sourceUrl,
-      sourceSha256: rec.sourceSha256,
-      publishedOn: null,
-      usableAfter: avail.usableAfter,
-      availabilityBasis: avail.availabilityBasis,
-      fetchedAtUtc: rec.fetchedAtUtc,
-    });
+    const doc = texasHistoricalDocument(rec, includeFullText, maxExcerptChars);
+    if (isBeforeCutoff(doc.usableAfter, cutoff.ms)) out.push(doc);
   }
 
   out.sort(
@@ -351,7 +334,7 @@ export function readVerifiedTexasBillTexts(
 // TX #5 — Official Bill Analyses & Fiscal Notes (4 Lazy Per-Session Shards)
 // ---------------------------------------------------------------------------
 
-interface RawAnalysisOrFiscalNoteRecord {
+export interface RawAnalysisOrFiscalNoteRecord {
   session: string;
   billIdentifier: string;
   docType: 'bill_analysis' | 'fiscal_note';
@@ -384,6 +367,30 @@ export interface TexasHistoricalAnalysisOrFiscalNote {
   usableAfter: string;
   availabilityBasis: 'session_sine_die_conservative_upper_bound' | 'collection_timestamp';
   fetchedAtUtc: string;
+}
+
+export function texasHistoricalDocument(
+  rec: RawBillTextRecord, includeFullText?: boolean, maxExcerptChars?: number,
+): TexasHistoricalBillTextVersion;
+export function texasHistoricalDocument(
+  rec: RawAnalysisOrFiscalNoteRecord, includeFullText?: boolean, maxExcerptChars?: number,
+): TexasHistoricalAnalysisOrFiscalNote;
+export function texasHistoricalDocument(
+  rec: RawBillTextRecord | RawAnalysisOrFiscalNoteRecord,
+): TexasHistoricalBillTextVersion | TexasHistoricalAnalysisOrFiscalNote;
+export function texasHistoricalDocument(
+  rec: RawBillTextRecord | RawAnalysisOrFiscalNoteRecord, includeFullText = true, maxExcerptChars = 1200,
+) {
+  const common = {
+    session: rec.session, billIdentifier: rec.billIdentifier, isVotedBill: Boolean(rec.isVotedBill),
+    wordCount: rec.wordCount ?? 0, charCount: rec.charCount ?? rec.text.length,
+    excerpt: rec.text.slice(0, maxExcerptChars), fullText: includeFullText ? rec.text : null,
+    sourceUrl: rec.sourceUrl, sourceSha256: rec.sourceSha256, publishedOn: null,
+    ...sessionAvailability(rec.session, rec.fetchedAtUtc), fetchedAtUtc: rec.fetchedAtUtc,
+  };
+  return 'docType' in rec
+    ? { ...common, docType: rec.docType, stageCode: rec.stageCode, stageLabel: rec.stageLabel }
+    : { ...common, versionCode: rec.versionCode, versionLabel: rec.versionLabel };
 }
 
 type AnalysisShardKey = '87r' | '88r' | '89r' | 'specials';
@@ -466,26 +473,8 @@ export function readVerifiedTexasBillAnalysesAndFiscalNotes(
   for (const rec of matched) {
     if (options.docType && rec.docType !== options.docType) continue;
     if (stageFilter && rec.stageCode.toUpperCase() !== stageFilter) continue;
-    const avail = sessionAvailability(normSession, rec.fetchedAtUtc);
-    if (!isBeforeCutoff(avail.usableAfter, cutoff.ms)) continue;
-    out.push({
-      session: rec.session,
-      billIdentifier: rec.billIdentifier,
-      docType: rec.docType,
-      stageCode: rec.stageCode,
-      stageLabel: rec.stageLabel,
-      isVotedBill: Boolean(rec.isVotedBill),
-      wordCount: rec.wordCount ?? 0,
-      charCount: rec.charCount ?? rec.text.length,
-      excerpt: rec.text.slice(0, maxExcerptChars),
-      fullText: includeFullText ? rec.text : null,
-      sourceUrl: rec.sourceUrl,
-      sourceSha256: rec.sourceSha256,
-      publishedOn: null,
-      usableAfter: avail.usableAfter,
-      availabilityBasis: avail.availabilityBasis,
-      fetchedAtUtc: rec.fetchedAtUtc,
-    });
+    const doc = texasHistoricalDocument(rec, includeFullText, maxExcerptChars);
+    if (isBeforeCutoff(doc.usableAfter, cutoff.ms)) out.push(doc);
   }
 
   out.sort(
@@ -525,7 +514,8 @@ export function readTexasBillResearchPacketForForecast(
   const normSession = normalizeSession(session);
   const normBill = normalizeBillId(billIdentifier);
   const cutoff = parseStrictCutoffMs(options.asOf);
-  if (!normSession || !normBill || !cutoff.valid || cutoff.ms === null) return null;
+  if (!Object.hasOwn(TEXAS_COMPLETED_SESSION_SINE_DIE, normSession) ||
+      !/^[HS](?:B|JR|CR|R)[1-9]\d*$/.test(normBill) || !cutoff.valid || cutoff.ms === null) return null;
 
   const isoAsOf = new Date(cutoff.ms).toISOString();
   const billTextVersions = readVerifiedTexasBillTexts(normSession, normBill, {

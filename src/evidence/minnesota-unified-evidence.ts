@@ -1,3 +1,4 @@
+import { storedMemberReceipts } from './stage2-receipts';
 import { storedProjection } from './stored-projection';
 import cfbPublicSnapshots from '../../data/evidence/mn-cfb-public-snapshots.json';
 import reviewedRolls from '../../data/evidence/mn-roll-publication-20261229.json';
@@ -495,7 +496,8 @@ export async function loadProjectedMinnesotaReceipts(db: Queryable, key: string,
   const preview = projectedMinnesotaReceipts(key, asOf);
   if (!preview) return null;
   const cutoff = parseCutoffInstant(asOf).ms;
-  const recentRecords = await storedProjection(db,'us-mn',key,cutoff,preview.summary.recentRecords);
+  const projected = await storedProjection(db,'us-mn',key,cutoff,preview.summary.recentRecords);
+  const recentRecords = await storedMemberReceipts(db, 'us-mn', key, cutoff, projected);
   const member = PREVIEW_MEMBER_BY_LRL.get(preview.lrlId)!;
   if (!isIncoming(member)) return { ...preview, summary: {...preview.summary,recentRecords} };
   let context: UnifiedMinnesotaEvidenceRecord[] = [];
@@ -2879,7 +2881,10 @@ export async function loadMinnesotaUnifiedMemberEvidence(
   const voteRows = votesTruncated ? votesRes.rows.slice(0, limit) : votesRes.rows;
   const senateRows = senateTruncated ? senateViewRes.rows.slice(0, limit) : senateViewRes.rows;
 
-  const records = collectMemberRecords(input, asOf, evRows, voteRows, senateRows);
+  const merged = collectMemberRecords(input, asOf, evRows, voteRows, senateRows);
+  const records = input.lrlId
+    ? await storedMemberReceipts(db, 'us-mn', 'lrl:' + input.lrlId, asOf ? Date.parse(asOf) : null, merged)
+    : merged;
   const summary = summarizeUnifiedMinnesotaEvidence(records, input.completeLedger ? records.length : input.maxRecent ?? 16);
   const canonicalFetchedCount = summary.canonicalDbCount;
   const truncated = evTruncated || votesTruncated || senateTruncated;

@@ -1,8 +1,9 @@
+import { pool } from '@/lib/db';
+import { loadTexasBillDetail } from '@/sources/texas/stored-research';
 import { NextResponse } from 'next/server';
 import { requireOwner } from '@/lib/auth/guard';
 import {
   parseTexasCutoffInstant,
-  readVerifiedTexasBillDetail,
   UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
 } from '@/sources/texas/unified-evidence';
 
@@ -22,12 +23,16 @@ export async function GET(
     return NextResponse.json({ error: 'Invalid asOf cutoff timestamp' }, { status: 400 });
   }
 
-  const detail = readVerifiedTexasBillDetail(decoded, session, { asOf });
+  const detail = await loadTexasBillDetail(pool, decoded, session, asOf);
   if (
     !detail.billIdentifier ||
     (detail.prefiles90R.length === 0 &&
       detail.indexedHistories.length === 0 &&
       detail.gamblingVotes.length === 0 &&
+      detail.witnessHearings.length === 0 &&
+      detail.authorRelationships.length === 0 &&
+      detail.recoveredHistories.length === 0 &&
+      detail.senateFloorSupplementRolls.length === 0 &&
       detail.floorRollCalls.length === 0 &&
       detail.committeeRollCalls.length === 0 &&
       detail.historicalBillTexts.length === 0 &&

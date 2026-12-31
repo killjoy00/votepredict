@@ -1,3 +1,4 @@
+import { loadTexasPacReceipts } from '@/sources/texas/stored-research';
 import { NextResponse } from 'next/server';
 import { requireOwner } from '@/lib/auth/guard';
 import { pool } from '@/lib/db';
@@ -59,6 +60,7 @@ export async function GET(
 
   const dossier = await loadTexasUnifiedMemberEvidence(pool, {
     identifier: lookupIdentifier,
+    includeDerivedUnanimous: url.searchParams.get('includeDerivedUnanimous') === 'true',
     asOf,
   });
   if (!dossier) {
@@ -98,5 +100,7 @@ export async function GET(
       coverageDigestSha256: dossier.summary.coverageDigestSha256,
     },
     evidence: filtered,
+    ...(url.searchParams.get('includePacPurposes') === 'true' && dossier.target.lrlId
+      ? { pacPurposes: await loadTexasPacReceipts(pool, dossier.target.lrlId, asOf) } : {}),
   });
 }

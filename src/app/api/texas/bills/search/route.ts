@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireOwner } from '@/lib/auth/guard';
 import {
+  parseTexasCutoffInstant,
   readVerifiedTexasBillReceipts,
   searchTexasStage1BillIndex,
   UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
@@ -11,6 +12,10 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
   await requireOwner();
   const url = new URL(request.url);
+  const asOf = url.searchParams.get('asOf')?.trim() || undefined;
+  if (asOf && !parseTexasCutoffInstant(asOf).valid) {
+    return NextResponse.json({ error: 'Invalid asOf cutoff timestamp' }, { status: 400 });
+  }
   const q = url.searchParams.get('q')?.trim() ?? '';
   const session = url.searchParams.get('session')?.trim() ?? '';
   const chamber = url.searchParams.get('chamber')?.trim() ?? '';
@@ -30,6 +35,7 @@ export async function GET(request: Request) {
   }
 
   const result = searchTexasStage1BillIndex({
+    asOf,
     q,
     session,
     chamber,
@@ -39,7 +45,7 @@ export async function GET(request: Request) {
   });
 
   const bills = result.rows.map((row) => {
-    const receipts = readVerifiedTexasBillReceipts(row.billIdentifier, row.session);
+    const receipts = readVerifiedTexasBillReceipts(row.billIdentifier, row.session, { asOf });
     return {
       ...row,
       verifiedReceipts: {

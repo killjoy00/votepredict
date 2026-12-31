@@ -71,3 +71,42 @@ test('Both state profiles and all forecast readers use the admitted snapshot, wi
     await pool.end();
   }
 });
+
+test('A Stage 2 receipt cannot cross its state, carry a projected seat or move earlier than its clock', {
+  skip: !url || !['127.0.0.1','localhost'].includes(new URL(url).hostname),
+}, async () => {
+  const { storedReceipts, STAGE2_VINTAGE } = await import('../src/evidence/stage2-receipts');
+  const pool = new Pool({ connectionString: url, max: 1 });
+  const db = await pool.connect();
+  try {
+    await db.query('BEGIN');
+    await db.query("INSERT INTO jurisdictions(slug,name,country_code) VALUES('us-mn','Minnesota','US'),('us-tx','Texas','US') ON CONFLICT DO NOTHING");
+    const receipt = { key: 'tx:stmt-wave:fixture', family: 'statement', lrlId: 5544, seatId: null,
+      sourceUrl: 'https://example.org/test', sourceSha256: 'b'.repeat(64), usableAfter: '2026-12-30T00:00:00Z' };
+    const insert = (state: string, row: object) => db.query(
+      'INSERT INTO public.stage2_receipts VALUES ($1,$2,$3,$4,$5,$6,$7)',
+      [state, STAGE2_VINTAGE, 'tx-lrl:5544', receipt.key, receipt.family, receipt.usableAfter, row]);
+    for (const [state, row] of [
+      ['us-mn', receipt], ['us-tx', { ...receipt, seatId: 'TX-S-01' }],
+      ['us-tx', { ...receipt, usableAfter: '2026-12-01' }], ['us-tx', { ...receipt, stance: 'supports' }],
+    ] as const) {
+      await db.query('SAVEPOINT invalid');
+      await assert.rejects(insert(state, row), { code: '23514' });
+      await db.query('ROLLBACK TO SAVEPOINT invalid');
+    }
+    await insert('us-tx', receipt);
+    const approved = [receipt];
+    const read = (ms: number) => storedReceipts(db, 'us-tx', 'tx-lrl:5544', ms, approved, r => r.key);
+    const at = Date.parse(receipt.usableAfter);
+    assert.equal(await read(at), approved);
+    const after = await read(at + 1);
+    assert.notEqual(after, approved);
+    assert.deepEqual(after, approved);
+    await db.query("UPDATE stage2_receipts SET receipt=receipt || '{\"label\":\"drift\"}' WHERE receipt_key=$1", [receipt.key]);
+    assert.equal(await read(at + 1), approved);
+  } finally {
+    await db.query('ROLLBACK');
+    db.release();
+    await pool.end();
+  }
+});

@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Pool } from 'pg';
+import { randomUUID } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { ownedTexasSources } from '../src/sources/texas/source-ownership';
 import { texasBillRoles } from '../src/sources/texas/bill-roles';
 import {
@@ -25,8 +27,25 @@ const runUnboundedTxAudit = process.env.VOTEPREDICT_UNBOUNDED_TX_AUDIT === '1';
 test(
   'Full Texas Stage 1 canonical corpus admission (all 5 families), idempotency, dedup, and Quick/Shadow/Deep read-only runtime bridge',
   { skip: !isLocalPg, timeout: runUnboundedTxAudit ? 600_000 : 120_000 },
-  async () => {
-    const pool = new Pool({ connectionString: dbUrl, max: 1 });
+  async (t) => {
+    // The corpus holds the unique us-tx jurisdiction key until rollback. Give it
+    // a clean, local database so concurrent isolation tests can use that key.
+    const url = new URL(dbUrl!);
+    const name = 'tx_corpus_' + randomUUID().replaceAll('-', '');
+    const admin = new Pool({ connectionString: url.href, max: 1 });
+    await admin.query(`CREATE DATABASE "${name}"`);
+    t.after(async () => {
+      try {
+        await admin.query(`DROP DATABASE "${name}"`);
+      } finally {
+        await admin.end();
+      }
+    });
+    url.pathname = '/' + name;
+    execFileSync(process.execPath, ['--import', 'tsx', 'scripts/migrate.ts'], {
+      env: { ...process.env, DATABASE_URL: url.href, DATABASE_URL_UNPOOLED: url.href },
+    });
+    const pool = new Pool({ connectionString: url.href, max: 1 });
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
@@ -163,7 +182,29 @@ test(
           JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-tx'
           WHERE s.slug='88r' AND b.identifier='HB 1942'`);
       assert.deepEqual(stored.rows[0].roles, texasBillRoles('HB1942','88R'));
-      assert.ok(first.evidence.witnessListsInserted > 100);
+      assert.equal(first.evidence.witnessListsInserted, runUnboundedTxAudit ? 11_247 : 500);
+      const lists = await client.query(
+        `SELECT upper(s.slug) AS session, count(*)::int hearings,
+                count(DISTINCT sd.source_url)::int originals,
+                sum(jsonb_array_length(ei.metadata->'witnesses'))::int entries
+           FROM evidence_items ei JOIN source_documents sd ON sd.id = ei.source_document_id
+           JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
+           JOIN bills b ON b.id = ei.bill_id
+           JOIN legislative_sessions s ON s.id = b.session_id AND s.jurisdiction_id = j.id
+          WHERE sd.source_kind = 'texas_witness_list' AND sd.session_id = s.id
+            AND upper(s.slug) = ei.metadata->>'session' AND sd.source_url = ei.metadata->>'tloUrl'
+            AND ei.membership_id IS NULL AND ei.stance IS NULL AND ei.evidence_kind = 'context'
+            AND jsonb_array_length(ei.metadata->'witnesses') > 0
+          GROUP BY s.slug ORDER BY s.slug`,
+      );
+      assert.equal(lists.rows.reduce((sum, row) => sum + row.originals, 0), first.evidence.witnessListsInserted);
+      if (runUnboundedTxAudit) {
+        assert.deepEqual(lists.rows, [
+          { session: '87R', hearings: 3497, originals: 3497, entries: 44427 },
+          { session: '88R', hearings: 3880, originals: 3880, entries: 60763 },
+          { session: '89R', hearings: 3870, originals: 3870, entries: 52946 },
+        ]);
+      }
 
       // 2. Verify idempotency: re-running must not duplicate bills, vote events, or evidence items
       if (!runUnboundedTxAudit) {
@@ -384,15 +425,6 @@ test(
           }
           assert.equal(expected.size, 0);
         }
-        const list = await client.query(
-          `SELECT count(*)::integer AS hearings,
-                  sum(jsonb_array_length(ei.metadata->'witnesses'))::integer AS entries
-             FROM evidence_items ei JOIN source_documents sd ON sd.id = ei.source_document_id
-             JOIN jurisdictions j ON j.id = sd.jurisdiction_id
-            WHERE j.slug = 'us-tx' AND sd.source_kind = 'texas_witness_list'
-              AND ei.metadata ? 'witnesses' AND ei.membership_id IS NULL AND ei.bill_id IS NOT NULL`,
-        );
-        assert.deepEqual(list.rows, [{ hearings: 43, entries: 450 }]);
         const hughesSb643 = await loadQuickRuntimeUnifiedEvidencePage(
           { jurisdiction: 'us-tx', membershipId: hughesMembershipId, asOf: '2027-01-01T00:00:00.000Z', family: 'floor_vote', billIdentifier: 'SB 643', limit: 20, offset: 0 },
           client,

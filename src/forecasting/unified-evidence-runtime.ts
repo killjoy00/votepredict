@@ -130,6 +130,7 @@ export async function loadForecastRuntimeUnifiedEvidenceCoverage(
 }
 
 interface EvidenceFilters {
+  includeDerivedUnanimous?: boolean;
   asOf: string;
   family?: UnifiedMinnesotaEvidenceFamily | UnifiedTexasEvidenceFamily | 'all';
   billIdentifier?: string | null;
@@ -212,7 +213,7 @@ async function projectedPage(
     throw new RangeError('Texas projection unavailable at cutoff');
   }
   const records = dossier.target.lrlId
-    ? await loadTexasMemberRecords(client, dossier.target.lrlId, new Date(cutoff.ms).toISOString(), dossier)
+    ? await loadTexasMemberRecords(client, dossier.target.lrlId, new Date(cutoff.ms).toISOString(), dossier, input)
     : await loadTexasProjectionRecords(client, dossier, cutoff.ms);
   const summary = summarizeUnifiedTexasEvidence(records, 0);
   return {
@@ -237,6 +238,7 @@ export async function queryForecastRuntimeUnifiedEvidencePage(
     const page = await queryTexasUnifiedForecastEvidence(client, {
       membershipId: input.membershipId,
       asOf: input.asOf,
+      includeDerivedUnanimous: input.includeDerivedUnanimous === true,
       family: input.family as UnifiedTexasEvidenceFamily | 'all' | undefined,
       billIdentifier: input.billIdentifier,
       limit: input.limit,

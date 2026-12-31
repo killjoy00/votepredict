@@ -1,5 +1,6 @@
 import { texasBillRoles } from './bill-roles';
 import { ownedTexasSources, verifiedTexasCommittees, verifiedTexasScorecard } from './source-ownership';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import path from 'node:path';
@@ -1633,9 +1634,7 @@ export async function admitTexasStage1Corpus(
         ftpPath: string;
       }>;
     }
-    const witManifest = readJsonFile<{ shard: { sha256: string } }>('witness-lists-catalog-manifest-87r-89r-20261225.json');
     const witDoc = readJsonFile<RawWitnessCatalogDoc>('witness-lists-catalog-87r-89r-20261225.json.gz');
-    const witFetchedAt = parseIsoTimestampOrNull(witDoc.collectedAtUtc) ?? '2026-12-25T14:20:37.000Z';
     const witRecords = options.maxWitnessLists !== undefined
       ? witDoc.records.slice(0, Math.max(0, options.maxWitnessLists))
       : witDoc.records;
@@ -1645,48 +1644,52 @@ export async function admitTexasStage1Corpus(
       billIdentifier: string; chamber: string; totalWitnesses: number; witnesses: unknown[];
       hearingDate: string; counts: Record<string, number>; committee: string;
     };
-    const verifiedHearings = readJsonFile<{ hearings: VerifiedWitnessHearing[] }>(
-      'gambling-witness-lists-87r-89r-20261225.json',
-    );
-    const verified89RHearings = readJsonFile<{ hearings: VerifiedWitnessHearing[] }>(
-      'witness-lists-89r-20261225.json.gz',
-    );
+    // The 43 gambling hearings are a subset, not a separate source of ballots or registrations.
     const byWitnessUrl = new Map<string, VerifiedWitnessHearing>();
-    for (const h of verified89RHearings.hearings) byWitnessUrl.set(h.sourceUrl, h);
-    for (const h of verifiedHearings.hearings) byWitnessUrl.set(h.sourceUrl, h);
-    const witDocBySession = new Map<string, SourceDocInput>();
+    const sessions = new Set(witRecords.map(r => r.session.toUpperCase()));
+    for (const session of sessions) {
+      const stamp = session === '89R' ? '20261225' : '20261230';
+      const stem = `witness-lists-${session.toLowerCase()}`;
+      const manifest = readJsonFile<{ jurisdiction: string; session: string; shard: { sha256: string } }>(
+        `${stem}-manifest-${stamp}.json`,
+      );
+      const bytes = readFileSync(texasDataPath(`${stem}-${stamp}.json.gz`));
+      if (manifest.jurisdiction !== TEXAS_JURISDICTION_SLUG || manifest.session !== session ||
+          createHash('sha256').update(bytes).digest('hex') !== manifest.shard.sha256) {
+        throw new Error(`Invalid Texas witness shard for ${session}`);
+      }
+      const { hearings } = JSON.parse(gunzipSync(bytes).toString('utf8')) as { hearings: VerifiedWitnessHearing[] };
+      for (const hearing of hearings) {
+        if (hearing.session !== session || byWitnessUrl.has(hearing.sourceUrl)) {
+          throw new Error(`Duplicate or misfiled Texas hearing: ${hearing.sourceUrl}`);
+        }
+        byWitnessUrl.set(hearing.sourceUrl, hearing);
+      }
+    }
     for (const r of witRecords) {
       const sessCode = r.session.trim().toUpperCase();
       const billKey = compactBillKey(sessCode, r.billId);
       const billId = billKey ? billIdByCompactKey.get(billKey) ?? null : null;
-      if (!billId) continue;
-      let sd = witDocBySession.get(sessCode);
-      if (!sd) {
-        sd = {
-          sessionId: sessionIds.get(sessCode) ?? null,
-          chamberId: null,
-          sourceKind: 'texas_witness_list',
-          sourceUrl: `https://raw.githubusercontent.com/killjoy00/votepredict/0277cb3cd785b8bec1be98b1e9a8f7012a8e4c7f/data/texas/witness-lists-catalog-87r-89r-20261225.json.gz#${sessCode}`,
-          fetchedAt: witFetchedAt,
-          contentSha256: originalHash(witManifest.shard.sha256),
-          metadata: {
-            admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION,
-            session: sessCode,
-            catalogManifestSha256: witManifest.shard.sha256,
-          },
-        };
-        witDocBySession.set(sessCode, sd);
-      }
+      const sessionId = sessionIds.get(sessCode);
       const hearing = byWitnessUrl.get(r.tloUrl);
-      if (hearing) {
-        if (hearing.session !== sessCode || hearing.billIdentifier !== r.billId.replace(/\s/g, '') ||
-            hearing.chamber !== r.hearingChamber || !/^[a-f0-9]{64}$/.test(hearing.sourceSha256) ||
-            !hearing.totalWitnesses || hearing.totalWitnesses !== hearing.witnesses.length) {
-          throw new Error(`Invalid witness list for ${r.fileName}`);
-        }
-        sd = { ...sd, sourceUrl: hearing.sourceUrl, contentSha256: hearing.sourceSha256,
-          fetchedAt: hearing.fetchedAtUtc };
+      if (!hearing || !sessionId || hearing.session !== sessCode ||
+          hearing.billIdentifier !== r.billId.replace(/\s/g, '') || hearing.chamber !== r.hearingChamber ||
+          !parseIsoTimestampOrNull(hearing.fetchedAtUtc) || !hearing.totalWitnesses ||
+          hearing.totalWitnesses !== hearing.witnesses.length) {
+        throw new Error(`Invalid or missing witness list for ${r.fileName}`);
       }
+      byWitnessUrl.delete(r.tloUrl);
+      // Evidence-only admission may target a database with only some bills.
+      if (!billId) {
+        if (familySet.has('bills')) throw new Error(`Unlinked witness list for ${sessCode} ${r.fileName}`);
+        continue;
+      }
+      const sd: SourceDocInput = {
+        sessionId, chamberId: null, sourceKind: 'texas_witness_list',
+        sourceUrl: hearing.sourceUrl, contentSha256: originalHash(hearing.sourceSha256),
+        fetchedAt: hearing.fetchedAtUtc,
+        metadata: { admissionVersion: TEXAS_CORPUS_ADMISSION_VERSION, session: sessCode },
+      };
       enqueue({
         texasEvidenceKey: `tx:witness-list:${sessCode}:${r.fileName}`,
         bucket: 'witness',
@@ -1696,14 +1699,12 @@ export async function admitTexasStage1Corpus(
         evidenceKind: 'context',
         stance: null,
         claim: `${sessCode} ${r.billId} official ${r.hearingChamber ?? 'committee'} hearing witness list (${r.fileName})`,
-        excerpt: hearing
-          ? `${hearing.committee} · ${hearing.hearingDate} · ${hearing.totalWitnesses} entries, including ${hearing.counts.registeredNotTestifying} registrations without testimony`
-          : r.tloUrl,
+        excerpt: `${hearing.committee} · ${hearing.hearingDate} · ${hearing.totalWitnesses} entries, including ${hearing.counts.registeredNotTestifying} registrations without testimony`,
         publishedAt: null,
         sourceQuality: 'official',
         relevance: 'medium',
         freshness: 'recent',
-        extractionMethod: hearing ? 'texas_tlo_witness_list_v2' : 'texas_tlo_witness_list_catalog_v1',
+        extractionMethod: 'texas_tlo_witness_list_v2',
         metadata: {
           texasEvidenceKey: `tx:witness-list:${sessCode}:${r.fileName}`,
           session: sessCode,
@@ -1712,10 +1713,14 @@ export async function admitTexasStage1Corpus(
           fileName: r.fileName,
           tloUrl: r.tloUrl,
           ftpPath: r.ftpPath,
-          ...(hearing ? { hearingDate: hearing.hearingDate, committee: hearing.committee,
-            counts: hearing.counts, witnesses: hearing.witnesses } : {}),
+          hearingDate: hearing.hearingDate, committee: hearing.committee,
+          counts: hearing.counts, witnesses: hearing.witnesses,
         },
       });
+    }
+
+    if (options.maxWitnessLists === undefined && byWitnessUrl.size) {
+      throw new Error(`Uncatalogued Texas witness lists: ${byWitnessUrl.size}`);
     }
 
     // Persist source_documents for all pending evidence items and bulk-insert evidence_items
