@@ -59,6 +59,7 @@ import incomingEvidencePilot from '../../docs/evaluation/source-proof/2027-incom
 import preseasonDistrictContext from '../../docs/evaluation/source-proof/2027-preseason-district-context-20261127.json';
 import hf2540Research from '../../docs/evaluation/source-proof/2027-gambling-historical-licensing-and-fantasy-review-20261214.json';
 import sf4760A12Research from '../../docs/evaluation/source-proof/2027-gambling-2026-amendment-and-incoming-screen-20261214.json';
+import { getMnStage1Wave20261230Index } from './minnesota-stage1-wave-20261230';
 
 export const UNIFIED_MN_EVIDENCE_CONTRACT_VERSION = 'mn-unified-stage2-v2' as const;
 
@@ -98,6 +99,10 @@ export const MINNESOTA_STAGE2_WIRED_SOURCES = {
     'mn-daily-journal-availability',
     'mn-2027-incoming-and-recount-supplement-20261225',
     'mn-house-committee-rollcalls-2025-2026-20261225',
+    'mn-house-committee-votes-2025-2026-recovery-20261230',
+    'mn-house-committee-votes-2021-2024-20261230',
+    'mn-house-committee-rosters-and-leadership-2021-2028-20261230',
+    'mn-cross-spectrum-scorecards-endorsements-2021-2026-20261230',
     'mn-scorecards-and-questionnaires-20261225',
     '2027-incoming-evidence-pilot-20261126-part1',
     '2027-preseason-district-context-20261127',
@@ -1671,6 +1676,95 @@ export function readVerifiedMinnesotaReceiptBridge(
     });
   }
 
+  // 32. Stage 1 wave 2026-12-30: MN #1 (2025-26 recovery) & MN #2 (2021-24 House committee HTML minutes)
+  const wave20261230 = getMnStage1Wave20261230Index();
+  for (const hr of wave20261230.committeeBallotsByLrl.get(lrlId) ?? []) {
+    const primaryBill = hr.billIdentifiers[0] ?? null;
+    const tallyStr =
+      hr.tallyVerified && hr.printedAyes !== null && hr.printedNays !== null
+        ? `printed tally ${hr.printedAyes}–${hr.printedNays} (reconciled)`
+        : `extracted ballots ${hr.countedAyes}–${hr.countedNays} (no printed totals row)`;
+    const dayTag = hr.meetingOn ?? hr.postedOn ?? hr.session;
+    pushIfAvailable({
+      key: `receipt:${hr.keyPrefix}:${hr.rollKey}:${lrlId}`,
+      family: 'committee_vote',
+      origin: 'verified_receipt',
+      lrlId,
+      billIdentifier: primaryBill,
+      sessionSlug: hr.session,
+      label: `${hr.committeeName} (${dayTag}) · ${primaryBill ?? hr.motion}${hr.amendment ? ` ${hr.amendment}` : ''} committee roll call`,
+      excerpt: `${hr.motion} · ${hr.printedChoice} · ${tallyStr}${hr.outcome ? ` (${hr.outcome})` : ''} · source ${hr.sourceChannel}`,
+      choice: hr.choice,
+      stance: null,
+      sourceUrl: hr.sourceUrl,
+      sourceSha256: hr.sourceSha256,
+      usableAfter: hr.usableAfter,
+      gamblingRelated: GAMBLING_TEXT.test(`${hr.motion} ${hr.committeeName}`),
+    });
+  }
+
+  // 33. Stage 1 wave 2026-12-30: MN #3 (2021-2028 official House committee rosters, chairs & chamber leadership)
+  for (const role of wave20261230.committeeRolesByLrl.get(lrlId) ?? []) {
+    const isLeadership = role.roleKind === 'leadership_role';
+    const label = isLeadership
+      ? `MN House ${role.sessionSlug} Leadership · ${role.roleLabel}`
+      : `MN House ${role.sessionSlug} Committee · ${role.committeeName} (${role.roleLabel})`;
+    const excerpt = isLeadership
+      ? `Official ${role.legislature}th Session chamber leadership role: ${role.roleLabel}${role.party ? ` (${role.party})` : ''}`
+      : `Official ${role.legislature}th Session committee assignment: ${role.committeeName} · ${role.roleLabel}${role.exOfficio ? ' (ex officio)' : ''}${role.party ? ` · ${role.party}` : ''}`;
+    pushIfAvailable({
+      key: role.key,
+      family: 'testimony_role',
+      origin: 'verified_receipt',
+      lrlId,
+      billIdentifier: null,
+      sessionSlug: role.sessionSlug,
+      label,
+      excerpt,
+      choice: null,
+      stance: null,
+      sourceUrl: role.sourceUrl,
+      sourceSha256: role.sourceSha256,
+      usableAfter: role.usableAfter,
+      gamblingRelated: false,
+    });
+  }
+
+  // 34. Stage 1 wave 2026-12-30: MN #4 (cross-spectrum House & Senate scorecards & endorsements across 6 publishers)
+  for (const sc of wave20261230.scorecardsByLrl.get(lrlId) ?? []) {
+    const sessionSlug =
+      sc.legislature === 92
+        ? '2021-2022'
+        : sc.legislature === 93
+          ? '2023-2024'
+          : sc.legislature === 94
+            ? '2025-2026'
+            : '2027-2028';
+    const metricParts: string[] = [];
+    if (sc.scorePercent !== null) metricParts.push(`Score: ${sc.scorePercent}%`);
+    if (sc.lifetimeScorePercent !== null) metricParts.push(`Lifetime: ${sc.lifetimeScorePercent}%`);
+    if (sc.grade) metricParts.push(`Grade: ${sc.grade}`);
+    if (sc.endorsed === true) metricParts.push('Endorsed');
+    if (sc.returnedSurvey === true) metricParts.push('Returned survey');
+    const summaryMetric = metricParts.length > 0 ? metricParts.join(' · ') : sc.recordType;
+    pushIfAvailable({
+      key: `receipt:mn-ext-scorecard:${sc.key}`,
+      family: 'questionnaire_scorecard',
+      origin: 'verified_receipt',
+      lrlId,
+      billIdentifier: null,
+      sessionSlug,
+      label: `${sc.organization} ${sc.cycle} (${sc.recordType.replace(/_/g, ' ')})`,
+      excerpt: `${summaryMetric} · spectrum: ${sc.spectrum}${sc.district ? ` · district ${sc.district}` : ''}`,
+      choice: null,
+      stance: null,
+      sourceUrl: sc.sourceUrl,
+      sourceSha256: sc.sourceSha256,
+      usableAfter: sc.usableAfter,
+      gamblingRelated: false,
+    });
+  }
+
   return deduplicateAndSortRecords(out);
 }
 
@@ -2508,7 +2602,7 @@ export function readVerifiedMinnesotaBillReceipts(
     : [];
 
   const seenHouseCommitteeKeys = new Set<string>();
-  const houseCommitteeRolls = reconciledHouseRolls
+  const houseCommitteeRolls: typeof empty.houseCommitteeRolls = reconciledHouseRolls
     .filter((roll) => {
       const isVerified = Boolean(
         roll.tallyVerified || (roll as { ballotExtractionVerified?: boolean }).ballotExtractionVerified,
@@ -2540,6 +2634,30 @@ export function readVerifiedMinnesotaBillReceipts(
       sourceUrl: `${roll.sourceUrl}#page=${roll.pdfPage}`,
       sourceSha256: roll.sourceSha256,
     }));
+
+  const wave20261230 = getMnStage1Wave20261230Index();
+  for (const roll of wave20261230.committeeRollsByBill.get(target) ?? []) {
+    if (seenHouseCommitteeKeys.has(roll.rollKey)) continue;
+    if (!matchesSession(roll.session)) continue;
+    if (!isAvailableAsOf(roll.usableAfter, asOfMs)) continue;
+    seenHouseCommitteeKeys.add(roll.rollKey);
+    houseCommitteeRolls.push({
+      rollKey: roll.rollKey,
+      session: roll.session,
+      committeeName: roll.committeeName,
+      meetingOn: roll.meetingOn,
+      postedOn: roll.postedOn,
+      billIdentifiers: [...roll.billIdentifiers],
+      amendment: roll.amendment,
+      motion: roll.motion,
+      outcome: roll.outcome,
+      printedAyes: roll.printedAyes,
+      printedNays: roll.printedNays,
+      ballotCount: roll.ballotCount,
+      sourceUrl: roll.sourceUrl,
+      sourceSha256: roll.sourceSha256,
+    });
+  }
 
   return {
     billIdentifier: target,
