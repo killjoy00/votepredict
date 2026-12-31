@@ -521,3 +521,13 @@ export async function loadDeepRuntimeUnifiedEvidencePage(
     jurisdiction: input.jurisdiction ?? 'us-mn',
   });
 }
+
+/** Stage 2 research only. No provider calls, model execution or persistence. */
+export async function loadDeepTexasBillResearch(
+  input: { jurisdiction: 'us-tx'; session: string; billIdentifier: string; asOf: string },
+  db: Pick<PoolClient, 'query'> = pool,
+) {
+  if (input.jurisdiction !== 'us-tx') return null;
+  const { loadTexasBillResearch } = await import('../sources/texas/stored-research');
+  return loadTexasBillResearch(db, input.session, input.billIdentifier, input.asOf);
+}

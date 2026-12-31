@@ -1366,3 +1366,14 @@ export function getTexasWaveStatementsStats(): {
     matchedQuestionnairesCount: idx.matchedQuestionnairesCount,
   };
 }
+
+// Use the source keys, including former members, rather than the next elected roster.
+export function texasWaveMemberIds(): number[] {
+  const spending = getOutsideSpendingIndex();
+  const statements = getStatementsWaveIndex();
+  return [...new Set([
+    ...getSenateCommitteeIndex().byLrl.keys(), ...getSenateFloorSupplementIndex().byLrl.keys(),
+    ...spending.directByLrl.keys(), ...spending.noticesByLrl.keys(), ...spending.spacsByLrl.keys(),
+    ...spending.purposesByLrl.keys(), ...statements.statementsByLrl.keys(), ...statements.questionnairesByLrl.keys(),
+  ])].sort((a, b) => a - b);
+}

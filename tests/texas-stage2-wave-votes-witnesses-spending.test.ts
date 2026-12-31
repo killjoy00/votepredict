@@ -290,3 +290,35 @@ test('Forecast accessors reconcile 1:1 with presentation dossier, include Senate
   assert.equal(readVerifiedTexasMemberSenateFloorSupplement('lrl:15513'), null);
   assert.equal(readVerifiedTexasMemberOutsideSpending('lrl:15513'), null);
 });
+
+test('Texas profile and all three runtime adapters preserve the optional Senate supplement', async () => {
+  const { loadQuickRuntimeUnifiedEvidencePage } = await import('../src/forecasting/runtime');
+  const { loadQuickShadowUnifiedEvidencePage } = await import('../src/forecasting/quick-evidence-shadow');
+  const { loadDeepRuntimeUnifiedEvidencePage } = await import('../src/forecasting/deep-runtime');
+  const db = { query: async (sql: string) => ({ rows: sql.includes('WHERE m.id = $1::uuid')
+    ? [{ legislator_id: 'leg-5544', external_key: 'tx-lrl:5544' }] : [] }) } as never;
+  const input = { jurisdiction: 'us-tx' as const, asOf: '2026-12-26', includeDerivedUnanimous: true };
+  const profile = await loadTexasUnifiedMemberEvidence(db, { ...input, identifier: 'tx-lrl:5544' });
+  const floor = profile!.records.filter(r => r.family === 'floor_vote');
+  assert.equal(floor.length, 4495 + 2720);
+  assert.equal(floor.filter(r => r.ballotProvenance === 'printed').length, 4495);
+  const { loadTexasPacReceipts } = await import('../src/sources/texas/stored-research');
+  const pac = await loadTexasPacReceipts(db, 5544, input.asOf);
+  assert.ok(pac.length > 0 && pac.every(r => r.stance === null && Date.parse(r.usableAfter!) < Date.parse(input.asOf)));
+  const derived = floor.findIndex(r => r.ballotProvenance === 'derived_from_unanimous_tally');
+  assert.ok(derived >= 0 && typeof floor[derived].isPassage === 'boolean');
+  for (const read of [loadQuickRuntimeUnifiedEvidencePage, loadQuickShadowUnifiedEvidencePage, loadDeepRuntimeUnifiedEvidencePage]) {
+    const args = { ...input, family: 'floor_vote' as const, membershipId: '11111111-1111-4111-8111-111111111111',
+      offset: derived, limit: 1 };
+    const result = await read(args, db);
+    assert.equal(result.total, floor.length);
+    assert.ok(!('pacPurposes' in result));
+    const withPac = await read({ ...args, includePacPurposes: true }, db);
+    assert.equal(withPac.total, result.total);
+    assert.ok(withPac.jurisdiction === 'us-tx');
+    assert.deepEqual(withPac.pacPurposes, pac);
+    assert.deepEqual(result.items, [floor[derived]]);
+    assert.equal(result.servesProbabilityWeights, false);
+    assert.equal((await read({ ...args, includeDerivedUnanimous: false }, db)).total, 4495);
+  }
+});

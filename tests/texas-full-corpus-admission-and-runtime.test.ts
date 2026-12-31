@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Pool } from 'pg';
+import { Pool, type PoolClient } from 'pg';
+import { randomUUID } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { loadTexasBillDetail } from '../src/sources/texas/stored-research';
 import { ownedTexasSources } from '../src/sources/texas/source-ownership';
 import { texasBillRoles } from '../src/sources/texas/bill-roles';
 import {
@@ -16,18 +19,46 @@ import {
 } from '../src/forecasting/unified-evidence-runtime';
 import { loadQuickRuntimeUnifiedEvidencePage } from '../src/forecasting/runtime';
 import { loadQuickShadowUnifiedEvidencePage } from '../src/forecasting/quick-evidence-shadow';
-import { loadDeepRuntimeUnifiedEvidencePage } from '../src/forecasting/deep-runtime';
+import { loadDeepRuntimeUnifiedEvidencePage, loadDeepTexasBillResearch } from '../src/forecasting/deep-runtime';
 
 const dbUrl = process.env.VOTEPREDICT_INTEGRATION_DATABASE_URL || process.env.DATABASE_URL;
 const isLocalPg = Boolean(dbUrl && ['localhost', '127.0.0.1'].includes(new URL(dbUrl).hostname));
 const runUnboundedTxAudit = process.env.VOTEPREDICT_UNBOUNDED_TX_AUDIT === '1';
 
+// The corpus holds the unique us-tx jurisdiction key until rollback. Give it
+// a clean, local database so concurrent isolation tests can use that key.
+// Cleanup follows the actual query lifetime, even if the test deadline fires.
+async function withCorpusDatabase(run: (client: PoolClient) => Promise<void>) {
+  const url = new URL(dbUrl!);
+  assert(isLocalPg && !url.search && !url.hash, 'Expected a local disposable PostgreSQL URL');
+  const name = 'tx_corpus_' + randomUUID().replaceAll('-', '');
+  const admin = new Pool({ connectionString: url.href, max: 1 });
+  try {
+    await admin.query(`CREATE DATABASE "${name}"`);
+    try {
+      url.pathname = '/' + name;
+      execFileSync(process.execPath, ['--import', 'tsx', 'scripts/migrate.ts'], {
+        env: { ...process.env, DATABASE_URL: url.href, DATABASE_URL_UNPOOLED: url.href },
+      });
+      const pool = new Pool({ connectionString: url.href, max: 1 });
+      try {
+        const client = await pool.connect();
+        try { await run(client); } finally { client.release(true); }
+      } finally {
+        await pool.end();
+      }
+    } finally {
+      await admin.query(`DROP DATABASE "${name}"`);
+    }
+  } finally {
+    await admin.end();
+  }
+}
+
 test(
   'Full Texas Stage 1 canonical corpus admission (all 5 families), idempotency, dedup, and Quick/Shadow/Deep read-only runtime bridge',
   { skip: !isLocalPg, timeout: runUnboundedTxAudit ? 600_000 : 120_000 },
-  async () => {
-    const pool = new Pool({ connectionString: dbUrl, max: 1 });
-    const client = await pool.connect();
+  () => withCorpusDatabase(async client => {
     try {
       await client.query('BEGIN');
 
@@ -163,7 +194,44 @@ test(
           JOIN jurisdictions j ON j.id=s.jurisdiction_id AND j.slug='us-tx'
           WHERE s.slug='88r' AND b.identifier='HB 1942'`);
       assert.deepEqual(stored.rows[0].roles, texasBillRoles('HB1942','88R'));
-      assert.ok(first.evidence.witnessListsInserted > 100);
+      assert.equal(first.evidence.witnessListsInserted, runUnboundedTxAudit ? 11_247 : 500);
+      const lists = await client.query(
+        `SELECT upper(s.slug) AS session, count(*)::int hearings,
+                count(DISTINCT sd.source_url)::int originals,
+                sum(jsonb_array_length(ei.metadata->'witnesses'))::int entries
+           FROM evidence_items ei JOIN source_documents sd ON sd.id = ei.source_document_id
+           JOIN jurisdictions j ON j.id = sd.jurisdiction_id AND j.slug = 'us-tx'
+           JOIN bills b ON b.id = ei.bill_id
+           JOIN legislative_sessions s ON s.id = b.session_id AND s.jurisdiction_id = j.id
+          WHERE sd.source_kind = 'texas_witness_list' AND sd.session_id = s.id
+            AND upper(s.slug) = ei.metadata->>'session' AND sd.source_url = ei.metadata->>'tloUrl'
+            AND ei.membership_id IS NULL AND ei.stance IS NULL AND ei.evidence_kind = 'context'
+            AND jsonb_array_length(ei.metadata->'witnesses') > 0
+          GROUP BY s.slug ORDER BY s.slug`,
+      );
+      assert.equal(lists.rows.reduce((sum, row) => sum + row.originals, 0), first.evidence.witnessListsInserted);
+      if (runUnboundedTxAudit) {
+        const seen = new WeakSet<object>();
+        const reader = { query: (async (sql: string, args: unknown[]) => {
+          const result = await client.query(sql, args);
+          for (const row of result.rows) if (row.witnesses) seen.add(row.witnesses);
+          return result;
+        }) as PoolClient['query'] };
+        const cutoff = '2021-03-30';
+        const detail = await loadTexasBillDetail(reader, 'HB1002', '87R', cutoff);
+        const packet = await loadDeepTexasBillResearch({
+          jurisdiction: 'us-tx', session: '87R', billIdentifier: 'HB1002', asOf: cutoff,
+        }, reader);
+        assert.equal(detail.witnessHearings.length, 1);
+        assert.deepEqual(detail.witnessHearings, packet?.witnessHearings);
+        assert.ok(seen.has(detail.witnessHearings[0].witnesses));
+        assert.ok(packet && seen.has(packet.witnessHearings[0].witnesses));
+        assert.deepEqual(lists.rows, [
+          { session: '87R', hearings: 3497, originals: 3497, entries: 44427 },
+          { session: '88R', hearings: 3880, originals: 3880, entries: 60763 },
+          { session: '89R', hearings: 3870, originals: 3870, entries: 52946 },
+        ]);
+      }
 
       // 2. Verify idempotency: re-running must not duplicate bills, vote events, or evidence items
       if (!runUnboundedTxAudit) {
@@ -384,15 +452,6 @@ test(
           }
           assert.equal(expected.size, 0);
         }
-        const list = await client.query(
-          `SELECT count(*)::integer AS hearings,
-                  sum(jsonb_array_length(ei.metadata->'witnesses'))::integer AS entries
-             FROM evidence_items ei JOIN source_documents sd ON sd.id = ei.source_document_id
-             JOIN jurisdictions j ON j.id = sd.jurisdiction_id
-            WHERE j.slug = 'us-tx' AND sd.source_kind = 'texas_witness_list'
-              AND ei.metadata ? 'witnesses' AND ei.membership_id IS NULL AND ei.bill_id IS NOT NULL`,
-        );
-        assert.deepEqual(list.rows, [{ hearings: 43, entries: 450 }]);
         const hughesSb643 = await loadQuickRuntimeUnifiedEvidencePage(
           { jurisdiction: 'us-tx', membershipId: hughesMembershipId, asOf: '2027-01-01T00:00:00.000Z', family: 'floor_vote', billIdentifier: 'SB 643', limit: 20, offset: 0 },
           client,
@@ -442,8 +501,6 @@ test(
       assert.equal(senateSqlLeakRes.rows[0].fn_rows, 0, 'senate_evidence_asof must NEVER return us-tx rows');
     } finally {
       await client.query('ROLLBACK');
-      client.release();
-      await pool.end();
     }
-  },
+  }),
 );

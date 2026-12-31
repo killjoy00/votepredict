@@ -144,3 +144,24 @@ test('Presentation (readVerifiedTexasBillDetail / receipts) and Deep forecast bi
   assert.equal(packetApr.billAnalyses.length, 0);
   assert.equal(packetApr.fiscalNotes.length, 0);
 });
+
+test('Texas bill detail and search respect availability for nested records and prefiles', async () => {
+  const { searchTexasStage1BillIndex } = await import('../src/sources/texas/unified-evidence');
+  const asOf = '2025-04-01';
+  const early = readVerifiedTexasBillDetail('HB101', '90R', { asOf });
+  assert.equal(early.prefile90RText, null);
+  assert.deepEqual(early.prefiles90R, []);
+  assert.deepEqual(early.authorRelationships, []);
+  assert.equal(searchTexasStage1BillIndex({ session: '90R', asOf }).total, 0);
+  assert.equal(searchTexasStage1BillIndex({ session: '89R', asOf }).total, 0);
+  assert.equal(searchTexasStage1BillIndex({ session: '88R', asOf: '2026-02-30' }).total, 0);
+  assert.ok(searchTexasStage1BillIndex({ session: '88R', asOf }).total > 0);
+  const during = readVerifiedTexasBillDetail('HB10', '89R', { asOf });
+  assert.deepEqual(during.indexedHistories, []);
+  assert.deepEqual(during.recoveredHistories, []);
+  assert.ok(during.authorRelationships.every(r => Date.parse(r.usableAfter) < Date.parse(asOf)));
+  const before = readVerifiedTexasBillReceipts('HB1002', '87R', { asOf: '2021-03-29' });
+  assert.equal(before.witnessCatalogCount, 0);
+  assert.equal(readTexasBillResearchPacketForForecast('us-mn', 'HB10', { asOf }), null);
+  assert.equal(readTexasBillResearchPacketForForecast('89R', 'HF10', { asOf }), null);
+});

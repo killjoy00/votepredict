@@ -1,3 +1,4 @@
+import { storedMemberReceipts } from '../../evidence/stage2-receipts';
 import searchReview from '../../../data/texas/platform-search-20261229.json';
 import sourceReview from '../../../data/texas/source-review-20261229.json';
 import sourceReviewSupplement from '../../../data/texas/source-review-supplement-20261230.json';
@@ -157,6 +158,8 @@ export const TEXAS_STAGE2_WIRED_SOURCES = {
 export interface UnifiedTexasEvidenceRecord {
   key: string;
   eventKey?: string;
+  ballotProvenance?: TexasFloorBallotProvenance;
+  isPassage?: boolean;
   family: UnifiedTexasEvidenceFamily;
   origin: 'canonical_db' | 'stage1_corpus';
   seatId: string | null;
@@ -2713,6 +2716,15 @@ function getBillIndex(): RawIndexedBill[] {
   return doc.bills;
 }
 
+// The index includes final dispositions and sponsors. An early action or vote
+// does not establish that the complete history was available at that point.
+function historyVisible(bill: RawIndexedBill, cutoff: number | null) {
+  if (cutoff === null) return true;
+  const end = TEXAS_COMPLETED_SESSION_SINE_DIE[bill.session.toUpperCase()];
+  return Boolean(end && isAvailableAsOf(toIsoDateFloor(end), cutoff) &&
+    isAvailableAsOf(toIsoDateFloor(bill.lastActionDate), cutoff));
+}
+
 function getWitnessCatalog(): RawWitnessCatalogEntry[] {
   const doc = readTexasJson<{ records: RawWitnessCatalogEntry[] }>('witness-lists-catalog-87r-89r-20261225.json.gz');
   return doc.records;
@@ -2820,10 +2832,12 @@ export function readVerifiedTexasBillReceipts(
 
   const prefiles90R =
     !normSession || normSession === '90R'
-      ? idx.prefiles.filter((b) => normalizeTexasBillIdentifier(b.billIdentifier) === normBill)
+      ? idx.prefiles.filter((b) => normalizeTexasBillIdentifier(b.billIdentifier) === normBill &&
+          isAvailableAsOf(toIsoDateFloor(b.filedDate), asOfMs))
       : [];
   const indexedHistories = getBillIndex().filter(
-    (b) => normalizeTexasBillIdentifier(b.billId) === normBill && (!normSession || b.session.toUpperCase() === normSession),
+    (b) => normalizeTexasBillIdentifier(b.billId) === normBill && (!normSession || b.session.toUpperCase() === normSession) &&
+      historyVisible(b, asOfMs),
   );
   const gamblingVotes = idx.gamblingVotes.filter(
     (v) =>
@@ -2892,13 +2906,13 @@ export function readVerifiedTexasBillReceipts(
   }
   const witnessHearings = [...hearingByKey.values()].sort((a, b) => a.key.localeCompare(b.key));
 
-  const witnessCatalogCount = getWitnessCatalog().filter(
+  const witnessCatalogCount = asOfMs !== null ? witnessHearings.length : getWitnessCatalog().filter(
     (w) => normalizeTexasBillIdentifier(w.billId) === normBill && (!normSession || w.session.toUpperCase() === normSession),
   ).length;
 
   return {
     billIdentifier: normBill,
-    authorRelationships: texasBillRoles(normBill, normSession),
+    authorRelationships: texasBillRoles(normBill, normSession).filter(r => isAvailableAsOf(r.usableAfter, asOfMs)),
     prefiles90R,
     indexedHistories,
     gamblingVotes,
@@ -2922,6 +2936,7 @@ export interface TexasStage1BillSearchResult {
 }
 
 export function searchTexasStage1BillIndex(options: {
+  asOf?: string;
   q?: string;
   session?: string;
   chamber?: string;
@@ -2937,9 +2952,12 @@ export function searchTexasStage1BillIndex(options: {
   const gamblingOnly = Boolean(options.gamblingOnly);
   const pageSize = Math.min(50, Math.max(1, Math.trunc(options.pageSize ?? 20)));
   const matches: TexasStage1BillSearchResult[] = [];
+  const cutoff = parseTexasCutoffInstant(options.asOf);
+  if (!cutoff.valid) return { total: 0, pages: 1, page: 1, pageSize, rows: matches };
 
   if (!session || session === '90R') {
     for (const b of idx.prefiles) {
+      if (!isAvailableAsOf(toIsoDateFloor(b.filedDate), cutoff.ms)) continue;
       if (chamber && b.chamber !== chamber) continue;
       if (gamblingOnly && !b.gamblingRelated) continue;
       if (q) {
@@ -2963,6 +2981,7 @@ export function searchTexasStage1BillIndex(options: {
 
   if (session !== '90R') {
     for (const b of getBillIndex()) {
+      if (!historyVisible(b, cutoff.ms)) continue;
       if (session && b.session.toUpperCase() !== session) continue;
       if (chamber && b.chamber.toLowerCase() !== chamber) continue;
       const isGambling = GAMBLING_TEXT.test(b.caption);
@@ -3315,6 +3334,7 @@ export async function loadTexasMemberRecords(
       rec: {
         key: `tx:db:vote:${row.id}`,
         eventKey: row.external_key,
+        ...(!isCommittee ? { ballotProvenance: 'printed' as const } : {}),
         family: fam,
         origin: 'canonical_db',
         seatId,
@@ -3357,7 +3377,7 @@ export async function loadTexasMemberRecords(
     return a.rec.key.localeCompare(b.rec.key);
   });
 
-  return mergedWithSort.map(e => e.rec);
+  return storedMemberReceipts(client, 'us-tx', owner, Date.parse(isoAsOf), mergedWithSort.map(e => e.rec));
 }
 
 export async function loadTexasUnifiedMemberEvidence(
@@ -3365,6 +3385,7 @@ export async function loadTexasUnifiedMemberEvidence(
   input: {
     identifier: string;
     asOf?: string;
+    includeDerivedUnanimous?: boolean;
     limit?: number;
   },
 ): Promise<VerifiedTexasMemberDossier | null> {
@@ -3377,11 +3398,11 @@ export async function loadTexasUnifiedMemberEvidence(
   }
   const asOf = new Date(cutoff.ms ?? Date.now()).toISOString();
   try {
-    const records = await loadTexasMemberRecords(db, dossier.target.lrlId, asOf, dossier);
+    const records = await loadTexasMemberRecords(db, dossier.target.lrlId, asOf, dossier, input);
     return { ...dossier, records, summary: summarizeUnifiedTexasEvidence(records, 25) };
   } catch {
     // Use the same complete local ledger as a database with no admitted votes.
-    return withFloorLedger(dossier, cutoff.ms);
+    return withFloorLedger(dossier, cutoff.ms, input);
   }
 }
 
@@ -3412,6 +3433,7 @@ export function offlineTexasRecords(
     records = records.filter(r => !r.key.startsWith('tx:gambling-vote:'));
     for (const v of collectMemberFloorVotes(lrlId, cutoff)) {
       records.push({
+        ballotProvenance: 'printed',
         key: `tx:floor:${v.eventKey}:${lrlId}`, eventKey: v.eventKey, family: 'floor_vote', origin: 'stage1_corpus', seatId, lrlId,
         billIdentifier: v.billIdentifier, sessionSlug: v.session.toLowerCase(),
         label: `${v.session} ${v.occurredOn} · ${v.motionText}`, excerpt: `Floor roll ${v.eventKey} · ${v.tally}`,
@@ -3456,6 +3478,8 @@ export function offlineTexasRecords(
       records.push({
         key: `${prefix}:${b.eventKey}:${lrlId}`,
         eventKey: b.eventKey,
+        ballotProvenance: b.ballotProvenance,
+        isPassage: b.isPassage,
         family: 'floor_vote',
         origin: 'stage1_corpus',
         seatId,
@@ -4103,6 +4127,7 @@ interface Raw90RBillText {
 }
 
 interface RawRecoveredBillHistory {
+  fetchedAtUtc: string;
   session: string;
   bill: string;
   caption?: string;
@@ -4201,7 +4226,7 @@ export function readVerifiedTexasBillDetail(
   }
   const asOfMs = cutoff.ms;
 
-  const rawText = !normSession || normSession === '90R' ? get90RBillTextById().get(normBill) ?? null : null;
+  const rawText = base.prefiles90R.length ? get90RBillTextById().get(normBill) ?? null : null;
   const prefile90RText = rawText
     ? {
         stageCode: rawText.stageCode ?? null,
@@ -4228,7 +4253,7 @@ export function readVerifiedTexasBillDetail(
   }
 
   const recoveredHistories = (getRecoveredHistoriesByBill().get(normBill) ?? [])
-    .filter((h) => !normSession || h.session.toUpperCase() === normSession)
+    .filter((h) => (!normSession || h.session.toUpperCase() === normSession) && isAvailableAsOf(h.fetchedAtUtc, asOfMs))
     .map((h) => ({
       session: h.session,
       actionCount: h.actionCount,

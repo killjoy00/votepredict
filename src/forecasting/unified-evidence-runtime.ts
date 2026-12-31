@@ -130,6 +130,8 @@ export async function loadForecastRuntimeUnifiedEvidenceCoverage(
 }
 
 interface EvidenceFilters {
+  includeDerivedUnanimous?: boolean;
+  includePacPurposes?: boolean;
   asOf: string;
   family?: UnifiedMinnesotaEvidenceFamily | UnifiedTexasEvidenceFamily | 'all';
   billIdentifier?: string | null;
@@ -158,15 +160,27 @@ type ProjectedPage<T> = Omit<T, 'membershipId'> & {
   servesProbabilityWeights: false;
 };
 
+type TexasContext = {
+  pacPurposes?: Awaited<ReturnType<typeof import('@/sources/texas/stored-research').loadTexasPacReceipts>>;
+};
+
+// Resolve term or projection first. Raw PAC purposes are separate context and
+// must never inflate the member ledger, pagination or stance counts.
+async function texasContext(client: Pick<PoolClient, 'query'>, input: EvidenceFilters, lrlId: number | null): Promise<TexasContext> {
+  if (input.includePacPurposes !== true || !lrlId) return {};
+  const { loadTexasPacReceipts } = await import('@/sources/texas/stored-research');
+  return { pacPurposes: await loadTexasPacReceipts(client, lrlId, input.asOf) };
+}
+
 export type ForecastRuntimeUnifiedEvidencePage =
   | ProjectedPage<PaginatedMinnesotaForecastEvidencePage>
-  | ProjectedPage<PaginatedTexasForecastEvidencePage>
+  | (ProjectedPage<PaginatedTexasForecastEvidencePage> & TexasContext)
   | (PaginatedMinnesotaForecastEvidencePage & {
       runtimeBridgeVersion: typeof FORECAST_RUNTIME_UNIFIED_EVIDENCE_VERSION;
       jurisdiction: 'us-mn';
       servesProbabilityWeights: false;
     })
-  | (PaginatedTexasForecastEvidencePage & {
+  | (PaginatedTexasForecastEvidencePage & TexasContext & {
       runtimeBridgeVersion: typeof FORECAST_RUNTIME_UNIFIED_EVIDENCE_VERSION;
       servesProbabilityWeights: false;
     });
@@ -212,11 +226,12 @@ async function projectedPage(
     throw new RangeError('Texas projection unavailable at cutoff');
   }
   const records = dossier.target.lrlId
-    ? await loadTexasMemberRecords(client, dossier.target.lrlId, new Date(cutoff.ms).toISOString(), dossier)
+    ? await loadTexasMemberRecords(client, dossier.target.lrlId, new Date(cutoff.ms).toISOString(), dossier, input)
     : await loadTexasProjectionRecords(client, dossier, cutoff.ms);
   const summary = summarizeUnifiedTexasEvidence(records, 0);
   return {
     ...page(records), jurisdiction: 'us-tx', lrlId: dossier.target.lrlId,
+    ...await texasContext(client, input, dossier.target.lrlId),
     accessVersion: TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION, contractVersion: summary.contractVersion,
     countsByFamily: summary.countsByFamily, family: family as PaginatedTexasForecastEvidencePage['family'],
   };
@@ -237,6 +252,7 @@ export async function queryForecastRuntimeUnifiedEvidencePage(
     const page = await queryTexasUnifiedForecastEvidence(client, {
       membershipId: input.membershipId,
       asOf: input.asOf,
+      includeDerivedUnanimous: input.includeDerivedUnanimous === true,
       family: input.family as UnifiedTexasEvidenceFamily | 'all' | undefined,
       billIdentifier: input.billIdentifier,
       limit: input.limit,
@@ -244,6 +260,7 @@ export async function queryForecastRuntimeUnifiedEvidencePage(
     });
     return {
       ...page,
+      ...await texasContext(client, input, page.lrlId),
       runtimeBridgeVersion: FORECAST_RUNTIME_UNIFIED_EVIDENCE_VERSION,
       servesProbabilityWeights: false,
     };

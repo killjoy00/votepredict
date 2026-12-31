@@ -1,5 +1,7 @@
 # Stage 1 Evidence Inventory & Closeout Report (2026-12-30)
 
+> This dated inventory records the draft phase. The [December 31 closeout](STAGE1_AND_STAGE2_COMPLETION_STATUS_20261230.md) supersedes its PR status, Senate supplement breakdown and wiring assessment. The original PR labels below identify collection provenance.
+
 Baseline audited commit: `fbb788af` (2026-12-30 independent Stage 1 audit: Minnesota 82%, Texas 73%).
 Scope: **Stage 1 evidence gathering ONLY** — zero database writes, zero production deployments, zero model changes, and zero Stage 2 UI or forecast-reader wiring. Every new dataset is staged on an independent **Draft PR** off `main` awaiting review and merge approval.
 

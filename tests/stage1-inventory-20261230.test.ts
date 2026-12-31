@@ -11,8 +11,15 @@ test('Stage 1 2026-12-30 MN and TX inventories match verified counts, enforce cr
 
   assert.equal(tx.jurisdiction, 'us-tx');
   assert.equal(mn.jurisdiction, 'us-mn');
-  assert.equal(tx.stageGateStatus.stage3Active, false);
-  assert.equal(mn.stageGateStatus.stage3Active, false);
+  for (const { stageGateStatus: gate } of [tx, mn]) {
+    assert.equal(gate.stage1SubstantiallyComplete, true);
+    assert.equal(gate.stage1GapClosureWave20261230OpenAsDraftPrs, false);
+    assert.equal(gate.stage2NewDatasetsWiringPending, false);
+    assert.equal(gate.stage2RepositoryWiringComplete, true);
+    assert.equal(gate.stage3Active, false);
+    assert.ok(gate.remainingStage1Gaps.length);
+    assert.ok(fs.existsSync(gate.repositoryStatusReport));
+  }
 
   const txWave = tx.stage1GapClosureWave20261230DraftPrs as Record<string, Record<string, unknown>>;
   const mnWave = mn.stage1GapClosureWave20261230DraftPrs as Record<string, Record<string, unknown>>;
@@ -29,6 +36,18 @@ test('Stage 1 2026-12-30 MN and TX inventories match verified counts, enforce cr
     assert.equal(entry.spotCheck, '30/30 passed (0.00% error rate)');
     assert.ok(doc.includes(`#${entry.draftPr}`), `Closeout doc missing MN Draft PR #${entry.draftPr}`);
   }
+
+  const floor = txWave.txItem3SenateFloorVotesUnanimousAndJournal;
+  const manifest = JSON.parse(fs.readFileSync(String(floor.manifestPath), 'utf8'));
+  const rolls = manifest.summary.byCategory;
+  const ballots = manifest.summary.ballotsAddedByCategory;
+  const total = (counts: Record<string, number>, filter: RegExp) =>
+    Object.entries(counts).reduce((n, [k, v]) => n + (filter.test(k) ? v : 0), 0);
+  assert.equal(total(rolls, /derived_from_unanimous/), 2710);
+  assert.equal(total(rolls, /printed_(full|dissent)/), 298);
+  assert.equal(total(ballots, /via_same_as_previous/), floor.previousRollBallots);
+  assert.equal(total(rolls, /absent_only|sub_quorum|certification_anomaly/), floor.zeroBallotHolds);
+  assert.equal(total(rolls, /.*/), 3998);
 
   // Spot-check key headline totals
   assert.equal(txWave.txItem1HistoricalBillTexts86Rto89R.totalVersionedDocuments, 92977);

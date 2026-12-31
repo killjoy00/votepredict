@@ -5,14 +5,17 @@
   "stage": "stage_1_evidence_collection",
   "stageGateStatus": {
     "stage1SubstantiallyComplete": true,
-    "stage1GapClosureWave20261230OpenAsDraftPrs": true,
+    "stage1GapClosureWave20261230OpenAsDraftPrs": false,
     "stage2ReadyToBegin": true,
     "stage2HeldPendingUserApproval": false,
-    "stage2NewDatasetsWiringPending": true,
+    "stage2NewDatasetsWiringPending": false,
+    "stage2RepositoryWiringComplete": true,
+    "repositoryStatusAsOf": "2026-12-31",
+    "repositoryStatusReport": "docs/STAGE1_AND_STAGE2_COMPLETION_STATUS_20261230.md",
     "stage3Active": false,
     "remainingStage1Gaps": [
       "TX #2 Senate committee votes: 286 targets return HTTP 404 (proven_not_published, mostly resolutions) + 9 GAA/redistricting cover-book PDFs without vote tables (proven_not_published); 3 clerk-blank/mismatched *S.pdf files remain published_not_yet_collected",
-      "TX #3 Senate floor votes: 547 passage and 442 non-passage sub-quorum abbreviated rolls without printed names or previous-roll cross-references in the official Senate Journal (proven_not_published)",
+      "TX #3 Senate floor votes: 990 holds with no eligible ballots (577 sub-quorum, 412 absent-only references, 1 non-Senate certification anomaly)",
       "TX #7 Candidate statements & questionnaires: Ballotpedia is bot-challenge gated (published_not_yet_collected, never bypassed); 15 Senate video-only media items have no text transcript (proven_not_published); VOTE411/LWV Texas questionnaires collected for 3 pilot races (6 candidates, 30 Q&A pairs) with statewide crawl remaining published_not_yet_collected under Crawl-delay: 10",
       "Post-convening refresh: SD-14, SD-16, and HD-93 special elections plus 90R committee rosters and 28 incoming freshman LRL IDs after the 90th Legislature convenes on January 12, 2027"
     ]
@@ -380,8 +383,14 @@
       "passagePreviousRollDissentOnly": 296,
       "nonPassageUnanimousDerivedRolls": 1156,
       "nonPassageUnanimousDerivedBallots": 35834,
-      "provenNotPublishedSubQuorumPassage": 547,
-      "provenNotPublishedSubQuorumNonPassage": 442,
+      "nonPassagePreviousRollDissentOnly": 1,
+      "previousRollBallots": 330,
+      "provenNotPublishedSubQuorumPassage": 139,
+      "provenNotPublishedSubQuorumNonPassage": 438,
+      "absentOnlyPassage": 408,
+      "absentOnlyNonPassage": 4,
+      "nonSenateCertificationAnomaly": 1,
+      "zeroBallotHolds": 990,
       "spotCheck": "30/30 passed (0.00% error rate)"
     },
     "txItem4WitnessLists87Rand88R": {
