@@ -22,6 +22,9 @@ import {
   readVerifiedTexasMemberCommitteeVotes,
   readVerifiedTexasMemberEvidence,
   readVerifiedTexasMemberFloorVotes,
+  readVerifiedTexasMemberOutsideSpending,
+  readVerifiedTexasMemberSenateFloorSupplement,
+  type TexasSenateFloorSupplementSummary,
   type UnifiedTexasEvidenceFamily,
   type UnifiedTexasEvidenceRecord,
 } from './unified-evidence';
@@ -64,6 +67,8 @@ export interface UnifiedTexasEvidenceCoverageDigest {
     nay: number;
     other: number;
   };
+  /** Separate summary for Texas Senate unanimous-tally derived & same-as-previous-roll supplement ballots (TX #3). */
+  unanimousDerivedFloorVoteSummary: TexasSenateFloorSupplementSummary;
   committeeVoteSummary: {
     totalRecorded: number;
     yea: number;
@@ -75,6 +80,22 @@ export interface UnifiedTexasEvidenceCoverageDigest {
   coverageDigestSha256: string;
   topRecordKeys: string[];
   items: UnifiedTexasForecastEvidenceItem[];
+}
+
+function emptyUnanimousDerivedSummary(): TexasSenateFloorSupplementSummary {
+  return {
+    totalRecorded: 0,
+    passageCount: 0,
+    nonPassageCount: 0,
+    yea: 0,
+    nay: 0,
+    other: 0,
+    derivedUnanimousCount: 0,
+    derivedUnanimousPassageCount: 0,
+    derivedUnanimousNonPassageCount: 0,
+    prevRollFullCount: 0,
+    prevRollDissentOnlyCount: 0,
+  };
 }
 
 function emptyCounts(): Record<UnifiedTexasEvidenceFamily, number> {
@@ -129,10 +150,11 @@ export function readTexasSeatEvidenceCoverageDigest(
   const committeeVotes = readVerifiedTexasMemberCommitteeVotes(identifier, { asOf: isoAsOf, pageSize: 1 });
   const maxItems = Math.min(200, Math.max(1, Math.trunc(options.maxItems ?? 50)));
   const top = dossier.records.slice(0, maxItems);
+  const unanimousDerived = floorVotes?.unanimousDerivedSummary ?? emptyUnanimousDerivedSummary();
 
   const digest = createHash('sha256')
     .update(
-      `${identifier}|${isoAsOf}|${dossier.summary.coverageDigestSha256}|fv:${floorVotes?.completeRollCount ?? 0}|do:${floorVotes?.dissentOnlyCount ?? 0}|cv:${committeeVotes?.totalAllVotes ?? 0}`,
+      `${identifier}|${isoAsOf}|${dossier.summary.coverageDigestSha256}|fv:${floorVotes?.completeRollCount ?? 0}|do:${floorVotes?.dissentOnlyCount ?? 0}|ud:${unanimousDerived.totalRecorded}|cv:${committeeVotes?.totalAllVotes ?? 0}`,
     )
     .digest('hex');
 
@@ -157,6 +179,7 @@ export function readTexasSeatEvidenceCoverageDigest(
       nay: floorVotes?.dissentOnlyNayTotal ?? 0,
       other: floorVotes?.dissentOnlyOtherTotal ?? 0,
     },
+    unanimousDerivedFloorVoteSummary: unanimousDerived,
     committeeVoteSummary: {
       totalRecorded: committeeVotes?.totalAllVotes ?? 0,
       yea: committeeVotes?.yeaTotal ?? 0,
@@ -483,6 +506,8 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
         nay: 0,
         other: 0,
       },
+      unanimousDerivedFloorVoteSummary:
+        offline?.unanimousDerivedFloorVoteSummary ?? emptyUnanimousDerivedSummary(),
       committeeVoteSummary: offline?.committeeVoteSummary ?? {
         totalRecorded: 0,
         yea: 0,
@@ -532,6 +557,7 @@ export async function queryTexasUnifiedForecastEvidence(
     asOf: string;
     family?: UnifiedTexasEvidenceFamily | 'all';
     billIdentifier?: string | null;
+    includeDerivedUnanimous?: boolean;
     limit?: number;
     offset?: number;
   },
@@ -576,7 +602,9 @@ export async function queryTexasUnifiedForecastEvidence(
   if (!lrlId || !legislatorId) return empty;
 
   const offlineDossier = readVerifiedTexasMemberEvidence(`tx-lrl:${lrlId}`, { asOf: isoAsOf });
-  const records = await loadTexasMemberRecords(client, lrlId, isoAsOf, offlineDossier);
+  const records = await loadTexasMemberRecords(client, lrlId, isoAsOf, offlineDossier, {
+    includeDerivedUnanimous: Boolean(input.includeDerivedUnanimous),
+  });
   const countsByFamily = emptyCounts();
   for (const record of records) {
     countsByFamily[record.family] += 1;
@@ -619,7 +647,9 @@ export {
   readTexasStage2ReadinessSummary,
   readVerifiedTexasMemberEvidence,
   readVerifiedTexasMemberFloorVotes,
+  readVerifiedTexasMemberSenateFloorSupplement,
   readVerifiedTexasMemberCommitteeVotes,
+  readVerifiedTexasMemberOutsideSpending,
   readVerifiedTexasBillReceipts,
   readVerifiedTexasBillDetail,
   loadTexasUnifiedMemberEvidence,
