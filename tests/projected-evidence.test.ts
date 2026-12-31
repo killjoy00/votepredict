@@ -21,15 +21,22 @@ test('All Minnesota projections share their complete receipt contents with each 
     const full = summarizeUnifiedMinnesotaEvidence(records, records.length);
     total += full.total;
     for (const read of readers) {
-      const page = await read({ jurisdiction:'us-mn', projectedKey, asOf, limit:500 }, db);
-      assert.equal(page.membershipId, null);
-      assert.equal(page.servesProbabilityWeights, false);
-      assert.equal(page.hasMore, false);
-      assert.deepEqual(page.items, full.recentRecords);
-      assert.deepEqual(page.countsByFamily, full.countsByFamily);
+      const collected = [];
+      let offset = 0;
+      let lastPage;
+      do {
+        lastPage = await read({ jurisdiction:'us-mn', projectedKey, asOf, limit:500, offset }, db);
+        assert.equal(lastPage.membershipId, null);
+        assert.equal(lastPage.servesProbabilityWeights, false);
+        collected.push(...lastPage.items);
+        offset += lastPage.items.length;
+      } while (lastPage.hasMore);
+      assert.equal(lastPage.hasMore, false);
+      assert.deepEqual(collected, full.recentRecords);
+      assert.deepEqual(lastPage.countsByFamily, full.countsByFamily);
     }
   }
-  assert.equal(total, 6579);
+  assert.equal(total, 24537);
 });
 
 test('All pending Texas members retain seat-only evidence and no predecessor identity', async () => {
