@@ -113,7 +113,7 @@ async function readers(db:PoolClient) {
       const hits=records.filter(r=>entries.some(e=>r.sourceSha256===e.sha256));
       assert.deepEqual(hits.map(r=>r.sourceSha256).sort(),own.map(e=>e.sha256).sort());
     };
-    const canonical=await loadTexasMemberRecords(db,id,asOf,null);
+    const { records:canonical }=await loadTexasMemberRecords(db,id,asOf,null);
     check(canonical.filter(r=>r.family==='statement' && r.stance===null));
     const seat=seats.find((s:{lrlMemberId:number})=>s.lrlMemberId===id);
     if (!seat) continue;
@@ -132,7 +132,7 @@ async function readers(db:PoolClient) {
   for (const e of entries) {
     if (proofs.has(e.proof)) continue;
     proofs.add(e.proof);
-    const found=async (p:Publication,t:string)=>(await loadTexasMemberRecords(db,p.lrlId,t,null))
+    const found=async (p:Publication,t:string)=>(await loadTexasMemberRecords(db,p.lrlId,t,null)).records
       .some(r=>r.sourceSha256===p.sha256);
     assert(!await found(e,e.usableAfter));
     assert(await found(e,new Date(Date.parse(e.usableAfter)+1).toISOString()));

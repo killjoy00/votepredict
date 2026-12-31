@@ -14,10 +14,14 @@ import { gunzipSync } from 'node:zlib';
  *   if the bill is absent from the `voted` shard.
  * - Strict two-clock `asOf` safety: per-document `publishedOn` is NOT present in TLO bulk HTML
  *   shards and is NEVER fabricated (`publishedOn: null`). Instead, historical availability uses
- *   each completed session's official sine die adjournment date as a conservative upper bound
+ *   each completed session's official sine die adjournment date as the earliest instant
  *   (`availabilityBasis: 'session_sine_die_conservative_upper_bound'`), so mid-session backtests
  *   (e.g., `2025-04-01` during `89R`) NEVER see `89R` documents, while completed prior sessions
  *   (`86R`, `87R`, `88R` and their specials) are safely available for historical backtesting.
+ * - Senate Research Center analyses and LBB fiscal notes print their own date (`printedOn`).
+ *   Enrolled analyses are routinely dated weeks after sine die, so the later of the two dates
+ *   applies (`printed_document_date`). An enrolled analysis with no readable date waits for
+ *   its capture time.
  * - Fails closed on any invalid `asOf` timestamp (e.g., `"bad"`, `"2026-02-30"`, timezone-less datetime).
  */
 
@@ -97,6 +101,51 @@ function parseStrictCutoffMs(asOf: string | null | undefined): { valid: boolean;
   }
   const ms = Date.parse(trimmed);
   return Number.isFinite(ms) ? { valid: true, ms } : { valid: false, ms: null };
+}
+
+export type TexasDocumentAvailabilityBasis =
+  | 'session_sine_die_conservative_upper_bound'
+  | 'printed_document_date'
+  | 'collection_timestamp';
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august',
+  'september', 'october', 'november', 'december'];
+
+/**
+ * The date an analysis or fiscal note prints for itself. It stands alone on one of the
+ * opening lines; dates inside the narrative (effective dates, expirations) are not used.
+ */
+export function printedTexasDocumentDate(text: string): string | null {
+  for (const line of text.split('\n', 16)) {
+    const numeric = line.trim().match(/^(\d{1,2})\/(\d{1,2})\/(20\d{2})$/);
+    const named = line.trim().match(/^([A-Za-z]+) (\d{1,2}), (20\d{2})$/);
+    const parts = numeric ? [numeric[3], Number(numeric[1]), numeric[2]]
+      : named ? [named[3], MONTHS.indexOf(named[1].toLowerCase()) + 1, named[2]] : null;
+    if (!parts || !parts[1]) continue;
+    const day = `${parts[0]}-${String(parts[1]).padStart(2, '0')}-${String(parts[2]).padStart(2, '0')}`;
+    if (parseStrictCutoffMs(day).valid) return day;
+  }
+  return null;
+}
+
+function documentAvailability(rec: RawBillTextRecord | RawAnalysisOrFiscalNoteRecord): {
+  printedOn?: string | null;
+  usableAfter: string;
+  availabilityBasis: TexasDocumentAvailabilityBasis;
+} {
+  const session = sessionAvailability(rec.session, rec.fetchedAtUtc);
+  if (!('docType' in rec)) return session;
+  const printedOn = printedTexasDocumentDate(rec.text);
+  if (session.availabilityBasis === 'collection_timestamp') return { printedOn, ...session };
+  if (printedOn) {
+    const printed = `${printedOn}T23:59:59.999Z`;
+    return printed > session.usableAfter
+      ? { printedOn, usableAfter: printed, availabilityBasis: 'printed_document_date' }
+      : { printedOn, ...session };
+  }
+  return rec.docType === 'bill_analysis' && rec.stageCode.toUpperCase() === 'F'
+    ? { printedOn, usableAfter: rec.fetchedAtUtc, availabilityBasis: 'collection_timestamp' }
+    : { printedOn, ...session };
 }
 
 function sessionAvailability(
@@ -214,7 +263,7 @@ export interface TexasHistoricalBillTextVersion {
   sourceSha256: string;
   publishedOn: null;
   usableAfter: string;
-  availabilityBasis: 'session_sine_die_conservative_upper_bound' | 'collection_timestamp';
+  availabilityBasis: TexasDocumentAvailabilityBasis;
   fetchedAtUtc: string;
 }
 
@@ -363,9 +412,11 @@ export interface TexasHistoricalAnalysisOrFiscalNote {
   fullText: string | null;
   sourceUrl: string;
   sourceSha256: string;
+  /** Date the document prints for itself. Not evidence of when it was posted. */
+  printedOn: string | null;
   publishedOn: null;
   usableAfter: string;
-  availabilityBasis: 'session_sine_die_conservative_upper_bound' | 'collection_timestamp';
+  availabilityBasis: TexasDocumentAvailabilityBasis;
   fetchedAtUtc: string;
 }
 
@@ -386,7 +437,7 @@ export function texasHistoricalDocument(
     wordCount: rec.wordCount ?? 0, charCount: rec.charCount ?? rec.text.length,
     excerpt: rec.text.slice(0, maxExcerptChars), fullText: includeFullText ? rec.text : null,
     sourceUrl: rec.sourceUrl, sourceSha256: rec.sourceSha256, publishedOn: null,
-    ...sessionAvailability(rec.session, rec.fetchedAtUtc), fetchedAtUtc: rec.fetchedAtUtc,
+    ...documentAvailability(rec), fetchedAtUtc: rec.fetchedAtUtc,
   };
   return 'docType' in rec
     ? { ...common, docType: rec.docType, stageCode: rec.stageCode, stageLabel: rec.stageLabel }
@@ -539,6 +590,18 @@ export function readTexasBillResearchPacketForForecast(
     billAnalyses: docs.filter((d) => d.docType === 'bill_analysis'),
     fiscalNotes: docs.filter((d) => d.docType === 'fiscal_note'),
   };
+}
+
+type TexasDocument = TexasHistoricalBillTextVersion | TexasHistoricalAnalysisOrFiscalNote;
+
+/** Texts before analyses before fiscal notes, each in legislative stage order. */
+export function compareTexasDocuments(a: TexasDocument, b: TexasDocument): number {
+  const rank = (d: TexasDocument) => 'docType' in d
+    ? [d.docType === 'bill_analysis' ? 1 : 2, d.stageCode] as const : [0, d.versionCode] as const;
+  const [ka, sa] = rank(a);
+  const [kb, sb] = rank(b);
+  return ka - kb || (VERSION_ORDER[sa.toUpperCase()] ?? 99) - (VERSION_ORDER[sb.toUpperCase()] ?? 99) ||
+    sa.localeCompare(sb);
 }
 
 /** Expose currently loaded shard keys for test verification of lazy loading. */

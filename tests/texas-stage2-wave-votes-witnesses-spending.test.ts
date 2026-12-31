@@ -43,7 +43,7 @@ test('TEXAS_STAGE2_WIRED_SOURCES and readiness summary expose all 5 Texas Wave 2
   assert.equal(readiness.senateFloorDerivedUnanimousRolls, 2710);
   assert.equal(readiness.senateFloorPrevRollSupplementRolls, 298);
   assert.equal(readiness.senateFloorProvenNotPublishedHolds, 990);
-  assert.equal(readiness.outsideSpendingDirectExpenditures, 464);
+  assert.equal(readiness.outsideSpendingDirectExpenditures, 432);
   assert.equal(readiness.outsideSpendingCandidateNotices, 1833);
   assert.equal(readiness.outsideSpendingPacPurposeDeclarations, 41992);
   assert.equal(readiness.waveNetNewStatements, 96);

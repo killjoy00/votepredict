@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { PoolClient } from 'pg';
+import { loadStage2Receipts, replaceWaveReceipts, type Stage2ReceiptSource } from '../../evidence/stage2-receipts';
 import {
   TEXAS_STAGE2_WIRED_SOURCES,
   UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
@@ -79,6 +80,7 @@ export interface UnifiedTexasEvidenceCoverageDigest {
   latestUsableAfter: string | null;
   coverageDigestSha256: string;
   topRecordKeys: string[];
+  stage2Receipts?: Stage2ReceiptSource;
   items: UnifiedTexasForecastEvidenceItem[];
 }
 
@@ -428,6 +430,9 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
   }
 
   const originals = await texasCanonicalOriginalKeys(client, identityRes.rows.map(row => row.external_key), isoAsOf);
+  const subjects = [...new Set(identityRes.rows.flatMap(row => extractTexasLrlId(row.external_key) ? ['tx-lrl:' + extractTexasLrlId(row.external_key)] : []))];
+  const { bySubject, origin: stage2Receipts } = await loadStage2Receipts<UnifiedTexasEvidenceRecord>(
+    client, 'us-tx', 'members', subjects, cutoff.ms, () => []);
   for (const row of identityRes.rows) {
     const lrlId = extractTexasLrlId(row.external_key);
     const offline = lrlId ? readTexasSeatEvidenceCoverageDigest(`tx-lrl:${lrlId}`, isoAsOf, { maxItems }) : null;
@@ -444,7 +449,9 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
     // deduplication rules as `queryTexasUnifiedForecastEvidence` so digest totals
     // reconcile 1:1 with full paginated retrieval across every family.
     const nonOverlappingOffline = offlineDossier
-      ? offlineTexasRecords(offlineDossier, canonicalFamilies, cutoff.ms, originals.get(row.external_key))
+      ? replaceWaveReceipts(
+          offlineTexasRecords(offlineDossier, canonicalFamilies, cutoff.ms, originals.get(row.external_key)),
+          bySubject.get(`tx-lrl:${lrlId}`)!, stage2Receipts, offlineDossier.target.seatId ?? null)
       : [];
 
     const countsByFamily = emptyCounts();
@@ -518,6 +525,7 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
       latestUsableAfter,
       coverageDigestSha256: digest,
       topRecordKeys: topItems.slice(0, 20).map((i) => i.key),
+      stage2Receipts,
       items: topItems,
     });
   }
@@ -539,6 +547,7 @@ export interface PaginatedTexasForecastEvidencePage {
   offset: number;
   hasMore: boolean;
   countsByFamily: Record<UnifiedTexasEvidenceFamily, number>;
+  stage2Receipts?: Stage2ReceiptSource;
   items: UnifiedTexasEvidenceRecord[];
 }
 
@@ -558,6 +567,7 @@ export async function queryTexasUnifiedForecastEvidence(
     family?: UnifiedTexasEvidenceFamily | 'all';
     billIdentifier?: string | null;
     includeDerivedUnanimous?: boolean;
+    sessionSlug?: string | null;
     limit?: number;
     offset?: number;
   },
@@ -602,7 +612,7 @@ export async function queryTexasUnifiedForecastEvidence(
   if (!lrlId || !legislatorId) return empty;
 
   const offlineDossier = readVerifiedTexasMemberEvidence(`tx-lrl:${lrlId}`, { asOf: isoAsOf });
-  const records = await loadTexasMemberRecords(client, lrlId, isoAsOf, offlineDossier, {
+  const { records, stage2Receipts } = await loadTexasMemberRecords(client, lrlId, isoAsOf, offlineDossier, {
     includeDerivedUnanimous: Boolean(input.includeDerivedUnanimous),
   });
   const countsByFamily = emptyCounts();
@@ -616,6 +626,7 @@ export async function queryTexasUnifiedForecastEvidence(
   const filtered = records
     .filter((r) => {
       if (family !== 'all' && r.family !== family) return false;
+      if (input.sessionSlug && r.sessionSlug?.toLowerCase() !== input.sessionSlug.toLowerCase()) return false;
       if (billCompact && (!r.billIdentifier || r.billIdentifier.toUpperCase().replace(/[^A-Z0-9]/g, '') !== billCompact)) {
         return false;
       }
@@ -636,6 +647,7 @@ export async function queryTexasUnifiedForecastEvidence(
     offset,
     hasMore: offset + limit < filtered.length,
     countsByFamily,
+    stage2Receipts,
     items: filtered.slice(offset, offset + limit),
   };
 }

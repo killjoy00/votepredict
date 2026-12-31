@@ -2,8 +2,8 @@
   "schemaVersion": "texas-senate-floor-votes-supplement-manifest-v1",
   "generatedAtUtc": "2026-12-30T14:57:22Z",
   "dataFile": "data/texas/senate-floor-votes-supplement-87r-89r-20261230.json.gz",
-  "dataFileSha256": "b139badc442955f190eb3abbf23f926d6f2257df0d277fd975ceab62f28935b0",
-  "dataFileBytes": 169199,
+  "dataFileSha256": "dc757f085ac0475fae307e7223f4b268f91dbab87572ef389d111b99684f4d3e",
+  "dataFileBytes": 169116,
   "journalsVerifiedCount": 258,
   "journalSha256Mismatches": 0,
   "sessionActiveRosterProofs": {

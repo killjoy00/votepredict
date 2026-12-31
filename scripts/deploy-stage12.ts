@@ -80,7 +80,7 @@ async function baseline(db:PoolClient) {
 }
 
 async function verify(db:PoolClient,before:unknown) {
-  await assertLedger(db,45);
+  await assertLedger(db,head);
   assert.deepEqual(await baseline(db),before);
   await verifyProjections(db);
   const check=(await db.query(`SELECT
@@ -105,25 +105,29 @@ async function locked(db:PoolClient) {
   assert.equal((await db.query("SELECT FROM jurisdictions WHERE slug='us-tx'")).rowCount,0);
 }
 
+// The commit modes replay admissions made at migration 45 and stay pinned to it.
+// Rehearsals run on a database migrated to the current head.
+const head = rehearsal ? ledger.length : 45;
+
 async function run() {
-  assert.equal(ledger.length,45);
+  assert(ledger.length>=45);
   const pool=await database();
   const db=await pool.connect();
   try {
     milestone('preflight');
     if (search) {
       const { admitSearch } = await import('./admit-state-search');
-      await admitSearch(db,rehearsal,requireHead,()=>assertLedger(db,45),()=>baseline(db),milestone);
+      await admitSearch(db,rehearsal,requireHead,()=>assertLedger(db,head),()=>baseline(db),milestone);
       return;
     }
     if (review) {
       const {reviewStage12}=await import('./review-stage12');
-      await reviewStage12(db,rehearsal,requireHead,()=>assertLedger(db,45),()=>baseline(db),milestone);
+      await reviewStage12(db,rehearsal,requireHead,()=>assertLedger(db,head),()=>baseline(db),milestone);
       return;
     }
     if (publications) {
       const { recover } = await import('./recover-texas-publications');
-      await recover(db,rehearsal,requireHead,()=>assertLedger(db,45),()=>baseline(db),milestone);
+      await recover(db,rehearsal,requireHead,()=>assertLedger(db,head),()=>baseline(db),milestone);
       return;
     }
     await locked(db);
@@ -136,16 +140,16 @@ async function run() {
       assert.deepEqual([before.people,before.terms,before.bills,before.ballots,before.evidence],[292,612,31011,371885,344597]);
       await assertLedger(db,37);
       milestone('migrations');
-      for (const row of ledger.slice(37)) {
+      for (const row of ledger.slice(37,45)) {
         await db.query(readFileSync('migrations/'+row.filename,'utf8'));
         await db.query('INSERT INTO votepredict_schema_migrations(filename,checksum) VALUES($1,$2)',[row.filename,row.checksum]);
       }
-      await assertLedger(db,45);
+      await assertLedger(db,head);
       // Release view locks before importing ballots. All data shares the next transaction.
       await db.query('COMMIT');
       await locked(db);
     }
-    await assertLedger(db,45);
+    await assertLedger(db,head);
     milestone('corpus');
     const result=await admitTexasStage1Corpus(db);
     assert.deepEqual(result.reconciliation,{

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { diagnoseEvidence, type EvidenceDiagnostics } from './diagnostics';
 import { applyEvidenceSignals } from './impact';
 import { evidenceImpactPolicy } from './policy';
-import type { DeepResearchProvider, DeepResearchProviderResult, DeepResearchSourceReference, DeepResearchSubject } from './provider';
+import type { DeepResearchProvider, DeepResearchProviderResult, DeepResearchSourceReference, DeepResearchSubject, StoredMemberEvidence } from './provider';
 import { selectDeepResearchTargets, type DeepResearchCandidate } from './targeting';
 import type { DeepResearchTarget, EvidenceDraft, EvidenceSignal } from './types';
 
@@ -22,6 +22,8 @@ export interface DeepResearchContext {
   subject?: DeepResearchSubject;
   passageRule: PassageRule;
   targetLimit?: number;
+  /** Stored records for the selected targets, passed to the provider at zero weight. */
+  loadStoredEvidence?: (membershipIds: readonly string[]) => Promise<ReadonlyMap<string, StoredMemberEvidence>>;
 }
 
 export interface DeepMemberEvidenceDecision {
@@ -90,6 +92,7 @@ export async function executeDeepResearch(
 ): Promise<DeepResearchExecution> {
   const targets = planDeepResearch(members, context);
   const memberById = new Map(members.map((member) => [member.membershipId, member]));
+  const stored = await context.loadStoredEvidence?.(targets.map((target) => target.membershipId));
   const providerResult: DeepResearchProviderResult = await provider.research({
     forecastId: context.forecastId,
     billId: context.billId,
@@ -99,7 +102,9 @@ export async function executeDeepResearch(
     subject: context.subject,
     targets: targets.map((target) => {
       const member = memberById.get(target.membershipId);
+      const storedEvidence = stored?.get(target.membershipId);
       return {
+        ...(storedEvidence ? { storedEvidence } : {}),
         membershipId: target.membershipId,
         memberName: member?.memberName,
         party: member?.party,

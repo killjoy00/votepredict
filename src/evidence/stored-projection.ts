@@ -1,12 +1,15 @@
 import type { PoolClient } from 'pg';
 import { isDeepStrictEqual } from 'node:util';
+import { isMissingSchema } from './stage2-receipts';
 
 const SNAPSHOT = '20261228';
 
 // Resolve identity and apply the state-specific cutoff first. Read the entire
 // member snapshot before family filters or pagination. Match by stable key, not
 // JSONB field order or PostgreSQL row order. Never splice two partial snapshots.
-export async function storedProjection<T extends {key:string}>(
+// This snapshot is a frozen review: rows that differ from the reviewed bundle are not
+// served. The gambling tag is derived from the caption at read time, not reviewed here.
+export async function storedProjection<T extends {key:string; gamblingRelated?:boolean}>(
   db: Pick<PoolClient,'query'>, state: 'us-mn'|'us-tx', key: string,
   cutoffMs: number|null, approved: T[], vintage: '20261228'|'20261229-publications'|'20261229-search'=SNAPSHOT,
 ): Promise<T[]> {
@@ -17,8 +20,9 @@ export async function storedProjection<T extends {key:string}>(
     rows = (await db.query<{receipt:T}>(`
       SELECT receipt FROM public.projected_evidence_asof($1,$2,$3,$4::timestamptz)
       LIMIT $5`, [state,vintage,key,cutoff,approved.length+1])).rows;
-  } catch {
-    // The existing verified bundle supports offline readers and pre-migration databases.
+  } catch (error) {
+    // The existing verified bundle supports pre-migration databases. Real failures propagate.
+    if (!isMissingSchema(error)) throw error;
     return approved;
   }
   if (rows.length!==approved.length) return approved;
@@ -28,7 +32,9 @@ export async function storedProjection<T extends {key:string}>(
   for (const row of approved) {
     const result = byKey.get(row.key);
     // JSONB omits optional undefined attributes in the serialized original.
-    if (!result || !isDeepStrictEqual(result,JSON.parse(JSON.stringify(row)))) return approved;
+    if (!result) return approved;
+    if (row.gamblingRelated !== undefined) result.gamblingRelated = row.gamblingRelated;
+    if (!isDeepStrictEqual(result,JSON.parse(JSON.stringify(row)))) return approved;
     ordered.push(result);
   }
   return ordered;

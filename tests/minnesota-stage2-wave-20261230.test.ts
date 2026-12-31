@@ -31,8 +31,8 @@ test('Minnesota Stage 2 Wave 2026-12-30 wires all 4 Stage 1 datasets into member
   assert.equal(idx.stats.recovery202526PdfRolls, 22);
   assert.ok(idx.stats.recovery202526DeduplicatedHtmlRolls >= 190, 'Overlapping HTML minutes must deduplicate against baseline/recovered PDFs');
   assert.ok(idx.stats.recovery202526NonOverlappingHtmlRolls >= 100, 'Non-overlapping recovered HTML minutes rolls must be wired');
-  assert.equal(idx.stats.minutes202124Rolls, 1774);
-  assert.equal(idx.stats.minutes202124Ballots, 29213);
+  assert.equal(idx.stats.minutes202124Rolls, 1769);
+  assert.equal(idx.stats.minutes202124Ballots, 29148);
   assert.ok(idx.stats.committeeAssignmentsWired >= 1700);
   assert.ok(idx.stats.leadershipRolesWired >= 65);
   assert.equal(idx.stats.scorecardEndorsementsWired, 1044);

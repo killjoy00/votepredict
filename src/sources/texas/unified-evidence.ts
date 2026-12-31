@@ -1,4 +1,6 @@
-import { storedMemberReceipts } from '../../evidence/stage2-receipts';
+import {
+  isDatabaseUnavailable, isMissingSchema, isWaveReceipt, storedMemberReceipts, type Stage2ReceiptSource,
+} from '../../evidence/stage2-receipts';
 import searchReview from '../../../data/texas/platform-search-20261229.json';
 import sourceReview from '../../../data/texas/source-review-20261229.json';
 import sourceReviewSupplement from '../../../data/texas/source-review-supplement-20261230.json';
@@ -1348,6 +1350,7 @@ export interface TexasMemberCommitteeVoteSessionSummary {
   nays: number;
   other: number;
   committees: string[];
+  billIds: string[];
   latestDate: string;
   sampleSourceUrl: string;
 }
@@ -1380,6 +1383,7 @@ function getCommitteeVotesByLrl(): Map<number, TexasMemberCommitteeVoteSessionSu
       session: string;
       committeeName: string;
       date: string;
+      billId?: string | null;
       hasNamedBallots: boolean;
       tallyVerified?: boolean;
       uniqueMemberChoices?: boolean;
@@ -1399,6 +1403,7 @@ function getCommitteeVotesByLrl(): Map<number, TexasMemberCommitteeVoteSessionSu
       nays: number;
       other: number;
       committees: Set<string>;
+      billIds: Set<string>;
       latestDate: string;
       sampleSourceUrl: string;
     }
@@ -1420,6 +1425,7 @@ function getCommitteeVotesByLrl(): Map<number, TexasMemberCommitteeVoteSessionSu
           nays: 0,
           other: 0,
           committees: new Set<string>(),
+          billIds: new Set<string>(),
           latestDate: vote.date,
           sampleSourceUrl: url,
         };
@@ -1431,6 +1437,7 @@ function getCommitteeVotesByLrl(): Map<number, TexasMemberCommitteeVoteSessionSu
       else if (vNorm === 'nay' || vNorm === 'no') cur.nays += 1;
       else cur.other += 1;
       if (vote.committeeName) cur.committees.add(vote.committeeName);
+      if (vote.billId) cur.billIds.add(vote.billId);
       if (vote.date && vote.date > cur.latestDate) {
         cur.latestDate = vote.date;
         cur.sampleSourceUrl = url;
@@ -1448,6 +1455,7 @@ function getCommitteeVotesByLrl(): Map<number, TexasMemberCommitteeVoteSessionSu
       nays: entry.nays,
       other: entry.other,
       committees: [...entry.committees].sort(),
+      billIds: [...entry.billIds].sort(),
       latestDate: entry.latestDate,
       sampleSourceUrl: entry.sampleSourceUrl,
     });
@@ -1465,6 +1473,8 @@ export interface VerifiedTexasMemberDossier {
   target: ResolvedTexasTarget;
   summary: UnifiedTexasEvidenceSummary;
   records: UnifiedTexasEvidenceRecord[];
+  /** Where the Stage 2 receipts in this result came from. */
+  stage2Receipts?: Stage2ReceiptSource;
   tecFinance: RawTecFinanceMember | null;
   tecLobbying: RawTecLobbyMember | null;
   scorecards: RawScorecardEntry[];
@@ -2100,7 +2110,8 @@ export function readVerifiedTexasMemberEvidence(
       sourceUrl: `https://capitol.texas.gov/Committees/MembershipCmte.aspx?LegSess=89R&CmteCode=${committeeCode}`,
       sourceSha256: idx.committeeRosterShaByCode.get(committeeCode) ?? null,
       usableAfter: toIsoDateFloor(appointmentDate),
-      gamblingRelated: /state affairs|licensing|ways & means|finance/i.test(committeeName),
+      // Committee jurisdiction does not make an assignment gambling evidence.
+      gamblingRelated: false,
     });
     if (kept) eligibleCommittees89R.push({ committeeCode, committeeName, role });
   }
@@ -2260,7 +2271,7 @@ export function readVerifiedTexasMemberEvidence(
       sourceUrl: 'https://raw.githubusercontent.com/killjoy00/votepredict/0277cb3cd785b8bec1be98b1e9a8f7012a8e4c7f/data/texas/committee-votes-87r-89r-20261225.json.gz',
       sourceSha256: idx.committeeVotesShardSha,
       usableAfter: toIsoDateFloor(cv.latestDate),
-      gamblingRelated: cv.committees.some((c) => /state affairs|licensing|ways & means|finance/i.test(c)),
+      gamblingRelated: cv.billIds.some((bill) => isTexasGamblingBill(cv.session, bill)),
     });
     if (kept) eligibleCommitteeVoteSessions.push(cv);
   }
@@ -2283,7 +2294,7 @@ export function readVerifiedTexasMemberEvidence(
       sourceUrl: scv.representativeSourceUrl,
       sourceSha256: scv.representativeSourceSha256,
       usableAfter: scv.latestUsableAfter,
-      gamblingRelated: scv.committees.some((c) => /state affairs|licensing|ways & means|finance/i.test(c)),
+      gamblingRelated: scv.billIds.some((bill) => isTexasGamblingBill(scv.session, bill)),
     });
   }
 
@@ -2716,6 +2727,17 @@ function getBillIndex(): RawIndexedBill[] {
   return doc.bills;
 }
 
+let gamblingBillKeys: Set<string> | null = null;
+
+// Topic comes from the bill's official caption, never from the committee that heard it.
+export function isTexasGamblingBill(session: string, billIdentifier: string | null | undefined): boolean {
+  if (!billIdentifier) return false;
+  gamblingBillKeys ??= new Set(getBillIndex()
+    .filter((b) => GAMBLING_TEXT.test(b.caption) || isTexasGamblingCaption(b.caption))
+    .map((b) => b.session.toUpperCase() + ':' + normalizeTexasBillIdentifier(b.billId)));
+  return gamblingBillKeys.has(session.toUpperCase() + ':' + normalizeTexasBillIdentifier(billIdentifier));
+}
+
 // The index includes final dispositions and sponsors. An early action or vote
 // does not establish that the complete history was available at that point.
 function historyVisible(bill: RawIndexedBill, cutoff: number | null) {
@@ -2984,7 +3006,7 @@ export function searchTexasStage1BillIndex(options: {
       if (!historyVisible(b, cutoff.ms)) continue;
       if (session && b.session.toUpperCase() !== session) continue;
       if (chamber && b.chamber.toLowerCase() !== chamber) continue;
-      const isGambling = GAMBLING_TEXT.test(b.caption);
+      const isGambling = isTexasGamblingBill(b.session, b.billId);
       if (gamblingOnly && !isGambling) continue;
       if (q) {
         const hay = `${b.billId} ${b.caption} ${(b.authors ?? []).join(' ')}`.toLowerCase();
@@ -3186,12 +3208,13 @@ export async function loadTexasProjectionRecords(
   if (!seatId || vacant || status90R==='withheld_before_asof' || !rosterAvailable(cutoff)) return dossier.records;
   const isPublication=(r:UnifiedTexasEvidenceRecord)=>r.key.startsWith(PUBLICATION_PREFIX) || r.key.startsWith(PLATFORM_PREFIX);
   const publications=dossier.records.filter(isPublication);
-  if (!publications.length) return storedProjection(db,'us-tx',seatId,cutoff,dossier.records);
-  const original=await storedProjection(db,'us-tx',seatId,cutoff,dossier.records.filter(r=>!isPublication(r)));
+  // The frozen projection predates the Stage 2 receipts, which are stored separately.
+  const inProjection=(r:UnifiedTexasEvidenceRecord)=>!isPublication(r) && !isWaveReceipt(r.key);
+  const original=await storedProjection(db,'us-tx',seatId,cutoff,dossier.records.filter(inProjection));
   const supplement=await storedProjection(db,'us-tx',seatId,cutoff,publications,
     isAvailableAsOf(TEXAS_SEARCH_AT, cutoff) ? '20261229-search' : '20261229-publications');
   let i=0,j=0;
-  return dossier.records.map(r=>isPublication(r)?supplement[i++]:original[j++]);
+  return dossier.records.map(r=>isPublication(r)?supplement[i++]:inProjection(r)?original[j++]:r);
 }
 
 // Single unpaginated union for the member profile, API and read-only forecast bridge.
@@ -3202,7 +3225,7 @@ export async function loadTexasMemberRecords(
   isoAsOf: string,
   offlineDossier: VerifiedTexasMemberDossier | null,
   options: { includeDerivedUnanimous?: boolean } = {},
-) {
+): Promise<{ records: UnifiedTexasEvidenceRecord[]; stage2Receipts: Stage2ReceiptSource }> {
   const seatId = offlineDossier?.target.seatId ?? null;
 
   const evRes = await client.query<{
@@ -3358,11 +3381,13 @@ export async function loadTexasMemberRecords(
 
   const owner = `tx-lrl:${lrlId}`;
   const originals = offlineDossier ? (await texasCanonicalOriginalKeys(client, [owner], isoAsOf)).get(owner) : undefined;
-  const nonOverlappingOffline = offlineDossier
+  const offline = offlineDossier
     ? offlineTexasRecords({
         ...offlineDossier, records:await loadTexasProjectionRecords(client,offlineDossier,Date.parse(isoAsOf)),
       }, canonicalFamilies, Date.parse(isoAsOf), originals, options)
     : [];
+  const { records: nonOverlappingOffline, origin: stage2Receipts } = await storedMemberReceipts(
+    client, 'us-tx', owner, Date.parse(isoAsOf), offline, { ...options, seatId });
 
   const mergedWithSort: Array<{ rec: UnifiedTexasEvidenceRecord; sortMs: number }> = [
     ...canonicalRecords,
@@ -3377,7 +3402,7 @@ export async function loadTexasMemberRecords(
     return a.rec.key.localeCompare(b.rec.key);
   });
 
-  return storedMemberReceipts(client, 'us-tx', owner, Date.parse(isoAsOf), mergedWithSort.map(e => e.rec));
+  return { records: mergedWithSort.map(e => e.rec), stage2Receipts };
 }
 
 export async function loadTexasUnifiedMemberEvidence(
@@ -3392,17 +3417,20 @@ export async function loadTexasUnifiedMemberEvidence(
   const dossier = readVerifiedTexasMemberEvidence(input.identifier, { asOf: input.asOf });
   const cutoff = parseTexasCutoffInstant(input.asOf);
   if (!dossier || !cutoff.valid) return dossier;
-  if (!dossier.target.lrlId) {
-    const records=await loadTexasProjectionRecords(db,dossier,cutoff.ms);
-    return { ...dossier, records };
-  }
   const asOf = new Date(cutoff.ms ?? Date.now()).toISOString();
   try {
-    const records = await loadTexasMemberRecords(db, dossier.target.lrlId, asOf, dossier, input);
-    return { ...dossier, records, summary: summarizeUnifiedTexasEvidence(records, 25) };
-  } catch {
-    // Use the same complete local ledger as a database with no admitted votes.
-    return withFloorLedger(dossier, cutoff.ms, input);
+    if (!dossier.target.lrlId) {
+      return { ...dossier, records: await loadTexasProjectionRecords(db,dossier,cutoff.ms) };
+    }
+    const { records, stage2Receipts } = await loadTexasMemberRecords(db, dossier.target.lrlId, asOf, dossier, input);
+    return { ...dossier, records, stage2Receipts, summary: summarizeUnifiedTexasEvidence(records, 25) };
+  } catch (error) {
+    // Only an absent database may use the complete local ledger, and the result says so.
+    // A rejected query is a defect and must be visible.
+    const missing = isMissingSchema(error);
+    if (!missing && !isDatabaseUnavailable(error)) throw error;
+    return { ...withFloorLedger(dossier, cutoff.ms, input),
+      stage2Receipts: { source: 'bundle', reason: missing ? 'table_missing' : 'database_unavailable' } };
   }
 }
 
@@ -3465,7 +3493,7 @@ export function offlineTexasRecords(
         sourceUrl: b.sourceUrl,
         sourceSha256: b.sourceSha256,
         usableAfter: b.usableAfter,
-        gamblingRelated: /state affairs|licensing|ways & means|finance/i.test(b.committeeName),
+        gamblingRelated: isTexasGamblingBill(b.session, b.billId),
       });
     }
   }
@@ -3493,7 +3521,7 @@ export function offlineTexasRecords(
         sourceUrl: b.sourceUrl,
         sourceSha256: b.sourceSha256,
         usableAfter: b.usableAfter,
-        gamblingRelated: isTexasGamblingCaption(b.motionText),
+        gamblingRelated: isTexasGamblingBill(b.session, b.billIdentifier) || isTexasGamblingCaption(b.motionText),
       });
     }
   }

@@ -51,6 +51,18 @@ function isAvailableBeforeCutoff(usableAfter: string | null | undefined, asOfMs:
   return ms < asOfMs;
 }
 
+// Printed bills carry the line-number range "1-4" or "1-5" beside the committee
+// line, and PDF extraction drops it into the name. Without this one committee
+// appears as several.
+export function cleanTexasCommitteeName(hint: string | null | undefined): string {
+  const name = (hint ?? '')
+    .replace(/(?:^|\s)1-\d(?=\s|$)/g, ' ')
+    .replace(/,?\s+(?:and|&)\s+/gi, ' & ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return name || 'Senate Committee';
+}
+
 // ---------------------------------------------------------------------------
 // TX #2 — Senate Committee Votes by Senator Name (87R-89R + Specials)
 // ---------------------------------------------------------------------------
@@ -139,6 +151,7 @@ export interface TexasSenateCommitteeSessionSummary {
   nays: number;
   other: number;
   committees: string[];
+  billIds: string[];
   latestDate: string;
   latestUsableAfter: string;
   representativeSourceUrl: string;
@@ -176,7 +189,7 @@ function getSenateCommitteeIndex(): SenateCommitteeIndex {
     const usableAfter = toStrictIsoDateFloor(dateStr) ?? rec.fetchedAtUtc;
     const dateDisplay = dateStr ?? rec.fetchedAtUtc.slice(0, 10);
     const committeeCode = (rec.minutesCommittees?.[0] ?? 'SENATE').trim().toUpperCase();
-    const committeeName = (rec.committeeHint ?? 'Senate Committee').trim();
+    const committeeName = cleanTexasCommitteeName(rec.committeeHint);
     const yeas = rec.printedTally?.yeas ?? rec.countedTally?.yeas ?? 0;
     const nays = rec.printedTally?.nays ?? rec.countedTally?.nays ?? 0;
     const tally = `${yeas}–${nays}`;
@@ -291,6 +304,7 @@ export function getTexasSenateCommitteeSessionSummariesByLrl(
       nays: number;
       other: number;
       committees: Set<string>;
+      billIds: Set<string>;
       latestDate: string;
       latestUsableAfter: string;
       representativeSourceUrl: string;
@@ -308,6 +322,7 @@ export function getTexasSenateCommitteeSessionSummariesByLrl(
         nays: 0,
         other: 0,
         committees: new Set<string>(),
+        billIds: new Set<string>(),
         latestDate: b.date,
         latestUsableAfter: b.usableAfter,
         representativeSourceUrl: b.sourceUrl,
@@ -320,6 +335,7 @@ export function getTexasSenateCommitteeSessionSummariesByLrl(
     else if (b.choice === 'nay') cur.nays += 1;
     else cur.other += 1;
     cur.committees.add(b.committeeName);
+    cur.billIds.add(b.billId);
     if (b.usableAfter > cur.latestUsableAfter) {
       cur.latestDate = b.date;
       cur.latestUsableAfter = b.usableAfter;
@@ -336,6 +352,7 @@ export function getTexasSenateCommitteeSessionSummariesByLrl(
       nays: v.nays,
       other: v.other,
       committees: [...v.committees].sort(),
+      billIds: [...v.billIds].sort(),
       latestDate: v.latestDate,
       latestUsableAfter: v.latestUsableAfter,
       representativeSourceUrl: v.representativeSourceUrl,
@@ -503,7 +520,8 @@ function getSenateFloorSupplementIndex(): SenateFloorSupplementIndex {
   let totalSupplementBallots = 0;
 
   for (const rec of doc.records) {
-    const usableAfter = toStrictIsoDateFloor(rec.publishedOn ?? rec.occurredOn) ?? rec.fetchedAtUtc;
+    // The journal prints no publication date. Availability rests on the vote date.
+    const usableAfter = toStrictIsoDateFloor(rec.occurredOn) ?? rec.fetchedAtUtc;
     const tally = `${rec.printedYeas}–${rec.printedNays}`;
     const isDerived = rec.resolutionKind === 'derived_from_unanimous_tally';
     const isPrevFull = rec.resolutionKind === 'printed_full_via_same_as_previous_roll_call';
@@ -873,6 +891,8 @@ export interface TexasOutsideDirectExpenditureItem {
   position: string;
   expendDescr: string | null;
   payeeName: string | null;
+  // Later reports, visible at the cutoff, that repeat this same expenditure.
+  alsoReportedIn: Array<{ reportInfoIdent: string; receivedOn: string; usableAfter: string }>;
 }
 
 export interface TexasOutsideCandidateNoticeItem {
@@ -942,6 +962,7 @@ interface OutsideSpendingIndex {
   spacsByLrl: Map<number, TexasOutsideSpacLinkItem[]>;
   purposesByLrl: Map<number, TexasOutsidePacPurposeItem[]>;
   totalDirect: number;
+  totalRepeatedDirect: number;
   totalNotices: number;
   totalPurposes: number;
   totalSpacLinks: number;
@@ -957,17 +978,37 @@ function getOutsideSpendingIndex(): OutsideSpendingIndex {
   const spacsByLrl = new Map<number, TexasOutsideSpacLinkItem[]>();
   const purposesByLrl = new Map<number, TexasOutsidePacPurposeItem[]>();
   let totalDirect = 0;
+  let totalRepeatedDirect = 0;
   let totalNotices = 0;
   let totalPurposes = 0;
   let totalSpacLinks = 0;
 
-  for (const d of doc.directExpenditures) {
+  // One expenditure can appear in a daily report and again in the periodic report.
+  // Walk reports in receipt order and add only occurrences beyond those already
+  // held, so an earlier cutoff sees the same rows and repeats inside one report stay.
+  const heldExpenditures = new Map<string, TexasOutsideDirectExpenditureItem[]>();
+  const seenInReport = new Map<string, number>();
+  const directInReceiptOrder = [...doc.directExpenditures].sort((a, b) =>
+    (a.receivedOn ?? '').localeCompare(b.receivedOn ?? '') ||
+    a.reportInfoIdent.localeCompare(b.reportInfoIdent) || a.recordKey.localeCompare(b.recordKey));
+  for (const d of directInReceiptOrder) {
     if (!d.lrlMemberId || !d.receivedOn) continue;
     const usableAfter = toStrictIsoDateFloor(d.receivedOn);
     if (!usableAfter) continue;
+    const identity = JSON.stringify([d.lrlMemberId, d.filerIdent, d.position || 'UNSPECIFIED',
+      Number(d.amount ?? 0), d.expendOn ?? null, d.payeeName ?? null]);
+    const held = heldExpenditures.get(identity) ?? [];
+    const occurrence = seenInReport.get(d.reportInfoIdent + identity) ?? 0;
+    seenInReport.set(d.reportInfoIdent + identity, occurrence + 1);
+    // Without an expenditure date and payee the match is not specific enough to merge.
+    if (d.expendOn && d.payeeName && occurrence < held.length) {
+      held[occurrence].alsoReportedIn.push({ reportInfoIdent: d.reportInfoIdent, receivedOn: d.receivedOn, usableAfter });
+      totalRepeatedDirect += 1;
+      continue;
+    }
     totalDirect += 1;
     const list = directByLrl.get(d.lrlMemberId) ?? [];
-    list.push({
+    const item: TexasOutsideDirectExpenditureItem = {
       recordKey: d.recordKey,
       receivedOn: d.receivedOn,
       usableAfter,
@@ -979,7 +1020,10 @@ function getOutsideSpendingIndex(): OutsideSpendingIndex {
       position: d.position || 'UNSPECIFIED',
       expendDescr: d.expendDescr ?? null,
       payeeName: d.payeeName ?? null,
-    });
+      alsoReportedIn: [],
+    };
+    list.push(item);
+    heldExpenditures.set(identity, [...held, item]);
     directByLrl.set(d.lrlMemberId, list);
   }
 
@@ -1047,6 +1091,7 @@ function getOutsideSpendingIndex(): OutsideSpendingIndex {
     spacsByLrl,
     purposesByLrl,
     totalDirect,
+    totalRepeatedDirect,
     totalNotices,
     totalPurposes,
     totalSpacLinks,
@@ -1059,7 +1104,8 @@ export function getTexasOutsideSpendingAtCutoff(
   asOfMs: number | null,
 ): TexasMemberOutsideSpendingSnapshot | null {
   const idx = getOutsideSpendingIndex();
-  const direct = (idx.directByLrl.get(lrlId) ?? []).filter((d) => isAvailableBeforeCutoff(d.usableAfter, asOfMs));
+  const direct = (idx.directByLrl.get(lrlId) ?? []).filter((d) => isAvailableBeforeCutoff(d.usableAfter, asOfMs))
+    .map((d) => ({ ...d, alsoReportedIn: d.alsoReportedIn.filter((r) => isAvailableBeforeCutoff(r.usableAfter, asOfMs)) }));
   const notices = (idx.noticesByLrl.get(lrlId) ?? []).filter((n) => isAvailableBeforeCutoff(n.usableAfter, asOfMs));
   const spacs = (idx.spacsByLrl.get(lrlId) ?? []).filter((s) => isAvailableBeforeCutoff(s.usableAfter, asOfMs));
   const purposes = (idx.purposesByLrl.get(lrlId) ?? []).filter((p) => isAvailableBeforeCutoff(p.usableAfter, asOfMs));
@@ -1169,6 +1215,7 @@ export function getTexasOutsidePacPurposeDeclarationsByLrl(
 
 export function getTexasOutsideSpendingStats(): {
   totalDirectExpenditures: number;
+  repeatedDirectExpenditures: number;
   totalCandidateNotices: number;
   totalPacPurposeDeclarations: number;
   totalSpacLinks: number;
@@ -1176,6 +1223,7 @@ export function getTexasOutsideSpendingStats(): {
   const idx = getOutsideSpendingIndex();
   return {
     totalDirectExpenditures: idx.totalDirect,
+    repeatedDirectExpenditures: idx.totalRepeatedDirect,
     totalCandidateNotices: idx.totalNotices,
     totalPacPurposeDeclarations: idx.totalPurposes,
     totalSpacLinks: idx.totalSpacLinks,

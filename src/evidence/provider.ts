@@ -28,7 +28,22 @@ export interface DeepResearchRequest {
     district?: string;
     yesProbability?: number;
     rationale: string;
+    /**
+     * Stored Stage 2 records on this bill at the request cutoff. Context only: providers
+     * must not turn these into evidence drafts or prompt text while Stage 3 is held.
+     */
+    storedEvidence?: StoredMemberEvidence;
   }[];
+}
+
+export interface StoredMemberEvidence {
+  servesProbabilityWeights: false;
+  asOf: string;
+  /** Digest of the member's complete eligible record set, for parity with the profile. */
+  coverageDigestSha256: string | null;
+  total: number;
+  records: readonly { key: string; family: string; billIdentifier: string | null; choice: string | null;
+    sourceUrl: string; sourceSha256: string | null; usableAfter: string | null }[];
 }
 
 export interface DeepResearchProviderResult {

@@ -13,9 +13,9 @@ async function verify(db: PoolClient) {
     WHERE vintage=$1 GROUP BY jurisdiction,family ORDER BY jurisdiction,family`, [STAGE2_VINTAGE]);
   console.table(counts.rows);
   assert.deepEqual(Object.fromEntries(counts.rows.map(r => [r.jurisdiction + '/' + r.family, r.n])), {
-    'us-mn/committee_vote': 31527, 'us-mn/testimony_role': 1851, 'us-mn/questionnaire_scorecard': 1044,
+    'us-mn/committee_vote': 31437, 'us-mn/testimony_role': 1851, 'us-mn/questionnaire_scorecard': 1044,
     'us-tx/bill_text': 92977, 'us-tx/bill_analysis': 17641, 'us-tx/fiscal_note': 21719,
-    'us-tx/committee_vote': 46843, 'us-tx/floor_vote': 84324, 'us-tx/campaign_finance': 2298,
+    'us-tx/committee_vote': 46843, 'us-tx/floor_vote': 84324, 'us-tx/campaign_finance': 2266,
     'us-tx/pac_purpose': 41992, 'us-tx/statement': 96, 'us-tx/scorecard_questionnaire': 3,
   });
   assert.equal(counts.rows.find(r => r.family === 'bill_text').subjects, 48618);

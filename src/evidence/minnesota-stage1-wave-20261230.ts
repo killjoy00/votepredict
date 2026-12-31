@@ -93,16 +93,19 @@ export interface MnWave20261230Index {
     recovery202526DeduplicatedHtmlRolls: number;
     minutes202124Rolls: number;
     minutes202124Ballots: number;
+    minutes202124RepeatedMeetingRolls: number;
     committeeAssignmentsWired: number;
     leadershipRolesWired: number;
     scorecardEndorsementsWired: number;
   };
 }
 
+// A date-only source proves nothing about the hour. Hold it through the end of that
+// day, as the main Minnesota reader does.
 function toIsoDateFloor(dateStr: string | null | undefined): string | null {
   if (!dateStr) return null;
   const trimmed = dateStr.trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return `${trimmed}T00:00:00.000Z`;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return `${trimmed}T23:59:59.999Z`;
   const parsed = Date.parse(trimmed);
   return Number.isNaN(parsed) ? null : new Date(parsed).toISOString();
 }
@@ -137,6 +140,33 @@ function binaryBallotSignature(
     .sort();
   if (pairs.length < 3) return null;
   return `${committeeName.trim().toLowerCase()}|${meetingOn}|${pairs.join(',')}`;
+}
+
+// Missing evidence must stop the reader. Skipping a file would look like a shorter record.
+function requireData(file: string): void {
+  if (!fs.existsSync(file)) throw new Error('Missing Minnesota Stage 1 data file ' + path.basename(file));
+}
+
+type SignedRoll = {
+  committeeName: string; meetingOn?: string | null; billIdentifiers?: string[];
+  ballots: Array<{ lrlId: string; choice: string }>;
+};
+
+// The PDF and the typed minutes sometimes differ by one unreadable or omitted ballot.
+// Treat them as one roll only when committee, day and bill agree, every shared ballot
+// agrees, and exactly one binary ballot is missing from one side.
+function sameRollMissingOneBallot(a: SignedRoll, b: SignedRoll): boolean {
+  if (!a.meetingOn || a.meetingOn !== b.meetingOn ||
+      a.committeeName.trim().toLowerCase() !== b.committeeName.trim().toLowerCase()) return false;
+  const bills = new Set((a.billIdentifiers ?? []).map(normalizeMnBill));
+  if (!(b.billIdentifiers ?? []).some((bill) => bills.has(normalizeMnBill(bill)))) return false;
+  const binary = (r: SignedRoll) => new Map(r.ballots
+    .filter((x) => x.choice === 'yea' || x.choice === 'nay').map((x) => [x.lrlId, x.choice]));
+  const left = binary(a);
+  const right = binary(b);
+  const [small, large] = left.size < right.size ? [left, right] : [right, left];
+  return small.size >= 3 && large.size === small.size + 1 &&
+    [...small].every(([id, choice]) => large.get(id) === choice);
 }
 
 function mapChoice(choice: string): 'yea' | 'nay' | 'other' {
@@ -191,15 +221,15 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
 
   // Seed deduplication multiset from existing 233 reconciled baseline PDF rolls
   // (Multiset preserves distinct party-line amendment rolls from the same meeting.)
-  const existingSignatureCounts = new Map<string, number>();
+  const unmatchedPdfRolls = new Map<string, SignedRoll[]>();
   const existingPdfRollKeys = new Set<string>();
-  const incSig = (sig: string | null) => {
-    if (!sig) return;
-    existingSignatureCounts.set(sig, (existingSignatureCounts.get(sig) ?? 0) + 1);
+  const addPdfRoll = (roll: SignedRoll) => {
+    const sig = binaryBallotSignature(roll.committeeName, roll.meetingOn ?? null, roll.ballots);
+    if (sig) unmatchedPdfRolls.set(sig, [...(unmatchedPdfRolls.get(sig) ?? []), roll]);
   };
   for (const r of reconciledHouseRolls) {
     existingPdfRollKeys.add(r.rollKey);
-    incSig(binaryBallotSignature(r.committeeName, r.meetingOn ?? null, r.ballots));
+    addPdfRoll(r);
   }
 
   let recovery202526PdfRolls = 0;
@@ -207,13 +237,15 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
   let recovery202526DeduplicatedHtmlRolls = 0;
   let minutes202124Rolls = 0;
   let minutes202124Ballots = 0;
+  let minutes202124RepeatedMeetingRolls = 0;
   let committeeAssignmentsWired = 0;
   let leadershipRolesWired = 0;
   let scorecardEndorsementsWired = 0;
 
   // 1. MN #1 — 2025-2026 House committee deep recovery (22 PDF recoveries + non-overlapping 94th HTML minutes)
   const recoveryPath = path.join(dataDir, 'mn-house-committee-votes-2025-2026-recovery-20261230.json.gz');
-  if (fs.existsSync(recoveryPath)) {
+  requireData(recoveryPath);
+  {
     const payload = JSON.parse(zlib.gunzipSync(fs.readFileSync(recoveryPath)).toString('utf8')) as {
       collectedAtUtc: string;
       pdfEngineRecoveredRolls: Array<{
@@ -263,7 +295,7 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
       if (r.quarantined || existingPdfRollKeys.has(r.rollKey)) continue;
       const avail = toIsoDateFloor(r.postedOn) ?? toIsoDateFloor(r.fetchedAtUtc) ?? defaultAvail;
       const urlWithPage = r.pdfPage ? `${r.sourceUrl}#page=${r.pdfPage}` : r.sourceUrl;
-      incSig(binaryBallotSignature(r.committeeName, r.meetingOn, r.ballots));
+      addPdfRoll(r);
       existingPdfRollKeys.add(r.rollKey);
       recovery202526PdfRolls += 1;
 
@@ -312,12 +344,19 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
       }
     }
 
-    for (const r of payload.htmlMinutesVerifiedRolls ?? []) {
-      if (r.quarantined) continue;
-      const sig = binaryBallotSignature(r.committeeName, r.meetingOn, r.ballots);
-      const remaining = sig ? (existingSignatureCounts.get(sig) ?? 0) : 0;
-      if (sig && remaining > 0) {
-        existingSignatureCounts.set(sig, remaining - 1);
+    // Exact matches first, so a near match can only claim a PDF roll nothing else explains.
+    const unexplainedHtmlRolls = (payload.htmlMinutesVerifiedRolls ?? []).filter((r) => {
+      if (r.quarantined) return false;
+      const matches = unmatchedPdfRolls.get(binaryBallotSignature(r.committeeName, r.meetingOn, r.ballots) ?? '');
+      if (!matches?.length) return true;
+      matches.shift();
+      recovery202526DeduplicatedHtmlRolls += 1;
+      return false;
+    });
+    const leftoverPdfRolls = [...unmatchedPdfRolls.values()].flat();
+    for (const r of unexplainedHtmlRolls) {
+      const near = leftoverPdfRolls.filter((pdf) => sameRollMissingOneBallot(pdf, r));
+      if (near.length === 1 && unexplainedHtmlRolls.filter((other) => sameRollMissingOneBallot(near[0], other)).length === 1) {
         recovery202526DeduplicatedHtmlRolls += 1;
         continue;
       }
@@ -371,9 +410,10 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
     }
   }
 
-  // 2. MN #2 — 2021-2024 House committee roll calls (1,774 verified HTML minutes rolls, 29,213 ballots)
+  // 2. MN #2 — 2021-2024 House committee roll calls (1,774 collected HTML minutes rolls; 5 repeat a meeting served under a second ID)
   const histPath = path.join(dataDir, 'mn-house-committee-votes-2021-2024-20261230.json.gz');
-  if (fs.existsSync(histPath)) {
+  requireData(histPath);
+  {
     const payload = JSON.parse(zlib.gunzipSync(fs.readFileSync(histPath)).toString('utf8')) as {
       collectedAtUtc: string;
       verifiedRolls: Array<{
@@ -398,8 +438,20 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
     };
     const defaultAvail = toIsoDateFloor(payload.collectedAtUtc) ?? '2026-12-30T19:18:00.000Z';
 
+    // The House site serves some minutes under two meeting IDs. Drop a roll only when another
+    // meeting page already gave the same committee, day, motion and named ballots. Identical
+    // rolls inside one meeting are separate votes and stay.
+    const meetingByRoll = new Map<string, string>();
     for (const r of payload.verifiedRolls ?? []) {
       if (r.quarantined) continue;
+      const roll = JSON.stringify([r.committeeName, r.meetingOn, r.motion, r.billIdentifiers,
+        r.ballots.map((b) => `${b.lrlId}:${b.choice}`).sort()]);
+      const meeting = meetingByRoll.get(roll) ?? r.sourceUrl;
+      meetingByRoll.set(roll, meeting);
+      if (meeting !== r.sourceUrl) {
+        minutes202124RepeatedMeetingRolls += 1;
+        continue;
+      }
       // HTML minutes lack verified posting timestamp -> strictly conservative fetchedAtUtc
       const avail = toIsoDateFloor(r.publishedOn) ?? toIsoDateFloor(r.fetchedAtUtc) ?? defaultAvail;
       minutes202124Rolls += 1;
@@ -453,7 +505,8 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
 
   // 3. MN #3 — Official House committee rosters, chairs & leadership (2021-2028)
   const rostersPath = path.join(dataDir, 'mn-house-committee-rosters-and-leadership-2021-2028-20261230.json');
-  if (fs.existsSync(rostersPath)) {
+  requireData(rostersPath);
+  {
     const payload = JSON.parse(fs.readFileSync(rostersPath, 'utf8')) as {
       collectedAtUtc: string;
       sessions: Array<{
@@ -545,7 +598,8 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
 
   // 4. MN #4 — Cross-spectrum House & Senate scorecards and endorsements (6 publishers)
   const scorePath = path.join(dataDir, 'mn-cross-spectrum-scorecards-endorsements-2021-2026-20261230.json');
-  if (fs.existsSync(scorePath)) {
+  requireData(scorePath);
+  {
     const payload = JSON.parse(fs.readFileSync(scorePath, 'utf8')) as {
       collectedAtUtc: string;
       records: Array<{
@@ -611,6 +665,7 @@ export function getMnStage1Wave20261230Index(): MnWave20261230Index {
       recovery202526DeduplicatedHtmlRolls,
       minutes202124Rolls,
       minutes202124Ballots,
+      minutes202124RepeatedMeetingRolls,
       committeeAssignmentsWired,
       leadershipRolesWired,
       scorecardEndorsementsWired,
