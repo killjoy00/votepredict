@@ -25,6 +25,11 @@ function scalar(v: string | string[] | undefined): string {
   return typeof v === 'string' ? v.trim() : '';
 }
 
+function readable(value: string): string {
+  const text = value.replaceAll('_', ' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function Source({ url }: { url: string | null }) {
   const href = safeSource(url);
   return href ? <a href={href} target="_blank" rel="noreferrer">Official document ↗</a> : <small>No web link</small>;
@@ -87,12 +92,12 @@ export default async function TexasBillPage({ params, searchParams }: {
           <label>Available before (UTC)<input name="asOf" defaultValue={asOf} placeholder="YYYY-MM-DD" /></label>
           {[['from', 'From version', from || texts[0]?.versionCode], ['to', 'To version', to || texts.at(-1)?.versionCode]].map(([name, label, value]) =>
             <label key={name}>{label}<select name={name} defaultValue={value}>
-              {texts.map((t) => <option key={t.versionCode} value={t.versionCode}>{t.versionLabel}</option>)}
+              {texts.map((t) => <option key={t.versionCode} value={t.versionCode}>{readable(t.versionLabel)}</option>)}
             </select></label>)}
           <button type="submit">{texts.length > 1 ? 'Compare versions' : 'Apply date'}</button>
         </form>
         {texts.length ? texts.map((t) => <details key={t.sourceUrl} className={styles.inventory}>
-          <summary>{t.versionLabel} · {t.wordCount.toLocaleString('en-US')} words</summary>
+          <summary>{readable(t.versionLabel)} · {t.wordCount.toLocaleString('en-US')} words</summary>
           <p className={styles.sourceLinks}><Source url={t.sourceUrl} /></p>
           <p className={styles.preview} style={{ whiteSpace: 'pre-wrap' }}>{t.excerpt}{t.charCount > t.excerpt.length ? '…' : ''}</p>
         </details>) : <p className={styles.note}>No stored bill text{asOf ? ' before this date' : ''}.</p>}
@@ -102,7 +107,7 @@ export default async function TexasBillPage({ params, searchParams }: {
         {tooLong ? 'A selected version is too long to compare here. Open the official document instead.' : 'Choose two different versions that both have text.'}
       </p> : null}
       {comparison && left?.fullText && right?.fullText ? <section className={styles.comparison} aria-label="Version comparison">
-        <div className={styles.panel}><h2>{left.versionLabel} → {right.versionLabel}</h2></div>
+        <div className={styles.panel}><h2>{readable(left.versionLabel)} → {readable(right.versionLabel)}</h2></div>
         <ComparisonViewer key={from + to} comparison={comparison} originals={{ before: left.fullText, after: right.fullText }}
           shareHref={`${self}?${new URLSearchParams({ ...(asOf ? { asOf } : {}), from, to })}`} />
       </section> : null}
@@ -113,7 +118,7 @@ export default async function TexasBillPage({ params, searchParams }: {
         return <section key={type} className={styles.panel} aria-labelledby={`tx-${type}`}>
           <div className={styles.sectionHeader}><h2 id={`tx-${type}`}>{title} ({rows.length})</h2></div>
           {rows.length ? rows.map((d) => <details key={d.sourceUrl} className={styles.inventory}>
-            <summary>{d.stageLabel}{d.printedOn ? ` · dated ${d.printedOn}` : ''}</summary>
+            <summary>{readable(d.stageLabel)}{d.printedOn ? ` · dated ${d.printedOn}` : ''}</summary>
             <p className={styles.note}>Usable from {d.usableAfter.slice(0, 10)}, {BASIS[d.availabilityBasis]}.</p>
             <p className={styles.sourceLinks}><Source url={d.sourceUrl} /></p>
             <p className={styles.preview} style={{ whiteSpace: 'pre-wrap' }}>{d.fullText ?? d.excerpt}</p>
