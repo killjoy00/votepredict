@@ -644,6 +644,7 @@ export {
   UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
   UNIFIED_TX_EVIDENCE_FAMILIES,
   TEXAS_STAGE2_WIRED_SOURCES,
+  TEXAS_COMPLETED_SESSION_SINE_DIE,
   readTexasStage2ReadinessSummary,
   readVerifiedTexasMemberEvidence,
   readVerifiedTexasMemberFloorVotes,
@@ -652,5 +653,8 @@ export {
   readVerifiedTexasMemberOutsideSpending,
   readVerifiedTexasBillReceipts,
   readVerifiedTexasBillDetail,
+  readVerifiedTexasBillTexts,
+  readVerifiedTexasBillAnalysesAndFiscalNotes,
+  readTexasBillResearchPacketForForecast,
   loadTexasUnifiedMemberEvidence,
-};
+} from './unified-evidence';

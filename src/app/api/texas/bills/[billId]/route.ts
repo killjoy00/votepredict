@@ -29,7 +29,9 @@ export async function GET(
       detail.indexedHistories.length === 0 &&
       detail.gamblingVotes.length === 0 &&
       detail.floorRollCalls.length === 0 &&
-      detail.committeeRollCalls.length === 0)
+      detail.committeeRollCalls.length === 0 &&
+      detail.historicalBillTexts.length === 0 &&
+      detail.historicalAnalysesAndFiscalNotes.length === 0)
   ) {
     return NextResponse.json({ error: 'Texas bill not found' }, { status: 404 });
   }
