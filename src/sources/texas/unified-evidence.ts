@@ -49,6 +49,18 @@ import {
   type TexasWaveQuestionnaireItem,
   type TexasWaveStatementItem,
 } from './stage1-wave-20261230';
+import {
+  TEXAS_BILL_DOCUMENT_SHARD_FILES,
+  TEXAS_COMPLETED_SESSION_SINE_DIE,
+  getTexasHistoricalBillDocumentManifestStats,
+  readTexasBillResearchPacketForForecast,
+  readVerifiedTexasBillAnalysesAndFiscalNotes,
+  readVerifiedTexasBillTexts,
+  type TexasForecastBillResearchPacket,
+  type TexasHistoricalAnalysisOrFiscalNote,
+  type TexasHistoricalBillDocumentManifestStats,
+  type TexasHistoricalBillTextVersion,
+} from './bill-documents-stage2';
 
 export type {
   TexasFloorBallotProvenance,
@@ -60,6 +72,19 @@ export type {
   TexasSenateFloorSupplementSummary,
   TexasWaveQuestionnaireItem,
   TexasWaveStatementItem,
+};
+
+export {
+  TEXAS_BILL_DOCUMENT_SHARD_FILES,
+  TEXAS_COMPLETED_SESSION_SINE_DIE,
+  getTexasHistoricalBillDocumentManifestStats,
+  readTexasBillResearchPacketForForecast,
+  readVerifiedTexasBillAnalysesAndFiscalNotes,
+  readVerifiedTexasBillTexts,
+  type TexasForecastBillResearchPacket,
+  type TexasHistoricalAnalysisOrFiscalNote,
+  type TexasHistoricalBillDocumentManifestStats,
+  type TexasHistoricalBillTextVersion,
 };
 
 type Queryable = Pick<Pool, 'query'>;
@@ -111,6 +136,7 @@ export const TEXAS_STAGE2_WIRED_SOURCES = {
     'source-review-supplement-20261230.json',
     'statements-press-and-questionnaires-2021-2026-20261230.json.gz',
     '90r-bill-texts-20261225.json.gz',
+    ...TEXAS_BILL_DOCUMENT_SHARD_FILES,
     'gambling-87r-89r-votes-20261225.json',
     'gambling-analyses-fiscalnotes-87r-89r-20261225.json',
     'gambling-witness-lists-87r-89r-20261225.json',
@@ -193,6 +219,11 @@ export interface TexasStage2ReadinessSummary {
   prefiles90RTotal: number;
   prefiles90RGambling: number;
   indexedBills86Rto89R: number;
+  historicalBillTexts86Rto89R: number;
+  historicalBillTextBills86Rto89R: number;
+  analysesAndFiscalNotes87Rto89R: number;
+  billAnalyses87Rto89R: number;
+  fiscalNotes87Rto89R: number;
   gamblingFloorRolls87Rto89R: number;
   gamblingAnalysesAndFiscalNotes: number;
   gamblingWitnessHearings: number;
@@ -2586,6 +2617,7 @@ export function readTexasStage2ReadinessSummary(): TexasStage2ReadinessSummary {
   const senateFloorSuppStats = getTexasSenateFloorSupplementStats();
   const outsideSpendingStats = getTexasOutsideSpendingStats();
   const waveStatementsStats = getTexasWaveStatementsStats();
+  const billDocStats = getTexasHistoricalBillDocumentManifestStats();
 
   cachedReadiness = {
     contractVersion: UNIFIED_TX_EVIDENCE_CONTRACT_VERSION,
@@ -2605,6 +2637,11 @@ export function readTexasStage2ReadinessSummary(): TexasStage2ReadinessSummary {
     prefiles90RTotal: idx.prefiles.length,
     prefiles90RGambling: idx.gamblingPrefiles.length,
     indexedBills86Rto89R: idx.stage1InventorySummary.indexedBills86Rto89R,
+    historicalBillTexts86Rto89R: billDocStats.totalVersionedBillTexts,
+    historicalBillTextBills86Rto89R: billDocStats.totalDistinctBillTextBills,
+    analysesAndFiscalNotes87Rto89R: billDocStats.totalAnalysesAndFiscalNotes,
+    billAnalyses87Rto89R: billDocStats.totalBillAnalyses,
+    fiscalNotes87Rto89R: billDocStats.totalFiscalNotes,
     gamblingFloorRolls87Rto89R: idx.gamblingVotes.length,
     gamblingAnalysesAndFiscalNotes: idx.gamblingAnalyses.length,
     gamblingWitnessHearings: idx.gamblingWitnessHearings.length,
@@ -2794,9 +2831,38 @@ export function readVerifiedTexasBillReceipts(
       (!normSession || v.session.toUpperCase() === normSession) &&
       (asOfMs === null || isAvailableAsOf(toIsoDateFloor(v.occurredOn), asOfMs)),
   );
-  const analysesAndFiscalNotes = idx.gamblingAnalyses
-    .filter((d) => normalizeTexasBillIdentifier(d.billId) === normBill && (!normSession || d.session.toUpperCase() === normSession))
-    .map(({ text: _text, ...rest }) => rest);
+  const analysesByUrl = new Map<string, Omit<RawGamblingAnalysisDoc, 'text'>>();
+  for (const d of idx.gamblingAnalyses) {
+    if (normalizeTexasBillIdentifier(d.billId) !== normBill) continue;
+    const dSess = d.session.toUpperCase();
+    if (normSession && dSess !== normSession) continue;
+    const sineDie = TEXAS_COMPLETED_SESSION_SINE_DIE[dSess];
+    if (asOfMs !== null && (!sineDie || !isAvailableAsOf(`${sineDie}T23:59:59.999Z`, asOfMs))) continue;
+    const { text: _text, ...rest } = d;
+    analysesByUrl.set(rest.url, rest);
+  }
+  const analysisTargetSessions = normSession
+    ? [normSession]
+    : [...new Set(indexedHistories.map((h) => h.session.toUpperCase()))];
+  for (const targetSession of analysisTargetSessions) {
+    for (const d of readVerifiedTexasBillAnalysesAndFiscalNotes(targetSession, normBill, {
+      asOf: options.asOf,
+      includeFullText: false,
+    })) {
+      if (!analysesByUrl.has(d.sourceUrl)) {
+        analysesByUrl.set(d.sourceUrl, {
+          session: d.session,
+          billId: d.billIdentifier,
+          docType: d.docType,
+          stageCode: d.stageCode,
+          url: d.sourceUrl,
+          rawSha256: d.sourceSha256,
+          wordCount: d.wordCount,
+        });
+      }
+    }
+  }
+  const analysesAndFiscalNotes = [...analysesByUrl.values()];
 
   // Merge caption-verified gambling hearings (87R-89R) with complete 87R, 88R, and 89R parsed witness lists, deduplicating by key.
   const hearingByKey = new Map<string, RawGamblingWitnessHearing>();
@@ -4129,6 +4195,8 @@ export function readVerifiedTexasBillDetail(
       }>,
       senateCommitteeRollCalls: [] as TexasSenateCommitteeReportRoll[],
       senateFloorSupplementRolls: [] as TexasSenateFloorSupplementRoll[],
+      historicalBillTexts: [] as TexasHistoricalBillTextVersion[],
+      historicalAnalysesAndFiscalNotes: [] as TexasHistoricalAnalysisOrFiscalNote[],
     };
   }
   const asOfMs = cutoff.ms;
@@ -4144,6 +4212,20 @@ export function readVerifiedTexasBillDetail(
         sourceSha256: rawText.rawSha256,
       }
     : null;
+
+  const targetDocSessions = normSession
+    ? [normSession]
+    : [...new Set(base.indexedHistories.map((h) => h.session.toUpperCase()))];
+  const historicalBillTexts: TexasHistoricalBillTextVersion[] = [];
+  const historicalAnalysesAndFiscalNotes: TexasHistoricalAnalysisOrFiscalNote[] = [];
+  for (const targetSession of targetDocSessions) {
+    for (const v of readVerifiedTexasBillTexts(targetSession, normBill, { asOf: options.asOf })) {
+      historicalBillTexts.push(v);
+    }
+    for (const d of readVerifiedTexasBillAnalysesAndFiscalNotes(targetSession, normBill, { asOf: options.asOf })) {
+      historicalAnalysesAndFiscalNotes.push(d);
+    }
+  }
 
   const recoveredHistories = (getRecoveredHistoriesByBill().get(normBill) ?? [])
     .filter((h) => !normSession || h.session.toUpperCase() === normSession)
@@ -4235,6 +4317,8 @@ export function readVerifiedTexasBillDetail(
     ...base,
     witnessSummary,
     prefile90RText,
+    historicalBillTexts,
+    historicalAnalysesAndFiscalNotes,
     recoveredHistories,
     floorRollCalls,
     committeeRollCalls,
