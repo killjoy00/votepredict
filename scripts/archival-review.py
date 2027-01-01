@@ -110,23 +110,27 @@ def summary():
         print('summary',y,len(rows),str(rows[:1])[:600])
         data[str(y)]=dict(**meta,rows=rows)
     export('counsel',data)
-def calendar():
+def calendar(recheck=False):
     archive={}
     index,body=get(base+'/api/schedule/allDates')
     dates=sorted(set(r['hearing_start'].replace('-','') for r in json.loads(body)['events'] if '2021-01-01'<=r['hearing_start']<='2026-12-31'))
     def day(date):
         page,raw=get(base+'/api/schedule/daily?date='+date)
         links=[]
-        for event in json.loads(raw)['events']:
+        for event in json.loads(raw).get('events') or []:
             if event.get('show_public') in [0,'0','N']:continue
             for item in event.get('agenda') or []:
                 if item.get('show_public') in [0,'0','N']:continue
-                bill=(item.get('bill_type') or '').replace('.','')+(item.get('bill_number') or '').lstrip('0')
+                bill=str(item.get('bill_type') or '').replace('.','')+str(item.get('bill_number') or '').lstrip('0')
                 for f in item.get('files') or []:
-                    path=f.get('file_path','')
+                    path=f.get('file_path') or ''
                     if not path or not re.match(r'^/committees/202[135]-202[246]/',path) or f.get('show_public') not in [1,'1','Y']:continue
                     label=path.split('/')[-1]+' '+str(f.get('filename') or '')
-                    if not re.search(r'fisc[. _-]*(?:al)?[ _-]*(?:note|impact)|(?:^|[^a-z])fn(?:$|[^a-z])|completed[ _-]*fn',label,re.I):continue
+                    primary=re.search(r'fisc[. _-]*(?:al)?[ _-]*(?:note|impact)|(?:^|[^a-z])fn(?:$|[^a-z])|completed[ _-]*fn',label,re.I)
+                    if recheck:
+                        if date!='20260518' and primary:continue
+                        if not (primary or re.search(r'fisc|(?:^|[^a-z])fn|[0-9]fn|f[._ -]+n[._ -]|fnot|budget[ _-]*note|consolidated',label,re.I)):continue
+                    elif not primary:continue
                     href=requests.utils.requote_uri('https://assets.mnsenate.gov'+path)
                     links.append([href,bill,label[:180]])
         if links:archive[date]=dict(**page,links=links)
@@ -141,7 +145,7 @@ def calendar():
         doc['header']=clean(words.stdout.decode('utf8','replace'))[:490]
         docs[url]=doc
     failures=batch(urls,pdf)
-    export('senfiscal',dict(index=index,dates=len(dates),errors=errors,archive=archive,docs=docs,failures=failures))
+    export('senmore' if recheck else 'senfiscal',dict(index=index,dates=len(dates),errors=errors,archive=archive,docs=docs,failures=failures))
 def report():
     for f in [txnew,titles,tlo]:
         try:f()
@@ -259,5 +263,26 @@ def extra_minutes():
         if m:doc['text']=text[m.start()-350:m.end()+430]
         data[u]=doc
     export('extra_minutes',data)
+    return data
 if sys.argv[1]=='formats':formats()
 if sys.argv[1]=='minutes':extra_minutes()
+def submissions():
+    origins.add('www.house.leg.state.mn.us')
+    output={}
+    extra=json.loads(Path('collected/extra_minutes.json').read_text())
+    def paper(pair):
+        url,label=pair
+        doc,b=get(url)
+        if not b.startswith(b'%PDF'):raise ValueError('non-PDF')
+        # Record only explicit identifiers on page one, never personal contact details.
+        words=subprocess.run(['pdftotext','-f','1','-l','1','-','-'],input=b,capture_output=True,timeout=12)
+        text=clean(words.stdout.decode('utf8','replace'))
+        ids=re.findall(r'\b(House File|Senate File|[HS]\.?\s*F\.?)\s*(?:No\.?\s*)?(\d+)\b',text,re.I)
+        output[url]=dict(**doc,ids=ids,label=label,len=len(text))
+    errors=batch([l for d in extra.values() for l in d['links'] if re.search('519|2442|3136|2680',l[1])],paper)
+    export('submissions',dict(data=output,errors=errors))
+if sys.argv[1]=='senmore':calendar(True)
+if sys.argv[1]=='submissions':
+    Path('collected').mkdir(exist_ok=True)
+    Path('collected/extra_minutes.json').write_text(json.dumps(extra_minutes()))
+    submissions()
