@@ -128,7 +128,7 @@ elif mode=='attachments':
 elif mode=='senate':
     import subprocess
     from urllib.parse import unquote
-    public.update({'www.senate.mn','assets.senate.mn','senate.mn'})
+    public.update({'www.senate.mn','assets.senate.mn','senate.mn','www.mnsenate.gov','assets.mnsenate.gov','mnsenate.gov'})
     dates=[dt.date(2021,1,1)+dt.timedelta(days=i) for i in range((dt.date(2027,1,1)-dt.date(2021,1,1)).days)]
     def calendar(u):
         meta,b=get(u)
@@ -137,11 +137,11 @@ elif mode=='senate':
         for a in soup.select('a[href]'):
             href=urljoin(u,a['href'])
             label=clean(a.get_text(' '))
-            if not re.match(r'^https://(?:assets\.|www\.)?senate\.mn/committees/202[135]-202[246]/',href): continue
+            if not re.match(r'^https://(?:assets\.|www\.)?(?:senate\.mn|mnsenate\.gov)/committees/202[135]-202[246]/',href): continue
             if re.search(r'Fiscal[ _-]*(?:Note|Impact)|(?:^|[\W_\d])FN(?:$|[\W_\d])|completed[ _-]*fn',unquote(href)+' '+label,re.I):
                 links.append([href,label])
         if links:out[u]=dict(**meta,links=links)
-    rootSen='https://www.senate.mn/schedule/senate/'
+    rootSen='https://www.mnsenate.gov/schedule/senate/'
     work([rootSen+d.strftime('%Y%m%d') for d in dates if d.weekday()<5 and d.month<=5],calendar)
     urls={url for doc in out.values() for url,label in doc.get('links',[])}
     print('pdfs',len(urls))
