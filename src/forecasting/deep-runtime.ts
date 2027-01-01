@@ -566,6 +566,7 @@ export async function loadDeepStoredEvidence(
     }
     result.set(membershipId, {
       servesProbabilityWeights: false, asOf,
+      ...('billContext' in page && page.billContext?.length ? { billContext: page.billContext } : {}),
       coverageDigestSha256: 'coverageDigestSha256' in page ? page.coverageDigestSha256 ?? null : null,
       total: Object.values(page.countsByFamily).reduce((sum, n) => sum + n, 0),
       records: items.map((r) => ({ key: r.key, family: r.family, billIdentifier: r.billIdentifier, choice: r.choice,

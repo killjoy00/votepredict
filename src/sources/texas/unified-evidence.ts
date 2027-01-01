@@ -1,3 +1,4 @@
+import { bundledMemberContext, loadMemberContext } from '../../evidence/stage2-followup';
 import {
   isDatabaseUnavailable, isMissingSchema, isInFrozenProjection, storedMemberReceipts, type Stage2ReceiptSource,
 } from '../../evidence/stage2-receipts';
@@ -122,6 +123,7 @@ export const TEXAS_STAGE2_WIRED_SOURCES = {
     'bills + bill_versions (us-tx catalog)',
   ],
   stage1CorpusFiles: [
+    '../evidence/closeout/members.json',
     '90r-elected-roster-20261225.json',
     'identity-crosswalk-20261225.json',
     'official-member-websites-20261225.json',
@@ -2454,6 +2456,16 @@ export function readVerifiedTexasMemberEvidence(
     });
   }
 
+  // Only the reviewed 90R winner may use an unlinked campaign. Never assign an LRL id or ballot.
+  if (current && seatId && seat?.electedMemberName && !seat.vacant) {
+    const subject = lrlId ? 'tx-lrl:'+lrlId : 'tx-90r:'+seatId;
+    for (const row of bundledMemberContext(subject, asOfMs)) {
+      if (row.owner !== seat.electedMemberName || row.rosterSeat !== seatId) continue;
+      pushIfAvailable({ ...row, family: row.family === 'statement' ? 'statement' : 'scorecard_questionnaire',
+        origin: 'stage1_corpus', seatId, lrlId, billIdentifier: null, gamblingRelated: false });
+    }
+  }
+
   const deduped = deduplicateAndSort(out);
   const summary = summarizeUnifiedTexasEvidence(deduped, 25);
 
@@ -3214,7 +3226,8 @@ export async function loadTexasProjectionRecords(
   const supplement=await storedProjection(db,'us-tx',seatId,cutoff,publications,
     isAvailableAsOf(TEXAS_SEARCH_AT, cutoff) ? '20261229-search' : '20261229-publications');
   let i=0,j=0;
-  return dossier.records.map(r=>isPublication(r)?supplement[i++]:inProjection(r)?original[j++]:r);
+  const merged = dossier.records.map(r=>isPublication(r)?supplement[i++]:inProjection(r)?original[j++]:r);
+  return dossier.target.lrlId ? merged : loadMemberContext(db, 'us-tx', merged, cutoff);
 }
 
 // Single unpaginated union for the member profile, API and read-only forecast bridge.
@@ -3420,7 +3433,8 @@ export async function loadTexasUnifiedMemberEvidence(
   const asOf = new Date(cutoff.ms ?? Date.now()).toISOString();
   try {
     if (!dossier.target.lrlId) {
-      return { ...dossier, records: await loadTexasProjectionRecords(db,dossier,cutoff.ms) };
+      const records = await loadTexasProjectionRecords(db,dossier,cutoff.ms);
+      return { ...dossier, records, summary: summarizeUnifiedTexasEvidence(records, 25) };
     }
     const { records, stage2Receipts } = await loadTexasMemberRecords(db, dossier.target.lrlId, asOf, dossier, input);
     return { ...dossier, records, stage2Receipts, summary: summarizeUnifiedTexasEvidence(records, 25) };

@@ -4,6 +4,9 @@ on:
     paths:
       - .github/workflows/stage2-rehearsal.yml
       - migrations/0046_stage2_receipts.sql
+      - data/evidence/closeout/**
+      - scripts/review-closeout.py
+      - tests/stage2-followup.test.ts
       - scripts/rehearse-stage2-receipts.ts
       - scripts/admit-stage2-production.ts
       - scripts/stage2-verification.ts

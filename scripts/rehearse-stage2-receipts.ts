@@ -1,3 +1,7 @@
+import { admitFollowup } from '../src/evidence/stage2-followup-admission';
+import { loadBillContext, series } from '../src/evidence/stage2-followup';
+import { loadTexasUnifiedMemberEvidence } from '../src/sources/texas/unified-evidence';
+import { loadProjectedMinnesotaReceipts } from '../src/evidence/minnesota-unified-evidence';
 import assert from 'node:assert/strict';
 import { Pool } from 'pg';
 import { admitStage2Receipts } from '../src/evidence/stage2-admission';
@@ -31,8 +35,29 @@ async function main() {
       }
     }
     await verifyStage2Receipts(db);
+    for (const state of ['us-mn','us-tx'] as const) {
+      const first = await admitFollowup(db,state);
+      assert.equal(first.checked,first.inserted);
+      console.log(state,'follow-up',first);
+      if (process.argv.includes('--replay')) {
+        assert.deepEqual(await admitFollowup(db,state),{checked:first.checked,inserted:0});
+      }
+    }
+    const asOf='2027-01-02';
+    const mn=await loadProjectedMinnesotaReceipts(db,'lrl:15640',asOf);
+    assert(mn?.summary.recentRecords.some(r=>r.key.startsWith('receipt:mn-followup:') &&
+      'contextSource' in r && r.contextSource==='db'));
+    for (const identifier of ['TX-H-002','TX-H-080','TX-S-04']) {
+      const tx=await loadTexasUnifiedMemberEvidence(db,{identifier,asOf});
+      assert(tx?.records.some(r=>r.key.startsWith('tx:followup:') && 'contextSource' in r && r.contextSource==='db'));
+    }
+    const bill=await loadBillContext(db,'2023-2024','HF1',Date.parse(asOf));
+    assert(bill.length>0 && bill.every(r=>r.contextSource==='db'));
+    console.log('Follow-up SQL readback verified');
     await db.query('ROLLBACK');
     assert.equal((await db.query('SELECT 1 FROM public.stage2_receipts WHERE vintage=$1 LIMIT 1', [STAGE2_VINTAGE])).rowCount, 0);
+    assert.equal((await db.query(`SELECT 1 FROM evidence_items WHERE metadata ? 'evidenceSeriesKey'
+      AND metadata->>'evidenceSeriesKey'=ANY($1::text[]) LIMIT 1`,[[series('us-mn'),series('us-tx')]])).rowCount,0);
     console.log('Stage 2 readback and rollback verified');
   } finally {
     db.release(true);
