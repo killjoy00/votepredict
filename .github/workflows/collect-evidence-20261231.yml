@@ -12,12 +12,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [campaign, fiscal, detail, remaining]
+        source: [ligon, attachments]
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - if: matrix.source == 'detail'
+      - if: matrix.source == 'attachments'
         run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
       - run: pip install --quiet requests beautifulsoup4
       - run: python3 -u scripts/collect-closeout.py ${{ matrix.source }}

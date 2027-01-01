@@ -90,7 +90,39 @@ for path in Path('data/evidence').glob('mn-house-committee-votes-*-20261230.json
                 if re.fullmatch('[HS]F[0-9]+',b): bills[str(r.get('lsYear',94))].append(b)
 bills={k:set(v) for k,v in bills.items()}
 
-if mode=='campaign':
+if mode=='attachments':
+    import subprocess
+    dates=[dt.date(2021,1,1)+dt.timedelta(days=i) for i in range((dt.date(2027,1,1)-dt.date(2021,1,1)).days)]
+    def calendar(u):
+        meta,b=get(u)
+        soup=html(b)
+        links=[]
+        for a in soup.select('a[href]'):
+            label=clean(a.get_text(' '))
+            href=urljoin(u,a['href'])
+            if re.search(r'fiscal[\s_-]*note|fisc\.?\s*note|(?:\b|[0-9_])FN(?:\b|[0-9_])|testif(?:ier|y)|witness[ _-]*list',label,re.I):
+                if '/comm/docs/' in href.lower() and urlparse(href).hostname in public:
+                    links.append([href,label])
+        if u.endswith('03052025'):
+            print('sample',str([str(a)[:230] for a in soup.find_all('a') if 'fiscal note' in a.get_text().lower()][:3]))
+        if links:out[u]=dict(**meta,links=links)
+    work([house+'/schedules/'+d.strftime('%m%d%Y') for d in dates if d.month<=5 or (d.month==6 and d.day<=15)],calendar)
+    urls={url for doc in out.values() for url,label in doc.get('links',[])}
+    print('pdfs',len(urls))
+    def attachment(u):
+        meta,b=get(u)
+        if not b.startswith(b'%PDF'):raise ValueError('not PDF')
+        p=subprocess.run(['pdftotext','-f','1','-l','1','-','-'],input=b,capture_output=True,timeout=10)
+        header=clean(p.stdout.decode('utf8','replace'))
+        meta['header']=header[:1100]
+        out[u]=meta
+    work(urls,attachment)
+elif mode=='ligon':
+    u='https://www.ligonfortexas.com/priorities/'
+    meta,b=get(u)
+    meta['lines']=[clean(s) for s in html(b).stripped_strings if len(s)>25]
+    out[u]=meta
+elif mode=='campaign':
     pages=['https://www.ligonfortexas.com/announce/','https://bowenfortx.com/issues/','https://www.hagenbuchtx.com/',
         'https://www.houstonvotersguide.org/candidates/scott-bowen','https://www.houstonvotersguide.org/candidates/ayonna-kellum',
         'https://www.raycallasfortexas.com/','https://www.wooten-for-texas.com/',
