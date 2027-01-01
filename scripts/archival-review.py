@@ -286,3 +286,28 @@ if sys.argv[1]=='submissions':
     Path('collected').mkdir(exist_ok=True)
     Path('collected/extra_minutes.json').write_text(json.dumps(extra_minutes()))
     submissions()
+def lbo_files():
+    origins.update({'www.lbo.mn.gov','lbo.mn.gov'})
+    pages={}
+    docs={}
+    for session in target:
+        url=f'https://www.lbo.mn.gov/fn/revisedfiscalnotes{session}.html'
+        try:
+            doc,b=get(url)
+            s=BeautifulSoup(b,'html.parser')
+            links=[]
+            for a in s.select('a[href]'):
+                u=urljoin(doc['url'],a['href'])
+                title=clean(a.get_text(' '))
+                if re.match(r'^[HS]F\s*\d+',title,re.I) and urlsplit(u).hostname in {'www.lbo.mn.gov','lbo.mn.gov'}:links.append([u,title])
+            print('info',session,len(links),links[:1],[(a['href'],clean(a.get_text(' '))[:36]) for a in s.select('a[href]') if 'revisedfiscal' in a['href'].lower()][:5])
+            pages[session]=dict(**doc,links=links)
+        except Exception as e:print('error',session,str(e)[:60])
+    def check(u):
+        doc,b=get(u)
+        if not b.startswith(b'%PDF'):raise ValueError('non-PDF')
+        words=subprocess.run(['pdftotext','-f','1','-l','1','-','-'],input=b,capture_output=True,timeout=12)
+        docs[u]=dict(**doc,header=clean(words.stdout.decode('utf8','replace'))[:490])
+    errors=batch(sorted({u for s in pages.values() for u,label in s['links']}),check)
+    export('lbo_files',dict(archive=pages,docs=docs,errors=errors))
+if sys.argv[1]=='lbo':lbo_files()
