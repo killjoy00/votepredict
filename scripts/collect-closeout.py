@@ -127,23 +127,12 @@ elif mode=='attachments':
     work(urls,attachment)
 elif mode=='senate':
     import subprocess
-    from urllib.parse import unquote
+    # Discovery URLs only. The first printed page, never the filename or
+    # a search result, establishes the bill and biennium in review-closeout.
     public.update({'www.senate.mn','assets.senate.mn','senate.mn','www.mnsenate.gov','assets.mnsenate.gov','mnsenate.gov'})
-    dates=[dt.date(2021,1,1)+dt.timedelta(days=i) for i in range((dt.date(2027,1,1)-dt.date(2021,1,1)).days)]
-    def calendar(u):
-        meta,b=get(u)
-        links=[]
-        soup=html(b)
-        for a in soup.select('a[href]'):
-            href=urljoin(u,a['href'])
-            label=clean(a.get_text(' '))
-            if not re.match(r'^https://(?:assets\.|www\.)?(?:senate\.mn|mnsenate\.gov)/committees/202[135]-202[246]/',href): continue
-            if re.search(r'Fiscal[ _-]*(?:Note|Impact)|(?:^|[\W_\d])FN(?:$|[\W_\d])|completed[ _-]*fn',unquote(href)+' '+label,re.I):
-                links.append([href,label])
-        if links:out[u]=dict(**meta,links=links)
-    rootSen='https://www.mnsenate.gov/schedule/senate/'
-    work([rootSen+d.strftime('%Y%m%d') for d in dates if d.weekday()<5 and d.month<=5],calendar)
-    urls={url for doc in out.values() for url,label in doc.get('links',[])}
+    urls=json.loads(Path('data/evidence/closeout/senate-candidates.json').read_text())
+    if not all(re.fullmatch(r'https://(?:assets\.|www\.)?(?:senate\.mn|mnsenate\.gov)/committees/202[135]-202[246]/[a-zA-Z0-9_%.()/+-]+\.pdf',u,re.I) for u in urls):
+        raise ValueError('Unexpected committee document URL')
     print('pdfs',len(urls))
     def note(u):
         meta,b=get(u)
