@@ -74,8 +74,10 @@ export async function exerciseRepair(pool:Pool){
    }
  }
  const session=sessions['2023-2024'],member=members['2023-2024'];
+ // This schema contains one fixture bill. A UUID filtered down to letters can
+ // have fewer than five hex digits, making the old tag-based number NaN.
  const bill=(await one(`INSERT INTO bills(session_id,originating_chamber_id,identifier,title,introduced_at)
-   VALUES($1,$2,$3,'repair fixture','2023-02-01') RETURNING id`,[session,chamber,'SF'+(100000+Number.parseInt(tag.slice(-5),16)%800000)])).id;
+   VALUES($1,$2,$3,'repair fixture','2023-02-01') RETURNING id`,[session,chamber,'SF123456'])).id;
  const identifier=(await one('SELECT identifier FROM bills WHERE id=$1',[bill])).identifier;
  const number=identifier.slice(2);
  const source=async(path:string,raw:unknown={})=>(await one(`INSERT INTO source_documents(jurisdiction_id,session_id,chamber_id,source_kind,source_url,content_sha256,metadata)
