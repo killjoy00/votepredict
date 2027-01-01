@@ -1,3 +1,4 @@
+import { loadMemberContext } from '../../evidence/stage2-followup';
 import { createHash } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { loadStage2Receipts, replaceWaveReceipts, type Stage2ReceiptSource } from '../../evidence/stage2-receipts';
@@ -449,9 +450,9 @@ export async function loadTexasUnifiedEvidenceCoverageForMemberships(
     // deduplication rules as `queryTexasUnifiedForecastEvidence` so digest totals
     // reconcile 1:1 with full paginated retrieval across every family.
     const nonOverlappingOffline = offlineDossier
-      ? replaceWaveReceipts(
+      ? await loadMemberContext(client, 'us-tx', replaceWaveReceipts(
           offlineTexasRecords(offlineDossier, canonicalFamilies, cutoff.ms, originals.get(row.external_key)),
-          bySubject.get(`tx-lrl:${lrlId}`)!, stage2Receipts, offlineDossier.target.seatId ?? null)
+          bySubject.get(`tx-lrl:${lrlId}`)!, stage2Receipts, offlineDossier.target.seatId ?? null), cutoff.ms)
       : [];
 
     const countsByFamily = emptyCounts();

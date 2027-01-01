@@ -1,3 +1,4 @@
+import { loadBillContext } from '@/evidence/stage2-followup';
 import { loadProjectedMinnesotaReceipts, parseCutoffInstant, matchesBill } from '@/evidence/minnesota-unified-evidence';
 import { TEXAS_FORECAST_EVIDENCE_ACCESS_VERSION } from '@/sources/texas/forecast-evidence-access';
 import { loadTexasProjectionRecords, loadTexasMemberRecords, parseTexasCutoffInstant, readVerifiedTexasMemberEvidence, summarizeUnifiedTexasEvidence } from '@/sources/texas/unified-evidence';
@@ -216,6 +217,9 @@ async function projectedPage(
     if (!preview) throw new RangeError('Minnesota projection unavailable at cutoff');
     const { summary, lrlId } = preview;
     return {
+      ...(input.billIdentifier && input.sessionSlug ? {
+        billContext: await loadBillContext(client, input.sessionSlug, input.billIdentifier, cutoff.ms),
+      } : {}),
       ...page(summary.recentRecords), stage2Receipts: summary.stage2Receipts, jurisdiction: 'us-mn', legislatorId: null, lrlId,
       contractVersion: summary.contractVersion, countsByFamily: summary.countsByFamily,
       family: family as PaginatedMinnesotaForecastEvidencePage['family'],

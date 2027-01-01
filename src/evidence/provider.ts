@@ -37,6 +37,8 @@ export interface DeepResearchRequest {
 }
 
 export interface StoredMemberEvidence {
+  /** Bill-level context is never a member position. Excluded from the prompt. */
+  billContext?: readonly import('./stage2-followup').ContextRow[];
   servesProbabilityWeights: false;
   asOf: string;
   /** Digest of the member's complete eligible record set, for parity with the profile. */

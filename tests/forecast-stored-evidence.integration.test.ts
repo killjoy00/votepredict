@@ -1,3 +1,5 @@
+import { admitFollowup } from '../src/evidence/stage2-followup-admission';
+import { loadBillContext } from '../src/evidence/stage2-followup';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Pool, type PoolClient } from 'pg';
@@ -33,6 +35,9 @@ test('Profile, Quick, Shadow capture and Deep provider receive one identical sto
     const m = await id(`INSERT INTO memberships(legislator_id,session_id,chamber_id,district,party,title,starts_on,ends_on)
       VALUES($1,$2,$3,'40B','DFL','Representative','2021-01-01','2022-12-31')`, [l, s, c]);
     const asOf = '2027-01-01T00:00:00.000Z';
+    await admitFollowup(db,'us-mn');
+    const context = await loadBillContext(db,'2021-2022','HF1433',Date.parse(asOf));
+    assert(context.length > 0 && context.every(r=>r.contextSource==='db' && r.modelWeight===0));
     // Correct one stored row, so agreement below also proves that all four read the database.
     for (const r of readVerifiedMinnesotaReceiptBridge('15510').filter((x) => isWaveReceipt(x.key))) {
       const receipt = matchesBill(r, 'HF1433', '2021-2022') ? { ...r, choice: 'nay' } : r;
@@ -68,12 +73,15 @@ test('Profile, Quick, Shadow capture and Deep provider receive one identical sto
     const page = await loadQuickRuntimeUnifiedEvidencePage({
       jurisdiction: 'us-mn', membershipId: m, asOf, billIdentifier: 'HF1433', sessionSlug: '2021-2022', limit: 500 });
     assert.deepEqual(page.items.map((r) => r.key), keys);
+    assert(page.jurisdiction==='us-mn');
+    assert.deepEqual(page.billContext,context);
 
     assert.equal((await captureQuickEvidenceShadow(request, quick))?.capturedMembers, 1);
     const saved = (await db.query<{ yes_probability: number; context: QuickEvidenceMemberShadow[] }>(
       'SELECT yes_probability, context FROM forecast_member_predictions WHERE revision_id=$1', [revision])).rows[0];
     const shadow = saved.context.find((x) => x.kind === 'quick_evidence_shadow')!;
     assert.deepEqual(shadow.unifiedEvidence?.forecastBill?.records.map((r) => [r.key, r.choice]), expected.map((r) => [r.key, r.choice]));
+    assert.deepEqual(shadow.unifiedEvidence?.forecastBill?.billContext,context);
     assert.equal(shadow.unifiedEvidence?.coverageDigestSha256, profile.coverageDigestSha256);
     assert.deepEqual(shadow.unifiedEvidence?.stage2Receipts, { source: 'db', vintage: STAGE2_VINTAGE });
     // Zero weight: the stored records move neither the saved nor the candidate probability.
@@ -91,6 +99,7 @@ test('Profile, Quick, Shadow capture and Deep provider receive one identical sto
     assert.deepEqual(stored?.records.map((r) => [r.key, r.choice]), expected.map((r) => [r.key, r.choice]));
     assert.equal(stored?.coverageDigestSha256, profile.coverageDigestSha256);
     assert.equal(stored?.total, profile.total);
+    assert.deepEqual(stored?.billContext,context);
     assert.deepEqual(execution.chamberAfter?.passageProbability, execution.chamberBefore?.passageProbability);
   } finally {
     await db.query('ROLLBACK');

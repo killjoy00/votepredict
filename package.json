@@ -11,7 +11,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "test:stage2-admission": "tsx scripts/rehearse-stage2-receipts.ts",
+    "test:stage2-admission": "node --import tsx scripts/rehearse-stage2-receipts.ts",
     "test:tx-unbounded-audit": "VOTEPREDICT_UNBOUNDED_TX_AUDIT=1 node --import tsx --test tests/texas-full-corpus-admission-and-runtime.test.ts",
     "check": "npm run typecheck && npm test && npm run build",
     "db:migrate": "tsx scripts/migrate.ts",

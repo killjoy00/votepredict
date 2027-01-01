@@ -1,3 +1,4 @@
+import { bundledMemberContext, bundledBillContext, loadMemberContext, loadBillContext, type ContextRow } from './stage2-followup';
 import { isInFrozenProjection, loadStage2Receipts, replaceWaveReceipts, storedMemberReceipts, type Stage2ReceiptSource } from './stage2-receipts';
 import { storedProjection } from './stored-projection';
 import cfbPublicSnapshots from '../../data/evidence/mn-cfb-public-snapshots.json';
@@ -93,6 +94,7 @@ export const MINNESOTA_STAGE2_WIRED_SOURCES = {
     'senate_evidence_v (migration 0037: 14 source families including committee/raw votes, motions, authorships, testimony, press statements, elections, questionnaires, scorecards, district partisanship, leadership/committee roles)',
   ],
   directReceiptBridgeModules: [
+    'stage2-followup',
     'minnesota-cfb-report-original-input',
     'cfb-senate-official-filings-2021-25-v41',
     'cfb-2025-2026-snapshot',
@@ -209,6 +211,7 @@ export interface UnifiedForecastEvidenceItem {
 
 /** Every eligible record on the forecast's own bill. Context only: no model reads it. */
 export interface ForecastBillEvidence {
+  billContext: ContextRow[];
   billIdentifier: string;
   sessionSlug: string;
   servesProbabilityWeights: false;
@@ -1791,6 +1794,10 @@ export function readVerifiedMinnesotaReceiptBridge(
     });
   }
 
+  for (const row of bundledMemberContext('lrl:'+lrlId, asOfMs)) {
+    pushIfAvailable({ ...row, family: 'questionnaire_scorecard', origin: 'verified_receipt',
+      lrlId, billIdentifier: null, gamblingRelated: false });
+  }
   return deduplicateAndSortRecords(out);
 }
 
@@ -2536,6 +2543,7 @@ export function readVerifiedMinnesotaBillReceipts(
   const empty = {
     billIdentifier: target,
     sessionSlug: sessionFilter,
+    billContext: [] as ContextRow[],
     rolls: [] as ReturnType<typeof readVerifiedMinnesotaGamblingReceipts>['rolls'],
     journalProofs: [] as VerifiedMinnesotaCorpusJournalProof[],
     authoredSessions: [] as string[],
@@ -2703,6 +2711,7 @@ export function readVerifiedMinnesotaBillReceipts(
   return {
     billIdentifier: target,
     sessionSlug: sessionFilter,
+    billContext: bundledBillContext(sessionFilter ?? '', target, asOfMs),
     rolls,
     journalProofs,
     authoredSessions,
@@ -3001,6 +3010,8 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
   `, [membershipIds]);
   if (identityRes.rows.length === 0) return result;
 
+  const billContext = options.forecastBill
+    ? await loadBillContext(client, options.forecastBill.sessionSlug, options.forecastBill.billIdentifier, cutoff.ms) : [];
   // Run the same predicates and record conversion for profile and batch.
   // Chunk by legislator to bound working memory even for full chambers.
   const senateSql = schemaCheck.rows[0]?.has_source_sha256
@@ -3039,14 +3050,15 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
         { lrlId, memberName: row.member_name }, asOf,
         evidence.get(id) ?? [], votes.get(id) ?? [], senate?.get(id) ?? [],
       );
-      const records = lrlId ? replaceWaveReceipts(collected, bySubject.get('lrl:' + lrlId)!, origin) : collected;
+      const records = lrlId ? await loadMemberContext(client, 'us-mn',
+        replaceWaveReceipts(collected, bySubject.get('lrl:' + lrlId)!, origin), cutoff.ms) : collected;
       const summary = summarizeUnifiedMinnesotaEvidence(records, maxItems);
       result.set(row.membership_id, {
         ...toCoverageDigest(summary),
         stage2Receipts: origin,
         items: summary.recentRecords.map(toForecastEvidenceItem),
         ...(options.forecastBill ? { forecastBill: {
-          ...options.forecastBill, servesProbabilityWeights: false as const,
+          ...options.forecastBill, billContext, servesProbabilityWeights: false as const,
           records: deduplicateAndSortRecords(records.filter((r) =>
             matchesBill(r, options.forecastBill!.billIdentifier, options.forecastBill!.sessionSlug)))
             .map(toForecastEvidenceItem),
@@ -3059,6 +3071,7 @@ export async function loadMinnesotaUnifiedEvidenceCoverageForMemberships(
 }
 
 export interface PaginatedMinnesotaForecastEvidencePage {
+  billContext?: ContextRow[];
   contractVersion: typeof UNIFIED_MN_EVIDENCE_CONTRACT_VERSION;
   jurisdiction: 'us-mn';
   membershipId: string;
@@ -3163,6 +3176,9 @@ export async function queryMinnesotaUnifiedForecastEvidence(
     countsByFamily: full.countsByFamily,
     coverageDigestSha256: full.coverageDigestSha256,
     stage2Receipts: full.stage2Receipts,
+    ...(input.billIdentifier && input.sessionSlug ? {
+      billContext: await loadBillContext(db, input.sessionSlug, input.billIdentifier, cutoff.ms),
+    } : {}),
     items: filtered.slice(offset, offset + limit),
   };
 }

@@ -310,8 +310,3 @@ print('completed',len(out),len(errors))
 export(mode,dict(data=out,errors=errors))
 if not out or (mode=='fiscal' and len(out)!=len(bills)):
     raise SystemExit('Incomplete collection. Check the hold list.')
-if mode=='senate':
-    import base64
-    raw=(root/'senate.json').read_bytes()
-    encoded=base64.b64encode(gzip.compress(raw,mtime=0)).decode()
-    for i in range(0,len(encoded),6000): print('PUBLIC',mode,i,encoded[i:i+6000])

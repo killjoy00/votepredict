@@ -15,6 +15,7 @@ const asOf = '2027-01-01';
 const db = { async query(sql: string) {
   if (sql.includes('projected_evidence_asof')) throw Object.assign(new Error('undefined function'), { code: '42883' });
   if (sql.includes("to_regclass('public.stage2_receipts')")) return { rows: [{ present: false }] };
+  if (sql.includes("to_regclass('public.evidence_items')")) return { rows: [{ present: false }] };
   throw new Error('A projected receipt requires no inferred service');
 } } as unknown as Pick<PoolClient,'query'>;
 

@@ -1,3 +1,4 @@
+import { isFollowup, loadMemberContext } from './stage2-followup';
 import type { PoolClient } from 'pg';
 
 export const STAGE2_VINTAGE = '20261230';
@@ -18,7 +19,7 @@ export function isWaveReceipt(key: string) {
 
 /** Rows the frozen 20261228 projection covers. Later summaries are computed from other records at each cutoff. */
 export function isInFrozenProjection(key: string) {
-  return !isWaveReceipt(key) && !/^tx:(?:tec-outside-pac-summary|senate-committee-votes):/.test(key);
+  return !isFollowup(key) && !isWaveReceipt(key) && !/^tx:(?:tec-outside-pac-summary|senate-committee-votes):/.test(key);
 }
 
 const MISSING_SCHEMA = new Set(['42P01', '42703', '42883', '3F000']);
@@ -102,6 +103,7 @@ export async function storedMemberReceipts<T extends { key: string; seatId?: str
   options: { includeDerivedUnanimous?: boolean; seatId?: string | null } = {},
 ): Promise<{ records: T[]; origin: Stage2ReceiptSource }> {
   const { bySubject, origin } = await loadStage2Receipts<T>(db, state, 'members', [subject], cutoff, () => [], options);
-  return { records: replaceWaveReceipts(records, bySubject.get(subject)!, origin,
-    state === 'us-tx' ? options.seatId ?? null : undefined), origin };
+  const merged = replaceWaveReceipts(records, bySubject.get(subject)!, origin,
+    state === 'us-tx' ? options.seatId ?? null : undefined);
+  return { records: await loadMemberContext(db, state, merged, cutoff), origin };
 }
