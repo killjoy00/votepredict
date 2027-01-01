@@ -1,5 +1,5 @@
 """Keyless collection of public legislative records. All results require review before admission."""
-import base64, datetime as dt, gzip, hashlib, json, re, sys, time, threading
+import datetime as dt, gzip, hashlib, json, re, sys, time, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -7,6 +7,8 @@ from bs4 import BeautifulSoup
 import requests
 
 mode = sys.argv[1]
+if mode not in {'summaries','detail','additional','minutes','remaining','tx','campaign','ligon','districts','fiscal','attachments','senate'}:
+    raise SystemExit('Unknown source')
 root = Path('collected')
 root.mkdir(exist_ok=True)
 out = {}
@@ -32,7 +34,8 @@ def get(u, session=None, data=None):
             url = u
             for _ in range(4):
                 p = urlparse(url)
-                assert p.scheme == 'https' and p.hostname in public and not p.port and not p.username
+                if p.scheme != 'https' or p.hostname not in public or p.port or p.username:
+                    raise ValueError('unapproved origin')
                 with lock:
                     time.sleep(max(0,last+0.19-time.monotonic()))
                     last=time.monotonic()
@@ -47,7 +50,7 @@ def get(u, session=None, data=None):
                 raise ValueError('unexpected response')
             return dict(url=url,sha=hashlib.sha256(resp.content).hexdigest(),at=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')),resp.content
         except Exception as exc:
-            if mode=='fiscal': print('lbo',url,type(exc).__name__,str(exc)[:80])
+            if mode=='fiscal': print('lbo',u,type(exc).__name__)
             errors[u]=type(exc).__name__+str(getattr(getattr(exc,'response',None),'status_code',''))
             if '404' in errors[u] or '403' in errors[u]: break
             time.sleep(3*(retry+1))
@@ -74,10 +77,6 @@ def export(name,data):
     raw=json.dumps(data,ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()
     (root/(name+'.json')).write_bytes(raw)
     print('review',name,len(raw),hashlib.sha256(raw).hexdigest())
-    # Public review extracts only. Provide a checksum and compact machine-readable copy for the reviewer.
-    encoded=base64.b64encode(gzip.compress(raw,mtime=0)).decode()
-    for i in range(0,len(encoded),6000):
-        print('PUBLIC',name,i,encoded[i:i+6000])
 
 bills=json.loads(Path('data/evidence/closeout/mn-voted-bills.json').read_text())
 known=set()
@@ -100,7 +99,7 @@ if mode=='districts':
         meta['lines']=[l[:220] for l in b.decode('latin1').splitlines() if re.search('dippel|rehrauer|tama theis',l,re.I)]
         out[u]=meta
         print('matched',len(meta['lines']))
-    work(['https://electionresultsfiles.sos.mn.gov/20221108/cand.txt','https://electionresultsfiles.sos.mn.gov/20221108/Legislative.txt'],roster)
+    work(['https://electionresultsfiles.sos.mn.gov/20221108/cand.txt'],roster)
 elif mode=='attachments':
     import subprocess
     dates=[dt.date(2021,1,1)+dt.timedelta(days=i) for i in range((dt.date(2027,1,1)-dt.date(2021,1,1)).days)]
@@ -114,8 +113,6 @@ elif mode=='attachments':
             if re.search(r'fiscal[\s_-]*note|fisc\.?\s*note|(?:\b|[0-9_])FN(?:\b|[0-9_])|testif(?:ier|y)|witness[ _-]*list',label,re.I):
                 if '/comm/docs/' in href.lower() and urlparse(href).hostname in public:
                     links.append([href,label])
-        if u.endswith('03052025'):
-            print('sample',str([str(a)[:230] for a in soup.find_all('a') if 'fiscal note' in a.get_text().lower()][:3]))
         if links:out[u]=dict(**meta,links=links)
     work([house+'/schedules/'+d.strftime('%m%d%Y') for d in dates if d.month<=5 or (d.month==6 and d.day<=15)],calendar)
     urls={url for doc in out.values() for url,label in doc.get('links',[])}
@@ -128,6 +125,33 @@ elif mode=='attachments':
         meta['header']=header[:1100]
         out[u]=meta
     work(urls,attachment)
+elif mode=='senate':
+    import subprocess
+    from urllib.parse import unquote
+    public.update({'www.senate.mn','assets.senate.mn','senate.mn'})
+    dates=[dt.date(2021,1,1)+dt.timedelta(days=i) for i in range((dt.date(2027,1,1)-dt.date(2021,1,1)).days)]
+    def calendar(u):
+        meta,b=get(u)
+        links=[]
+        soup=html(b)
+        for a in soup.select('a[href]'):
+            href=urljoin(u,a['href'])
+            label=clean(a.get_text(' '))
+            if not re.match(r'^https://(?:assets\.|www\.)?senate\.mn/committees/202[135]-202[246]/',href): continue
+            if re.search(r'Fiscal[ _-]*(?:Note|Impact)|(?:^|[\W_\d])FN(?:$|[\W_\d])|completed[ _-]*fn',unquote(href)+' '+label,re.I):
+                links.append([href,label])
+        if links:out[u]=dict(**meta,links=links)
+    rootSen='https://www.senate.mn/schedule/senate/'
+    work([rootSen+d.strftime('%Y%m%d') for d in dates if d.weekday()<5 and d.month<=5],calendar)
+    urls={url for doc in out.values() for url,label in doc.get('links',[])}
+    print('pdfs',len(urls))
+    def note(u):
+        meta,b=get(u)
+        if not b.startswith(b'%PDF'):raise ValueError('not PDF')
+        p=subprocess.run(['pdftotext','-f','1','-l','1','-','-'],input=b,capture_output=True,timeout=10)
+        meta['header']=clean(p.stdout.decode('utf8','replace'))[:550]
+        out[u]=meta
+    work(urls,note)
 elif mode=='ligon':
     u='https://www.ligonfortexas.com/priorities/'
     meta,b=get(u)
@@ -284,3 +308,10 @@ elif mode in ('minutes','remaining'):
     work(urls,minutes)
 print('completed',len(out),len(errors))
 export(mode,dict(data=out,errors=errors))
+if not out or (mode=='fiscal' and len(out)!=len(bills)):
+    raise SystemExit('Incomplete collection. Check the hold list.')
+if mode=='senate':
+    import base64
+    raw=(root/'senate.json').read_bytes()
+    encoded=base64.b64encode(gzip.compress(raw,mtime=0)).decode()
+    for i in range(0,len(encoded),6000): print('PUBLIC',mode,i,encoded[i:i+6000])
