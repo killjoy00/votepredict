@@ -90,7 +90,18 @@ for path in Path('data/evidence').glob('mn-house-committee-votes-*-20261230.json
                 if re.fullmatch('[HS]F[0-9]+',b): bills[str(r.get('lsYear',94))].append(b)
 bills={k:set(v) for k,v in bills.items()}
 
-if mode=='attachments':
+posted={b for roll in json.loads(Path('data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.json').read_text())['verifiedRolls'] for b in roll['billIdentifiers']} - bills['94']
+bills['94'].update(posted)
+
+if mode=='districts':
+    public.update({'electionresultsfiles.sos.mn.gov','electionresults.sos.mn.gov'})
+    def roster(u):
+        meta,b=get(u)
+        meta['lines']=[l[:220] for l in b.decode('latin1').splitlines() if re.search('dippel|rehrauer|tama theis',l,re.I)]
+        out[u]=meta
+        print('matched',len(meta['lines']))
+    work(['https://electionresultsfiles.sos.mn.gov/20221108/cand.txt','https://electionresultsfiles.sos.mn.gov/20221108/Legislative.txt'],roster)
+elif mode=='attachments':
     import subprocess
     dates=[dt.date(2021,1,1)+dt.timedelta(days=i) for i in range((dt.date(2027,1,1)-dt.date(2021,1,1)).days)]
     def calendar(u):
@@ -189,8 +200,8 @@ elif mode=='fiscal':
             out[ls]=meta
         except Exception as e:
             errors[ls]=type(e).__name__+' '+str(e)[:110]
-elif mode in ('summaries','detail'):
-    if mode=='detail':
+elif mode in ('summaries','detail','additional'):
+    if mode in ('detail','additional'):
         for ls in bills:
             bills[ls].discard('SR33')
     urls=set()
@@ -203,8 +214,14 @@ elif mode in ('summaries','detail'):
             urls.add(house+'/hrd/billsumdetail.aspx?bill='+m[1].upper()+m[2].zfill(4)+'&filter=Detail&ls='+ls)
         print('summary index',ls,len(urls))
         out[ls]=meta
-    if mode=='detail':
+    if mode in ('detail','additional'):
         urls={house+'/hrd/billsumdetail.aspx?bill='+b[:2]+b[2:].zfill(4)+'&filter=Detail&ls='+ls for ls in bills for b in bills[ls] if b.startswith('HF')}-urls
+        if mode=='additional':
+            urls=set()
+            for ls,items in bills.items():
+                for bill in items:
+                    if bill.startswith('SF') or (ls=='94' and bill in posted):
+                        urls.add(house+'/hrd/billsumdetail.aspx?bill='+bill[:2]+bill[2:].zfill(4)+'&filter=Detail&ls='+ls)
         print('extra lookups',len(urls))
     def summaries(u):
         meta,b=get(u)
