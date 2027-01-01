@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [lbo]
+        mode: [87R, 88R, 89R, special]
     steps:
       - uses: actions/checkout@v7
         with:
