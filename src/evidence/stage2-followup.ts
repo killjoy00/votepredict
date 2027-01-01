@@ -36,7 +36,8 @@ export type ContextRow = Followup & {
   contextSource: 'db' | 'bundle';
 };
 
-export const series = (state: State) => 'followup:20261231:' + state;
+export const FOLLOWUP_VINTAGE = '20270101';
+export const series = (state: State) => 'followup:' + FOLLOWUP_VINTAGE + ':' + state;
 export function isFollowup(key: string) {
   return key.startsWith('receipt:mn-followup:') || key.startsWith('tx:followup:');
 }
@@ -58,7 +59,11 @@ function subjectMatches(state: State, r: Followup) {
       /^mn-bill:(2021-2022|2023-2024|2025-2026):[HS]F[1-9]\d*$/.test(r.subject) &&
       r.subject === 'mn-bill:' + r.sessionSlug + ':' + r.billIdentifier &&
       r.key.startsWith('mn-context:' + r.family + ':' + r.subject + ':') &&
-      r.sourceUrl.startsWith('https://www.house.mn.gov/')
+      (r.sourceUrl.startsWith('https://www.house.mn.gov/') ||
+        (r.family === 'fiscal_note' &&
+          ['www.mnsenate.gov', 'assets.mnsenate.gov', 'mnsenate.gov'].some((host) =>
+            r.sourceUrl.startsWith('https://' + host + '/committees/' + r.sessionSlug + '/'),
+          )))
     );
   }
   return (

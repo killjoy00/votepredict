@@ -105,7 +105,18 @@ test('Bill contexts reconcile by session and family, before/equal boundaries and
     !testimony.some((r) => /MEMBERS AYE|assumed the gavel|laid the bill|^Presentation from|@/i.test(r.excerpt)),
   );
   assert.equal(docs.filter((r) => r.family === 'house_summary').length, 2270);
-  assert(docs.filter((r) => r.family === 'fiscal_note').length >= 394);
+  const notes = docs.filter((r) => r.family === 'fiscal_note');
+  assert.equal(notes.length, 417);
+  assert.equal(new Set(notes.map((r) => r.sourceSha256)).size, notes.length);
+  assert.equal(new Set(notes.map((r) => r.subject)).size, 312);
+  assert.equal(new Set(docs.map((r) => r.subject)).size, 1425);
+  const senate = notes.filter((r) => r.sourceUrl.startsWith('https://assets.mnsenate.gov/'));
+  assert.equal(senate.length, 23);
+  for (const row of senate) {
+    assert(row.sourceUrl.includes('/committees/' + row.sessionSlug + '/'));
+    assert(row.excerpt.startsWith(row.billIdentifier! + ' '));
+    assert(!row.index);
+  }
   for (const [session, stats] of Object.entries(coverage.coverage)) {
     for (const family of ['house_summary', 'house_testimony', 'fiscal_note'] as const) {
       const matching = docs.filter((r) => r.sessionSlug === session && r.family === family);
@@ -114,7 +125,9 @@ test('Bill contexts reconcile by session and family, before/equal boundaries and
       assert.equal(stats[family].covered + stats[family].unverified.length, stats.voted);
       for (const r of matching) {
         assert(
-          r.sourceUrl.startsWith('https://www.house.mn.gov/') &&
+          (r.sourceUrl.startsWith('https://www.house.mn.gov/') ||
+            (r.family === 'fiscal_note' &&
+              /^https:\/\/(www\.|assets\.)?mnsenate\.gov\/committees\//.test(r.sourceUrl))) &&
             r.stance === null &&
             r.choice === null &&
             r.modelWeight === 0 &&
@@ -181,6 +194,12 @@ test(
         /Invalid follow-up/,
       );
       await db.query('ROLLBACK TO SAVEPOINT wrong_state');
+      const sf73 = await loadBillContext(db, '2023-2024', 'SF73', Date.parse(asOf));
+      const ninth = sf73.find((r) => r.family === 'fiscal_note' && r.excerpt.startsWith('SF73 - 9E -'));
+      assert(ninth && ninth.contextSource === 'db');
+      assert(ninth.sourceUrl.endsWith('Fin_20230425_SF73_9E-Fiscal-Note.pdf'));
+      assert.equal(ninth.publishedOn, null);
+      assert.deepEqual(await loadBillContext(db, '2023-2024', 'SF73', Date.parse('2023-04-30')), []);
       const seat = 'TX-H-080';
       const readTexas = async () =>
         (await loadTexasUnifiedMemberEvidence(db, { identifier: seat, asOf }))!.records.filter((r) =>

@@ -122,7 +122,8 @@ for row in load('data/evidence/mn-house-committee-rollcalls-2025-2026-20261225.j
     scope['94'].update(row['billIdentifiers'])
 bills={}
 def add(ls,bill,doc,family,label,excerpt,locator,**more):
-    assert bill in scope[ls] and doc['url'].startswith('https://www.house.mn.gov/')
+    assert bill in scope[ls] and (doc['url'].startswith('https://www.house.mn.gov/') or
+        (family=='fiscal_note' and re.match(r'^https://(?:www\.|assets\.)?mnsenate\.gov/committees/'+sessions[ls]+'/',doc['url'])))
     subject='mn-bill:'+sessions[ls]+':'+bill
     key='mn-context:'+family+':'+subject+':'+doc['sha']+':'+str(locator)
     bills[key]=dict(subject=subject,key=key,family=family,sessionSlug=sessions[ls],billIdentifier=bill,
@@ -177,33 +178,50 @@ for u,d in capture('minutes','remaining').items():
         seen.add(sig)
         add(ls,bill,d,'house_testimony','House minutes · testimony excerpt',excerpt,f'line {i+1}',billReference=ref[2],heading=group[0])
 
-# House calendars expose copies of official LBO documents independently of
-# search results. Verify the printed biennium and bill, then preserve revisions.
-calendar=capture('attachments')
+# The House calendar and the Minnesota Senate archive supply original PDFs.
+# Direct Senate links have no calendar proof. Never use search snippets as evidence.
+def fiscal_sources():
+    calendar=capture('attachments')
+    for u,page in sorted(calendar.items()):
+        for pdf,title in page.get('links',[]):
+            if pdf not in calendar:
+                hold['calendar link unavailable']+=1
+                continue
+            yield u,page,pdf,title,calendar[pdf]
+    senate=capture('senate')
+    for u in load(dest/'senate-candidates.json'):
+        if u not in senate:
+            hold['Senate original unavailable']+=1
+            continue
+        yield u,None,u,'',senate[u]
+
 verified=set()
 sheets={}
-for u,page in sorted(calendar.items()):
-    for pdf,title in page.get('links',[]):
-        doc=calendar[pdf]
-        head=doc['header']
-        if doc['sha'] in verified: continue
-        match=re.match(r'((?:(?:Preliminary|Revised) )?(?:Consolidated )?Fiscal Note) (202[135]-202[246]) Legislative Session ([HS]F\d+)\b',head)
-        if not match:
-            if re.search(r'testif|witness',title,re.I):
-                sheets[pdf]=dict(**proof(doc),title=title,calendar=u)
-            else:hold['fiscal attachment without validated header']+=1
-            continue
-        label,session,bill=match.groups()
-        ls=next(k for k,v in sessions.items() if v==session)
-        if bill not in scope[ls]:
-            hold['fiscal outside voted scope']+=1
-            continue
-        if first_bill(title) and first_bill(title)!=bill:
-            hold['calendar conflicts with printed bill']+=1
-            continue
-        verified.add(doc['sha'])
-        heading=head[match.start(3):].split('Chief Author:')[0].strip()[:200]
-        add(ls,bill,doc,'fiscal_note',label,heading,'page 1',index=proof(page))
+for u,page,pdf,title,doc in fiscal_sources():
+    head=doc['header']
+    if doc['sha'] in verified:
+        hold['duplicate fiscal original']+=1
+        continue
+    match=re.match(r'((?:(?:Preliminary|Revised) )?(?:Consolidated )?Fiscal Note) (202[135]-202[246]) Legislative Session ([HS]F\d+)\b',head)
+    if not match:
+        if page and re.search(r'testif|witness',title,re.I):
+            sheets[pdf]=dict(**proof(doc),title=title,calendar=u)
+        else:hold['fiscal attachment without validated header']+=1
+        continue
+    label,session,bill=match.groups()
+    ls=next(k for k,v in sessions.items() if v==session)
+    if not page and f'/committees/{session}/' not in doc['url']:
+        hold['mismatched fiscal session']+=1
+        continue
+    if bill not in scope[ls]:
+        hold['fiscal outside voted scope']+=1
+        continue
+    if first_bill(title) and first_bill(title)!=bill:
+        hold['calendar conflicts with printed bill']+=1
+        continue
+    verified.add(doc['sha'])
+    heading=head[match.start(3):].split('Chief Author:')[0].strip()[:200]
+    add(ls,bill,doc,'fiscal_note',label,heading,'page 1',**({'index':proof(page)} if page else {}))
 # Unassigned sign-in sheets are document leads only. Registration does not prove attendance.
 (dest/'testifier-documents.json').write_text(json.dumps(list(sheets.values()),indent=2,ensure_ascii=False)+'\n')
 blob=save('bills',bills.values())

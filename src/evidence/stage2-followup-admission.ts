@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { PoolClient } from 'pg';
-import { followupSnapshot, series } from './stage2-followup';
+import { FOLLOWUP_VINTAGE, followupSnapshot, series } from './stage2-followup';
 
 /**
  * Caller owns the transaction. Use canonical source documents and context items.
@@ -54,12 +54,12 @@ export async function admitFollowup(db: PoolClient, state: 'us-mn' | 'us-tx') {
         (id, source_document_id, evidence_kind, claim, excerpt, source_quality, relevance, freshness,
          extraction_method, extraction_version, metadata)
       SELECT x.id,d.id,'context',x.receipt->>'label',x.receipt->>'excerpt',x.quality,'direct','unknown',
-             'reviewed_source','20261231',x.metadata
+             'reviewed_source',$3,x.metadata
         FROM ${input} JOIN jurisdictions j ON j.slug=$1
         JOIN source_documents d ON d.jurisdiction_id=j.id AND d.source_url=x.receipt->>'sourceUrl'
           AND d.content_sha256=x.receipt->>'sourceSha256'
       ON CONFLICT (id) DO NOTHING`,
-      params,
+      [...params, FOLLOWUP_VINTAGE],
     );
     inserted += write.rowCount ?? 0;
     const verified = await db.query(
