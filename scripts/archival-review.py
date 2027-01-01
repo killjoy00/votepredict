@@ -11,40 +11,60 @@ def export(label,data):
     print('review',label,len(raw),hashlib.sha256(raw).hexdigest())
     encoded=base64.b64encode(gzip.compress(raw,mtime=0)).decode()
     for i in range(0,len(encoded),6000):print('PUBLIC',label,i,encoded[i:i+6000])
-def texas():
-    import importlib
-    t=importlib.import_module('collect-texas-stage1-historical-bill-texts')
-    for session in ['90R','89R']:
-        try:
-            files=t.list_ftp_session(session)
-            print('TLO',session,len(files),files[:1])
-            export('tlo'+session,files)
-        except Exception as e:print('TLO error',session,type(e).__name__,str(e)[:100])
-def fiscal():
-    for year,bill in [(2023,'SF73'),(2025,'SF3'),(2021,'HF1')]:
-        try:
-            u=f'https://mn.gov/mmbapps/fnsearchlbo/?number={bill}&year={year}'
-            r=requests.get(u,timeout=15)
-            s=BeautifulSoup(r.content,'html.parser')
-            print('LBO',r.status_code,urlparse(r.url).hostname,len(r.content),[(i.get('id'),i.get('value')) for i in s.select('input[type=text]')],len(s.select('tr')),clean(s.get_text(' '))[-630:])
-            print('LBO links',[(a.get('href','')[:110],clean(a.get_text(' '))[:50]) for a in s.select('a[href]') if re.search(r'pdf|SF73|HF1|SF3|report',a.get('href')+' '+a.get_text(),re.I)][-9:])
-            time.sleep(1)
-        except Exception as e:print('LBO error',type(e).__name__)
-def view():
+from urllib.parse import parse_qs
+def inspect():
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path=shutil.which('google-chrome'),headless=True)
         page=b.new_page()
         def response(r):
-            if r.request.resource_type in ('xhr','fetch') and 'mnsenate.gov' in urlparse(r.url).hostname:
-                print('Public data',r.status,r.url.split('?')[0][:145])
+            if 'mnsenate.gov/api/' not in r.url:return
+            if '/daily' in r.url or '/allDates' in r.url or 'billsummary' in r.url:
+                print('data',r.request.method,r.url[:200],(r.request.post_data or '')[:105],r.status)
+                try:
+                    d=r.json()
+                    print('sample',str(d)[:920])
+                    if '/daily' in r.url:export('daily',d)
+                except:pass
         page.on('response',response)
-        for link in ['https://www.mnsenate.gov/summary/bill/2023/regular/SF/73/93','https://www.mnsenate.gov/summary/bill/2025/regular/SF/3/94','https://www.mnsenate.gov/schedule/senate/20250402','https://mn.gov/mmbapps/fnsearchlbo/?number=SF73&year=2023']:
+        for link in ['https://www.mnsenate.gov/schedule/senate/20250402','https://www.mnsenate.gov/summary/bill/2023/regular/SF/73/93','https://www.mnsenate.gov/summary/bill/2025/regular/SF/3/94','https://www.mnsenate.gov/summaries/bill/']:
             try:
                 page.goto(link,wait_until='domcontentloaded',timeout=30000)
-                page.wait_for_timeout(2700)
+                page.wait_for_timeout(2350)
                 data=clean(page.locator('body').inner_text())
-                print('Page',link,len(data),data[:260],data[-510:])
-                print('Links',page.locator('a[href]').evaluate_all('as => as.map(a=>a.href).filter(l=>/pdf|SF73|bill.*summ/i.test(l)).slice(-6)'))
+                print('Page',link,len(data),data[375:810])
+                print('Links',page.locator('a[href]').evaluate_all('as => as.map(a=>a.href).filter(l=>/committees.2025|SF73|summaries.202|Fiscal-Note/i.test(l)).slice(-5)'))
             except Exception as e:print('web error',type(e).__name__)
         b.close()
-with ThreadPoolExecutor(3) as pool:list(pool.map(lambda f:f(),[fiscal,texas,view]))
+def tx():
+    import importlib,subprocess
+    t=importlib.import_module('collect-texas-stage1-historical-bill-texts')
+    def public(u):
+        r=requests.get(u,timeout=23,allow_redirects=False)
+        if r.status_code!=200 or len(r.content)<250:return None
+        return r
+    files=json.load(gzip.open('data/texas/90r-bill-texts-20261225.json.gz'))['bills']
+    old={d['url'].split('/')[-1] for d in files}
+    new=sorted({f.split('/')[-1] for f in t.list_ftp_session('90R')}-old)
+    assert len(new)<200
+    docs={}
+    for file in new:
+        if not re.fullmatch('[HS][A-Z][0-9]+I.htm',file):continue
+        u='https://capitol.texas.gov/tlodocs/90R/billtext/html/'+file
+        r=public(u)
+        if r:
+            words=t.extract_clean_text(r.content)
+            docs[file]=dict(sourceUrl=u,sourceSha256=hashlib.sha256(r.content).hexdigest(),sourceBytes=len(r.content),text=words,fetchedAtUtc=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'))
+        time.sleep(.32)
+    export('txnew',docs)
+    for session,bill in [('873','SB56'),('873','SJR13'),('891','SB18')]:
+        stem=re.sub('([SH][JC])R',r'\1',bill[:2])+re.search('[0-9]+',bill)[0].zfill(5)+'I'
+        u='https://capitol.texas.gov/BillLookup/Text.aspx?LegSess='+session+'&Bill='+bill
+        r=public(u)
+        if r:
+            soup=BeautifulSoup(r.content,'html.parser')
+            print('source',session,bill,clean(soup.get_text(' '))[-380:],[a['href'] for a in soup.select('a[href]') if 'billtext' in a['href'].lower()][:8])
+        for folder,suffix in [('html','.htm'),('pdf','.pdf')]:
+            u='https://capitol.texas.gov/tlodocs/'+session+'/billtext/'+folder+'/'+stem+suffix
+            r=public(u)
+            print('direct',session,bill,suffix,len(r.content) if r else None,r.content[:18] if r else '')
+with ThreadPoolExecutor(2) as pool:list(pool.map(lambda f:f(),[inspect,tx]))
