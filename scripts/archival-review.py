@@ -221,3 +221,43 @@ if sys.argv[1]=='counsel':
     rerun()
     counsel_docs()
 if sys.argv[1]=='pdfcheck':pdfcheck()
+def formats():
+    import ftplib
+    stats={}
+    for sess in ['86R','871','872','873','87R','881','882','883','884','88R','891','892','89R','90R']:
+        try:
+            with ftplib.FTP('ftp.legis.state.tx.us',timeout=30) as ftp:
+                ftp.login()
+                def names(fmt):
+                    suffix='.pdf' if fmt=='pdf' else '.htm'
+                    root='bills/'+sess+'/billtext/'+fmt
+                    files=[]
+                    for ch in ftp.nlst(root):
+                        if ch.lower().endswith(suffix):files.append(ch)
+                        else:
+                            for d in ftp.nlst(ch):
+                                if d.lower().endswith(suffix):files.append(d)
+                                else:files.extend(f for f in ftp.nlst(d) if f.lower().endswith(suffix))
+                    return {Path(f).stem for f in files}
+                pdf=names('pdf')
+                htm=names('html')
+                print('info',sess,len(pdf),len(htm),len(pdf-htm),len(htm-pdf))
+                stats[sess]={'pdfCount':len(pdf),'htmlCount':len(htm),'pdfOnly':sorted(pdf-htm),'htmlOnly':sorted(htm-pdf),
+                            'htmlSha256':hashlib.sha256('\n'.join(n+'.htm' for n in sorted(htm)).encode()).hexdigest(),
+                            'pdfSha256':hashlib.sha256('\n'.join(n+'.pdf' for n in sorted(pdf)).encode()).hexdigest(),
+                            'fetchedAtUtc':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')}
+        except Exception as ex:print('error',sess,str(ex)[:80])
+    export('formats',stats)
+def extra_minutes():
+    data={}
+    for u in ['92009/89349','92029/89236','93004/90409','94024/101404','92007/88875']:
+        doc,b=get('https://www.house.mn.gov/Committees/minutes/'+u)
+        s=BeautifulSoup(b,'html.parser')
+        doc['links']=[[urljoin(doc['url'],a['href']),clean(a.get_text(' '))] for a in s.select('a[href]') if re.search('testim|testif',a.get_text(' '),re.I)]
+        text=clean(s.get_text(' '))
+        m=re.search('following submitted written testimonies on HF3136',text,re.I) or re.search('Keith Aune',text)
+        if m:doc['text']=text[m.start()-350:m.end()+430]
+        data[u]=doc
+    export('extra_minutes',data)
+if sys.argv[1]=='formats':formats()
+if sys.argv[1]=='minutes':extra_minutes()
