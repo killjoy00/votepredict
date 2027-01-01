@@ -34,17 +34,20 @@ def get(u, session=None, data=None):
                 p = urlparse(url)
                 assert p.scheme == 'https' and p.hostname in public and not p.port and not p.username
                 with lock:
-                    time.sleep(max(0,last+0.26-time.monotonic()))
+                    time.sleep(max(0,last+0.19-time.monotonic()))
                     last=time.monotonic()
-                resp = agent.request('POST' if data is not None else 'GET',url,headers=ua,timeout=23,
+                resp = agent.request('POST' if data is not None else 'GET',url,headers=ua if data is None else {**ua,'Origin':'https://mn.gov','Referer':u},timeout=38,
                                      allow_redirects=False,data=data)
                 if not resp.is_redirect: break
                 if data is not None: raise ValueError('POST redirect')
                 url = urljoin(url,resp.headers['Location'])
             resp.raise_for_status()
-            assert resp.status_code==200 and 150<len(resp.content)<25_000_000
+            if resp.status_code!=200 or not 150<len(resp.content)<50_000_000:
+                print('response',url,resp.status_code,len(resp.content),resp.headers.get('Content-Type'))
+                raise ValueError('unexpected response')
             return dict(url=url,sha=hashlib.sha256(resp.content).hexdigest(),at=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')),resp.content
         except Exception as exc:
+            if mode=='fiscal': print('lbo',url,type(exc).__name__,str(exc)[:80])
             errors[u]=type(exc).__name__+str(getattr(getattr(exc,'response',None),'status_code',''))
             if '404' in errors[u] or '403' in errors[u]: break
             time.sleep(3*(retry+1))
@@ -87,7 +90,22 @@ for path in Path('data/evidence').glob('mn-house-committee-votes-*-20261230.json
                 if re.fullmatch('[HS]F[0-9]+',b): bills[str(r.get('lsYear',94))].append(b)
 bills={k:set(v) for k,v in bills.items()}
 
-if mode=='tx':
+if mode=='campaign':
+    pages=['https://www.ligonfortexas.com/announce/','https://bowenfortx.com/issues/','https://www.hagenbuchtx.com/',
+        'https://www.houstonvotersguide.org/candidates/scott-bowen','https://www.houstonvotersguide.org/candidates/ayonna-kellum',
+        'https://www.raycallasfortexas.com/','https://www.wooten-for-texas.com/',
+        'https://www.beaumontenterprise.com/news/article/texas-house-district-21-candidates-taxes-22434677.php',
+        'https://www.lbo.mn.gov/fn/fiscalnotes.html','https://mn.gov/mmb/budget/fnsearch/','https://www.mn.gov/mmbapps/fnsearchlbo/']
+    public.update(urlparse(u).hostname for u in pages)
+    public.update(h.removeprefix('www.') for h in list(public))
+    def fetchpage(u):
+        meta,b=get(u)
+        soup=html(b)
+        meta['lines']=[s for s in soup.stripped_strings if len(s)>30][:120]
+        meta['links']=[a['href'] for a in soup.select('a[href]') if re.search('issue|priorit|fnsearch|fiscalnote|agenda',a['href'],re.I)][:32]
+        out[u]=meta
+    work(pages,fetchpage)
+elif mode=='tx':
     urls=set(sites)
     for ch in ('house','senate'):
         vs=json.load(gzip.open('data/texas/votes/89r-'+ch+'-votes.json.gz'))['votes']
@@ -114,9 +132,11 @@ elif mode=='fiscal':
     for ls in bills:
         session=requests.Session()
         try:
-            meta,b=get(lbo,session)
+            meta,b=get(lbo+'?year='+str(2021+2*(int(ls)-92)),session)
+            print('initial',meta['url'],len(b))
             soup=html(b)
             form=soup.find('form')
+            print('form',form.get('action'),[i.get('id') for i in form.select('select')])
             inputs={t['name']:t.get('value','') for t in form.select('input[type=hidden][name]')}
             search=next(t.get('href','') for t in form.find_all('a') if clean(t.get_text()).lower()=='search')
             inputs['__EVENTTARGET']=re.search(r'(?:PostBackOptions|__doPostBack)\(["\x27]([^"\x27]+)',search)[1]
@@ -132,11 +152,15 @@ elif mode=='fiscal':
                 match=re.search(r'\b([HS]F)\s*0*(\d+)\b',vals[0],re.I)
                 if match and match[1].upper()+match[2] in bills[ls]:
                     rows.append([match[1].upper()+match[2],vals[:5],[a.get('href','') for a in tr.find_all('a')][:2]])
+            print('rows',len(rows),clean(soup.get_text(' '))[:300])
             meta.update(rows=rows,n=len(soup.find_all('tr')))
             out[ls]=meta
         except Exception as e:
             errors[ls]=type(e).__name__+' '+str(e)[:110]
-elif mode=='summaries':
+elif mode in ('summaries','detail'):
+    if mode=='detail':
+        for ls in bills:
+            bills[ls].discard('SR33')
     urls=set()
     for ls in bills:
         meta,b=get(house+'/hrd/billsum.aspx?ls='+ls)
@@ -147,10 +171,13 @@ elif mode=='summaries':
             urls.add(house+'/hrd/billsumdetail.aspx?bill='+m[1].upper()+m[2].zfill(4)+'&filter=Detail&ls='+ls)
         print('summary index',ls,len(urls))
         out[ls]=meta
+    if mode=='detail':
+        urls={house+'/hrd/billsumdetail.aspx?bill='+b[:2]+b[2:].zfill(4)+'&filter=Detail&ls='+ls for ls in bills for b in bills[ls] if b.startswith('HF')}-urls
+        print('extra lookups',len(urls))
     def summaries(u):
         meta,b=get(u)
         soup=html(b)
-        meta.update(links=[[urljoin(u,a['href']),clean(a.get_text(' '))] for a in soup.select('a[href]') if re.search(r'/bs/\d+/.*\.pdf',a['href'],re.I)],
+        meta.update(links=[[urljoin(u,a['href']),clean(a.get_text(' '))] for a in soup.select('a[href]') if re.search(r'bs/\d+/.*\.pdf',a['href'],re.I)],
                     title=clean(soup.get_text(' ')).split('Subject:')[-1].split('Latest Summary:')[0][:240])
         out[u]=meta
     work(urls,summaries)
@@ -164,15 +191,27 @@ elif mode=='summaries':
         meta.update(header=clean(plain)[:850])
         out[u]=meta
     work(pdfs,pdf)
-elif mode=='minutes':
-    urls=set(known)
+elif mode in ('minutes','remaining'):
+    urls=set(known) if mode=='minutes' else set()
+    committees=set()
     for ls in bills:
         u=house+'/Committees/Minutes/List/'+ls
         meta,b=get(u)
         links=[urljoin(u,a['href']) for a in html(b).select('a[href]') if '/minutes/' in a['href'].lower()]
         urls.update(t for t in links if re.search('/minutes/'+ls+r'\d+/\d+',t,re.I))
+        committees.update(t for t in links if re.search('/minutes/'+ls+r'\d+/?$',t,re.I))
         print('minute index',ls,len(urls),len(links),links[:2])
         out[ls]=meta
+    def committee(u):
+        meta,b=get(u)
+        links=[urljoin(u,a['href']) for a in html(b).select('a[href]') if re.search(r'/minutes/9[234]\d+/\d+',a['href'],re.I)]
+        urls.update(links)
+        if not links:print('no links',u,[a['href'] for a in html(b).select('a[href]') if 'minute' in a['href'].lower()][:4])
+        out[u]=meta
+    if mode=='remaining':
+        work(committees,committee)
+        urls={u for u in urls if u.lower().rstrip('/') not in {k.lower().rstrip('/') for k in known}}
+        print('remaining',len(urls))
     def minutes(u):
         ls=re.search(r'/minutes/(\d\d)',u,re.I)[1]
         meta,b=get(u)
