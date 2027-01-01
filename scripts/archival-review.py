@@ -152,3 +152,72 @@ if sys.argv[1]=='bills':
     try:summary()
     finally:revisor()
 if sys.argv[1]=='texas':report()
+def counsel_docs():
+    from urllib.parse import quote
+    pack=json.load(open('data/evidence/closeout/bills.json'))
+    scope={(r['sessionSlug'],r['billIdentifier']) for r in json.loads(gzip.decompress(base64.b64decode(pack['gzipBase64'])))}
+    scope.update((s,b) for s,bs in missing.items() for b in bs)
+    index={}
+    files={}
+    for y in range(2021,2027):
+        meta,b=get(base+'/api/billsummary/bill/'+str(y)+'/0')
+        index[str(y)]=meta
+        for r in json.loads(b)['summaries']:
+            typ=r['bill_type'].replace('.','')
+            n=int(r['bill_number'])
+            bill=typ+str(n)
+            year=y-(1-y%2)
+            session=f'{year}-{year+1}'
+            if (session,bill) not in scope or r['make_public']!='Y' or r['ss_number']!=0 or r['ss_year']!=y or r['ls_year']!=92+(year-2021)//2:continue
+            u=f'https://assets.mnsenate.gov/summ/bill/{y}/0/{bill}/'+quote(r['upload_name'],safe='')
+            files[u]=r
+    docs={}
+    def scan(u):
+        meta,raw=get(u)
+        if not raw.startswith(b'%PDF'):raise ValueError('not PDF')
+        words=subprocess.run(['pdftotext','-f','1','-l','1','-','-'],input=raw,capture_output=True,timeout=12)
+        docs[u]=dict(**meta,header=clean(words.stdout.decode('utf8','replace'))[:650],row=files[u])
+    errors=batch(sorted(files),scan,5)
+    export('coundocs',dict(index=index,docs=docs,errors=errors))
+def rerun():
+    extras={}
+    for bill in ['HF475','SR33']:
+        doc,raw=get(f'https://www.revisor.mn.gov/bills/94/2025/0/{bill[:2]}/{bill[2:]}/versions/0/')
+        s=BeautifulSoup(raw,'html.parser')
+        extras[bill]=dict(**doc,body=clean(s.get_text(' ')),title=clean(s.title.get_text(' ')))
+    export('exceptions',extras)
+def pdfcheck():
+    import ftplib
+    results={}
+    for session,bill,prefix in [('873','SB56','SB00056'),('873','SJR13','SJ00013'),('891','SB18','SB00018')]:
+        d={}
+        results[session+' '+bill]=d
+        path='senate_joint_resolutions' if prefix.startswith('SJ') else 'senate_bills'
+        try:
+            with ftplib.FTP('ftp.legis.state.tx.us',timeout=20) as ftp:
+                ftp.login()
+                u=f'bills/{session}/billtext/pdf/{path}'
+                files=[]
+                for sub in ftp.nlst(u):
+                    files.extend([sub] if sub.lower().endswith('.pdf') else ftp.nlst(sub))
+                d['listing']=dict(url='ftp://ftp.legis.state.tx.us/'+u,count=len(files),sha=hashlib.sha256('\n'.join(sorted(files)).encode()).hexdigest(),at=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'))
+                d['matching']=[f for f in files if Path(f).name.startswith(prefix)]
+        except Exception as ex:d['listingError']=str(ex)[:70]
+        for u in [f'https://capitol.texas.gov/BillLookup/Text.aspx?LegSess={session}&Bill={bill}',f'https://capitol.texas.gov/tlodocs/{session}/billtext/pdf/{prefix}I.pdf']:
+            try:
+                r=requests.get(u,timeout=15)
+                meta=dict(url=r.url,sha=hashlib.sha256(r.content).hexdigest(),at=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),status=r.status_code)
+                if r.content.startswith(b'%PDF'):
+                    meta['text']=subprocess.run(['pdftotext','-','-'],input=r.content,capture_output=True,timeout=12).stdout.decode('utf8','replace')
+                else:
+                    s=BeautifulSoup(r.content,'html.parser')
+                    meta['body']=clean(s.get_text(' '))[-1700:]
+                    meta['links']=[a['href'] for a in s.select('a[href]') if 'billtext' in a['href'].lower()]
+                d[u]=meta
+            except Exception as e:d[u]=type(e).__name__
+        print('info',session,bill,str(d)[:330])
+    export('pdfcheck',results)
+if sys.argv[1]=='counsel':
+    rerun()
+    counsel_docs()
+if sys.argv[1]=='pdfcheck':pdfcheck()
