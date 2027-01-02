@@ -1,3 +1,4 @@
+import { loadTexasBillResearch } from '../src/sources/texas/stored-research';
 import { admitFollowup } from '../src/evidence/stage2-followup-admission';
 import { loadBillContext, series } from '../src/evidence/stage2-followup';
 import { loadTexasUnifiedMemberEvidence } from '../src/sources/texas/unified-evidence';
@@ -44,6 +45,12 @@ async function main() {
       }
     }
     const asOf='2027-01-02';
+    const resolution=await loadTexasBillResearch(db,'89R','HJR1',asOf);
+    assert(resolution && resolution.stage2Receipts?.source === 'db');
+    assert.equal(resolution.billTextVersions.length,5);
+    assert.equal(resolution.billAnalyses.length + resolution.fiscalNotes.length,8);
+    assert(resolution.billTextVersions.every(r=>r.billIdentifier==='HJR1'));
+    assert.equal(resolution.amendmentDocuments[0]?.contextSource,'db');
     const mn=await loadProjectedMinnesotaReceipts(db,'lrl:15640',asOf);
     assert(mn?.summary.recentRecords.some(r=>r.key.startsWith('receipt:mn-followup:') &&
       'contextSource' in r && r.contextSource==='db'));

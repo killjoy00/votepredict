@@ -13,8 +13,10 @@ export async function admitFollowup(db: PoolClient, state: 'us-mn' | 'us-tx') {
   const tag = series(state);
   let inserted = 0;
   const input = 'jsonb_to_recordset($2) AS x(id uuid, receipt jsonb, quality text, metadata jsonb)';
-  for (let i = 0; i < snapshot.length; i += 300) {
-    const batch = snapshot.slice(i, i + 300).map((row) => {
+  // Texas amendment packets contain extracted PDF text and can span hundreds of pages.
+  const batchSize = state === 'us-tx' ? 24 : 300;
+  for (let i = 0; i < snapshot.length; i += batchSize) {
+    const batch = snapshot.slice(i, i + batchSize).map((row) => {
       const hash = createHash('sha256')
         .update(tag + '|' + row.key)
         .digest('hex');
@@ -44,7 +46,8 @@ export async function admitFollowup(db: PoolClient, state: 'us-mn' | 'us-tx') {
     await db.query(
       `INSERT INTO source_documents(jurisdiction_id,source_kind,source_url,content_sha256,fetched_at,http_status)
       SELECT j.id, 'stage2_' || (x.receipt->>'family'), x.receipt->>'sourceUrl', x.receipt->>'sourceSha256',
-             (x.receipt->>'fetchedAtUtc')::timestamptz, 200
+             (x.receipt->>'fetchedAtUtc')::timestamptz,
+             CASE WHEN x.receipt->>'retrievedFrom' LIKE 'ftp://%' THEN NULL ELSE 200 END
         FROM ${input} JOIN jurisdictions j ON j.slug=$1
       ON CONFLICT (source_url,content_sha256) DO NOTHING`,
       params,

@@ -165,3 +165,17 @@ test('Texas bill detail and search respect availability for nested records and p
   assert.equal(readTexasBillResearchPacketForForecast('us-mn', 'HB10', { asOf }), null);
   assert.equal(readTexasBillResearchPacketForForecast('89R', 'HF10', { asOf }), null);
 });
+
+test('TLO resolution filenames map to full bill IDs, including analysis and research packets', () => {
+  const asOf = '2027-01-02';
+  for (const id of ['HJR1', 'SJR1', 'SCR1', 'HCR5']) {
+    const short = id.slice(0, 2) + id.slice(3);
+    const detail = readVerifiedTexasBillDetail(id, '89R', { asOf });
+    assert(detail.historicalBillTexts.length > 0, id);
+    assert.deepEqual(readVerifiedTexasBillTexts('89R', short), detail.historicalBillTexts);
+    const packet = readTexasBillResearchPacketForForecast('89R', id, { asOf })!;
+    assert.deepEqual(packet.billTextVersions, detail.historicalBillTexts);
+    assert([...packet.billTextVersions, ...packet.billAnalyses, ...packet.fiscalNotes].every(r => r.billIdentifier === id));
+    assert.deepEqual(readVerifiedTexasBillTexts('89R', id, { asOf: '2025-06-02' }), []);
+  }
+});

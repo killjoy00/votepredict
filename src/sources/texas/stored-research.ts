@@ -1,9 +1,10 @@
+import { loadAmendments, loadSupplementalText, supplementalText } from '../../evidence/stage2-followup';
 import type { PoolClient } from 'pg';
 import { loadStage2Receipts } from '../../evidence/stage2-receipts';
 import { getTexasOutsidePacPurposeDeclarationsByLrl, getTexasOutsideSpendingAtCutoff } from './stage1-wave-20261230';
 import { parseTexasCutoffInstant, readVerifiedTexasBillDetail, readVerifiedTexasBillReceipts } from './unified-evidence';
 import {
-  compareTexasDocuments, readTexasBillResearchPacketForForecast, TEXAS_COMPLETED_SESSION_SINE_DIE,
+  compareTexasDocuments, normalizeTexasDocumentId, readTexasBillResearchPacketForForecast, TEXAS_COMPLETED_SESSION_SINE_DIE,
   type TexasHistoricalAnalysisOrFiscalNote, type TexasHistoricalBillTextVersion,
 } from './bill-documents-stage2';
 
@@ -59,17 +60,29 @@ type Analysis = TexasHistoricalAnalysisOrFiscalNote;
 
 async function storedDocuments(db: Reader, sessions: readonly string[], bill: string, cutoff: number | null,
   bundled: readonly (Text | Analysis)[]) {
-  const subject = (session: string) => 'tx-bill:' + session + ':' + bill;
+  const canonical = normalizeTexasDocumentId(bill);
+  const filenameId = canonical.replace(/^([HS][JC])R(?=[1-9]\d*$)/, '$1');
+  const subject = (session: string) => 'tx-bill:' + session + ':' + canonical;
+  const keys = (s: string) => filenameId === canonical ? [subject(s)] : [subject(s), 'tx-bill:' + s + ':' + filenameId];
+  // Frozen text and analysis rows can use different spellings for one resolution.
+  // Only the canonical key receives the bundle fallback, exactly once.
   const { bySubject, origin } = await loadStage2Receipts<Text | Analysis>(db, 'us-tx', 'bills',
-    sessions.map(subject), cutoff, key => bundled.filter(d => subject(d.session) === key));
-  const documents = sessions.flatMap(s => (bySubject.get(subject(s)) ?? []).sort(compareTexasDocuments));
+    sessions.flatMap(keys), cutoff, key => bundled.filter(d => subject(d.session) === key));
+  const documents = sessions.flatMap(s => keys(s).flatMap(key => bySubject.get(key) ?? [])
+    .map(doc => {
+      if (doc.session !== s || normalizeTexasDocumentId(doc.billIdentifier) !== canonical) {
+        throw Error('Mismatched Texas document subject');
+      }
+      return doc.billIdentifier === canonical ? doc : { ...doc, billIdentifier: canonical };
+    })
+    .sort(compareTexasDocuments));
   return { origin,
     texts: documents.filter((d): d is Text => !('docType' in d)),
     analyses: documents.filter((d): d is Analysis => 'docType' in d) };
 }
 
 export async function loadTexasBillDetail(db: Reader, bill: string, session?: string, asOf?: string) {
-  const detail = readVerifiedTexasBillDetail(bill, session, { asOf });
+  let detail = readVerifiedTexasBillDetail(bill, session, { asOf });
   const cutoff = parseTexasCutoffInstant(asOf);
   const known = Object.keys(TEXAS_COMPLETED_SESSION_SINE_DIE);
   const wanted = session?.trim().toUpperCase();
@@ -77,20 +90,42 @@ export async function loadTexasBillDetail(db: Reader, bill: string, session?: st
   // Keep the reader's session order, then sessions that only the database holds.
   const sessions = wanted ? known.filter(s => s === wanted) : [...new Set([...bundled.map(d => d.session), ...known])];
   if (!cutoff.valid || !detail.billIdentifier) return { ...detail, stage2Receipts: undefined };
+  const added = detail.prefiles90R.length && supplementalText(detail.billIdentifier, cutoff.ms);
+  if (added) {
+    const prefile90RText = await loadSupplementalText(db, added, cutoff.ms);
+    detail = { ...detail, prefile90RText };
+  }
   const witnessHearings = await storedHearings(db, detail.witnessHearings);
   if (!sessions.length || !/^[A-Z]+\d+$/.test(detail.billIdentifier)) return { ...detail, witnessHearings, stage2Receipts: undefined };
   const { texts, analyses, origin } = await storedDocuments(db, sessions, detail.billIdentifier, cutoff.ms, bundled);
   return { ...detail, witnessHearings, stage2Receipts: origin,
+    amendmentDocuments: await loadAmendments(db, sessions, detail.billIdentifier, cutoff.ms),
     historicalBillTexts: texts, historicalAnalysesAndFiscalNotes: analyses };
 }
 
 export async function loadTexasBillResearch(db: Reader, session: string, bill: string, asOf: string) {
+  // Active-session prefiles have no session-end bound. Reuse the detail reader's
+  // filing and capture checks, including SQL withdrawals of supplemental text.
+  if (session.trim().toUpperCase() === '90R') {
+    const cutoff = parseTexasCutoffInstant(asOf);
+    if (!cutoff.valid || cutoff.ms === null) return null;
+    const detail = await loadTexasBillDetail(db, bill, '90R', asOf);
+    if (!detail.prefile90RText) return null;
+    return {
+      jurisdiction: 'us-tx' as const, session: '90R', billIdentifier: detail.billIdentifier,
+      stage3ForecastingStatus: 'held' as const, asOf: new Date(cutoff.ms).toISOString(),
+      prefile90RText: detail.prefile90RText, stage2Receipts: undefined,
+      witnessHearings: detail.witnessHearings, amendmentDocuments: detail.amendmentDocuments,
+      billTextVersions: [] as Text[], billAnalyses: [] as Analysis[], fiscalNotes: [] as Analysis[],
+    };
+  }
   const packet = readTexasBillResearchPacketForForecast(session, bill, { asOf });
   if (!packet) return null;
   const receipts = readVerifiedTexasBillReceipts(packet.billIdentifier, packet.session, { asOf: packet.asOf });
   const { texts, analyses, origin } = await storedDocuments(db, [packet.session], packet.billIdentifier,
     Date.parse(packet.asOf), [...packet.billTextVersions, ...packet.billAnalyses, ...packet.fiscalNotes]);
-  return { ...packet, stage2Receipts: origin, witnessHearings: await storedHearings(db, receipts.witnessHearings),
+  return { ...packet, prefile90RText: null, stage2Receipts: origin, witnessHearings: await storedHearings(db, receipts.witnessHearings),
+    amendmentDocuments: await loadAmendments(db, [packet.session], packet.billIdentifier, Date.parse(packet.asOf)),
     billTextVersions: texts, billAnalyses: analyses.filter(d => d.docType === 'bill_analysis'),
     fiscalNotes: analyses.filter(d => d.docType === 'fiscal_note') };
 }

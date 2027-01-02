@@ -1,4 +1,4 @@
-import { bundledMemberContext, loadMemberContext } from '../../evidence/stage2-followup';
+import { bundledAmendments, bundledMemberContext, loadMemberContext, supplementalFilings, supplementalText, renderPrefileText } from '../../evidence/stage2-followup';
 import {
   isDatabaseUnavailable, isMissingSchema, isInFrozenProjection, storedMemberReceipts, type Stage2ReceiptSource,
 } from '../../evidence/stage2-receipts';
@@ -57,6 +57,7 @@ import {
   TEXAS_BILL_DOCUMENT_SHARD_FILES,
   TEXAS_COMPLETED_SESSION_SINE_DIE,
   getTexasHistoricalBillDocumentManifestStats,
+  normalizeTexasDocumentId,
   readTexasBillResearchPacketForForecast,
   readVerifiedTexasBillAnalysesAndFiscalNotes,
   readVerifiedTexasBillTexts,
@@ -2847,7 +2848,7 @@ export function readVerifiedTexasBillReceipts(
   options: { asOf?: string } = {},
 ) {
   const idx = getIndexes();
-  const normBill = normalizeTexasBillIdentifier(billIdentifier);
+  const normBill = normalizeTexasDocumentId(billIdentifier);
   const normSession = session ? session.trim().toUpperCase() : null;
   const cutoff = parseTexasCutoffInstant(options.asOf);
   if (!normBill || !cutoff.valid) {
@@ -2866,7 +2867,7 @@ export function readVerifiedTexasBillReceipts(
 
   const prefiles90R =
     !normSession || normSession === '90R'
-      ? idx.prefiles.filter((b) => normalizeTexasBillIdentifier(b.billIdentifier) === normBill &&
+      ? [...idx.prefiles, ...supplementalFilings(asOfMs)].filter((b) => normalizeTexasBillIdentifier(b.billIdentifier) === normBill &&
           isAvailableAsOf(toIsoDateFloor(b.filedDate), asOfMs))
       : [];
   const indexedHistories = getBillIndex().filter(
@@ -2990,7 +2991,7 @@ export function searchTexasStage1BillIndex(options: {
   if (!cutoff.valid) return { total: 0, pages: 1, page: 1, pageSize, rows: matches };
 
   if (!session || session === '90R') {
-    for (const b of idx.prefiles) {
+    for (const b of [...idx.prefiles, ...supplementalFilings(cutoff.ms)]) {
       if (!isAvailableAsOf(toIsoDateFloor(b.filedDate), cutoff.ms)) continue;
       if (chamber && b.chamber !== chamber) continue;
       if (gamblingOnly && !b.gamblingRelated) continue;
@@ -4159,6 +4160,7 @@ export function compareTexasLegislators(
 }
 
 interface Raw90RBillText {
+  collectedAtUtc: string;
   billId?: string;
   billIdentifier?: string;
   stageCode?: string;
@@ -4184,11 +4186,11 @@ interface RawRecoveredBillHistory {
 let cached90RBillTextById: Map<string, Raw90RBillText> | null = null;
 function get90RBillTextById(): Map<string, Raw90RBillText> {
   if (cached90RBillTextById) return cached90RBillTextById;
-  const doc = readTexasJson<{ bills: Raw90RBillText[] }>('90r-bill-texts-20261225.json.gz');
+  const doc = readTexasJson<{ collectedAtUtc: string; bills: Omit<Raw90RBillText, 'collectedAtUtc'>[] }>('90r-bill-texts-20261225.json.gz');
   const map = new Map<string, Raw90RBillText>();
   for (const b of doc.bills) {
     const key = normalizeTexasBillIdentifier(b.billIdentifier ?? b.billId);
-    if (key) map.set(key, b);
+    if (key) map.set(key, { ...b, collectedAtUtc: doc.collectedAtUtc });
   }
   cached90RBillTextById = map;
   return map;
@@ -4262,14 +4264,17 @@ export function readVerifiedTexasBillDetail(
       }>,
       senateCommitteeRollCalls: [] as TexasSenateCommitteeReportRoll[],
       senateFloorSupplementRolls: [] as TexasSenateFloorSupplementRoll[],
+      amendmentDocuments: [] as ReturnType<typeof bundledAmendments>,
       historicalBillTexts: [] as TexasHistoricalBillTextVersion[],
       historicalAnalysesAndFiscalNotes: [] as TexasHistoricalAnalysisOrFiscalNote[],
     };
   }
   const asOfMs = cutoff.ms;
 
-  const rawText = base.prefiles90R.length ? get90RBillTextById().get(normBill) ?? null : null;
-  const prefile90RText = rawText
+  const additional = base.prefiles90R.length && supplementalText(normBill, asOfMs);
+  const original = !additional && base.prefiles90R.length ? get90RBillTextById().get(normBill) : null;
+  const rawText = original && isAvailableAsOf(original.collectedAtUtc, asOfMs) ? original : null;
+  const prefile90RText = additional ? renderPrefileText(additional) : rawText
     ? {
         stageCode: rawText.stageCode ?? null,
         wordCount: rawText.wordCount,
@@ -4277,6 +4282,9 @@ export function readVerifiedTexasBillDetail(
         fullText: rawText.text,
         sourceUrl: rawText.url,
         sourceSha256: rawText.rawSha256,
+        contextSource: 'bundle' as const,
+        usableAfter: rawText.collectedAtUtc,
+        publishedOn: null,
       }
     : null;
 
@@ -4384,6 +4392,7 @@ export function readVerifiedTexasBillDetail(
     ...base,
     witnessSummary,
     prefile90RText,
+    amendmentDocuments: targetDocSessions.flatMap(s => bundledAmendments(s, normBill, asOfMs)),
     historicalBillTexts,
     historicalAnalysesAndFiscalNotes,
     recoveredHistories,

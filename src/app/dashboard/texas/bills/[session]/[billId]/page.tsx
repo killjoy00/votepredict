@@ -51,6 +51,7 @@ export default async function TexasBillPage({ params, searchParams }: {
   const invalidCutoff = !parseTexasCutoffInstant(asOf).valid;
   const detail = await loadTexasBillDetail(pool, bill, session, asOf);
   const { historicalBillTexts: texts, historicalAnalysesAndFiscalNotes: documents, witnessHearings: hearings } = detail;
+  const prefileText = detail.prefile90RText;
   const history = detail.indexedHistories[0];
   const prefile = detail.prefiles90R[0];
   const rolls = [
@@ -87,7 +88,7 @@ export default async function TexasBillPage({ params, searchParams }: {
       </p> : null}
 
       <section className={styles.panel} aria-labelledby="tx-versions">
-        <div className={styles.sectionHeader}><h2 id="tx-versions">Bill versions ({texts.length})</h2></div>
+        <div className={styles.sectionHeader}><h2 id="tx-versions">Bill versions ({texts.length + Number(!!prefileText)})</h2></div>
         <form action={self} method="get" className={styles.form}>
           <label>Available before (UTC)<input name="asOf" defaultValue={asOf} placeholder="YYYY-MM-DD" /></label>
           {[['from', 'From version', from || texts[0]?.versionCode], ['to', 'To version', to || texts.at(-1)?.versionCode]].map(([name, label, value]) =>
@@ -96,12 +97,23 @@ export default async function TexasBillPage({ params, searchParams }: {
             </select></label>)}
           <button type="submit">{texts.length > 1 ? 'Compare versions' : 'Apply date'}</button>
         </form>
-        {texts.length ? texts.map((t) => <details key={t.sourceUrl} className={styles.inventory}>
+        {prefileText ? <details className={styles.inventory}>
+          <summary>Introduced · {prefileText.wordCount.toLocaleString('en-US')} words</summary>
+          <p className={styles.sourceLinks}><Source url={prefileText.sourceUrl} /></p>
+          <p className={styles.preview} style={{ whiteSpace: 'pre-wrap' }}>{prefileText.fullText}</p>
+        </details> : texts.length ? texts.map((t) => <details key={t.sourceUrl} className={styles.inventory}>
           <summary>{readable(t.versionLabel)} · {t.wordCount.toLocaleString('en-US')} words</summary>
           <p className={styles.sourceLinks}><Source url={t.sourceUrl} /></p>
           <p className={styles.preview} style={{ whiteSpace: 'pre-wrap' }}>{t.excerpt}{t.charCount > t.excerpt.length ? '…' : ''}</p>
         </details>) : <p className={styles.note}>No stored bill text{asOf ? ' before this date' : ''}.</p>}
       </section>
+
+      {detail.amendmentDocuments.map((r) => <details key={r.key} className={styles.panel}>
+        <summary>{r.label}</summary>
+        <p className={styles.note}>Check the official PDF for exact wording, line numbers and formatting. Text extraction can omit image pages and misread spacing and symbols.</p>
+        <p className={styles.sourceLinks}><Source url={r.sourceUrl} /></p>
+        <p className={styles.preview} style={{ whiteSpace: 'pre-wrap' }}>{r.excerpt.slice(0, 4000)}{r.excerpt.length > 4000 ? '…' : ''}</p>
+      </details>)}
 
       {(from || to) && !comparison && !invalidCutoff && texts.length > 1 ? <p className={styles.notice}>
         {tooLong ? 'A selected version is too long to compare here. Open the official document instead.' : 'Choose two different versions that both have text.'}
