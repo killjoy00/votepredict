@@ -1,3 +1,4 @@
+import { bundledAmendments, type ContextRow } from '../../evidence/stage2-followup';
 import fs from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -71,9 +72,11 @@ const VERSION_ORDER: Readonly<Record<string, number>> = { I: 1, H: 2, E: 3, S: 4
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ISO_TS_TZ_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:\d{2})$/;
 
-function normalizeBillId(value: string | null | undefined): string {
+export function normalizeTexasDocumentId(value: string | null | undefined): string {
   if (!value) return '';
-  return value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // The TLO filenames omit the R in joint and concurrent resolutions.
+  // Preserve the original subject and receipt in the frozen admission.
+  return value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^([HS][JC])(?=[1-9]\d*$)/, '$1R');
 }
 
 function normalizeSession(value: string | null | undefined): string {
@@ -301,7 +304,7 @@ function loadBillTextShard(shardKey: BillTextShardKey): Map<string, RawBillTextR
   };
   const index = new Map<string, RawBillTextRecord[]>();
   for (const rec of parsed.records) {
-    const key = `${rec.session.toUpperCase()}:${normalizeBillId(rec.billIdentifier)}`;
+    const key = `${rec.session.toUpperCase()}:${normalizeTexasDocumentId(rec.billIdentifier)}`;
     const list = index.get(key) ?? [];
     list.push(rec);
     index.set(key, list);
@@ -334,7 +337,7 @@ export function readVerifiedTexasBillTexts(
   } = {},
 ): TexasHistoricalBillTextVersion[] {
   const normSession = normalizeSession(session);
-  const normBill = normalizeBillId(billIdentifier);
+  const normBill = normalizeTexasDocumentId(billIdentifier);
   if (!normSession || !normBill) return [];
 
   const cutoff = parseStrictCutoffMs(options.asOf);
@@ -368,7 +371,7 @@ export function readVerifiedTexasBillTexts(
   for (const rec of matched) {
     if (versionFilter && rec.versionCode.toUpperCase() !== versionFilter) continue;
     const doc = texasHistoricalDocument(rec, includeFullText, maxExcerptChars);
-    if (isBeforeCutoff(doc.usableAfter, cutoff.ms)) out.push(doc);
+    if (isBeforeCutoff(doc.usableAfter, cutoff.ms)) out.push({ ...doc, billIdentifier: normBill });
   }
 
   out.sort(
@@ -464,7 +467,7 @@ function loadAnalysisShard(shardKey: AnalysisShardKey): Map<string, RawAnalysisO
   };
   const index = new Map<string, RawAnalysisOrFiscalNoteRecord[]>();
   for (const rec of parsed.records) {
-    const key = `${rec.session.toUpperCase()}:${normalizeBillId(rec.billIdentifier)}`;
+    const key = `${rec.session.toUpperCase()}:${normalizeTexasDocumentId(rec.billIdentifier)}`;
     const list = index.get(key) ?? [];
     list.push(rec);
     index.set(key, list);
@@ -497,7 +500,7 @@ export function readVerifiedTexasBillAnalysesAndFiscalNotes(
   } = {},
 ): TexasHistoricalAnalysisOrFiscalNote[] {
   const normSession = normalizeSession(session);
-  const normBill = normalizeBillId(billIdentifier);
+  const normBill = normalizeTexasDocumentId(billIdentifier);
   if (!normSession || !normBill) return [];
 
   const cutoff = parseStrictCutoffMs(options.asOf);
@@ -525,7 +528,7 @@ export function readVerifiedTexasBillAnalysesAndFiscalNotes(
     if (options.docType && rec.docType !== options.docType) continue;
     if (stageFilter && rec.stageCode.toUpperCase() !== stageFilter) continue;
     const doc = texasHistoricalDocument(rec, includeFullText, maxExcerptChars);
-    if (isBeforeCutoff(doc.usableAfter, cutoff.ms)) out.push(doc);
+    if (isBeforeCutoff(doc.usableAfter, cutoff.ms)) out.push({ ...doc, billIdentifier: normBill });
   }
 
   out.sort(
@@ -548,6 +551,7 @@ export interface TexasForecastBillResearchPacket {
   billIdentifier: string;
   asOf: string;
   billTextVersions: TexasHistoricalBillTextVersion[];
+  amendmentDocuments: ContextRow[];
   billAnalyses: TexasHistoricalAnalysisOrFiscalNote[];
   fiscalNotes: TexasHistoricalAnalysisOrFiscalNote[];
 }
@@ -563,7 +567,7 @@ export function readTexasBillResearchPacketForForecast(
   options: { asOf: string; includeFullText?: boolean; maxExcerptChars?: number },
 ): TexasForecastBillResearchPacket | null {
   const normSession = normalizeSession(session);
-  const normBill = normalizeBillId(billIdentifier);
+  const normBill = normalizeTexasDocumentId(billIdentifier);
   const cutoff = parseStrictCutoffMs(options.asOf);
   if (!Object.hasOwn(TEXAS_COMPLETED_SESSION_SINE_DIE, normSession) ||
       !/^[HS](?:B|JR|CR|R)[1-9]\d*$/.test(normBill) || !cutoff.valid || cutoff.ms === null) return null;
@@ -587,6 +591,8 @@ export function readTexasBillResearchPacketForForecast(
     billIdentifier: normBill,
     asOf: isoAsOf,
     billTextVersions,
+    amendmentDocuments: bundledAmendments(normSession, normBill, cutoff.ms).map(r => options.includeFullText === false
+      ? { ...r, excerpt: r.excerpt.slice(0, Math.min(4000, Math.max(120, options.maxExcerptChars ?? 1200))) } : r),
     billAnalyses: docs.filter((d) => d.docType === 'bill_analysis'),
     fiscalNotes: docs.filter((d) => d.docType === 'fiscal_note'),
   };

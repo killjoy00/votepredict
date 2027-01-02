@@ -42,8 +42,8 @@ export default async function BillComparisonPage({searchParams}:{searchParams:Pr
       <div className={styles.sectionHeader}><div><span className={styles.kicker}>2. Select versions · {bill.session_slug}</span><h2 id="select-versions">{bill.identifier} — {bill.title}</h2></div>{safeSource(bill.source_url)?<a href={safeSource(bill.source_url)} target="_blank" rel="noreferrer">Official bill ↗</a>:null}</div>
       <p className={styles.note}>{versions.length} version record{versions.length!==1?'s':''} · {available.length} with bill text{knownDuplicates>0?' · '+knownDuplicates+' duplicate text record(s)':''}. Some version labels refer to identical text.</p>
       {context.length>0?<details className={styles.inventory}>
-        <summary>House research, fiscal notes and testimony ({context.length})</summary>
-        <p className={styles.note}>Bill context only. Testimony excerpts may be partial. Observation dates show when the source was captured.</p>
+        <summary>Official bill documents and testimony ({context.length})</summary>
+        <p className={styles.note}>Introductions, summaries and fiscal notes are labeled separately. Testimony excerpts may be partial. Written submissions do not establish attendance. Dates show when the source was captured.</p>
         {context.map(row=><article key={row.key} className={styles.versionRow}>
           <div><strong>{row.label}</strong><p>{row.excerpt}</p>
             <small>Observed {row.fetchedAtUtc.slice(0,10)} UTC · {row.locator} · {row.contextSource==='db'?'Database':'Source bundle'}</small>
